@@ -1,10 +1,12 @@
 import { UserButton } from '@clerk/react'
 import { useTranslation } from 'react-i18next'
 import { MonthList } from '../components/Home/sections/MonthList'
+import { WeekPulse } from '../components/Home/sections/WeekPulse'
 import { ConfirmDialog } from '../components/ui/ConfirmDialog'
 import { QueryStatus } from '../components/ui/QueryStatus'
 import { useConfirmDialog } from '../hooks/useConfirmDialog'
 import { useHomeMonths } from '../hooks/useHomeMonths'
+import { useHomePulse } from '../hooks/useHomePulse'
 
 export function HomePage() {
   const { t } = useTranslation()
@@ -20,6 +22,7 @@ export function HomePage() {
     addNextMonth,
     removeMonth,
   } = useHomeMonths()
+  const pulseState = useHomePulse()
 
   return (
     <div className="mx-auto flex min-h-svh max-w-3xl flex-col gap-8 px-4 py-8 sm:px-6">
@@ -53,24 +56,35 @@ export function HomePage() {
         actionError={actionError}
       />
 
+      {pulseState.pulse ? (
+        <WeekPulse pulse={pulseState.pulse} currency={pulseState.currency} />
+      ) : null}
+
       {hasData && months.length === 0 ? (
         <div className="rounded-xl border border-dashed border-(--line) bg-white/70 px-4 py-8 text-center text-(--muted)">
           {t('home.emptyMonths')}
         </div>
       ) : null}
 
-      <MonthList
-        months={months}
-        currency={currency}
-        onDelete={(month) => {
-          void (async () => {
-            const ok = await requestConfirm(
-              t('home.confirmDeleteMonth', { label: month.label }),
-            )
-            if (ok) await removeMonth(month)
-          })()
-        }}
-      />
+      {months.length > 0 ? (
+        <div className="grid gap-3">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-(--muted)">
+            {t('home.monthsHeading')}
+          </h2>
+          <MonthList
+            months={months}
+            currency={currency}
+            onDelete={(month) => {
+              void (async () => {
+                const ok = await requestConfirm(
+                  t('home.confirmDeleteMonth', { label: month.label }),
+                )
+                if (ok) await removeMonth(month)
+              })()
+            }}
+          />
+        </div>
+      ) : null}
 
       <ConfirmDialog {...confirmProps} />
     </div>

@@ -1,6 +1,6 @@
 import { useQuery } from '@apollo/client'
-import { useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { useParams, useSearchParams } from 'react-router-dom'
 import { GET_MONTH } from '../graphql/operations'
 import type { Goal, ItemInput, Month } from '../lib/types'
 import { computeNetWorthCents } from '../lib/wealth'
@@ -14,8 +14,24 @@ type MonthData = {
   goals: Goal[]
 }
 
+const MONTH_TABS: readonly MonthTab[] = [
+  'overview',
+  'plan',
+  'bills',
+  'wealth',
+  'goals',
+]
+
+function tabFromSearch(value: string | null): MonthTab | null {
+  if (value && (MONTH_TABS as readonly string[]).includes(value)) {
+    return value as MonthTab
+  }
+  return null
+}
+
 export function useMonthWorkspace() {
   const params = useParams()
+  const [searchParams] = useSearchParams()
   const year = Number(params.year)
   const month = Number(params.month)
   const valid = Number.isInteger(year) && Number.isInteger(month)
@@ -25,8 +41,15 @@ export function useMonthWorkspace() {
     skip: !valid,
   })
 
-  const [tab, setTab] = useState<MonthTab>('overview')
+  const [tab, setTab] = useState<MonthTab>(
+    () => tabFromSearch(searchParams.get('tab')) ?? 'overview',
+  )
   const form = useItemFormState(setTab)
+
+  useEffect(() => {
+    const next = tabFromSearch(searchParams.get('tab'))
+    if (next) setTab(next)
+  }, [searchParams])
 
   const monthRecord = data?.monthByDate ?? null
   const currency = data?.settings.currency ?? 'EUR'
