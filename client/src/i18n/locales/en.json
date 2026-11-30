@@ -155,14 +155,6 @@
       "out": "Out {{amount}}",
       "left": "Left {{amount}}",
       "deleteAria": "Delete {{label}}"
-    },
-    "compare": {
-      "title": "Month-over-month",
-      "empty": "Add another month to compare expenses and leftover.",
-      "hint": "Expense bars and leftover trend across your months.",
-      "rowLeft": "Left {{amount}}",
-      "expenseDelta": " · expenses {{delta}}",
-      "rowTotals": "Out {{out}} · In {{in}}"
     }
   },
   "month": {
@@ -178,7 +170,16 @@
     },
     "overview": {
       "netWorth": "Net worth",
-      "openWealth": "Wealth →"
+      "openWealth": "Wealth →",
+      "compare": {
+        "title": "Compared to last month",
+        "hint": "Based on your plan totals (income and expenses).",
+        "empty": "Add another month to compare spending.",
+        "spentMore": "You spent {{amount}} more than last month.",
+        "spentLess": "You spent {{amount}} less than last month.",
+        "spentSame": "You spent about the same as last month.",
+        "ofIncome": "Spent {{pct}}% of income this month"
+      }
     },
     "plan": {
       "addItem": "+ Add item",

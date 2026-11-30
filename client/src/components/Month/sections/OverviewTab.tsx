@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { formatMoney } from '../../../lib/format'
 import type { MonthlySummary, RecurringItem } from '../../../lib/types'
+import { SpendVsLastMonth } from '../../ui/SpendVsLastMonth'
 import { SummaryStrip } from '../../ui/SummaryStrip'
 import { WeeklyRunway } from '../../ui/WeeklyRunway'
 
@@ -34,6 +35,12 @@ export function OverviewTab({
         summary={summary}
         currency={currency}
         bankBalanceCents={bankBalanceCents}
+      />
+      <SpendVsLastMonth
+        year={year}
+        month={month}
+        summary={summary}
+        currency={currency}
       />
       <WeeklyRunway
         year={year}
