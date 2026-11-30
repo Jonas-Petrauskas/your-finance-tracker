@@ -41,7 +41,7 @@ export function useMonthWorkspace() {
     year,
     month,
     editing: form.editing,
-    onCreated: () => form.setShowForm(false),
+    onCreated: form.closeForm,
     onUpdated: form.closeForm,
     onDeletedEditing: form.closeForm,
   })

@@ -7,6 +7,7 @@ type Props = {
   items: RecurringItem[]
   currency: string
   onTogglePaid: (item: RecurringItem) => void
+  onOpenAdd: () => void
 }
 
 export function BillsTab({
@@ -15,6 +16,7 @@ export function BillsTab({
   items,
   currency,
   onTogglePaid,
+  onOpenAdd,
 }: Props) {
   return (
     <BillingCalendar
@@ -23,6 +25,7 @@ export function BillsTab({
       items={items}
       currency={currency}
       onTogglePaid={onTogglePaid}
+      onOpenAdd={onOpenAdd}
     />
   )
 }
