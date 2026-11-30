@@ -2,7 +2,6 @@ import { UserButton } from '@clerk/react'
 import { useTranslation } from 'react-i18next'
 import { MonthList } from '../components/Home/sections/MonthList'
 import { ConfirmDialog } from '../components/ui/ConfirmDialog'
-import { MonthCompare } from '../components/ui/MonthCompare'
 import { QueryStatus } from '../components/ui/QueryStatus'
 import { useConfirmDialog } from '../hooks/useConfirmDialog'
 import { useHomeMonths } from '../hooks/useHomeMonths'
@@ -72,8 +71,6 @@ export function HomePage() {
           })()
         }}
       />
-
-      {hasData ? <MonthCompare months={months} currency={currency} /> : null}
 
       <ConfirmDialog {...confirmProps} />
     </div>
