@@ -20,9 +20,16 @@ export type SpendVsPrevious = {
   loading: boolean
   hasPrevious: boolean
   previousLabel: string | null
+  previousShortLabel: string | null
+  previousExpenseCents: number | null
+  currentExpenseCents: number
   expenseDeltaCents: number
   tone: SpendCompareTone
   ofIncomePct: number | null
+}
+
+function shortMonthLabel(label: string) {
+  return label.split(' ')[0] ?? label
 }
 
 export function useSpendVsPreviousMonth(
@@ -58,6 +65,9 @@ export function useSpendVsPreviousMonth(
     loading,
     hasPrevious: previous != null,
     previousLabel: previous?.label ?? null,
+    previousShortLabel: previous ? shortMonthLabel(previous.label) : null,
+    previousExpenseCents: previous?.summary.expenseCents ?? null,
+    currentExpenseCents: summary.expenseCents,
     expenseDeltaCents,
     tone,
     ofIncomePct,

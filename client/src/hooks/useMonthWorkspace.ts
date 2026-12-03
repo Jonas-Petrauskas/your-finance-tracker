@@ -1,5 +1,4 @@
 import { useQuery } from '@apollo/client'
-import { useEffect, useState } from 'react'
 import { useParams, useSearchParams } from 'react-router-dom'
 import { GET_MONTH } from '../graphql/operations'
 import type { Goal, ItemInput, Month } from '../lib/types'
@@ -31,7 +30,7 @@ function tabFromSearch(value: string | null): MonthTab | null {
 
 export function useMonthWorkspace() {
   const params = useParams()
-  const [searchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
   const year = Number(params.year)
   const month = Number(params.month)
   const valid = Number.isInteger(year) && Number.isInteger(month)
@@ -41,15 +40,16 @@ export function useMonthWorkspace() {
     skip: !valid,
   })
 
-  const [tab, setTab] = useState<MonthTab>(
-    () => tabFromSearch(searchParams.get('tab')) ?? 'overview',
-  )
-  const form = useItemFormState(setTab)
+  const tab = tabFromSearch(searchParams.get('tab')) ?? 'overview'
 
-  useEffect(() => {
-    const next = tabFromSearch(searchParams.get('tab'))
-    if (next) setTab(next)
-  }, [searchParams])
+  function setTab(next: MonthTab) {
+    setSearchParams(
+      next === 'overview' ? {} : { tab: next },
+      { replace: true },
+    )
+  }
+
+  const form = useItemFormState(setTab)
 
   const monthRecord = data?.monthByDate ?? null
   const currency = data?.settings.currency ?? 'EUR'

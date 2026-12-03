@@ -31,6 +31,7 @@ export function HomePage() {
   return (
     <div className="flex min-h-svh w-full bg-[#f7f6ef] text-[#202a20]">
       <AppSidebar
+        activeKey="months"
         focusLabel={focus?.label ?? null}
         focusYear={focus?.year ?? null}
         focusMonth={focus?.month ?? null}
