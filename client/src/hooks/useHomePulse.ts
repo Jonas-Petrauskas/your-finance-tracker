@@ -19,6 +19,7 @@ type MonthData = {
 export type HomePulseState = {
   loading: boolean
   currency: string
+  focus: MonthListItem | null
   pulse: HomePulseSnapshot | null
 }
 
@@ -37,22 +38,23 @@ export function useHomePulse(): HomePulseState {
     home.loading || (focus != null && detail.loading && !detail.data)
 
   if (!focus) {
-    return { loading: home.loading, currency, pulse: null }
+    return { loading: home.loading, currency, focus: null, pulse: null }
   }
 
   const items = detail.data?.monthByDate?.items
   if (items == null && (detail.loading || detail.error)) {
-    return { loading, currency, pulse: null }
+    return { loading, currency, focus, pulse: null }
   }
 
   // While first fetch in flight, avoid a flash of empty unpaid — wait for items.
   if (items == null) {
-    return { loading: true, currency, pulse: null }
+    return { loading: true, currency, focus, pulse: null }
   }
 
   return {
     loading: false,
     currency,
+    focus,
     pulse: buildHomePulse({ focus, items }),
   }
 }

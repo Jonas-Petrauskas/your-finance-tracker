@@ -22,6 +22,9 @@ type Props<T extends string> = {
   disabled?: boolean
   showCheck?: boolean
   compact?: boolean
+  /** Compact pill used in the home header (Figma currency chip). */
+  variant?: 'default' | 'chip'
+  leadingIcon?: string
 }
 
 type MenuPosition = {
@@ -39,7 +42,10 @@ export function SelectMenu<T extends string>({
   disabled = false,
   showCheck = true,
   compact = false,
+  variant = 'default',
+  leadingIcon,
 }: Props<T>) {
+  const isChip = variant === 'chip'
   const generatedId = useId()
   const listboxId = `${id ?? generatedId}-listbox`
   const buttonId = id ?? generatedId
@@ -106,10 +112,14 @@ export function SelectMenu<T extends string>({
 
   useEffect(() => {
     if (!open) return
+    menuRef.current?.focus()
+  }, [open])
+
+  function openMenu() {
     const index = options.findIndex((option) => option.value === value)
     setActiveIndex(index >= 0 ? index : 0)
-    menuRef.current?.focus()
-  }, [open, options, value])
+    setOpen(true)
+  }
 
   function selectValue(next: T) {
     onChange(next)
@@ -122,7 +132,7 @@ export function SelectMenu<T extends string>({
 
     if (event.key === 'ArrowDown' || event.key === 'Enter' || event.key === ' ') {
       event.preventDefault()
-      setOpen(true)
+      openMenu()
       return
     }
 
@@ -159,8 +169,13 @@ export function SelectMenu<T extends string>({
   }
 
   return (
-    <div ref={rootRef} className="relative grid gap-1 text-sm">
-      {label ? (
+    <div
+      ref={rootRef}
+      className={
+        isChip ? 'relative' : 'relative grid gap-1 text-sm'
+      }
+    >
+      {label && !isChip ? (
         <span id={`${buttonId}-label`} className="text-(--muted)">
           {label}
         </span>
@@ -173,26 +188,51 @@ export function SelectMenu<T extends string>({
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listboxId}
-        aria-labelledby={label ? `${buttonId}-label` : undefined}
-        onClick={() => setOpen((current) => !current)}
+        aria-label={isChip ? (label ?? selected?.label) : undefined}
+        aria-labelledby={!isChip && label ? `${buttonId}-label` : undefined}
+        onClick={() => {
+          if (open) setOpen(false)
+          else openMenu()
+        }}
         onKeyDown={onTriggerKeyDown}
-        className={`flex w-full items-center rounded-md border bg-white text-left text-(--ink) transition duration-150 focus:border-[#1a6fd4] focus:outline-none focus:ring-2 focus:ring-[#1a6fd4]/25 ${
-          compact ? 'gap-1.5 px-2.5 py-1.5' : 'justify-between gap-3 px-3 py-2'
-        } ${
-          open
-            ? 'border-[#1a6fd4] ring-2 ring-[#1a6fd4]/25'
-            : 'border-(--line)'
-        } disabled:opacity-50`}
+        className={
+          isChip
+            ? `inline-flex items-center justify-center gap-[7px] rounded-[10px] border border-[#dbdfd3] bg-white px-[9px] py-[7px] text-[12px] font-semibold leading-[17px] text-[#202a20] transition duration-150 focus:outline-none focus:ring-2 focus:ring-[#233b2b]/25 disabled:opacity-50 ${
+                open ? 'ring-2 ring-[#233b2b]/25' : ''
+              }`
+            : `flex w-full items-center rounded-md border bg-white text-left text-(--ink) transition duration-150 focus:border-[#1a6fd4] focus:outline-none focus:ring-2 focus:ring-[#1a6fd4]/25 ${
+                compact
+                  ? 'gap-1.5 px-2.5 py-1.5'
+                  : 'justify-between gap-3 px-3 py-2'
+              } ${
+                open
+                  ? 'border-[#1a6fd4] ring-2 ring-[#1a6fd4]/25'
+                  : 'border-(--line)'
+              } disabled:opacity-50`
+        }
       >
+        {isChip && leadingIcon ? (
+          <img
+            src={leadingIcon}
+            alt=""
+            width={15}
+            height={15}
+            className={`size-[15px] shrink-0 transition-transform duration-150 ${
+              open ? 'rotate-180' : ''
+            }`}
+          />
+        ) : null}
         <span className="min-w-0 truncate">{selected?.label}</span>
-        <span
-          className={`shrink-0 text-(--muted) transition-transform duration-150 ${
-            open ? 'rotate-180' : ''
-          }`}
-          aria-hidden
-        >
-          <ChevronIcon />
-        </span>
+        {!isChip ? (
+          <span
+            className={`shrink-0 text-(--muted) transition-transform duration-150 ${
+              open ? 'rotate-180' : ''
+            }`}
+            aria-hidden
+          >
+            <ChevronIcon />
+          </span>
+        ) : null}
       </button>
 
       {open && position && typeof document !== 'undefined'

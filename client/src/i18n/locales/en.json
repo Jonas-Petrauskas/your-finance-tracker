@@ -162,34 +162,64 @@
     }
   },
   "home": {
-    "eyebrow": "Personal money",
-    "title": "Your week",
-    "subtitle": "One calm answer first—months stay below when you need them.",
+    "eyebrow": "HOME  /  MONEY CHECK-IN",
+    "title": "Your money, at a glance",
+    "subtitle": "See what’s left to spend and what needs your attention.",
+    "personalWorkspace": "Personal workspace",
     "monthsHeading": "Your months",
+    "monthsSubtitle": "Open a month to see what came in, went out, and is left.",
     "addNextMonth": "Add next month",
     "addingNextMonth": "Adding…",
-    "emptyMonths": "No months yet. Click “Add next month” to start tracking.",
+    "emptyMonths": "No months yet. Tap “Add next month” to start tracking.",
     "confirmDeleteMonth": "Delete “{{label}}” and all of its items? This cannot be undone.",
+    "sidebar": {
+      "workspace": "WORKSPACE",
+      "navAria": "Workspace",
+      "months": "Months",
+      "overview": "Overview",
+      "plan": "Plan",
+      "bills": "Bills",
+      "wealth": "Wealth",
+      "goals": "Goals",
+      "personalBudget": "Your personal budget",
+      "noMonth": "No month yet"
+    },
+    "attention": {
+      "badge": "NEEDS YOUR ATTENTION",
+      "billsDue_one": "{{count}} bill due soon",
+      "billsDue_other": "{{count}} bills due soon",
+      "none": "Nothing due soon",
+      "emptyHint": "You’re clear for the next few days."
+    },
     "pulse": {
-      "eyebrow": "{{label}} · this week",
-      "headlineOk": "You’re fine for the days ahead",
-      "headlineTight": "This week looks tight",
-      "perDay": "left per day",
-      "leftLine": "{{amount}} left in the plan · {{days}} days remaining",
-      "overPlan": "(over plan)",
-      "unpaidNone": "No unpaid bills due soon.",
-      "unpaidSoon_one": "{{count}} unpaid bill due soon",
-      "unpaidSoon_other": "{{count}} unpaid bills due soon",
-      "actionClear": "Clear next: {{name}}",
+      "badge": "WEEK PULSE",
+      "perDay": "per day left to spend",
+      "leftLine": "{{amount}} for the next {{days}} days, after upcoming bills.",
+      "billsNone": "No bills due soon",
+      "billsSoon_one": "{{count}} bill due soon · {{amount}}",
+      "billsSoon_other": "{{count}} bills due soon · {{amount}}",
       "actionAddBill": "Add a bill",
-      "actionReview": "Open this month"
+      "actionReview": "Review bills"
     },
     "monthRow": {
-      "bankSavings": "Savings {{amount}}",
-      "in": "In {{amount}}",
-      "out": "Out {{amount}}",
-      "left": "Left {{amount}}",
-      "deleteAria": "Delete {{label}}"
+      "current": "Current month",
+      "previous": "Previous month",
+      "upcoming": "Upcoming",
+      "in": "In",
+      "out": "Out",
+      "left": "Left",
+      "cash": "Cash",
+      "open": "Open",
+      "delete": "Delete",
+      "openAria": "Open {{label}}",
+      "deleteAria": "Delete {{label}}",
+      "columns": {
+        "month": "MONTH",
+        "in": "IN",
+        "out": "OUT",
+        "left": "LEFT",
+        "cash": "CASH"
+      }
     }
   },
   "month": {

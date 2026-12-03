@@ -1,63 +1,98 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { formatMoney } from '../../../lib/format'
-import type { HomePulseSnapshot } from '../../../lib/homePulse'
+import {
+  weekDayChips,
+  weekRangeLabel,
+  type HomePulseSnapshot,
+} from '../../../lib/homePulse'
+import { WeekDayStrip } from '../shared/WeekDayStrip'
 
 type Props = {
   pulse: HomePulseSnapshot
   currency: string
+  /** Desktop pulse card omits bills footer (shown in AttentionPanel). */
+  showActions?: boolean
 }
 
-export function WeekPulse({ pulse, currency }: Props) {
+export function WeekPulse({ pulse, currency, showActions = true }: Props) {
   const { t } = useTranslation()
-  const leftNegative = pulse.leftCents < 0
-  const dailyNegative = pulse.dailyBudgetCents < 0
+  const days = weekDayChips()
+  const range = weekRangeLabel()
+  const daysLeftInWeek = days.filter((day) => day.isToday || !day.isPast).length
+  const weekLeftCents = pulse.dailyBudgetCents * daysLeftInWeek
+  const soonTotal = pulse.unpaidSoon.reduce(
+    (sum, item) => sum + item.amountCents,
+    0,
+  )
 
   const actionLabel =
-    pulse.action.kind === 'open_bills'
-      ? t('home.pulse.actionClear', { name: pulse.action.nextName })
-      : pulse.action.kind === 'add_bill'
-        ? t('home.pulse.actionAddBill')
-        : t('home.pulse.actionReview')
+    pulse.action.kind === 'add_bill'
+      ? t('home.pulse.actionAddBill')
+      : t('home.pulse.actionReview')
 
   return (
-    <section className="tile tile-left text-left">
-      <p className="text-xs font-semibold uppercase tracking-wide text-(--left)">
-        {t('home.pulse.eyebrow', { label: pulse.label })}
-      </p>
-      <h2 className="display mt-2 text-2xl font-semibold tracking-tight text-(--ink) sm:text-3xl">
-        {dailyNegative
-          ? t('home.pulse.headlineTight')
-          : t('home.pulse.headlineOk')}
-      </h2>
-      <p
-        className={`mt-3 text-3xl font-bold tracking-tight sm:text-4xl ${
-          dailyNegative ? 'text-(--left-neg)' : 'text-(--left)'
-        }`}
-      >
-        {formatMoney(pulse.dailyBudgetCents, currency)}
-        <span className="ml-2 text-base font-semibold text-(--muted)">
+    <section
+      className={`flex w-full flex-col gap-[13px] rounded-[18px] bg-[#233b2b] text-left ${
+        showActions ? 'p-4' : 'min-h-[297px] p-6'
+      }`}
+    >
+      <div className="flex items-center gap-2">
+        <p className="min-w-0 flex-1 text-[10px] font-bold tracking-[1.2px] text-[#ddf29b]">
+          {t('home.pulse.badge')}
+        </p>
+        <p className="shrink-0 text-[11px] font-semibold leading-[15px] text-[#c9dcbf]">
+          {range}
+        </p>
+      </div>
+
+      <div className="flex flex-col gap-1">
+        <p
+          className={`font-bold ${
+            showActions
+              ? 'text-[51px] leading-[57px] tracking-[-1.9px]'
+              : 'text-[62px] leading-[69px] tracking-[-2.3px]'
+          } ${
+            pulse.dailyBudgetCents < 0 ? 'text-[#ffb4a8]' : 'text-[#ddf29b]'
+          }`}
+        >
+          {formatMoney(pulse.dailyBudgetCents, currency)}
+        </p>
+        <p className="text-base font-semibold leading-[22px] text-white">
           {t('home.pulse.perDay')}
-        </span>
-      </p>
-      <p className="mt-2 text-sm text-(--muted)">
+        </p>
+      </div>
+
+      <p className="text-[13px] leading-[18px] text-[#c9dcbf]">
         {t('home.pulse.leftLine', {
-          amount: formatMoney(pulse.leftCents, currency),
-          days: pulse.daysRemaining,
+          amount: formatMoney(weekLeftCents, currency),
+          days: daysLeftInWeek,
         })}
-        {leftNegative ? ` ${t('home.pulse.overPlan')}` : ''}
       </p>
-      <p className="mt-1 text-sm text-(--muted)">
-        {pulse.unpaidSoonCount === 0
-          ? t('home.pulse.unpaidNone')
-          : t('home.pulse.unpaidSoon', { count: pulse.unpaidSoonCount })}
-      </p>
-      <Link
-        to={pulse.action.href}
-        className="btn-primary mt-5 inline-flex px-4 py-2 text-sm"
-      >
-        {actionLabel}
-      </Link>
+
+      <WeekDayStrip days={days} />
+
+      {showActions ? (
+        <>
+          <div className="h-px w-full bg-[#526853]" />
+
+          <p className="text-[13px] font-semibold leading-[18px] text-white">
+            {pulse.unpaidSoonCount === 0
+              ? t('home.pulse.billsNone')
+              : t('home.pulse.billsSoon', {
+                  count: pulse.unpaidSoonCount,
+                  amount: formatMoney(soonTotal, currency),
+                })}
+          </p>
+
+          <Link
+            to={pulse.action.href}
+            className="flex w-full items-center justify-center rounded-[10px] bg-[#ddf29b] px-[13px] py-[11px] text-[13px] font-semibold leading-[18px] text-[#202a20]"
+          >
+            {actionLabel}
+          </Link>
+        </>
+      ) : null}
     </section>
   )
 }
