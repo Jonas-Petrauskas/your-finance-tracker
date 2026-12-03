@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import navBills from '../../../assets/home/nav-bills.svg'
 import navGoals from '../../../assets/home/nav-goals.svg'
 import navHome from '../../../assets/home/nav-home.svg'
@@ -9,18 +9,26 @@ import navWealth from '../../../assets/home/nav-wealth.svg'
 import { monthTabPath } from '../../../lib/homePulse'
 import { BrandMark } from './BrandMark'
 
-type NavKey = 'months' | 'overview' | 'plan' | 'bills' | 'wealth' | 'goals'
+export type SidebarNavKey =
+  | 'months'
+  | 'overview'
+  | 'plan'
+  | 'bills'
+  | 'wealth'
+  | 'goals'
 
 type Props = {
   focusLabel: string | null
   focusYear: number | null
   focusMonth: number | null
+  activeKey?: SidebarNavKey
+  footerNote?: string
 }
 
 function sidebarItems(
   focusYear: number | null,
   focusMonth: number | null,
-): Array<{ key: NavKey; icon: string; to: string | null }> {
+): Array<{ key: SidebarNavKey; icon: string; to: string | null }> {
   const hasFocus = focusYear != null && focusMonth != null
   return [
     { key: 'months', icon: navHome, to: '/months' },
@@ -52,11 +60,16 @@ function sidebarItems(
   ]
 }
 
-export function AppSidebar({ focusLabel, focusYear, focusMonth }: Props) {
+export function AppSidebar({
+  focusLabel,
+  focusYear,
+  focusMonth,
+  activeKey = 'months',
+  footerNote,
+}: Props) {
   const { t } = useTranslation()
-  const location = useLocation()
-  const onMonthsHome = location.pathname === '/months'
   const items = sidebarItems(focusYear, focusMonth)
+  const note = footerNote ?? t('home.sidebar.personalBudget')
 
   return (
     <aside className="hidden w-[218px] shrink-0 flex-col gap-[18px] self-stretch bg-[#f0f1e7] px-[22px] py-7 lg:flex">
@@ -71,7 +84,7 @@ export function AppSidebar({ focusLabel, focusYear, focusMonth }: Props) {
       <nav className="flex flex-col gap-0.5" aria-label={t('home.sidebar.navAria')}>
         {items.map((item) => {
           const label = t(`home.sidebar.${item.key}`)
-          const active = item.key === 'months' && onMonthsHome
+          const active = item.key === activeKey
           const className = `flex w-full items-center gap-2.5 rounded-[9px] p-[11px] text-left text-[14px] leading-[19px] ${
             active
               ? 'bg-[#ddf29b] font-bold text-[#202a20]'
@@ -112,8 +125,8 @@ export function AppSidebar({ focusLabel, focusYear, focusMonth }: Props) {
         <p className="text-[10px] font-bold uppercase text-[#526054]">
           {focusLabel ?? t('home.sidebar.noMonth')}
         </p>
-        <p className="text-[13px] font-medium leading-[18px] text-[#526054]">
-          {t('home.sidebar.personalBudget')}
+        <p className="whitespace-pre-line text-[13px] font-medium leading-[18px] text-[#526054]">
+          {note}
         </p>
       </div>
     </aside>

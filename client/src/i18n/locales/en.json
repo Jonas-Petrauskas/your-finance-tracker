@@ -225,6 +225,9 @@
   "month": {
     "titleFallback": "Month",
     "notFound": "That month does not exist yet. Go back and add the next month from the home page.",
+    "sidebar": {
+      "tagline": "A little clarity,\nevery payday."
+    },
     "tabs": {
       "ariaLabel": "Month sections",
       "overview": "Overview",
@@ -234,12 +237,24 @@
       "goals": "Goals"
     },
     "overview": {
+      "subtitle": "Know what’s coming in, going out, and left over.",
+      "moneyIn": "Money in",
+      "moneyOut": "Money out",
+      "leftOver": "Left over",
+      "cashSavings": "Cash + savings",
+      "viewWealth": "View wealth",
       "netWorth": "Net worth",
       "openWealth": "Wealth →",
       "compare": {
         "title": "Compared to last month",
         "hint": "Based on your plan totals (income and expenses).",
         "empty": "Add another month to compare spending.",
+        "spendingDown": "Spending is down",
+        "spendingUp": "Spending is up",
+        "spendingSame": "Spending is steady",
+        "lessPlanned": "{{amount}} less planned than in {{month}}.",
+        "morePlanned": "{{amount}} more planned than in {{month}}.",
+        "samePlanned": "About the same planned as in {{month}}.",
         "spentMore": "You spent {{amount}} more than last month.",
         "spentLess": "You spent {{amount}} less than last month.",
         "spentSame": "You spent about the same as last month.",
@@ -247,6 +262,7 @@
       }
     },
     "plan": {
+      "subtitle": "Shape what comes in and what goes out this month.",
       "addItem": "+ Add item",
       "empty": "No items for this month yet.",
       "emptyCta": "Add a subscription, rent, or income"
@@ -256,6 +272,7 @@
       "cashflowPlan": "Cashflow plan"
     },
     "wealth": {
+      "subtitle": "See cash, savings, and where you stand overall.",
       "netWorthNow": "Net worth now",
       "sourceBoth": "Cash + Kraken",
       "sourceCashOnly": "Cash savings",
@@ -275,6 +292,7 @@
       "unpaidExpenses": "Unpaid expenses"
     },
     "bills": {
+      "subtitle": "Track what’s due and mark bills as paid.",
       "title": "Billing calendar",
       "empty": "Add a bill with a due day to see when charges hit this month.",
       "emptyCta": "Add a bill",
@@ -334,6 +352,7 @@
       "currencyAria": "Currency"
     },
     "goals": {
+      "pageSubtitle": "Keep an eye on the goals you’re saving toward.",
       "title": "Goals & buffers",
       "subtitle": "Progress vs net worth now ({{amount}}).",
       "empty": "No goals yet.",
