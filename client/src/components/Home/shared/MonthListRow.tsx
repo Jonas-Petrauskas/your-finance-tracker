@@ -1,68 +1,211 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
+import iconArrow from '../../../assets/home/icon-arrow.svg'
+import iconDots from '../../../assets/home/icon-dots.svg'
 import { formatMoney } from '../../../lib/format'
+import { monthPath, type MonthRelation } from '../../../lib/homePulse'
 import type { MonthListItem } from '../../../lib/types'
-import { TrashIcon } from './TrashIcon'
 
 type Props = {
   month: MonthListItem
   currency: string
+  relation: MonthRelation
   onDelete: (month: MonthListItem) => void
 }
 
-export function MonthListRow({ month, currency, onDelete }: Props) {
-  const { t } = useTranslation()
-  const leftNegative = month.summary.leftCents < 0
-  const deleteLabel = t('home.monthRow.deleteAria', { label: month.label })
+type MonthStats = {
+  income: string
+  expense: string
+  left: string
+  cash: string
+  leftClass: string
+}
+
+function MonthIdentity({
+  label,
+  status,
+  href,
+}: {
+  label: string
+  status: string
+  href: string
+}) {
+  return (
+    <Link to={href} className="flex min-w-0 flex-1 flex-col gap-0.5 text-left">
+      <p className="truncate text-base font-bold leading-[22px] text-[#202a20]">
+        {label}
+      </p>
+      <p className="text-[11px] font-medium leading-[15px] text-[#526054]">
+        {status}
+      </p>
+    </Link>
+  )
+}
+
+function MobileActions({
+  isCurrent,
+  href,
+  openLabel,
+  deleteLabel,
+  onDelete,
+}: {
+  isCurrent: boolean
+  href: string
+  openLabel: string
+  deleteLabel: string
+  onDelete: () => void
+}) {
+  if (isCurrent) {
+    return (
+      <Link
+        to={href}
+        aria-label={openLabel}
+        className="flex shrink-0 items-center rounded-[7px] bg-[#e9f1db] p-[7px]"
+      >
+        <img src={iconArrow} alt="" width={17} height={17} className="size-[17px]" />
+      </Link>
+    )
+  }
 
   return (
-    <li className="flex items-center gap-2.5">
-      <Link
-        to={`/months/${month.year}/${month.month}`}
-        className="month-row group flex min-w-0 flex-1 flex-col gap-3 rounded-2xl border border-(--line) px-4 py-4 shadow-[0_8px_24px_rgb(42_34_28_/_0.06)] transition duration-200 hover:-translate-y-0.5 hover:border-(--accent) hover:shadow-[0_12px_28px_rgb(224_122_74_/_0.14)] sm:flex-row sm:items-center sm:justify-between"
-      >
-        <div className="text-left">
-          <p className="display text-lg font-semibold tracking-tight text-(--ink)">
-            {month.label}
-          </p>
-          <p className="mt-1 text-sm text-(--muted)">
-            {t('home.monthRow.bankSavings', {
-              amount: formatMoney(month.bankBalanceCents, currency),
-            })}
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm sm:justify-end">
-          <span className="font-medium text-(--income)">
-            {t('home.monthRow.in', {
-              amount: formatMoney(month.summary.incomeCents, currency),
-            })}
-          </span>
-          <span className="font-medium text-(--expense)">
-            {t('home.monthRow.out', {
-              amount: formatMoney(month.summary.expenseCents, currency),
-            })}
-          </span>
-          <span
-            className="font-semibold"
-            style={{
-              color: leftNegative ? 'var(--left-neg)' : 'var(--left)',
-            }}
-          >
-            {t('home.monthRow.left', {
-              amount: formatMoney(month.summary.leftCents, currency),
-            })}
-          </span>
-        </div>
+    <button
+      type="button"
+      onClick={onDelete}
+      aria-label={deleteLabel}
+      title={deleteLabel}
+      className="flex shrink-0 items-center rounded-[7px] bg-[#f0f2e9] p-[7px]"
+    >
+      <img src={iconDots} alt="" width={17} height={17} className="size-[17px]" />
+    </button>
+  )
+}
+
+function DesktopActions({
+  isCurrent,
+  href,
+  openLabel,
+  deleteLabel,
+  onDelete,
+}: {
+  isCurrent: boolean
+  href: string
+  openLabel: string
+  deleteLabel: string
+  onDelete: () => void
+}) {
+  const { t } = useTranslation()
+  const className =
+    'rounded-[10px] border border-[#dbdfd3] bg-white px-[9px] py-[7px] text-[12px] font-semibold leading-[17px] text-[#202a20]'
+
+  // Current → Open; older/upcoming → Delete (row title still opens the month).
+  if (isCurrent) {
+    return (
+      <Link to={href} className={className} aria-label={openLabel}>
+        {t('home.monthRow.open')}
       </Link>
-      <button
-        type="button"
-        onClick={() => onDelete(month)}
-        className="month-row-delete shrink-0 rounded-2xl border border-(--expense-border) bg-(--expense-soft) p-3 text-(--expense) shadow-[0_6px_16px_rgb(214_69_58_/_0.12)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#ffd2cb] hover:shadow-[0_10px_22px_rgb(214_69_58_/_0.18)]"
-        aria-label={deleteLabel}
-        title={deleteLabel}
-      >
-        <TrashIcon />
-      </button>
+    )
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={onDelete}
+      className={className}
+      aria-label={deleteLabel}
+    >
+      {t('home.monthRow.delete')}
+    </button>
+  )
+}
+
+export function MonthListRow({
+  month,
+  currency,
+  relation,
+  onDelete,
+}: Props) {
+  const { t } = useTranslation()
+  const isCurrent = relation === 'current'
+  const status = t(`home.monthRow.${relation}`)
+  const openLabel = t('home.monthRow.openAria', { label: month.label })
+  const deleteLabel = t('home.monthRow.deleteAria', { label: month.label })
+  const href = monthPath(month.year, month.month)
+  const handleDelete = () => onDelete(month)
+
+  const stats: MonthStats = {
+    income: formatMoney(month.summary.incomeCents, currency),
+    expense: formatMoney(month.summary.expenseCents, currency),
+    left: formatMoney(month.summary.leftCents, currency),
+    cash: formatMoney(month.bankBalanceCents, currency),
+    leftClass:
+      month.summary.leftCents < 0 ? 'text-[#d6453a]' : 'text-[#233b2b]',
+  }
+
+  const mobileStats = (
+    [
+      ['in', t('home.monthRow.in'), stats.income, 'text-[#202a20]'],
+      ['out', t('home.monthRow.out'), stats.expense, 'text-[#202a20]'],
+      ['left', t('home.monthRow.left'), stats.left, stats.leftClass],
+      ['cash', t('home.monthRow.cash'), stats.cash, 'text-[#202a20]'],
+    ] as const
+  )
+
+  return (
+    <li className="rounded-2xl border border-[#dbdfd3] bg-white p-[14px]">
+      <div className="flex flex-col gap-[9px] lg:hidden">
+        <div className="flex items-center gap-1.5">
+          <MonthIdentity label={month.label} status={status} href={href} />
+          <MobileActions
+            isCurrent={isCurrent}
+            href={href}
+            openLabel={openLabel}
+            deleteLabel={deleteLabel}
+            onDelete={handleDelete}
+          />
+        </div>
+
+        <Link to={href} className="flex gap-[5px]" aria-label={openLabel}>
+          {mobileStats.map(([key, label, value, className]) => (
+            <div key={key} className="flex min-w-0 flex-1 flex-col gap-[3px]">
+              <span className="text-[11px] font-medium leading-[15px] text-[#526054]">
+                {label}
+              </span>
+              <span
+                className={`truncate text-xs font-bold leading-[17px] ${className}`}
+              >
+                {value}
+              </span>
+            </div>
+          ))}
+        </Link>
+      </div>
+
+      <div className="hidden items-center gap-3 lg:flex">
+        <MonthIdentity label={month.label} status={status} href={href} />
+        <p className="min-w-0 flex-1 truncate text-[15px] font-bold leading-[21px] text-[#202a20]">
+          {stats.income}
+        </p>
+        <p className="min-w-0 flex-1 truncate text-[15px] font-bold leading-[21px] text-[#202a20]">
+          {stats.expense}
+        </p>
+        <p
+          className={`min-w-0 flex-1 truncate text-[15px] font-bold leading-[21px] ${stats.leftClass}`}
+        >
+          {stats.left}
+        </p>
+        <p className="min-w-0 flex-1 truncate text-[15px] font-bold leading-[21px] text-[#202a20]">
+          {stats.cash}
+        </p>
+        <div className="flex w-[67px] shrink-0 items-center">
+          <DesktopActions
+            isCurrent={isCurrent}
+            href={href}
+            openLabel={openLabel}
+            deleteLabel={deleteLabel}
+            onDelete={handleDelete}
+          />
+        </div>
+      </div>
     </li>
   )
 }
