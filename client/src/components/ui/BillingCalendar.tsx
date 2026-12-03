@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatMoney } from '../../lib/format'
 import { buildBillingCalendar } from '../../lib/runway'
@@ -9,6 +10,7 @@ type Props = {
   items: RecurringItem[]
   currency: string
   onTogglePaid: (item: RecurringItem) => void
+  onOpenAdd?: () => void
 }
 
 export function BillingCalendar({
@@ -17,6 +19,7 @@ export function BillingCalendar({
   items,
   currency,
   onTogglePaid,
+  onOpenAdd,
 }: Props) {
   const { t } = useTranslation()
   const entries = buildBillingCalendar(year, month, items)
@@ -25,24 +28,75 @@ export function BillingCalendar({
   const isCurrent =
     today.getFullYear() === year && today.getMonth() + 1 === month
   const todayDay = isCurrent ? today.getDate() : null
+  const [celebrateId, setCelebrateId] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (!celebrateId) return
+    const timer = window.setTimeout(() => setCelebrateId(null), 1400)
+    return () => window.clearTimeout(timer)
+  }, [celebrateId])
+
+  function handleTogglePaid(item: RecurringItem) {
+    const markingPaid = !item.paid
+    onTogglePaid(item)
+    if (markingPaid) setCelebrateId(item.id)
+  }
+
+  const addButton =
+    onOpenAdd != null ? (
+      <button
+        type="button"
+        onClick={onOpenAdd}
+        className="btn-primary px-3 py-1.5 text-sm"
+      >
+        {t('month.bills.addBill')}
+      </button>
+    ) : null
 
   if (entries.length === 0 && undated.length === 0) {
     return (
       <section className="rounded-xl border border-dashed border-(--line) bg-white/70 px-4 py-6 text-left text-(--muted)">
-        <h2 className="text-lg font-semibold text-(--ink)">
-          {t('month.bills.title')}
-        </h2>
-        <p className="mt-2 text-sm">{t('month.bills.empty')}</p>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 className="text-lg font-semibold text-(--ink)">
+              {t('month.bills.title')}
+            </h2>
+            <p className="mt-2 text-sm">{t('month.bills.empty')}</p>
+          </div>
+          {addButton}
+        </div>
+        {onOpenAdd ? (
+          <button
+            type="button"
+            onClick={onOpenAdd}
+            className="mt-4 text-sm font-medium text-(--accent) underline-offset-2 hover:underline"
+          >
+            {t('month.bills.emptyCta')}
+          </button>
+        ) : null}
       </section>
     )
   }
 
   return (
     <section className="text-left">
-      <h2 className="mb-1 text-lg font-semibold text-(--ink)">
-        {t('month.bills.title')}
-      </h2>
-      <p className="mb-4 text-sm text-(--muted)">{t('month.bills.hint')}</p>
+      <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 className="mb-1 text-lg font-semibold text-(--ink)">
+            {t('month.bills.title')}
+          </h2>
+          <p className="text-sm text-(--muted)">{t('month.bills.hint')}</p>
+        </div>
+        {addButton}
+      </div>
+      {celebrateId ? (
+        <p
+          className="mb-3 rounded-md bg-(--income-soft) px-3 py-2 text-sm font-medium text-(--income)"
+          role="status"
+        >
+          {t('month.bills.paidCelebrate')}
+        </p>
+      ) : null}
       <div className="grid gap-3">
         {entries.map((entry) => {
           const past = todayDay != null && entry.day < todayDay
@@ -77,7 +131,11 @@ export function BillingCalendar({
                 {entry.items.map((item) => (
                   <li
                     key={item.id}
-                    className="flex flex-wrap items-center justify-between gap-2 text-sm"
+                    className={`flex flex-wrap items-center justify-between gap-2 rounded-md text-sm transition ${
+                      celebrateId === item.id
+                        ? 'bg-(--income-soft) ring-1 ring-(--income-border)'
+                        : ''
+                    }`}
                   >
                     <span
                       className={
@@ -102,7 +160,7 @@ export function BillingCalendar({
                           ? 'rounded-md border border-(--line) bg-white px-2 py-1 text-xs'
                           : 'rounded-md border border-(--income-border) bg-(--income-soft) px-2 py-1 text-xs font-medium text-(--income)'
                       }
-                      onClick={() => onTogglePaid(item)}
+                      onClick={() => handleTogglePaid(item)}
                     >
                       {item.paid
                         ? t('month.bills.markUnpaid')
@@ -123,7 +181,11 @@ export function BillingCalendar({
               {undated.map((item) => (
                 <li
                   key={item.id}
-                  className="flex flex-wrap items-center justify-between gap-2 text-sm"
+                  className={`flex flex-wrap items-center justify-between gap-2 rounded-md text-sm transition ${
+                    celebrateId === item.id
+                      ? 'bg-(--income-soft) ring-1 ring-(--income-border)'
+                      : ''
+                  }`}
                 >
                   <span
                     className={
@@ -144,7 +206,7 @@ export function BillingCalendar({
                         ? 'rounded-md border border-(--line) bg-white px-2 py-1 text-xs'
                         : 'rounded-md border border-(--income-border) bg-(--income-soft) px-2 py-1 text-xs font-medium text-(--income)'
                     }
-                    onClick={() => onTogglePaid(item)}
+                    onClick={() => handleTogglePaid(item)}
                   >
                     {item.paid
                       ? t('month.bills.markUnpaid')

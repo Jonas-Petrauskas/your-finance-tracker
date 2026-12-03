@@ -9,6 +9,8 @@ import { WealthTab } from '../components/Month/sections/WealthTab'
 import { MonthTabNav } from '../components/Month/shared/MonthTabNav'
 import { CurrencySetting } from '../components/Settings/CurrencySetting'
 import { ConfirmDialog } from '../components/ui/ConfirmDialog'
+import { ItemForm } from '../components/ui/ItemForm'
+import { Modal } from '../components/ui/Modal'
 import { QueryStatus } from '../components/ui/QueryStatus'
 import { useConfirmDialog } from '../hooks/useConfirmDialog'
 import { useMonthWorkspace } from '../hooks/useMonthWorkspace'
@@ -99,12 +101,7 @@ export function MonthPage() {
                 items={items}
                 expenses={expenses}
                 incomes={incomes}
-                formOpen={form.formOpen}
-                editing={form.editing}
-                submitting={actions.creating || actions.updating}
-                onOpenAdd={form.openAdd}
-                onCloseForm={form.closeForm}
-                onSubmit={submitItem}
+                onOpenAdd={() => form.openAdd({ tab: 'plan', intent: 'plan' })}
                 onEdit={form.openEdit}
                 onDelete={(item) => {
                   void (async () => {
@@ -125,6 +122,9 @@ export function MonthPage() {
                 items={items}
                 currency={currency}
                 onTogglePaid={(item) => void actions.togglePaid(item)}
+                onOpenAdd={() =>
+                  form.openAdd({ tab: 'bills', intent: 'bill' })
+                }
               />
             ) : null}
 
@@ -159,6 +159,19 @@ export function MonthPage() {
             ) : null}
           </div>
         </>
+      ) : null}
+
+      {monthRecord ? (
+        <Modal open={form.formOpen} onClose={form.closeForm}>
+          <ItemForm
+            key={`${form.editing?.id ?? 'create'}-${form.intent}`}
+            initial={form.editing}
+            intent={form.intent}
+            submitting={actions.creating || actions.updating}
+            onCancel={form.closeForm}
+            onSubmit={submitItem}
+          />
+        </Modal>
       ) : null}
 
       <ConfirmDialog {...confirmProps} />
