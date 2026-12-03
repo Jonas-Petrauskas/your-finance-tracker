@@ -88,14 +88,19 @@
     }
   },
   "legal": {
-    "back": "← Back to home",
-    "footerNote": "These pages describe how Personal money works today. They are written in plain language for a friends demo and are not a substitute for formal legal counsel.",
+    "back": "Back",
+    "eyebrow": "PUBLIC PAGE",
+    "placeholderTitle": "Prototype placeholder",
+    "placeholderBody": "Use your existing policy text here before publishing. This preview is not the legal policy.",
+    "backToLanding": "Back to landing",
+    "footerNote": "These pages describe how Finance Tracker works today. They are written in plain language for a friends demo and are not a substitute for formal legal counsel.",
     "privacy": {
       "title": "Privacy",
+      "subtitle": "How your information would be handled.",
       "updated": "Last updated: 26 November 2026",
       "s1": {
         "heading": "Who this is for",
-        "body": "Personal money is a personal cashflow companion shared as a private demo. This notice explains what information the app handles when you sign in and use it."
+        "body": "Finance Tracker is a personal cashflow companion shared as a private demo. This notice explains what information the app handles when you sign in and use it."
       },
       "s2": {
         "heading": "What we collect",
@@ -124,10 +129,11 @@
     },
     "terms": {
       "title": "Terms",
+      "subtitle": "What to know before using Finance Tracker.",
       "updated": "Last updated: 26 November 2026",
       "s1": {
-        "heading": "What Personal money is",
-        "body": "Personal money is a simple tool to check whether your week looks okay—bills, planned spend, and what’s left. It is provided as a personal / friends demo, not as a bank, advisor, or regulated financial service."
+        "heading": "What Finance Tracker is",
+        "body": "Finance Tracker is a simple tool to check whether your week looks okay—bills, planned spend, and what’s left. It is provided as a personal / friends demo, not as a bank, advisor, or regulated financial service."
       },
       "s2": {
         "heading": "Not financial advice",
