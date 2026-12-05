@@ -6,6 +6,7 @@ import { HomeDesktopToolbar } from '../components/Home/shared/HomeDesktopToolbar
 import { HomeMobileHeader } from '../components/Home/shared/HomeMobileHeader'
 import { HomePageHeading } from '../components/Home/shared/HomePageHeading'
 import { MonthsAddedBanner } from '../components/Home/shared/MonthsAddedBanner'
+import { MonthsDeletedBanner } from '../components/Home/shared/MonthsDeletedBanner'
 import { ConfirmDialog } from '../components/ui/ConfirmDialog'
 import { QueryStatus } from '../components/ui/QueryStatus'
 import { useConfirmDialog } from '../hooks/useConfirmDialog'
@@ -26,6 +27,7 @@ export function HomePage() {
     addNextMonth,
     removeMonth,
     monthAddedNotice,
+    monthDeletedNotice,
   } = useHomeMonths()
   const pulseState = useHomePulse()
   const focus = pulseState.focus
@@ -52,6 +54,8 @@ export function HomePage() {
 
           {monthAddedNotice ? (
             <MonthsAddedBanner notice={monthAddedNotice} />
+          ) : monthDeletedNotice ? (
+            <MonthsDeletedBanner notice={monthDeletedNotice} />
           ) : null}
 
           <QueryStatus

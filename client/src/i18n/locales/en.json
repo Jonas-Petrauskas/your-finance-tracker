@@ -174,6 +174,7 @@
     "confirmDeleteMonth": "Delete “{{label}}” and all of its items? This cannot be undone.",
     "savedBannerTitle": "{{label}} added",
     "savedBannerHint": "Recurring plan items were copied into {{month}}.",
+    "deletedBannerTitle": "{{label}} deleted",
     "sidebar": {
       "workspace": "WORKSPACE",
       "navAria": "Workspace",
