@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import iconPlus from '../assets/home/icon-plus.svg'
 import { AppSidebar } from '../components/Home/shared/AppSidebar'
@@ -21,6 +22,7 @@ import { useMonthWorkspace } from '../hooks/useMonthWorkspace'
 export function MonthPage() {
   const { t } = useTranslation()
   const { requestConfirm, confirmProps } = useConfirmDialog()
+  const [goalsAddSignal, setGoalsAddSignal] = useState(0)
   const {
     year,
     month,
@@ -91,16 +93,21 @@ export function MonthPage() {
                   })
             }
             action={
-              monthRecord && (tab === 'plan' || tab === 'bills') ? (
+              monthRecord &&
+              (tab === 'plan' || tab === 'bills' || tab === 'goals') ? (
                 <button
                   type="button"
-                  onClick={() =>
+                  onClick={() => {
+                    if (tab === 'goals') {
+                      setGoalsAddSignal((value) => value + 1)
+                      return
+                    }
                     form.openAdd(
                       tab === 'bills'
                         ? { tab: 'bills', intent: 'bill' }
                         : { tab: 'plan', intent: 'plan' },
                     )
-                  }
+                  }}
                   className="inline-flex shrink-0 items-center justify-center gap-[7px] rounded-[10px] bg-[#233b2b] px-[13px] py-[11px] text-[13px] font-semibold leading-[18px] text-white"
                 >
                   <img
@@ -112,7 +119,9 @@ export function MonthPage() {
                   />
                   {tab === 'bills'
                     ? t('month.bills.addBill')
-                    : t('month.plan.addItem')}
+                    : tab === 'goals'
+                      ? t('month.goals.addButton')
+                      : t('month.plan.addItem')}
                 </button>
               ) : null
             }
@@ -207,6 +216,7 @@ export function MonthPage() {
                     availableCents={netWorthCents}
                     year={year}
                     month={month}
+                    openAddSignal={goalsAddSignal}
                   />
                 ) : null}
               </div>
