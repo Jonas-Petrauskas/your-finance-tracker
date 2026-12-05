@@ -1,5 +1,7 @@
 import { useTranslation } from 'react-i18next'
+import iconPlus from '../assets/home/icon-plus.svg'
 import { AppSidebar } from '../components/Home/shared/AppSidebar'
+import type { SidebarNavKey } from '../components/Home/shared/AppSidebar'
 import { BillsTab } from '../components/Month/sections/BillsTab'
 import { GoalsTab } from '../components/Month/sections/GoalsTab'
 import { OverviewTab } from '../components/Month/sections/OverviewTab'
@@ -15,7 +17,6 @@ import { Modal } from '../components/ui/Modal'
 import { QueryStatus } from '../components/ui/QueryStatus'
 import { useConfirmDialog } from '../hooks/useConfirmDialog'
 import { useMonthWorkspace } from '../hooks/useMonthWorkspace'
-import type { SidebarNavKey } from '../components/Home/shared/AppSidebar'
 
 export function MonthPage() {
   const { t } = useTranslation()
@@ -90,6 +91,26 @@ export function MonthPage() {
                     defaultValue: t('month.overview.subtitle'),
                   })
             }
+            action={
+              monthRecord && tab === 'plan' ? (
+                <button
+                  type="button"
+                  onClick={() =>
+                    form.openAdd({ tab: 'plan', intent: 'plan' })
+                  }
+                  className="inline-flex shrink-0 items-center justify-center gap-[7px] rounded-[10px] bg-[#233b2b] px-[13px] py-[11px] text-[13px] font-semibold leading-[18px] text-white"
+                >
+                  <img
+                    src={iconPlus}
+                    alt=""
+                    width={15}
+                    height={15}
+                    className="size-[15px]"
+                  />
+                  {t('month.plan.addItem')}
+                </button>
+              ) : null
+            }
           />
 
           <QueryStatus
@@ -126,6 +147,8 @@ export function MonthPage() {
 
                 {tab === 'plan' ? (
                   <PlanTab
+                    year={year}
+                    month={month}
                     currency={currency}
                     items={items}
                     expenses={expenses}
