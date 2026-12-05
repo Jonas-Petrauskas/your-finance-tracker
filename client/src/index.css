@@ -22,8 +22,6 @@
   --accent-strong: #c45f35;
   --bank-soft: #fff3d6;
   --bank-border: #f0d48a;
-  --kraken-soft: #e4eefc;
-  --kraken-border: #a8c4ea;
   --wealth-soft: #fff0e6;
   --wealth-border: #f0c4a8;
   --warn-soft: #ffe9c7;
@@ -86,11 +84,6 @@ h2,
 .tile-bank {
   background: linear-gradient(145deg, var(--bank-soft), #fffdf5);
   border-color: var(--bank-border);
-}
-
-.tile-kraken {
-  background: linear-gradient(145deg, var(--kraken-soft), #f7faff);
-  border-color: var(--kraken-border);
 }
 
 .tile-wealth {

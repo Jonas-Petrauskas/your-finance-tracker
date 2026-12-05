@@ -4,7 +4,6 @@ import { GET_MONTH } from '../graphql/operations'
 import type { Goal, ItemInput, Month } from '../lib/types'
 import { computeNetWorthCents } from '../lib/wealth'
 import { useItemFormState, type MonthTab } from './useItemFormState'
-import { useKrakenBalance } from './useKrakenBalance'
 import { useMonthItemActions } from './useMonthItemActions'
 
 type MonthData = {
@@ -58,7 +57,6 @@ export function useMonthWorkspace() {
   const incomes = items.filter((item) => item.direction === 'INCOME')
   const goals = data?.goals ?? []
 
-  const kraken = useKrakenBalance(monthRecord, { skip: !valid })
   const actions = useMonthItemActions({
     monthId: monthRecord?.id,
     year,
@@ -69,12 +67,7 @@ export function useMonthWorkspace() {
     onDeletedEditing: form.closeForm,
   })
 
-  const netWorthCents = computeNetWorthCents({
-    bankBalanceCents: monthRecord?.bankBalanceCents ?? 0,
-    kraken: kraken.displayKraken,
-    currency,
-    krakenLoading: kraken.krakenLoading,
-  })
+  const netWorthCents = computeNetWorthCents(monthRecord?.bankBalanceCents ?? 0)
 
   async function submitItem(input: ItemInput) {
     if (form.editing) await actions.update(input)
@@ -98,7 +91,6 @@ export function useMonthWorkspace() {
     setTab,
     form,
     actions,
-    kraken,
     netWorthCents,
     submitItem,
   }

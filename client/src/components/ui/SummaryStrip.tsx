@@ -1,13 +1,7 @@
 import { useTranslation } from 'react-i18next'
-import { FEATURES } from '../../lib/features'
 import { formatMoney } from '../../lib/format'
-import type { KrakenBalance, MonthlySummary } from '../../lib/types'
-import {
-  computeNetWorthCents,
-  computeProjectedCents,
-  includeKrakenInWealth,
-} from '../../lib/wealth'
-import { KrakenBalanceCard } from './KrakenBalanceCard'
+import type { MonthlySummary } from '../../lib/types'
+import { computeNetWorthCents, computeProjectedCents } from '../../lib/wealth'
 
 export type SummaryVariant = 'cashflow' | 'wealth'
 
@@ -16,11 +10,6 @@ type Props = {
   currency: string
   bankBalanceCents: number
   variant?: SummaryVariant
-  krakenBalance?: KrakenBalance | null
-  krakenLoading?: boolean
-  krakenLive?: boolean
-  onRefreshKraken?: () => void
-  refreshingKraken?: boolean
 }
 
 export function SummaryStrip({
@@ -28,32 +17,13 @@ export function SummaryStrip({
   currency,
   bankBalanceCents,
   variant = 'cashflow',
-  krakenBalance,
-  krakenLoading = false,
-  krakenLive = true,
-  onRefreshKraken,
-  refreshingKraken = false,
 }: Props) {
   const { t } = useTranslation()
   const leftNegative = summary.leftCents < 0
-  const includeKraken = includeKrakenInWealth(krakenBalance, currency, {
-    loading: krakenLoading,
-  })
-  const krakenCurrency = krakenBalance?.currency ?? 'EUR'
-  const sameCurrency = currency === krakenCurrency
-
-  const netWorthCents = computeNetWorthCents({
-    bankBalanceCents,
-    kraken: krakenBalance,
-    currency,
-    krakenLoading,
-  })
+  const netWorthCents = computeNetWorthCents(bankBalanceCents)
   const projectedCents = computeProjectedCents({
     bankBalanceCents,
     leftCents: summary.leftCents,
-    kraken: krakenBalance,
-    currency,
-    krakenLoading,
   })
 
   if (variant === 'cashflow') {
@@ -102,12 +72,8 @@ export function SummaryStrip({
     )
   }
 
-  const showKraken = FEATURES.kraken
-
   return (
-    <section
-      className={`grid gap-3 sm:grid-cols-2 ${showKraken ? 'lg:grid-cols-3' : ''}`}
-    >
+    <section className="grid gap-3 sm:grid-cols-2">
       <div className="tile tile-bank">
         <p className="text-xs font-semibold uppercase tracking-wide text-amber-800">
           {t('common.cashSavings')}
@@ -116,60 +82,27 @@ export function SummaryStrip({
           {formatMoney(bankBalanceCents, currency)}
         </p>
       </div>
-      {showKraken ? (
-        <KrakenBalanceCard
-          krakenBalance={krakenBalance}
-          loading={krakenLoading}
-          live={krakenLive}
-          onRefresh={onRefreshKraken}
-          refreshing={refreshingKraken}
-        />
-      ) : null}
       <div className="tile tile-wealth">
         <p className="text-xs font-semibold uppercase tracking-wide text-teal-800">
           {t('month.wealth.netWorthNow')}
         </p>
-        {showKraken && krakenLoading && !krakenBalance ? (
-          <p className="mt-1 text-sm text-(--muted)">{t('common.loading')}</p>
-        ) : (
-          <>
-            <p className="mt-1 text-2xl font-bold text-(--ink)">
-              {formatMoney(netWorthCents, currency)}
-            </p>
-            <p className="mt-1 text-xs text-(--muted)">
-              {includeKraken
-                ? t('month.wealth.sourceBoth')
-                : showKraken
-                  ? sameCurrency
-                    ? t('month.wealth.sourceBankUnavailable')
-                    : t('month.wealth.sourceBankWrongCurrency', {
-                        currency: krakenCurrency,
-                      })
-                  : t('month.wealth.sourceCashOnly')}
-            </p>
-          </>
-        )}
+        <p className="mt-1 text-2xl font-bold text-(--ink)">
+          {formatMoney(netWorthCents, currency)}
+        </p>
+        <p className="mt-1 text-xs text-(--muted)">
+          {t('month.wealth.sourceCashOnly')}
+        </p>
       </div>
-      <div
-        className={`tile tile-left ${showKraken ? 'sm:col-span-2 lg:col-span-3' : 'sm:col-span-2'}`}
-      >
+      <div className="tile tile-left sm:col-span-2">
         <p className="text-xs font-semibold uppercase tracking-wide text-(--left)">
           {t('month.wealth.projectedAfterMonth')}
         </p>
-        {showKraken && krakenLoading && !krakenBalance ? (
-          <p className="mt-1 text-sm text-(--muted)">{t('common.loading')}</p>
-        ) : (
-          <>
-            <p className="mt-1 text-2xl font-bold text-(--left)">
-              {formatMoney(projectedCents, currency)}
-            </p>
-            <p className="mt-1 text-xs text-(--muted)">
-              {includeKraken
-                ? t('month.wealth.projectedBoth')
-                : t('month.wealth.projectedBankOnly')}
-            </p>
-          </>
-        )}
+        <p className="mt-1 text-2xl font-bold text-(--left)">
+          {formatMoney(projectedCents, currency)}
+        </p>
+        <p className="mt-1 text-xs text-(--muted)">
+          {t('month.wealth.projectedBankOnly')}
+        </p>
       </div>
     </section>
   )

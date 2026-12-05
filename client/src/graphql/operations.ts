@@ -26,21 +26,9 @@ const MONTH_LIST_FIELDS = `
   month
   label
   bankBalanceCents
-  krakenBalanceCents
   summary {
     ${MONTH_SUMMARY_FIELDS}
   }
-`
-
-const KRAKEN_BALANCE_FIELDS = `
-  balanceCents
-  earnCents
-  spotCents
-  currency
-  configured
-  error
-  updatedAt
-  cached
 `
 
 export const GET_HOME = gql`
@@ -67,10 +55,6 @@ export const GET_MONTH = gql`
       month
       label
       bankBalanceCents
-      krakenBalanceCents
-      krakenEarnCents
-      krakenSpotCents
-      krakenSnapshottedAt
       items {
         ${ITEM_FIELDS}
       }
@@ -85,14 +69,6 @@ export const GET_MONTH = gql`
       id
       name
       targetCents
-    }
-  }
-`
-
-export const GET_KRAKEN_BALANCE = gql`
-  query GetKrakenBalance($forceRefresh: Boolean) {
-    krakenBalance(forceRefresh: $forceRefresh) {
-      ${KRAKEN_BALANCE_FIELDS}
     }
   }
 `

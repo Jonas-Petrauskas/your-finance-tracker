@@ -282,14 +282,23 @@
       "cashflowPlan": "Cashflow plan"
     },
     "wealth": {
-      "subtitle": "See cash, savings, and where you stand overall.",
+      "subtitle": "See how much cash and savings you have today.",
+      "balancesTitle": "Your balances",
+      "balancesHint": "Enter what you have today. No bank connection needed.",
+      "cashAvailable": "Cash available",
+      "manuallyEntered": "Manually entered",
+      "savings": "Savings",
+      "savingsNotSetup": "Not set up yet",
+      "cashPlusSavings": "Cash + savings",
+      "availableNetWorth": "Available net worth",
+      "updateBalances": "Update balances",
+      "projectedTitle": "Projected cash buffer",
+      "projectedHint": "If all remaining money comes in and goes out as planned.",
+      "projectedBreakdown": "{{cash}} cash today + {{left}} left this month.",
+      "seeGoals": "See savings goals",
       "netWorthNow": "Net worth now",
-      "sourceBoth": "Cash + Kraken",
       "sourceCashOnly": "Cash savings",
-      "sourceBankUnavailable": "Cash only (Kraken unavailable)",
-      "sourceBankWrongCurrency": "Cash only — Kraken is {{currency}}",
       "projectedAfterMonth": "Projected after month",
-      "projectedBoth": "Cash + Kraken + left",
       "projectedBankOnly": "Cash + left",
       "savingsHint": "Enter cash you hold this month. This is manual — not linked to a bank account."
     },
@@ -352,16 +361,6 @@
       "chargedOn": "Charged on the {{day}}",
       "disabled": "Disabled for this month",
       "markedPaid": "Marked paid"
-    },
-    "kraken": {
-      "title": "Kraken total ({{currency}})",
-      "refresh": "Refresh",
-      "refreshing": "Refreshing…",
-      "earn": "Earn {{amount}}",
-      "spot": "Spot {{amount}}",
-      "liveCached": "Live (cached)",
-      "live": "Live",
-      "snapshot": "Snapshot for this month"
     },
     "settings": {
       "bankSavingsAria": "Cash savings amount",

@@ -38,7 +38,6 @@ export function MonthPage() {
     setTab,
     form,
     actions,
-    kraken,
     netWorthCents,
     submitItem,
   } = useMonthWorkspace()
@@ -195,17 +194,9 @@ export function MonthPage() {
                     currency={currency}
                     monthId={monthRecord.id}
                     bankBalanceCents={monthRecord.bankBalanceCents}
-                    krakenBalance={kraken.displayKraken}
-                    krakenLoading={kraken.krakenLoading}
-                    krakenLive={kraken.live}
-                    onRefreshKraken={
-                      kraken.refreshKraken
-                        ? () => void kraken.refreshKraken?.()
-                        : undefined
-                    }
-                    refreshingKraken={kraken.refreshingKraken}
                     year={year}
                     month={month}
+                    onOpenGoals={() => setTab('goals')}
                   />
                 ) : null}
 
