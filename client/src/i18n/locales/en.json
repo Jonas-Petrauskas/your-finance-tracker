@@ -172,6 +172,15 @@
     "addingNextMonth": "Adding…",
     "emptyMonths": "No months yet. Tap “Add next month” to start tracking.",
     "confirmDeleteMonth": "Delete “{{label}}” and all of its items? This cannot be undone.",
+    "deleteMonth": {
+      "eyebrow": "REMOVE A MONTH",
+      "title": "Delete {{label}}?",
+      "body": "This removes {{name}}’s plan, bills, and balances. {{nextName}} won’t change.",
+      "bodySolo": "This removes {{name}}’s plan, bills, and balances.",
+      "warning": "This can’t be undone.",
+      "keep": "Keep {{name}}",
+      "confirm": "Delete {{name}}"
+    },
     "savedBannerTitle": "{{label}} added",
     "savedBannerHint": "Recurring plan items were copied into {{month}}.",
     "deletedBannerTitle": "{{label}} deleted",
