@@ -275,7 +275,9 @@
       "metaMonthly": "monthly",
       "metaOneOff": "one-off",
       "metaTurnedOff": "turned off",
-      "metaDue": "due {{date}}"
+      "metaDue": "due {{date}}",
+      "savedBannerTitle": "Plan item added",
+      "savedBannerHint": "{{name}} is now in your {{month}} plan."
     },
     "summary": {
       "leftThisMonth": "Left this month",
