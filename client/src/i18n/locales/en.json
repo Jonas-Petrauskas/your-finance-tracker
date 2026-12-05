@@ -338,7 +338,13 @@
     "itemForm": {
       "editTitle": "Edit item",
       "addTitle": "Add monthly item",
+      "addTitleBill": "Add a bill",
+      "addTitleExpense": "Add an expense",
+      "addSubtitleBill": "Track a payment and give it a due date.",
+      "addSubtitleExpense": "Capture a spend that belongs in this month.",
       "chipsLabel": "What is it?",
+      "kindBill": "Bill",
+      "kindExpense": "Expense",
       "chips": {
         "rent": "Rent",
         "netflix": "Netflix",
@@ -348,16 +354,21 @@
         "groceries": "Groceries",
         "other": "Other"
       },
-      "namePlaceholder": "Rent, Netflix, groceries…",
-      "amountPlaceholder": "120.00",
+      "namePlaceholder": "Internet, rent, Netflix…",
+      "amountPlaceholder": "65.00",
       "billingDayLabel": "Due day (optional, 1–31)",
       "billingDayPlaceholder": "e.g. 1 for rent, 15 for Netflix",
+      "dueDateLabel": "Due date",
       "moreShow": "More options",
       "moreHide": "Hide options",
+      "frequencyMonthly": "Monthly",
+      "frequencyOneOff": "One-off",
       "notesLabel": "Notes (optional)",
       "activeHelp": "Active (counts toward monthly totals)",
       "oneOffHelp": "One-off (does not copy to next month)",
-      "submitAdd": "Add item"
+      "submitAdd": "Add item",
+      "submitSaveBill": "Save bill",
+      "submitSaveExpense": "Save expense"
     },
     "itemList": {
       "oneOff": "one-off",

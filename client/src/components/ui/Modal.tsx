@@ -8,6 +8,8 @@ type Props = {
   children: ReactNode
   labelledBy?: string
   className?: string
+  /** Full-screen cream task shell (Figma add bill). */
+  variant?: 'dialog' | 'task'
 }
 
 export function Modal({
@@ -16,6 +18,7 @@ export function Modal({
   children,
   labelledBy,
   className = '',
+  variant = 'dialog',
 }: Props) {
   const { t } = useTranslation()
   const fallbackTitleId = useId()
@@ -45,6 +48,22 @@ export function Modal({
   }, [open])
 
   if (!open || typeof document === 'undefined') return null
+
+  if (variant === 'task') {
+    return createPortal(
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={labelledBy ?? fallbackTitleId}
+        tabIndex={-1}
+        className={`fixed inset-0 z-50 overflow-y-auto bg-[#f7f6ef] outline-none ${className}`}
+      >
+        {children}
+      </div>,
+      document.body,
+    )
+  }
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center p-4 sm:items-center">
