@@ -5,6 +5,7 @@ import { AppSidebar } from '../components/Home/shared/AppSidebar'
 import { HomeDesktopToolbar } from '../components/Home/shared/HomeDesktopToolbar'
 import { HomeMobileHeader } from '../components/Home/shared/HomeMobileHeader'
 import { HomePageHeading } from '../components/Home/shared/HomePageHeading'
+import { MonthsAddedBanner } from '../components/Home/shared/MonthsAddedBanner'
 import { ConfirmDialog } from '../components/ui/ConfirmDialog'
 import { QueryStatus } from '../components/ui/QueryStatus'
 import { useConfirmDialog } from '../hooks/useConfirmDialog'
@@ -24,6 +25,7 @@ export function HomePage() {
     creating,
     addNextMonth,
     removeMonth,
+    monthAddedNotice,
   } = useHomeMonths()
   const pulseState = useHomePulse()
   const focus = pulseState.focus
@@ -48,6 +50,10 @@ export function HomePage() {
             onAddNextMonth={() => void addNextMonth()}
           />
 
+          {monthAddedNotice ? (
+            <MonthsAddedBanner notice={monthAddedNotice} />
+          ) : null}
+
           <QueryStatus
             loading={loading}
             hasData={hasData}
@@ -66,6 +72,8 @@ export function HomePage() {
             months={months}
             currency={currency}
             hasData={hasData}
+            highlightedYear={monthAddedNotice?.year ?? null}
+            highlightedMonth={monthAddedNotice?.month ?? null}
             onDelete={(month) => {
               void (async () => {
                 const ok = await requestConfirm(
