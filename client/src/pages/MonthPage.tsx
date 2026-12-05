@@ -92,11 +92,15 @@ export function MonthPage() {
                   })
             }
             action={
-              monthRecord && tab === 'plan' ? (
+              monthRecord && (tab === 'plan' || tab === 'bills') ? (
                 <button
                   type="button"
                   onClick={() =>
-                    form.openAdd({ tab: 'plan', intent: 'plan' })
+                    form.openAdd(
+                      tab === 'bills'
+                        ? { tab: 'bills', intent: 'bill' }
+                        : { tab: 'plan', intent: 'plan' },
+                    )
                   }
                   className="inline-flex shrink-0 items-center justify-center gap-[7px] rounded-[10px] bg-[#233b2b] px-[13px] py-[11px] text-[13px] font-semibold leading-[18px] text-white"
                 >
@@ -107,7 +111,9 @@ export function MonthPage() {
                     height={15}
                     className="size-[15px]"
                   />
-                  {t('month.plan.addItem')}
+                  {tab === 'bills'
+                    ? t('month.bills.addBill')
+                    : t('month.plan.addItem')}
                 </button>
               ) : null
             }
@@ -173,6 +179,7 @@ export function MonthPage() {
                   <BillsTab
                     year={year}
                     month={month}
+                    label={label}
                     items={items}
                     currency={currency}
                     onTogglePaid={(item) => void actions.togglePaid(item)}
