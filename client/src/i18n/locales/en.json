@@ -262,10 +262,20 @@
       }
     },
     "plan": {
-      "subtitle": "Shape what comes in and what goes out this month.",
-      "addItem": "+ Add item",
+      "subtitle": "List your income and expenses before the month gets away from you.",
+      "addItem": "Add item",
       "empty": "No items for this month yet.",
-      "emptyCta": "Add a subscription, rent, or income"
+      "emptyCta": "Add a subscription, rent, or income",
+      "moneyIn": "Money coming in",
+      "moneyOut": "Money going out",
+      "plannedTotal": "{{amount}} planned",
+      "inactiveNote": "Turned-off items don’t count toward totals.",
+      "itemActions": "Item actions",
+      "meta": "{{category}} · {{detail}}",
+      "metaMonthly": "monthly",
+      "metaOneOff": "one-off",
+      "metaTurnedOff": "turned off",
+      "metaDue": "due {{date}}"
     },
     "summary": {
       "leftThisMonth": "Left this month",
