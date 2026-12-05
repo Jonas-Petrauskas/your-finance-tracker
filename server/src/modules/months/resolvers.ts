@@ -3,30 +3,18 @@ import { prisma } from '../../db.js'
 import { monthLabel, validateYearMonth } from '../../lib/dates.js'
 import { validateBankBalance } from '../../lib/money.js'
 import { requireOwnedMonth } from '../authz.js'
-import {
-  createNextMonthForUser,
-  snapshotKrakenOntoMonth,
-  summarizeMonth,
-} from './service.js'
+import { createNextMonthForUser, summarizeMonth } from './service.js'
 
 export type MonthRow = {
   id: string
   year: number
   month: number
   bankBalanceCents: number
-  krakenBalanceCents: number | null
-  krakenEarnCents: number | null
-  krakenSpotCents: number | null
-  krakenSnapshottedAt: Date | null
 }
 
 export const monthsResolvers = {
   Month: {
     label: (parent: MonthRow) => monthLabel(parent.year, parent.month),
-    krakenSnapshottedAt: (parent: MonthRow) =>
-      parent.krakenSnapshottedAt
-        ? parent.krakenSnapshottedAt.toISOString()
-        : null,
     items: (parent: MonthRow) =>
       prisma.recurringItem.findMany({
         where: { monthId: parent.id },
@@ -87,15 +75,6 @@ export const monthsResolvers = {
         where: { id: monthId },
         data: { bankBalanceCents: value },
       })
-    },
-    snapshotMonthKraken: async (
-      _: unknown,
-      { monthId }: { monthId: string },
-      ctx: GraphQLContext,
-    ) => {
-      const user = requireUser(ctx)
-      await requireOwnedMonth(user.id, monthId)
-      return snapshotKrakenOntoMonth(monthId)
     },
   },
 }

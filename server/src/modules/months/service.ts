@@ -1,5 +1,3 @@
-import { FEATURES } from '../../features.js'
-import { getKrakenCryptoBalance } from '../../kraken.js'
 import { prisma } from '../../db.js'
 import { monthLabel, nextYearMonth } from '../../lib/dates.js'
 
@@ -19,25 +17,6 @@ export async function summarizeMonth(monthId: string) {
     expenseCents,
     leftCents: incomeCents - expenseCents,
   }
-}
-
-export async function snapshotKrakenOntoMonth(monthId: string) {
-  if (!FEATURES.kraken) {
-    return prisma.month.findUniqueOrThrow({ where: { id: monthId } })
-  }
-  const live = await getKrakenCryptoBalance({ forceRefresh: true })
-  if (live.error || !live.configured) {
-    return prisma.month.findUniqueOrThrow({ where: { id: monthId } })
-  }
-  return prisma.month.update({
-    where: { id: monthId },
-    data: {
-      krakenBalanceCents: live.balanceCents,
-      krakenEarnCents: live.earnCents,
-      krakenSpotCents: live.spotCents,
-      krakenSnapshottedAt: new Date(),
-    },
-  })
 }
 
 export async function createNextMonthForUser(userId: string) {
@@ -71,10 +50,6 @@ export async function createNextMonthForUser(userId: string) {
   })
   if (existing) {
     throw new Error(`${monthLabel(next.year, next.month)} already exists`)
-  }
-
-  if (FEATURES.kraken && latest.krakenSnapshottedAt == null) {
-    await snapshotKrakenOntoMonth(latest.id)
   }
 
   const sourceItems = latest.items

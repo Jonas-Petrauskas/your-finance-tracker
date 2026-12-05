@@ -39,10 +39,6 @@ export type Month = {
   month: number
   label: string
   bankBalanceCents: number
-  krakenBalanceCents: number | null
-  krakenEarnCents: number | null
-  krakenSpotCents: number | null
-  krakenSnapshottedAt: string | null
   items: RecurringItem[]
   summary: MonthlySummary
 }
@@ -53,23 +49,11 @@ export type MonthListItem = {
   month: number
   label: string
   bankBalanceCents: number
-  krakenBalanceCents: number | null
   summary: MonthlySummary
 }
 
 export type Settings = {
   currency: string
-}
-
-export type KrakenBalance = {
-  balanceCents: number
-  earnCents: number
-  spotCents: number
-  currency: string
-  configured: boolean
-  error: string | null
-  updatedAt: string
-  cached: boolean
 }
 
 export type ItemInput = {

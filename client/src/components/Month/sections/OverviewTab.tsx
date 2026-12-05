@@ -44,7 +44,6 @@ export function OverviewTab({
           month,
           label,
           bankBalanceCents: 0,
-          krakenBalanceCents: null,
           summary,
         },
         items,
