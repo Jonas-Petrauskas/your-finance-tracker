@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import iconBack from '../../assets/home/icon-back.svg'
 import iconDown from '../../assets/home/icon-down.svg'
@@ -18,7 +18,7 @@ import { SelectMenu } from './SelectMenu'
 
 export type ItemFormIntent = 'plan' | 'bill'
 
-type ItemKind = 'bill' | 'expense'
+type BillKind = 'bill' | 'expense'
 
 type Props = {
   initial?: RecurringItem | null
@@ -34,25 +34,31 @@ type Props = {
 }
 
 function defaultsForIntent(intent: ItemFormIntent | undefined): {
-  kind: ItemKind
+  billKind: BillKind
   category: Category
+  direction: Direction
   billingDay: string
+  oneOff: boolean
 } {
   if (intent === 'bill') {
     return {
-      kind: 'bill',
+      billKind: 'bill',
       category: 'BILL',
+      direction: 'EXPENSE',
       billingDay: String(new Date().getDate()),
+      oneOff: false,
     }
   }
   return {
-    kind: 'expense',
+    billKind: 'expense',
     category: 'OTHER',
+    direction: 'EXPENSE',
     billingDay: '',
+    oneOff: true,
   }
 }
 
-function kindFromCategory(category: Category): ItemKind {
+function billKindFromCategory(category: Category): BillKind {
   return category === 'BILL' ? 'bill' : 'expense'
 }
 
@@ -90,18 +96,20 @@ export function ItemForm({
 }: Props) {
   const { t, i18n } = useTranslation()
   const titleId = useId()
+  const dueDateInputRef = useRef<HTMLInputElement>(null)
   const isEdit = initial != null
+  const isPlan = intent === 'plan'
   const createDefaults = defaultsForIntent(intent)
 
-  const [kind, setKind] = useState<ItemKind>(
-    initial ? kindFromCategory(initial.category) : createDefaults.kind,
+  const [billKind, setBillKind] = useState<BillKind>(
+    initial ? billKindFromCategory(initial.category) : createDefaults.billKind,
   )
   const [name, setName] = useState(initial?.name ?? '')
   const [amount, setAmount] = useState(
     initial ? centsToInput(initial.amountCents) : '',
   )
   const [direction, setDirection] = useState<Direction>(
-    initial?.direction ?? 'EXPENSE',
+    initial?.direction ?? createDefaults.direction,
   )
   const [category, setCategory] = useState<Category>(
     initial?.category ?? createDefaults.category,
@@ -113,7 +121,9 @@ export function ItemForm({
   )
   const [notes, setNotes] = useState(initial?.notes ?? '')
   const [active, setActive] = useState(initial?.active ?? true)
-  const [oneOff, setOneOff] = useState(initial?.oneOff ?? false)
+  const [oneOff, setOneOff] = useState(
+    initial?.oneOff ?? createDefaults.oneOff,
+  )
   const [error, setError] = useState<string | null>(null)
   const [moreOpen, setMoreOpen] = useState(() => {
     if (!initial) return false
@@ -121,7 +131,7 @@ export function ItemForm({
       initial.notes ||
         initial.oneOff ||
         !initial.active ||
-        initial.direction === 'INCOME',
+        (isPlan ? false : initial.direction === 'INCOME'),
     )
   })
 
@@ -146,10 +156,12 @@ export function ItemForm({
 
   useEffect(() => {
     const nextDefaults = defaultsForIntent(intent)
-    setKind(initial ? kindFromCategory(initial.category) : nextDefaults.kind)
+    setBillKind(
+      initial ? billKindFromCategory(initial.category) : nextDefaults.billKind,
+    )
     setName(initial?.name ?? '')
     setAmount(initial ? centsToInput(initial.amountCents) : '')
-    setDirection(initial?.direction ?? 'EXPENSE')
+    setDirection(initial?.direction ?? nextDefaults.direction)
     setCategory(initial?.category ?? nextDefaults.category)
     setBillingDay(
       initial?.billingDay != null
@@ -158,7 +170,7 @@ export function ItemForm({
     )
     setNotes(initial?.notes ?? '')
     setActive(initial?.active ?? true)
-    setOneOff(initial?.oneOff ?? false)
+    setOneOff(initial?.oneOff ?? nextDefaults.oneOff)
     setError(null)
     setMoreOpen(
       initial
@@ -166,7 +178,7 @@ export function ItemForm({
             initial.notes ||
               initial.oneOff ||
               !initial.active ||
-              initial.direction === 'INCOME',
+              (intent === 'plan' ? false : initial.direction === 'INCOME'),
           )
         : false,
     )
@@ -179,8 +191,8 @@ export function ItemForm({
     }
   }, [direction, category])
 
-  function applyKind(next: ItemKind) {
-    setKind(next)
+  function applyBillKind(next: BillKind) {
+    setBillKind(next)
     setDirection('EXPENSE')
     if (next === 'bill') {
       setCategory('BILL')
@@ -190,6 +202,35 @@ export function ItemForm({
     } else {
       setCategory('OTHER')
     }
+  }
+
+  function applyPlanDirection(next: Direction) {
+    setDirection(next)
+    setBillKind('expense')
+    if (next === 'INCOME') {
+      setCategory(
+        categoriesForDirection('INCOME').includes(category)
+          ? category
+          : 'OTHER',
+      )
+    } else {
+      setCategory(
+        categoriesForDirection('EXPENSE').includes(category)
+          ? category
+          : 'OTHER',
+      )
+    }
+  }
+
+  function openDueDatePicker() {
+    const input = dueDateInputRef.current
+    if (!input) return
+    if (typeof input.showPicker === 'function') {
+      input.showPicker()
+      return
+    }
+    input.focus()
+    input.click()
   }
 
   const currencySymbol = useMemo(() => {
@@ -203,6 +244,28 @@ export function ItemForm({
       return ''
     }
   }, [currency, i18n.language])
+
+  const title = isEdit
+    ? t('month.itemForm.editTitle')
+    : isPlan
+      ? t('month.itemForm.addTitlePlan')
+      : billKind === 'bill'
+        ? t('month.itemForm.addTitleBill')
+        : t('month.itemForm.addTitleExpense')
+
+  const subtitle = isPlan
+    ? t('month.itemForm.addSubtitlePlan')
+    : billKind === 'bill'
+      ? t('month.itemForm.addSubtitleBill')
+      : t('month.itemForm.addSubtitleExpense')
+
+  const submitLabel = isEdit
+    ? t('common.saveChanges')
+    : isPlan
+      ? t('month.itemForm.submitSaveItem')
+      : billKind === 'bill'
+        ? t('month.itemForm.submitSaveBill')
+        : t('month.itemForm.submitSaveExpense')
 
   return (
     <div className="flex min-h-svh w-full flex-col">
@@ -271,15 +334,15 @@ export function ItemForm({
             }).then(() => {
               if (!initial) {
                 const nextDefaults = defaultsForIntent(intent)
-                setKind(nextDefaults.kind)
+                setBillKind(nextDefaults.billKind)
                 setName('')
                 setAmount('')
                 setBillingDay(nextDefaults.billingDay)
                 setCategory(nextDefaults.category)
-                setDirection('EXPENSE')
+                setDirection(nextDefaults.direction)
                 setNotes('')
                 setActive(true)
-                setOneOff(false)
+                setOneOff(nextDefaults.oneOff)
                 setMoreOpen(false)
               }
             })
@@ -293,17 +356,9 @@ export function ItemForm({
               id={titleId}
               className="text-[35px] font-bold leading-[38px] tracking-[-1.54px] text-[#202a20]"
             >
-              {isEdit
-                ? t('month.itemForm.editTitle')
-                : kind === 'bill'
-                  ? t('month.itemForm.addTitleBill')
-                  : t('month.itemForm.addTitleExpense')}
+              {title}
             </h2>
-            <p className="text-sm leading-5 text-[#526054]">
-              {kind === 'bill'
-                ? t('month.itemForm.addSubtitleBill')
-                : t('month.itemForm.addSubtitleExpense')}
-            </p>
+            <p className="text-sm leading-5 text-[#526054]">{subtitle}</p>
           </div>
 
           {!isEdit ? (
@@ -312,31 +367,63 @@ export function ItemForm({
                 {t('month.itemForm.chipsLabel')}
               </p>
               <div className="flex gap-1.5">
-                {(
-                  [
-                    { id: 'bill' as const, label: t('month.itemForm.kindBill') },
-                    {
-                      id: 'expense' as const,
-                      label: t('month.itemForm.kindExpense'),
-                    },
-                  ] as const
-                ).map((option) => {
-                  const selected = kind === option.id
-                  return (
-                    <button
-                      key={option.id}
-                      type="button"
-                      onClick={() => applyKind(option.id)}
-                      className={`inline-flex items-center rounded-lg px-2.5 py-[7px] text-xs font-semibold leading-[17px] text-[#202a20] ${
-                        selected
-                          ? 'bg-[#e9f1db]'
-                          : 'border border-[#dbdfd3] bg-white'
-                      }`}
-                    >
-                      {option.label}
-                    </button>
-                  )
-                })}
+                {isPlan
+                  ? (
+                      [
+                        {
+                          id: 'EXPENSE' as const,
+                          label: t('month.itemForm.kindExpense'),
+                        },
+                        {
+                          id: 'INCOME' as const,
+                          label: t('month.itemForm.kindIncome'),
+                        },
+                      ] as const
+                    ).map((option) => {
+                      const selected = direction === option.id
+                      return (
+                        <button
+                          key={option.id}
+                          type="button"
+                          onClick={() => applyPlanDirection(option.id)}
+                          className={`inline-flex items-center rounded-lg px-2.5 py-[7px] text-xs font-semibold leading-[17px] text-[#202a20] ${
+                            selected
+                              ? 'bg-[#e9f1db]'
+                              : 'border border-[#dbdfd3] bg-white'
+                          }`}
+                        >
+                          {option.label}
+                        </button>
+                      )
+                    })
+                  : (
+                      [
+                        {
+                          id: 'bill' as const,
+                          label: t('month.itemForm.kindBill'),
+                        },
+                        {
+                          id: 'expense' as const,
+                          label: t('month.itemForm.kindExpense'),
+                        },
+                      ] as const
+                    ).map((option) => {
+                      const selected = billKind === option.id
+                      return (
+                        <button
+                          key={option.id}
+                          type="button"
+                          onClick={() => applyBillKind(option.id)}
+                          className={`inline-flex items-center rounded-lg px-2.5 py-[7px] text-xs font-semibold leading-[17px] text-[#202a20] ${
+                            selected
+                              ? 'bg-[#e9f1db]'
+                              : 'border border-[#dbdfd3] bg-white'
+                          }`}
+                        >
+                          {option.label}
+                        </button>
+                      )
+                    })}
               </div>
             </div>
           ) : null}
@@ -349,7 +436,11 @@ export function ItemForm({
               className={fieldClass}
               value={name}
               onChange={(event) => setName(event.target.value)}
-              placeholder={t('month.itemForm.namePlaceholder')}
+              placeholder={
+                isPlan
+                  ? t('month.itemForm.namePlaceholderPlan')
+                  : t('month.itemForm.namePlaceholder')
+              }
               required
             />
           </label>
@@ -376,37 +467,81 @@ export function ItemForm({
               </div>
             </label>
 
-            <label className="flex min-w-0 flex-1 flex-col gap-[5px]">
+            <div className="flex min-w-0 flex-1 flex-col gap-[5px]">
               <span className="text-[13px] font-bold leading-[19px] text-[#202a20]">
-                {t('month.itemForm.dueDateLabel')}
+                {isPlan
+                  ? t('month.itemForm.dueDateOptionalLabel')
+                  : t('month.itemForm.dueDateLabel')}
               </span>
-              <input
-                className={fieldClass}
-                type="date"
-                value={dueDateIso}
-                min={dueDateMin}
-                max={dueDateMax}
-                onChange={(event) => {
-                  const value = event.target.value
-                  if (!value) {
-                    setBillingDay('')
-                    return
+              <div className="relative">
+                <input
+                  ref={dueDateInputRef}
+                  className={`absolute inset-0 opacity-0 ${
+                    isPlan && !dueDateIso ? 'pointer-events-none' : ''
+                  }`}
+                  type="date"
+                  value={dueDateIso}
+                  min={dueDateMin}
+                  max={dueDateMax}
+                  onChange={(event) => {
+                    const value = event.target.value
+                    if (!value) {
+                      setBillingDay('')
+                      return
+                    }
+                    const day = Number(value.slice(8, 10))
+                    setBillingDay(String(day))
+                  }}
+                  aria-label={
+                    dueDateIso
+                      ? formatDueDateDisplay(
+                          year,
+                          month,
+                          Number(billingDay),
+                          i18n.language,
+                        )
+                      : isPlan
+                        ? t('month.itemForm.dueDateOptionalLabel')
+                        : t('month.itemForm.dueDateLabel')
                   }
-                  const day = Number(value.slice(8, 10))
-                  setBillingDay(String(day))
-                }}
-                aria-label={
-                  dueDateIso
-                    ? formatDueDateDisplay(
-                        year,
-                        month,
-                        Number(billingDay),
-                        i18n.language,
-                      )
-                    : t('month.itemForm.dueDateLabel')
-                }
-              />
-            </label>
+                />
+                {isPlan && !dueDateIso ? (
+                  <button
+                    type="button"
+                    onClick={openDueDatePicker}
+                    className={`${fieldClass} text-left`}
+                  >
+                    {t('month.itemForm.noDueDate')}
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={openDueDatePicker}
+                    className={`${fieldClass} pointer-events-none text-left`}
+                    tabIndex={-1}
+                    aria-hidden
+                  >
+                    {dueDateIso
+                      ? formatDueDateDisplay(
+                          year,
+                          month,
+                          Number(billingDay),
+                          i18n.language,
+                        )
+                      : t('month.itemForm.dueDateLabel')}
+                  </button>
+                )}
+              </div>
+              {isPlan && dueDateIso ? (
+                <button
+                  type="button"
+                  onClick={() => setBillingDay('')}
+                  className="self-start text-xs font-semibold text-[#526054] underline-offset-2 hover:underline"
+                >
+                  {t('month.itemForm.clearDueDate')}
+                </button>
+              ) : null}
+            </div>
           </div>
 
           <div className="flex flex-col gap-[7px] rounded-[10px] bg-[#f0f2e9] p-3">
@@ -437,7 +572,7 @@ export function ItemForm({
                 </span>
                 <span className="shrink-0">
                   {oneOff
-                    ? t('month.itemForm.frequencyOneOff')
+                    ? t('month.itemForm.frequencyOneTime')
                     : t('month.itemForm.frequencyMonthly')}
                 </span>
               </div>
@@ -449,50 +584,60 @@ export function ItemForm({
                   options={categoryOptions}
                   onChange={(next) => {
                     setCategory(next)
-                    setKind(kindFromCategory(next))
-                    if (!initial) setDirection(defaultDirectionForCategory(next))
+                    setBillKind(billKindFromCategory(next))
+                    if (!initial) {
+                      setDirection(defaultDirectionForCategory(next))
+                    }
                   }}
                 />
 
-                <fieldset className="grid gap-2 text-sm">
-                  <legend className="text-[13px] font-bold leading-[19px] text-[#202a20]">
-                    {t('common.fields.direction')}
-                  </legend>
-                  <div className="flex gap-4 text-[#202a20]">
-                    <label className="flex items-center gap-2">
-                      <input
-                        type="radio"
-                        name="direction"
-                        checked={direction === 'EXPENSE'}
-                        onChange={() => {
-                          setDirection('EXPENSE')
-                          if (
-                            !categoriesForDirection('EXPENSE').includes(category)
-                          ) {
-                            setCategory(kind === 'bill' ? 'BILL' : 'OTHER')
-                          }
-                        }}
-                      />
-                      {t('common.direction.expense')}
-                    </label>
-                    <label className="flex items-center gap-2">
-                      <input
-                        type="radio"
-                        name="direction"
-                        checked={direction === 'INCOME'}
-                        onChange={() => {
-                          setDirection('INCOME')
-                          if (
-                            !categoriesForDirection('INCOME').includes(category)
-                          ) {
-                            setCategory('GOVERNMENT')
-                          }
-                        }}
-                      />
-                      {t('common.direction.income')}
-                    </label>
-                  </div>
-                </fieldset>
+                {!isPlan ? (
+                  <fieldset className="grid gap-2 text-sm">
+                    <legend className="text-[13px] font-bold leading-[19px] text-[#202a20]">
+                      {t('common.fields.direction')}
+                    </legend>
+                    <div className="flex gap-4 text-[#202a20]">
+                      <label className="flex items-center gap-2">
+                        <input
+                          type="radio"
+                          name="direction"
+                          checked={direction === 'EXPENSE'}
+                          onChange={() => {
+                            setDirection('EXPENSE')
+                            if (
+                              !categoriesForDirection('EXPENSE').includes(
+                                category,
+                              )
+                            ) {
+                              setCategory(
+                                billKind === 'bill' ? 'BILL' : 'OTHER',
+                              )
+                            }
+                          }}
+                        />
+                        {t('common.direction.expense')}
+                      </label>
+                      <label className="flex items-center gap-2">
+                        <input
+                          type="radio"
+                          name="direction"
+                          checked={direction === 'INCOME'}
+                          onChange={() => {
+                            setDirection('INCOME')
+                            if (
+                              !categoriesForDirection('INCOME').includes(
+                                category,
+                              )
+                            ) {
+                              setCategory('GOVERNMENT')
+                            }
+                          }}
+                        />
+                        {t('common.direction.income')}
+                      </label>
+                    </div>
+                  </fieldset>
+                ) : null}
 
                 <label className="grid gap-1 text-sm">
                   <span className="text-[13px] font-bold leading-[19px] text-[#202a20]">
@@ -535,11 +680,7 @@ export function ItemForm({
             disabled={submitting}
             className="inline-flex w-full items-center justify-center rounded-[10px] bg-[#233b2b] px-[14px] py-[11px] text-[13px] font-bold leading-[19px] text-white disabled:opacity-50"
           >
-            {isEdit
-              ? t('common.saveChanges')
-              : kind === 'bill'
-                ? t('month.itemForm.submitSaveBill')
-                : t('month.itemForm.submitSaveExpense')}
+            {submitLabel}
           </button>
 
           {onCancel ? (
