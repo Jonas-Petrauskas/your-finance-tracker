@@ -302,19 +302,26 @@
       "unpaidExpenses": "Unpaid expenses"
     },
     "bills": {
-      "subtitle": "Track what’s due and mark bills as paid.",
+      "subtitle": "See what’s due and tick it off when you’ve paid.",
       "title": "Billing calendar",
       "empty": "Add a bill with a due day to see when charges hit this month.",
       "emptyCta": "Add a bill",
       "addBill": "Add bill",
+      "calendarHint": "Due dates at a glance.",
+      "dueSoon": "Due soon",
+      "dueSoonEmpty": "Nothing unpaid with a due date.",
+      "dueSoonSummary_one": "{{count}} unpaid bill · {{amount}}",
+      "dueSoonSummary_other": "{{count}} unpaid bills · {{amount}}",
       "hint": "Mark bills paid when they clear. Unpaid expenses feed the runway total.",
       "dayTotalOut": "{{amount}} out",
       "flowIn": "in",
       "flowOut": "out",
       "markUnpaid": "Mark unpaid",
       "markPaid": "Mark paid",
+      "unpaidBadge": "Unpaid",
       "paidCelebrate": "Nice — marked paid.",
-      "undatedHeading": "No billing day"
+      "undatedHeading": "No due date",
+      "undatedHint": "Not on the calendar"
     },
     "itemForm": {
       "editTitle": "Edit item",
