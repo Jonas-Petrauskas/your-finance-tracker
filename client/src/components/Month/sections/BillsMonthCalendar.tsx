@@ -8,7 +8,8 @@ type Props = {
   year: number
   month: number
   label: string
-  dueDays: Set<number>
+  unpaidDays: Set<number>
+  paidDays: Set<number>
   todayDay: number | null
 }
 
@@ -21,7 +22,8 @@ export function BillsMonthCalendar({
   year,
   month,
   label,
-  dueDays,
+  unpaidDays,
+  paidDays,
   todayDay,
 }: Props) {
   const { t } = useTranslation()
@@ -83,7 +85,8 @@ export function BillsMonthCalendar({
             }
 
             const isToday = todayDay === day
-            const isDue = dueDays.has(day)
+            const isUnpaid = unpaidDays.has(day)
+            const isPaid = paidDays.has(day)
 
             let cellClass =
               'flex min-w-0 flex-1 flex-col items-center rounded-[6px] py-[5px]'
@@ -93,8 +96,10 @@ export function BillsMonthCalendar({
             if (isToday) {
               cellClass += ' bg-[#233b2b]'
               textClass = 'text-xs font-medium leading-[17px] text-white'
-            } else if (isDue) {
+            } else if (isUnpaid) {
               cellClass += ' bg-[#f8e8c8]'
+            } else if (isPaid) {
+              cellClass += ' bg-[#e9f1db]'
             }
 
             return (

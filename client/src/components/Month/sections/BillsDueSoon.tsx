@@ -1,6 +1,4 @@
-import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import iconCheck from '../../../assets/home/icon-check.svg'
 import { formatMoney } from '../../../lib/format'
 import { billDayLabel } from '../../../lib/homePulse'
 import { clampBillingDay } from '../../../lib/runway'
@@ -22,20 +20,9 @@ export function BillsDueSoon({
   onTogglePaid,
 }: Props) {
   const { t, i18n } = useTranslation()
-  const [celebrateId, setCelebrateId] = useState<string | null>(null)
 
-  useEffect(() => {
-    if (!celebrateId) return
-    const timer = window.setTimeout(() => setCelebrateId(null), 1400)
-    return () => window.clearTimeout(timer)
-  }, [celebrateId])
-
-  const unpaidTotal = bills.reduce((sum, item) => sum + item.amountCents, 0)
-
-  function handleMarkPaid(item: RecurringItem) {
-    setCelebrateId(item.id)
-    onTogglePaid(item)
-  }
+  const unpaid = bills.filter((item) => !item.paid)
+  const unpaidTotal = unpaid.reduce((sum, item) => sum + item.amountCents, 0)
 
   return (
     <section className="flex min-w-0 flex-1 flex-col gap-2.5 rounded-2xl border border-[#dbdfd3] bg-white p-[15px]">
@@ -44,34 +31,21 @@ export function BillsDueSoon({
           {t('month.bills.dueSoon')}
         </h2>
         <p className="text-[13px] leading-[18px] text-[#526054]">
-          {bills.length === 0
+          {unpaid.length === 0
             ? t('month.bills.dueSoonEmpty')
             : t('month.bills.dueSoonSummary', {
-                count: bills.length,
+                count: unpaid.length,
                 amount: formatMoney(unpaidTotal, currency),
               })}
         </p>
       </div>
-
-      {celebrateId ? (
-        <p
-          className="rounded-[10px] bg-[#e9f1db] px-3 py-2 text-sm font-medium text-[#233b2b]"
-          role="status"
-        >
-          {t('month.bills.paidCelebrate')}
-        </p>
-      ) : null}
 
       {bills.map((item) => {
         const day = clampBillingDay(item.billingDay ?? 1, year, month)
         return (
           <div key={item.id} className="flex flex-col gap-2.5">
             <div className="h-px w-full bg-[#dbdfd3]" />
-            <div
-              className={`flex items-center gap-2.5 ${
-                celebrateId === item.id ? 'rounded-[10px] bg-[#e9f1db]' : ''
-              }`}
-            >
+            <div className="flex items-center gap-2.5">
               <div className="flex min-w-0 flex-1 flex-col gap-[3px]">
                 <p className="truncate text-sm font-semibold leading-[19px] text-[#202a20]">
                   {item.name}
@@ -87,17 +61,16 @@ export function BillsDueSoon({
 
             <button
               type="button"
-              onClick={() => handleMarkPaid(item)}
-              className="inline-flex w-fit items-center justify-center gap-[7px] rounded-[10px] bg-[#ddf29b] px-[9px] py-[7px] text-xs font-semibold leading-[17px] text-[#202a20]"
+              onClick={() => onTogglePaid(item)}
+              className={
+                item.paid
+                  ? 'inline-flex w-fit items-center rounded-[7px] bg-[#e9f1db] px-2 py-1 text-[11px] font-semibold leading-[15px] text-[#233b2b]'
+                  : 'inline-flex w-fit items-center rounded-[7px] bg-[#f8e8c8] px-2 py-1 text-[11px] font-semibold leading-[15px] text-[#64461b]'
+              }
             >
-              <img
-                src={iconCheck}
-                alt=""
-                width={15}
-                height={15}
-                className="size-[15px]"
-              />
-              {t('month.bills.markPaid')}
+              {item.paid
+                ? t('month.bills.paidBadge')
+                : t('month.bills.unpaidBadge')}
             </button>
           </div>
         )

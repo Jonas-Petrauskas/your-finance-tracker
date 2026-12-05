@@ -1,9 +1,10 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { clampBillingDay } from '../../../lib/runway'
 import type { RecurringItem } from '../../../lib/types'
 import { BillsDueSoon } from './BillsDueSoon'
 import { BillsMonthCalendar } from './BillsMonthCalendar'
+import { BillsPaidBanner } from './BillsPaidBanner'
 import { BillsUndated } from './BillsUndated'
 
 type Props = {
@@ -30,6 +31,13 @@ export function BillsTab({
   onOpenAdd,
 }: Props) {
   const { t } = useTranslation()
+  const [paidNoticeName, setPaidNoticeName] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (!paidNoticeName) return
+    const timer = window.setTimeout(() => setPaidNoticeName(null), 3600)
+    return () => window.clearTimeout(timer)
+  }, [paidNoticeName])
 
   const datedBills = useMemo(
     () =>
@@ -44,11 +52,6 @@ export function BillsTab({
     [items, year, month],
   )
 
-  const dueSoon = useMemo(
-    () => datedBills.filter((item) => !item.paid),
-    [datedBills],
-  )
-
   const undated = useMemo(
     () =>
       items
@@ -57,21 +60,41 @@ export function BillsTab({
     [items],
   )
 
-  const dueDays = useMemo(() => {
+  const unpaidDays = useMemo(() => {
     const days = new Set<number>()
-    for (const item of dueSoon) {
-      if (item.billingDay != null) {
+    for (const item of datedBills) {
+      if (!item.paid && item.billingDay != null) {
         days.add(clampBillingDay(item.billingDay, year, month))
       }
     }
     return days
-  }, [dueSoon, year, month])
+  }, [datedBills, year, month])
+
+  const paidDays = useMemo(() => {
+    const days = new Set<number>()
+    for (const item of datedBills) {
+      if (item.paid && item.billingDay != null) {
+        const day = clampBillingDay(item.billingDay, year, month)
+        if (!unpaidDays.has(day)) days.add(day)
+      }
+    }
+    return days
+  }, [datedBills, unpaidDays, year, month])
 
   const today = new Date()
   const todayDay =
     today.getFullYear() === year && today.getMonth() + 1 === month
       ? today.getDate()
       : null
+
+  function handleTogglePaid(item: RecurringItem) {
+    if (!item.paid) {
+      setPaidNoticeName(item.name)
+    } else if (paidNoticeName === item.name) {
+      setPaidNoticeName(null)
+    }
+    onTogglePaid(item)
+  }
 
   if (datedBills.length === 0 && undated.length === 0) {
     return (
@@ -91,26 +114,29 @@ export function BillsTab({
 
   return (
     <div className="flex flex-col gap-[14px]">
+      {paidNoticeName ? <BillsPaidBanner name={paidNoticeName} /> : null}
+
       <div className="flex flex-col gap-[14px] lg:flex-row lg:items-start lg:gap-[18px]">
         <BillsMonthCalendar
           year={year}
           month={month}
           label={label}
-          dueDays={dueDays}
+          unpaidDays={unpaidDays}
+          paidDays={paidDays}
           todayDay={todayDay}
         />
         <BillsDueSoon
           year={year}
           month={month}
-          bills={dueSoon}
+          bills={datedBills}
           currency={currency}
-          onTogglePaid={onTogglePaid}
+          onTogglePaid={handleTogglePaid}
         />
       </div>
       <BillsUndated
         items={undated}
         currency={currency}
-        onTogglePaid={onTogglePaid}
+        onTogglePaid={handleTogglePaid}
       />
     </div>
   )

@@ -328,6 +328,9 @@
       "markUnpaid": "Mark unpaid",
       "markPaid": "Mark paid",
       "unpaidBadge": "Unpaid",
+      "paidBadge": "✓ Paid",
+      "paidBannerTitle": "{{name}} marked paid",
+      "paidBannerHint": "Nice — that’s one less bill to think about.",
       "paidCelebrate": "Nice — marked paid.",
       "undatedHeading": "No due date",
       "undatedHint": "Not on the calendar"
