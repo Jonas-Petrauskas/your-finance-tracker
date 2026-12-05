@@ -42,6 +42,10 @@ export function MonthPage() {
     actions,
     netWorthCents,
     submitItem,
+    billSavedNotice,
+    clearBillSavedNotice,
+    planSavedNotice,
+    clearPlanSavedNotice,
   } = useMonthWorkspace()
 
   const label =
@@ -167,6 +171,8 @@ export function MonthPage() {
                     items={items}
                     expenses={expenses}
                     incomes={incomes}
+                    savedNotice={planSavedNotice}
+                    onClearSavedNotice={clearPlanSavedNotice}
                     onOpenAdd={() =>
                       form.openAdd({ tab: 'plan', intent: 'plan' })
                     }
@@ -190,6 +196,8 @@ export function MonthPage() {
                     label={label}
                     items={items}
                     currency={currency}
+                    savedNotice={billSavedNotice}
+                    onClearSavedNotice={clearBillSavedNotice}
                     onTogglePaid={(item) => void actions.togglePaid(item)}
                     onOpenAdd={() =>
                       form.openAdd({ tab: 'bills', intent: 'bill' })

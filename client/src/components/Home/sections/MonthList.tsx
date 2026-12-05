@@ -6,12 +6,20 @@ import { MonthListRow } from '../shared/MonthListRow'
 type Props = {
   months: MonthListItem[]
   currency: string
+  highlightedYear?: number | null
+  highlightedMonth?: number | null
   onDelete: (month: MonthListItem) => void
 }
 
 const COLUMN_KEYS = ['month', 'in', 'out', 'left', 'cash'] as const
 
-export function MonthList({ months, currency, onDelete }: Props) {
+export function MonthList({
+  months,
+  currency,
+  highlightedYear = null,
+  highlightedMonth = null,
+  onDelete,
+}: Props) {
   const { t } = useTranslation()
   if (months.length === 0) return null
 
@@ -36,6 +44,10 @@ export function MonthList({ months, currency, onDelete }: Props) {
             month={month}
             currency={currency}
             relation={monthRelation(month.year, month.month)}
+            justAdded={
+              highlightedYear === month.year &&
+              highlightedMonth === month.month
+            }
             onDelete={onDelete}
           />
         ))}

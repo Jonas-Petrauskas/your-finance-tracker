@@ -5,6 +5,10 @@ import type { RecurringItem } from '../../../lib/types'
 import { BillsDueSoon } from './BillsDueSoon'
 import { BillsMonthCalendar } from './BillsMonthCalendar'
 import { BillsPaidBanner } from './BillsPaidBanner'
+import {
+  BillsSavedBanner,
+  type BillsSavedNotice,
+} from './BillsSavedBanner'
 import { BillsUndated } from './BillsUndated'
 
 type Props = {
@@ -13,6 +17,8 @@ type Props = {
   label: string
   items: RecurringItem[]
   currency: string
+  savedNotice?: BillsSavedNotice | null
+  onClearSavedNotice?: () => void
   onTogglePaid: (item: RecurringItem) => void
   onOpenAdd: () => void
 }
@@ -27,6 +33,8 @@ export function BillsTab({
   label,
   items,
   currency,
+  savedNotice = null,
+  onClearSavedNotice,
   onTogglePaid,
   onOpenAdd,
 }: Props) {
@@ -38,6 +46,13 @@ export function BillsTab({
     const timer = window.setTimeout(() => setPaidNoticeName(null), 3600)
     return () => window.clearTimeout(timer)
   }, [paidNoticeName])
+
+  useEffect(() => {
+    if (!savedNotice) return
+    setPaidNoticeName(null)
+    const timer = window.setTimeout(() => onClearSavedNotice?.(), 3600)
+    return () => window.clearTimeout(timer)
+  }, [savedNotice, onClearSavedNotice])
 
   const datedBills = useMemo(
     () =>
@@ -89,6 +104,7 @@ export function BillsTab({
 
   function handleTogglePaid(item: RecurringItem) {
     if (!item.paid) {
+      onClearSavedNotice?.()
       setPaidNoticeName(item.name)
     } else if (paidNoticeName === item.name) {
       setPaidNoticeName(null)
@@ -96,25 +112,34 @@ export function BillsTab({
     onTogglePaid(item)
   }
 
+  const banner = savedNotice ? (
+    <BillsSavedBanner notice={savedNotice} year={year} month={month} />
+  ) : paidNoticeName ? (
+    <BillsPaidBanner name={paidNoticeName} />
+  ) : null
+
   if (datedBills.length === 0 && undated.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-[#dbdfd3] bg-white px-4 py-8 text-center text-[#526054]">
-        {t('month.bills.empty')}{' '}
-        <button
-          type="button"
-          onClick={onOpenAdd}
-          className="font-semibold text-[#233b2b] underline-offset-2 hover:underline"
-        >
-          {t('month.bills.emptyCta')}
-        </button>
-        .
+      <div className="flex flex-col gap-[14px]">
+        {banner}
+        <div className="rounded-2xl border border-dashed border-[#dbdfd3] bg-white px-4 py-8 text-center text-[#526054]">
+          {t('month.bills.empty')}{' '}
+          <button
+            type="button"
+            onClick={onOpenAdd}
+            className="font-semibold text-[#233b2b] underline-offset-2 hover:underline"
+          >
+            {t('month.bills.emptyCta')}
+          </button>
+          .
+        </div>
       </div>
     )
   }
 
   return (
     <div className="flex flex-col gap-[14px]">
-      {paidNoticeName ? <BillsPaidBanner name={paidNoticeName} /> : null}
+      {banner}
 
       <div className="flex flex-col gap-[14px] lg:flex-row lg:items-start lg:gap-[18px]">
         <BillsMonthCalendar

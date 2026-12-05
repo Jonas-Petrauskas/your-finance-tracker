@@ -10,6 +10,7 @@ type Props = {
   month: MonthListItem
   currency: string
   relation: MonthRelation
+  justAdded?: boolean
   onDelete: (month: MonthListItem) => void
 }
 
@@ -122,11 +123,14 @@ export function MonthListRow({
   month,
   currency,
   relation,
+  justAdded = false,
   onDelete,
 }: Props) {
   const { t } = useTranslation()
   const isCurrent = relation === 'current'
-  const status = t(`home.monthRow.${relation}`)
+  const status = justAdded
+    ? t('home.monthRow.copied')
+    : t(`home.monthRow.${relation}`)
   const openLabel = t('home.monthRow.openAria', { label: month.label })
   const deleteLabel = t('home.monthRow.deleteAria', { label: month.label })
   const href = monthPath(month.year, month.month)
@@ -136,7 +140,10 @@ export function MonthListRow({
     income: formatMoney(month.summary.incomeCents, currency),
     expense: formatMoney(month.summary.expenseCents, currency),
     left: formatMoney(month.summary.leftCents, currency),
-    cash: formatMoney(month.bankBalanceCents, currency),
+    cash:
+      justAdded && month.bankBalanceCents === 0
+        ? t('home.monthRow.cashNotSet')
+        : formatMoney(month.bankBalanceCents, currency),
     leftClass:
       month.summary.leftCents < 0 ? 'text-[#d6453a]' : 'text-[#233b2b]',
   }
@@ -155,13 +162,15 @@ export function MonthListRow({
       <div className="flex flex-col gap-[9px] lg:hidden">
         <div className="flex items-center gap-1.5">
           <MonthIdentity label={month.label} status={status} href={href} />
-          <MobileActions
-            isCurrent={isCurrent}
-            href={href}
-            openLabel={openLabel}
-            deleteLabel={deleteLabel}
-            onDelete={handleDelete}
-          />
+          {justAdded ? null : (
+            <MobileActions
+              isCurrent={isCurrent}
+              href={href}
+              openLabel={openLabel}
+              deleteLabel={deleteLabel}
+              onDelete={handleDelete}
+            />
+          )}
         </div>
 
         <Link to={href} className="flex gap-[5px]" aria-label={openLabel}>
@@ -197,13 +206,15 @@ export function MonthListRow({
           {stats.cash}
         </p>
         <div className="flex w-[67px] shrink-0 items-center">
-          <DesktopActions
-            isCurrent={isCurrent}
-            href={href}
-            openLabel={openLabel}
-            deleteLabel={deleteLabel}
-            onDelete={handleDelete}
-          />
+          {justAdded ? null : (
+            <DesktopActions
+              isCurrent={isCurrent}
+              href={href}
+              openLabel={openLabel}
+              deleteLabel={deleteLabel}
+              onDelete={handleDelete}
+            />
+          )}
         </div>
       </div>
     </li>

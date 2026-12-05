@@ -1,5 +1,8 @@
 import { useQuery } from '@apollo/client'
+import { useCallback, useState } from 'react'
 import { useParams, useSearchParams } from 'react-router-dom'
+import type { BillsSavedNotice } from '../components/Month/sections/BillsSavedBanner'
+import type { PlanSavedNotice } from '../components/Month/sections/PlanSavedBanner'
 import { GET_MONTH } from '../graphql/operations'
 import type { Goal, ItemInput, Month } from '../lib/types'
 import { computeNetWorthCents } from '../lib/wealth'
@@ -49,6 +52,18 @@ export function useMonthWorkspace() {
   }
 
   const form = useItemFormState(setTab)
+  const [billSavedNotice, setBillSavedNotice] =
+    useState<BillsSavedNotice | null>(null)
+  const [planSavedNotice, setPlanSavedNotice] =
+    useState<PlanSavedNotice | null>(null)
+
+  const clearBillSavedNotice = useCallback(() => {
+    setBillSavedNotice(null)
+  }, [])
+
+  const clearPlanSavedNotice = useCallback(() => {
+    setPlanSavedNotice(null)
+  }, [])
 
   const monthRecord = data?.monthByDate ?? null
   const currency = data?.settings.currency ?? 'EUR'
@@ -70,8 +85,26 @@ export function useMonthWorkspace() {
   const netWorthCents = computeNetWorthCents(monthRecord?.bankBalanceCents ?? 0)
 
   async function submitItem(input: ItemInput) {
-    if (form.editing) await actions.update(input)
-    else await actions.create(input)
+    if (form.editing) {
+      await actions.update(input)
+      return
+    }
+
+    const intent = form.intent
+    const created = await actions.create(input)
+    if (!created) return
+
+    if (intent === 'bill') {
+      setBillSavedNotice({
+        name: input.name,
+        billingDay: input.billingDay ?? null,
+      })
+      return
+    }
+
+    if (intent === 'plan') {
+      setPlanSavedNotice({ name: input.name })
+    }
   }
 
   return {
@@ -93,5 +126,9 @@ export function useMonthWorkspace() {
     actions,
     netWorthCents,
     submitItem,
+    billSavedNotice,
+    clearBillSavedNotice,
+    planSavedNotice,
+    clearPlanSavedNotice,
   }
 }

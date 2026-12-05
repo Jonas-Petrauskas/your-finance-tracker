@@ -6,6 +6,8 @@ type Props = {
   months: MonthListItem[]
   currency: string
   hasData: boolean
+  highlightedYear?: number | null
+  highlightedMonth?: number | null
   onDelete: (month: MonthListItem) => void
 }
 
@@ -13,6 +15,8 @@ export function HomeMonthsSection({
   months,
   currency,
   hasData,
+  highlightedYear = null,
+  highlightedMonth = null,
   onDelete,
 }: Props) {
   const { t } = useTranslation()
@@ -34,7 +38,13 @@ export function HomeMonthsSection({
 
       {months.length > 0 ? (
         <div className="mt-2">
-          <MonthList months={months} currency={currency} onDelete={onDelete} />
+          <MonthList
+            months={months}
+            currency={currency}
+            highlightedYear={highlightedYear}
+            highlightedMonth={highlightedMonth}
+            onDelete={onDelete}
+          />
         </div>
       ) : null}
     </section>
