@@ -332,6 +332,9 @@
       "paidBannerTitle": "{{name}} marked paid",
       "paidBannerHint": "Nice — that’s one less bill to think about.",
       "paidCelebrate": "Nice — marked paid.",
+      "savedBannerTitle": "{{name}} bill added",
+      "savedBannerHintDated": "You’ll find it under {{date}}.",
+      "savedBannerHintUndated": "You’ll find it under No due date.",
       "undatedHeading": "No due date",
       "undatedHint": "Not on the calendar"
     },
