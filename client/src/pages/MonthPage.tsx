@@ -86,6 +86,10 @@ export function MonthPage() {
             />
           ) : null}
 
+          {monthRecord ? (
+            <MonthTabNav tab={tab} onChange={setTab} />
+          ) : null}
+
           <MonthPageHeading
             eyebrow={label.toUpperCase()}
             title={t(`month.tabs.${tab}`)}
@@ -143,8 +147,6 @@ export function MonthPage() {
 
           {monthRecord ? (
             <>
-              <MonthTabNav tab={tab} onChange={setTab} />
-
               <div
                 role="tabpanel"
                 aria-labelledby={`month-tab-${tab}`}
