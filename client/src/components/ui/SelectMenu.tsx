@@ -74,12 +74,13 @@ export function SelectMenu<T extends string>({
       if (!rect) return
       const menuHeight = menuRef.current?.offsetHeight ?? 220
       const spaceBelow = window.innerHeight - rect.bottom
-      const gap = 10
+      const gap = 6
       const openUpward = spaceBelow < menuHeight + gap + 8 && rect.top > spaceBelow
+      const minWidth = isChip ? Math.max(rect.width, 112) : rect.width
       setPosition({
         top: openUpward ? rect.top - menuHeight - gap : rect.bottom + gap,
-        left: rect.left,
-        width: rect.width,
+        left: isChip ? rect.right - minWidth : rect.left,
+        width: minWidth,
       })
     }
 
@@ -90,7 +91,7 @@ export function SelectMenu<T extends string>({
       window.removeEventListener('resize', updatePosition)
       window.removeEventListener('scroll', updatePosition, true)
     }
-  }, [open, options.length])
+  }, [open, options.length, isChip])
 
   useEffect(() => {
     if (!open) return
@@ -171,12 +172,13 @@ export function SelectMenu<T extends string>({
   return (
     <div
       ref={rootRef}
-      className={
-        isChip ? 'relative' : 'relative grid gap-1 text-sm'
-      }
+      className={isChip ? 'relative' : 'relative grid gap-1.5 text-sm'}
     >
       {label && !isChip ? (
-        <span id={`${buttonId}-label`} className="text-(--muted)">
+        <span
+          id={`${buttonId}-label`}
+          className="text-[13px] font-bold leading-[19px] text-[#202a20]"
+        >
           {label}
         </span>
       ) : null}
@@ -197,17 +199,15 @@ export function SelectMenu<T extends string>({
         onKeyDown={onTriggerKeyDown}
         className={
           isChip
-            ? `inline-flex items-center justify-center gap-[7px] rounded-[10px] border border-[#dbdfd3] bg-white px-[9px] py-[7px] text-[12px] font-semibold leading-[17px] text-[#202a20] transition duration-150 focus:outline-none focus:ring-2 focus:ring-[#233b2b]/25 disabled:opacity-50 ${
-                open ? 'ring-2 ring-[#233b2b]/25' : ''
+            ? `inline-flex items-center justify-center gap-[7px] rounded-[10px] border border-[#dbdfd3] bg-white px-[9px] py-[7px] text-[12px] font-semibold leading-[17px] text-[#202a20] outline-none focus:border-[#233b2b] disabled:opacity-50 ${
+                open ? 'border-[#233b2b]' : ''
               }`
-            : `flex w-full items-center rounded-md border bg-white text-left text-(--ink) transition duration-150 focus:border-[#1a6fd4] focus:outline-none focus:ring-2 focus:ring-[#1a6fd4]/25 ${
+            : `flex w-full items-center rounded-[9px] border bg-[#f7f6ef] text-left text-[15px] font-medium leading-[21px] text-[#202a20] outline-none focus:border-[#233b2b] ${
                 compact
                   ? 'gap-1.5 px-2.5 py-1.5'
-                  : 'justify-between gap-3 px-3 py-2'
+                  : 'justify-between gap-3 px-3 py-[11px]'
               } ${
-                open
-                  ? 'border-[#1a6fd4] ring-2 ring-[#1a6fd4]/25'
-                  : 'border-(--line)'
+                open ? 'border-[#233b2b]' : 'border-[#dbdfd3]'
               } disabled:opacity-50`
         }
       >
@@ -225,7 +225,7 @@ export function SelectMenu<T extends string>({
         <span className="min-w-0 truncate">{selected?.label}</span>
         {!isChip ? (
           <span
-            className={`shrink-0 text-(--muted) transition-transform duration-150 ${
+            className={`shrink-0 text-[#526054] transition-transform duration-150 ${
               open ? 'rotate-180' : ''
             }`}
             aria-hidden
@@ -249,11 +249,7 @@ export function SelectMenu<T extends string>({
                 left: position.left,
                 width: position.width,
               }}
-              className={`fixed z-[60] flex max-h-64 flex-col overflow-auto border border-(--line) bg-gradient-to-b from-white to-[#fff8f2] shadow-[0_18px_44px_rgb(42_34_28_/_0.14)] outline-none ${
-                compact
-                  ? 'gap-0.5 rounded-xl p-1'
-                  : 'gap-1 rounded-2xl p-2'
-              }`}
+              className="fixed z-[60] flex max-h-64 flex-col overflow-auto rounded-[10px] border border-[#dbdfd3] bg-white shadow-sm outline-none"
             >
               {options.map((option, index) => {
                 const isSelected = option.value === value
@@ -266,16 +262,16 @@ export function SelectMenu<T extends string>({
                       aria-selected={isSelected}
                       onMouseEnter={() => setActiveIndex(index)}
                       onClick={() => selectValue(option.value)}
-                      className={`flex w-full items-center text-left text-sm transition duration-150 ${
-                        compact
-                          ? 'justify-center gap-1 rounded-lg px-2 py-1.5'
-                          : 'justify-between gap-2 rounded-xl px-3.5 py-2.5'
+                      className={`flex w-full items-center text-left outline-none ${
+                        compact || isChip
+                          ? 'justify-between gap-2 px-3 py-2 text-[13px] font-semibold leading-[19px]'
+                          : 'justify-between gap-2 px-3 py-2.5 text-sm font-medium'
                       } ${
                         isSelected
-                          ? 'bg-gradient-to-b from-[#ea8a5c] to-(--accent) font-semibold text-white shadow-[0_6px_14px_rgb(224_122_74_/_0.28)]'
+                          ? 'bg-[#e9f1db] text-[#233b2b]'
                           : isActive
-                            ? 'bg-(--accent-soft) text-(--ink)'
-                            : 'text-(--ink) hover:bg-(--accent-soft)/80'
+                            ? 'bg-[#f0f2e9] text-[#202a20]'
+                            : 'text-[#202a20]'
                       }`}
                     >
                       <span className="min-w-0 truncate">{option.label}</span>

@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { monthRelation } from '../../../lib/homePulse'
 import type { MonthListItem } from '../../../lib/types'
@@ -22,7 +21,6 @@ export function MonthList({
   onDelete,
 }: Props) {
   const { t } = useTranslation()
-  const [openMenuId, setOpenMenuId] = useState<string | null>(null)
 
   if (months.length === 0) return null
 
@@ -56,10 +54,6 @@ export function MonthList({
             justAdded={
               highlightedYear === month.year &&
               highlightedMonth === month.month
-            }
-            menuOpen={openMenuId === month.id}
-            onMenuOpenChange={(open) =>
-              setOpenMenuId(open ? month.id : null)
             }
             onDelete={onDelete}
           />

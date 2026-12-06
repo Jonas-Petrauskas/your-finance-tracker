@@ -234,11 +234,7 @@ export function MonthPage() {
       </div>
 
       {monthRecord ? (
-        <Modal
-          open={form.formOpen}
-          onClose={form.closeForm}
-          variant="task"
-        >
+        <Modal open={form.formOpen} onClose={form.closeForm}>
           <ItemForm
             key={`${form.editing?.id ?? 'create'}-${form.intent}`}
             initial={form.editing}

@@ -1,18 +1,16 @@
-import { useEffect, useRef } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router-dom'
-import iconDots from '../../../assets/home/icon-dots.svg'
 import { formatMoney } from '../../../lib/format'
 import { monthPath, type MonthRelation } from '../../../lib/homePulse'
 import type { MonthListItem } from '../../../lib/types'
+import { ActionsMenu } from '../../ui/ActionsMenu'
 
 type Props = {
   month: MonthListItem
   currency: string
   relation: MonthRelation
   justAdded?: boolean
-  menuOpen: boolean
-  onMenuOpenChange: (open: boolean) => void
   onDelete: (month: MonthListItem) => void
 }
 
@@ -43,97 +41,16 @@ function MonthIdentity({
   )
 }
 
-function MobileActions({
-  href,
-  actionsLabel,
-  open,
-  onOpenChange,
-  onDelete,
-}: {
-  href: string
-  actionsLabel: string
-  open: boolean
-  onOpenChange: (open: boolean) => void
-  onDelete: () => void
-}) {
-  const { t } = useTranslation()
-  const navigate = useNavigate()
-  const rootRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    if (!open) return
-
-    function onPointerDown(event: PointerEvent) {
-      const target = event.target as Node | null
-      if (target && rootRef.current?.contains(target)) return
-      onOpenChange(false)
-    }
-
-    document.addEventListener('pointerdown', onPointerDown)
-    return () => document.removeEventListener('pointerdown', onPointerDown)
-  }, [open, onOpenChange])
-
-  return (
-    <div ref={rootRef} className="relative shrink-0">
-      <button
-        type="button"
-        aria-label={actionsLabel}
-        aria-expanded={open}
-        aria-haspopup="menu"
-        onClick={() => onOpenChange(!open)}
-        className="flex items-center rounded-[7px] bg-[#f0f2e9] p-[7px]"
-      >
-        <img
-          src={iconDots}
-          alt=""
-          width={17}
-          height={17}
-          className="size-[17px]"
-        />
-      </button>
-      {open ? (
-        <div
-          role="menu"
-          className="absolute top-full right-0 z-30 mt-1 min-w-[140px] overflow-hidden rounded-[10px] border border-[#dbdfd3] bg-white py-1 shadow-sm"
-        >
-          <button
-            type="button"
-            role="menuitem"
-            className="block w-full px-3 py-2 text-left text-sm text-[#202a20]"
-            onClick={() => {
-              onOpenChange(false)
-              navigate(href)
-            }}
-          >
-            {t('home.monthRow.menuOpen')}
-          </button>
-          <button
-            type="button"
-            role="menuitem"
-            className="block w-full px-3 py-2 text-left text-sm text-[#d6453a]"
-            onClick={() => {
-              onOpenChange(false)
-              onDelete()
-            }}
-          >
-            {t('home.monthRow.delete')}
-          </button>
-        </div>
-      ) : null}
-    </div>
-  )
-}
-
 export function MonthListRow({
   month,
   currency,
   relation,
   justAdded = false,
-  menuOpen,
-  onMenuOpenChange,
   onDelete,
 }: Props) {
   const { t } = useTranslation()
+  const navigate = useNavigate()
+  const [menuOpen, setMenuOpen] = useState(false)
   const status = justAdded
     ? t('home.monthRow.copied')
     : t(`home.monthRow.${relation}`)
@@ -176,12 +93,22 @@ export function MonthListRow({
             <MonthIdentity label={month.label} status={status} />
           </Link>
           {justAdded ? null : (
-            <MobileActions
-              href={href}
-              actionsLabel={actionsLabel}
-              open={menuOpen}
-              onOpenChange={onMenuOpenChange}
-              onDelete={handleDelete}
+            <ActionsMenu
+              label={actionsLabel}
+              onOpenChange={setMenuOpen}
+              items={[
+                {
+                  id: 'open',
+                  label: t('home.monthRow.menuOpen'),
+                  onSelect: () => navigate(href),
+                },
+                {
+                  id: 'delete',
+                  label: t('home.monthRow.delete'),
+                  onSelect: handleDelete,
+                  tone: 'danger',
+                },
+              ]}
             />
           )}
         </div>

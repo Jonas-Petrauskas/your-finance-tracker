@@ -1,8 +1,9 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import iconDots from '../../../assets/home/icon-dots.svg'
 import { formatMoney } from '../../../lib/format'
 import { billDayLabel } from '../../../lib/homePulse'
 import { categoryLabel, type RecurringItem } from '../../../lib/types'
+import { ActionsMenu } from '../../ui/ActionsMenu'
 
 type Props = {
   item: RecurringItem
@@ -24,6 +25,7 @@ export function PlanItemRow({
   onToggleActive,
 }: Props) {
   const { t, i18n } = useTranslation()
+  const [menuOpen, setMenuOpen] = useState(false)
 
   const category =
     item.direction === 'INCOME'
@@ -45,7 +47,9 @@ export function PlanItemRow({
 
   return (
     <div
-      className={`flex items-center gap-2.5 ${item.active ? '' : 'opacity-55'}`}
+      className={`flex items-center gap-2.5 ${item.active ? '' : 'opacity-55'} ${
+        menuOpen ? 'relative z-30' : ''
+      }`}
     >
       <button
         type="button"
@@ -65,43 +69,28 @@ export function PlanItemRow({
         </span>
       </button>
 
-      <details className="relative shrink-0">
-        <summary
-          className="flex cursor-pointer list-none items-center rounded-[7px] bg-[#f0f2e9] p-[7px] marker:content-none [&::-webkit-details-marker]:hidden"
-          aria-label={t('month.plan.itemActions')}
-        >
-          <img
-            src={iconDots}
-            alt=""
-            width={17}
-            height={17}
-            className="size-[17px]"
-          />
-        </summary>
-        <div className="absolute top-full right-0 z-10 mt-1 min-w-[140px] overflow-hidden rounded-[10px] border border-[#dbdfd3] bg-white py-1 shadow-sm">
-          <button
-            type="button"
-            className="block w-full px-3 py-2 text-left text-sm text-[#202a20] hover:bg-[#f0f2e9]"
-            onClick={() => onEdit(item)}
-          >
-            {t('common.edit')}
-          </button>
-          <button
-            type="button"
-            className="block w-full px-3 py-2 text-left text-sm text-[#202a20] hover:bg-[#f0f2e9]"
-            onClick={() => onToggleActive(item)}
-          >
-            {item.active ? t('common.disable') : t('common.enable')}
-          </button>
-          <button
-            type="button"
-            className="block w-full px-3 py-2 text-left text-sm text-[#d6453a] hover:bg-[#ffe1dc]"
-            onClick={() => onDelete(item)}
-          >
-            {t('common.delete')}
-          </button>
-        </div>
-      </details>
+      <ActionsMenu
+        label={t('month.plan.itemActions')}
+        onOpenChange={setMenuOpen}
+        items={[
+          {
+            id: 'edit',
+            label: t('common.edit'),
+            onSelect: () => onEdit(item),
+          },
+          {
+            id: 'toggle',
+            label: item.active ? t('common.disable') : t('common.enable'),
+            onSelect: () => onToggleActive(item),
+          },
+          {
+            id: 'delete',
+            label: t('common.delete'),
+            onSelect: () => onDelete(item),
+            tone: 'danger',
+          },
+        ]}
+      />
     </div>
   )
 }
