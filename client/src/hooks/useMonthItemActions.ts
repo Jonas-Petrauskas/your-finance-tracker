@@ -7,7 +7,7 @@ import {
   SET_ITEM_PAID,
   UPDATE_ITEM,
 } from '../graphql/operations'
-import { monthRefetch } from '../lib/apolloRefetch'
+import { homeAndMonthRefetch } from '../lib/apolloRefetch'
 import { graphqlErrorMessage } from '../lib/format'
 import { itemToInput } from '../lib/items'
 import type { ItemInput, RecurringItem } from '../lib/types'
@@ -33,7 +33,7 @@ export function useMonthItemActions({
 }: Options) {
   const { t } = useTranslation()
   const [formError, setFormError] = useState<string | null>(null)
-  const refetch = [monthRefetch(year, month)]
+  const refetch = homeAndMonthRefetch(year, month)
 
   const [createItem, { loading: creating }] = useMutation(CREATE_ITEM, {
     refetchQueries: refetch,

@@ -22,7 +22,8 @@
       "currency": "Currency"
     },
     "direction": {
-      "income": "Income"
+      "income": "Income",
+      "expense": "Expense"
     },
     "category": {
       "SUBSCRIPTION": "Subscriptions",
@@ -206,7 +207,8 @@
       "billsSoon_one": "{{count}} bill due soon · {{amount}}",
       "billsSoon_other": "{{count}} bills due soon · {{amount}}",
       "actionAddBill": "Add a bill",
-      "actionReview": "Review bills"
+      "actionReview": "Review bills",
+      "actionSpentToday": "Spent today"
     },
     "monthRow": {
       "current": "Current month",
@@ -301,20 +303,26 @@
       "seeGoals": "See savings goals"
     },
     "bills": {
-      "subtitle": "See what’s due and tick it off when you’ve paid.",
-      "empty": "Add a bill with a due day to see when charges hit this month.",
+      "subtitle": "See what’s due and tick it off when you’ve paid or received.",
+      "empty": "Add a bill or payday with a due day to see when money moves this month.",
       "emptyCta": "Add a bill",
       "addBill": "Add bill",
       "calendarHint": "Due dates at a glance.",
       "dueSoon": "Due soon",
-      "dueSoonEmpty": "Nothing unpaid with a due date.",
-      "dueSoonSummary_one": "{{count}} unpaid bill · {{amount}}",
-      "dueSoonSummary_other": "{{count}} unpaid bills · {{amount}}",
+      "dueSoonEmpty": "Nothing open with a due date.",
+      "dueSoonSummary_one": "{{count}} still open · {{amount}} out",
+      "dueSoonSummary_other": "{{count}} still open · {{amount}} out",
       "markUnpaid": "Mark unpaid",
+      "markExpected": "Mark expected",
+      "markReceived": "Mark received",
       "unpaidBadge": "Unpaid",
       "paidBadge": "✓ Paid",
+      "expectedBadge": "Expected",
+      "receivedBadge": "✓ Received",
       "paidBannerTitle": "{{name}} marked paid",
       "paidBannerHint": "Nice — that’s one less bill to think about.",
+      "receivedBannerTitle": "{{name}} marked received",
+      "receivedBannerHint": "Nice — that payday is sorted.",
       "savedBannerTitle": "{{name}} bill added",
       "savedBannerHintDated": "You’ll find it under {{date}}.",
       "savedBannerHintUndated": "You’ll find it under No due date.",
@@ -334,6 +342,15 @@
       "kindIncome": "Income",
       "namePlaceholder": "Internet, rent, Netflix…",
       "namePlaceholderPlan": "Coffee, salary, groceries…",
+      "logSpendEyebrow": "QUICK ADD",
+      "logSpendTitle": "Spent today",
+      "logSpendSubtitle": "Add what you just spent. What’s left per day updates right away.",
+      "logSpendWhatLabel": "What for? (optional)",
+      "logSpendNamePlaceholder": "Coffee, lunch, groceries…",
+      "logSpendDefaultName": "Today",
+      "logSpendSubmit": "Add",
+      "logSpendBannerTitle": "Added",
+      "logSpendBannerHint": "{{name}} is counted in {{month}}.",
       "amountPlaceholder": "65.00",
       "dueDateLabel": "Due date",
       "dueDateOptionalLabel": "Due date (optional)",

@@ -1,4 +1,6 @@
+import { useMutation } from '@apollo/client'
 import { useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { HomeMonthsSection } from '../components/Home/sections/HomeMonthsSection'
 import { HomePulseSection } from '../components/Home/sections/HomePulseSection'
 import { AppSidebar } from '../components/Home/shared/AppSidebar'
@@ -6,16 +8,23 @@ import { DeleteMonthConfirm } from '../components/Home/shared/DeleteMonthConfirm
 import { HomeDesktopToolbar } from '../components/Home/shared/HomeDesktopToolbar'
 import { HomeMobileHeader } from '../components/Home/shared/HomeMobileHeader'
 import { HomePageHeading } from '../components/Home/shared/HomePageHeading'
+import { LogSpendForm } from '../components/ui/LogSpendForm'
+import { Modal } from '../components/ui/Modal'
 import { QueryStatus } from '../components/ui/QueryStatus'
+import { CREATE_ITEM, GET_HOME } from '../graphql/operations'
 import { useHomeMonths } from '../hooks/useHomeMonths'
 import { useHomePulse } from '../hooks/useHomePulse'
-import type { MonthListItem } from '../lib/types'
+import { homeAndMonthRefetch } from '../lib/apolloRefetch'
+import { graphqlErrorMessage } from '../lib/format'
+import { notifySuccess } from '../lib/notify'
+import type { ItemInput, MonthListItem } from '../lib/types'
 
 function monthKey(month: MonthListItem) {
   return month.year * 12 + month.month
 }
 
 export function HomePage() {
+  const { t, i18n } = useTranslation()
   const {
     months,
     currency,
@@ -31,6 +40,14 @@ export function HomePage() {
   const pulseState = useHomePulse()
   const focus = pulseState.focus
   const [pendingDelete, setPendingDelete] = useState<MonthListItem | null>(null)
+  const [logSpendOpen, setLogSpendOpen] = useState(false)
+  const [logSpendError, setLogSpendError] = useState<string | null>(null)
+
+  const [createItem, { loading: loggingSpend }] = useMutation(CREATE_ITEM, {
+    refetchQueries: focus
+      ? homeAndMonthRefetch(focus.year, focus.month)
+      : [{ query: GET_HOME }],
+  })
 
   const nextMonth = useMemo(() => {
     if (!pendingDelete) return null
@@ -41,6 +58,31 @@ export function HomePage() {
         .sort((a, b) => monthKey(a) - monthKey(b))[0] ?? null
     )
   }, [months, pendingDelete])
+
+  async function submitLogSpend(input: ItemInput) {
+    if (!focus) return false
+    try {
+      setLogSpendError(null)
+      await createItem({
+        variables: { monthId: focus.id, input },
+      })
+      const monthName = new Intl.DateTimeFormat(i18n.language, {
+        month: 'long',
+      }).format(new Date(focus.year, focus.month - 1, 1))
+      notifySuccess({
+        title: t('month.itemForm.logSpendBannerTitle'),
+        hint: t('month.itemForm.logSpendBannerHint', {
+          name: input.name,
+          month: monthName,
+        }),
+      })
+      setLogSpendOpen(false)
+      return true
+    } catch (err) {
+      setLogSpendError(graphqlErrorMessage(err, t('errors.createItem')))
+      return false
+    }
+  }
 
   return (
     <div className="flex min-h-svh w-full bg-[#f7f6ef] text-[#202a20]">
@@ -66,7 +108,7 @@ export function HomePage() {
             loading={loading}
             hasData={hasData}
             error={error}
-            actionError={actionError}
+            actionError={actionError ?? logSpendError}
           />
 
           {pulseState.pulse || (hasData && pulseState.loading) ? (
@@ -74,6 +116,9 @@ export function HomePage() {
               pulse={pulseState.pulse}
               currency={pulseState.currency}
               loading={!pulseState.pulse}
+              onLogSpend={
+                focus ? () => setLogSpendOpen(true) : undefined
+              }
             />
           ) : null}
 
@@ -99,6 +144,19 @@ export function HomePage() {
           if (target) void removeMonth(target)
         }}
       />
+
+      {focus ? (
+        <Modal open={logSpendOpen} onClose={() => setLogSpendOpen(false)}>
+          <LogSpendForm
+            currency={pulseState.currency}
+            year={focus.year}
+            month={focus.month}
+            submitting={loggingSpend}
+            onCancel={() => setLogSpendOpen(false)}
+            onSubmit={submitLogSpend}
+          />
+        </Modal>
+      ) : null}
     </div>
   )
 }

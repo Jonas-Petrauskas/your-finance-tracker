@@ -17,8 +17,12 @@ type Props = {
   onOpenAdd: () => void
 }
 
-function isBillLike(item: RecurringItem): boolean {
-  return item.active && item.direction === 'EXPENSE'
+/** Bills tracks due money-in and money-out. */
+function isDueItem(item: RecurringItem): boolean {
+  return (
+    item.active &&
+    (item.direction === 'EXPENSE' || item.direction === 'INCOME')
+  )
 }
 
 export function BillsTab({
@@ -35,7 +39,7 @@ export function BillsTab({
   const datedBills = useMemo(
     () =>
       items
-        .filter((item) => isBillLike(item) && item.billingDay != null)
+        .filter((item) => isDueItem(item) && item.billingDay != null)
         .sort((a, b) => {
           const dayA = clampBillingDay(a.billingDay ?? 1, year, month)
           const dayB = clampBillingDay(b.billingDay ?? 1, year, month)
@@ -48,7 +52,7 @@ export function BillsTab({
   const undated = useMemo(
     () =>
       items
-        .filter((item) => isBillLike(item) && item.billingDay == null)
+        .filter((item) => isDueItem(item) && item.billingDay == null)
         .sort((a, b) => a.name.localeCompare(b.name)),
     [items],
   )
@@ -82,9 +86,19 @@ export function BillsTab({
 
   function handleTogglePaid(item: RecurringItem) {
     if (!item.paid) {
+      const isIncome = item.direction === 'INCOME'
       notifySuccess({
-        title: t('month.bills.paidBannerTitle', { name: item.name }),
-        hint: t('month.bills.paidBannerHint'),
+        title: t(
+          isIncome
+            ? 'month.bills.receivedBannerTitle'
+            : 'month.bills.paidBannerTitle',
+          { name: item.name },
+        ),
+        hint: t(
+          isIncome
+            ? 'month.bills.receivedBannerHint'
+            : 'month.bills.paidBannerHint',
+        ),
       })
     }
     onTogglePaid(item)

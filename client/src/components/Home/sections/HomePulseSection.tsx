@@ -10,9 +10,15 @@ type Props = {
   pulse: HomePulseSnapshot | null
   currency: string
   loading?: boolean
+  onLogSpend?: () => void
 }
 
-export function HomePulseSection({ pulse, currency, loading = false }: Props) {
+export function HomePulseSection({
+  pulse,
+  currency,
+  loading = false,
+  onLogSpend,
+}: Props) {
   if (loading || !pulse) {
     return (
       <>
@@ -34,11 +40,20 @@ export function HomePulseSection({ pulse, currency, loading = false }: Props) {
   return (
     <>
       <div className="lg:hidden">
-        <WeekPulse pulse={pulse} currency={currency} />
+        <WeekPulse
+          pulse={pulse}
+          currency={currency}
+          onLogSpend={onLogSpend}
+        />
       </div>
       <div className="hidden gap-[18px] lg:flex">
         <div className="min-w-0 flex-1">
-          <WeekPulse pulse={pulse} currency={currency} showActions={false} />
+          <WeekPulse
+            pulse={pulse}
+            currency={currency}
+            showActions={false}
+            onLogSpend={onLogSpend}
+          />
         </div>
         <div className="min-w-0 flex-1">
           <AttentionPanel pulse={pulse} currency={currency} />

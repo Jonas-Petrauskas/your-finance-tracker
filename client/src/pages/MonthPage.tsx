@@ -14,15 +14,19 @@ import { MonthPageHeading } from '../components/Month/shared/MonthPageHeading'
 import { MonthTabNav } from '../components/Month/shared/MonthTabNav'
 import { ConfirmDialog } from '../components/ui/ConfirmDialog'
 import { ItemForm } from '../components/ui/ItemForm'
+import { LogSpendForm } from '../components/ui/LogSpendForm'
 import { Modal } from '../components/ui/Modal'
 import { QueryStatus } from '../components/ui/QueryStatus'
 import { useConfirmDialog } from '../hooks/useConfirmDialog'
 import { useMonthWorkspace } from '../hooks/useMonthWorkspace'
+import { notifySuccess } from '../lib/notify'
+import type { ItemInput } from '../lib/types'
 
 export function MonthPage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { requestConfirm, confirmProps } = useConfirmDialog()
   const [goalsAddSignal, setGoalsAddSignal] = useState(0)
+  const [logSpendOpen, setLogSpendOpen] = useState(false)
   const {
     year,
     month,
@@ -158,6 +162,7 @@ export function MonthPage() {
                     currency={currency}
                     netWorthCents={netWorthCents}
                     onOpenWealth={() => setTab('wealth')}
+                    onLogSpend={() => setLogSpendOpen(true)}
                   />
                 ) : null}
 
@@ -241,6 +246,34 @@ export function MonthPage() {
             submitting={actions.creating || actions.updating}
             onCancel={form.closeForm}
             onSubmit={submitItem}
+          />
+        </Modal>
+      ) : null}
+
+      {monthRecord ? (
+        <Modal open={logSpendOpen} onClose={() => setLogSpendOpen(false)}>
+          <LogSpendForm
+            currency={currency}
+            year={year}
+            month={month}
+            submitting={actions.creating}
+            onCancel={() => setLogSpendOpen(false)}
+            onSubmit={async (input: ItemInput) => {
+              const ok = await actions.create(input)
+              if (!ok) return false
+              const monthName = new Intl.DateTimeFormat(i18n.language, {
+                month: 'long',
+              }).format(new Date(year, month - 1, 1))
+              notifySuccess({
+                title: t('month.itemForm.logSpendBannerTitle'),
+                hint: t('month.itemForm.logSpendBannerHint', {
+                  name: input.name,
+                  month: monthName,
+                }),
+              })
+              setLogSpendOpen(false)
+              return true
+            }}
           />
         </Modal>
       ) : null}

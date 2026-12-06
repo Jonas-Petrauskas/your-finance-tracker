@@ -16,6 +16,7 @@ type Props = {
   currency: string
   netWorthCents: number
   onOpenWealth: () => void
+  onLogSpend?: () => void
 }
 
 export function OverviewTab({
@@ -27,6 +28,7 @@ export function OverviewTab({
   currency,
   netWorthCents,
   onOpenWealth,
+  onLogSpend,
 }: Props) {
   const { i18n } = useTranslation()
   const shortLabel =
@@ -58,7 +60,12 @@ export function OverviewTab({
 
       <div className="flex flex-col gap-[14px] lg:flex-row lg:gap-[18px]">
         <div className="min-w-0 flex-1">
-          <WeekPulse pulse={pulse} currency={currency} showActions={false} />
+          <WeekPulse
+            pulse={pulse}
+            currency={currency}
+            showActions={false}
+            onLogSpend={onLogSpend}
+          />
         </div>
         <div className="min-w-0 flex-1">
           <OverviewSpendCompare
