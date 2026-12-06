@@ -5,7 +5,6 @@ import { monthsTypeDefs } from '../modules/months/typeDefs.js'
 import { itemsTypeDefs } from '../modules/items/typeDefs.js'
 import { goalsTypeDefs } from '../modules/goals/typeDefs.js'
 import { settingsTypeDefs } from '../modules/settings/typeDefs.js'
-import { krakenTypeDefs } from '../modules/kraken/typeDefs.js'
 
 export const typeDefs = [
   sharedTypeDefs,
@@ -14,6 +13,5 @@ export const typeDefs = [
   itemsTypeDefs,
   goalsTypeDefs,
   settingsTypeDefs,
-  krakenTypeDefs,
   operationsTypeDefs,
 ].join('\n')

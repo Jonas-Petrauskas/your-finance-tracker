@@ -26,21 +26,10 @@ const MONTH_LIST_FIELDS = `
   month
   label
   bankBalanceCents
-  krakenBalanceCents
+  savingsCents
   summary {
     ${MONTH_SUMMARY_FIELDS}
   }
-`
-
-const KRAKEN_BALANCE_FIELDS = `
-  balanceCents
-  earnCents
-  spotCents
-  currency
-  configured
-  error
-  updatedAt
-  cached
 `
 
 export const GET_HOME = gql`
@@ -50,11 +39,6 @@ export const GET_HOME = gql`
     }
     settings {
       currency
-    }
-    goals {
-      id
-      name
-      targetCents
     }
   }
 `
@@ -67,10 +51,7 @@ export const GET_MONTH = gql`
       month
       label
       bankBalanceCents
-      krakenBalanceCents
-      krakenEarnCents
-      krakenSpotCents
-      krakenSnapshottedAt
+      savingsCents
       items {
         ${ITEM_FIELDS}
       }
@@ -85,14 +66,6 @@ export const GET_MONTH = gql`
       id
       name
       targetCents
-    }
-  }
-`
-
-export const GET_KRAKEN_BALANCE = gql`
-  query GetKrakenBalance($forceRefresh: Boolean) {
-    krakenBalance(forceRefresh: $forceRefresh) {
-      ${KRAKEN_BALANCE_FIELDS}
     }
   }
 `
@@ -149,11 +122,20 @@ export const SET_CURRENCY = gql`
   }
 `
 
-export const SET_MONTH_BANK_BALANCE = gql`
-  mutation SetMonthBankBalance($monthId: ID!, $amountCents: Int!) {
-    setMonthBankBalance(monthId: $monthId, amountCents: $amountCents) {
+export const SET_MONTH_BALANCES = gql`
+  mutation SetMonthBalances(
+    $monthId: ID!
+    $bankBalanceCents: Int!
+    $savingsCents: Int!
+  ) {
+    setMonthBalances(
+      monthId: $monthId
+      bankBalanceCents: $bankBalanceCents
+      savingsCents: $savingsCents
+    ) {
       id
       bankBalanceCents
+      savingsCents
     }
   }
 `

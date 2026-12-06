@@ -5,7 +5,6 @@ export const operationsTypeDefs = /* GraphQL */ `
     months: [Month!]!
     monthByDate(year: Int!, month: Int!): Month
     settings: Settings!
-    krakenBalance(forceRefresh: Boolean): KrakenBalance!
     goals: [Goal!]!
   }
 
@@ -17,8 +16,7 @@ export const operationsTypeDefs = /* GraphQL */ `
     deleteItem(id: ID!): Boolean!
     setItemPaid(id: ID!, paid: Boolean!): RecurringItem!
     setCurrency(currency: String!): Settings!
-    setMonthBankBalance(monthId: ID!, amountCents: Int!): Month!
-    snapshotMonthKraken(monthId: ID!): Month!
+    setMonthBalances(monthId: ID!, bankBalanceCents: Int!, savingsCents: Int!): Month!
     createGoal(input: GoalInput!): Goal!
     updateGoal(id: ID!, input: GoalInput!): Goal!
     deleteGoal(id: ID!): Boolean!

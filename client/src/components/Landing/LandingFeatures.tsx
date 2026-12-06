@@ -1,72 +1,41 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
-import { LandingFeatureMini } from './LandingFeatureMini'
+import iconWave from '../../assets/landing/icon-wave.svg'
+import iconCalendar from '../../assets/landing/icon-calendar.svg'
+import iconGoal from '../../assets/landing/icon-goal.svg'
 
-const FEATURE_KEYS = ['pulse', 'bills', 'calm'] as const
+const FEATURES = [
+  { key: 'pulse' as const, icon: iconWave },
+  { key: 'bills' as const, icon: iconCalendar },
+  { key: 'goal' as const, icon: iconGoal },
+]
 
 export function LandingFeatures() {
   const { t } = useTranslation()
-  const sectionRef = useRef<HTMLElement>(null)
-  const [visible, setVisible] = useState(false)
-
-  useEffect(() => {
-    const node = sectionRef.current
-    if (!node) return
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setVisible(true)
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.18, rootMargin: '0px 0px -8% 0px' },
-    )
-
-    observer.observe(node)
-    return () => observer.disconnect()
-  }, [])
 
   return (
-    <section
-      ref={sectionRef}
-      className={`landing-reasons ${visible ? 'landing-reasons-visible' : ''}`}
-    >
-      <div className="landing-reasons-inner">
-        <div className="landing-reasons-intro">
-          <h2 className="display text-2xl font-semibold tracking-tight text-(--ink) sm:text-3xl">
-            {t('landing.featuresTitle')}
-          </h2>
-          <p className="mt-3 max-w-xl text-base text-(--muted) sm:text-lg">
-            {t('landing.featuresIntro')}
-          </p>
-        </div>
-
-        <ul className="landing-feature-list">
-          {FEATURE_KEYS.map((key, index) => (
-            <li
-              key={key}
-              className="landing-feature-item"
-              style={{ '--feature-i': index } as CSSProperties}
-            >
-              <div className="landing-feature-visual" aria-hidden>
-                <LandingFeatureMini feature={key} />
-              </div>
-              <div className="landing-feature-copy">
-                <h3 className="display text-xl font-semibold text-(--ink) sm:text-2xl">
-                  {t(`landing.features.${key}.title`)}
-                </h3>
-                <p className="mt-2 text-(--muted) sm:text-lg">
-                  {t(`landing.features.${key}.description`)}
-                </p>
-                <p className="landing-feature-detail mt-3 text-sm text-(--ink)/75 sm:text-base">
-                  {t(`landing.features.${key}.detail`)}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
+    <section className="flex w-full flex-col gap-2.5">
+      <p className="text-[10px] font-bold tracking-[1.2px] text-[#526054]">
+        {t('landing.featuresEyebrow')}
+      </p>
+      <h2 className="display text-[27px] font-bold leading-[39px] text-[#202a20] lg:text-[34px] lg:leading-[37px] lg:tracking-[-1.5px]">
+        {t('landing.featuresTitle')}
+      </h2>
+      <ul className="mt-1 flex flex-col gap-[11px] lg:flex-row">
+        {FEATURES.map(({ key, icon }) => (
+          <li
+            key={key}
+            className="flex min-w-0 flex-1 flex-col gap-[7px] rounded-[16px] border border-[#dbdfd3] bg-white p-[15px]"
+          >
+            <img src={icon} alt="" width={20} height={20} className="shrink-0" />
+            <h3 className="text-[17px] font-bold leading-6 text-[#202a20]">
+              {t(`landing.features.${key}.title`)}
+            </h3>
+            <p className="text-[13px] leading-[19px] text-[#526054]">
+              {t(`landing.features.${key}.description`)}
+            </p>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

@@ -11,10 +11,7 @@ export const monthsTypeDefs = /* GraphQL */ `
     month: Int!
     label: String!
     bankBalanceCents: Int!
-    krakenBalanceCents: Int
-    krakenEarnCents: Int
-    krakenSpotCents: Int
-    krakenSnapshottedAt: String
+    savingsCents: Int!
     items: [RecurringItem!]!
     summary: MonthlySummary!
   }

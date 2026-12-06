@@ -48,14 +48,16 @@ export function useMonthItemActions({
     refetchQueries: refetch,
   })
 
-  async function create(input: ItemInput) {
-    if (!monthId) return
+  async function create(input: ItemInput): Promise<boolean> {
+    if (!monthId) return false
     try {
       setFormError(null)
       await createItem({ variables: { monthId, input } })
       onCreated?.()
+      return true
     } catch (err) {
       setFormError(graphqlErrorMessage(err, t('errors.createItem')))
+      return false
     }
   }
 

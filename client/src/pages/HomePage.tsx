@@ -1,16 +1,21 @@
-import { UserButton } from '@clerk/react'
-import { useTranslation } from 'react-i18next'
-import { MonthList } from '../components/Home/sections/MonthList'
-import { WeekPulse } from '../components/Home/sections/WeekPulse'
-import { ConfirmDialog } from '../components/ui/ConfirmDialog'
+import { useMemo, useState } from 'react'
+import { HomeMonthsSection } from '../components/Home/sections/HomeMonthsSection'
+import { HomePulseSection } from '../components/Home/sections/HomePulseSection'
+import { AppSidebar } from '../components/Home/shared/AppSidebar'
+import { DeleteMonthConfirm } from '../components/Home/shared/DeleteMonthConfirm'
+import { HomeDesktopToolbar } from '../components/Home/shared/HomeDesktopToolbar'
+import { HomeMobileHeader } from '../components/Home/shared/HomeMobileHeader'
+import { HomePageHeading } from '../components/Home/shared/HomePageHeading'
 import { QueryStatus } from '../components/ui/QueryStatus'
-import { useConfirmDialog } from '../hooks/useConfirmDialog'
 import { useHomeMonths } from '../hooks/useHomeMonths'
 import { useHomePulse } from '../hooks/useHomePulse'
+import type { MonthListItem } from '../lib/types'
+
+function monthKey(month: MonthListItem) {
+  return month.year * 12 + month.month
+}
 
 export function HomePage() {
-  const { t } = useTranslation()
-  const { requestConfirm, confirmProps } = useConfirmDialog()
   const {
     months,
     currency,
@@ -21,72 +26,79 @@ export function HomePage() {
     creating,
     addNextMonth,
     removeMonth,
+    highlightedMonth,
   } = useHomeMonths()
   const pulseState = useHomePulse()
+  const focus = pulseState.focus
+  const [pendingDelete, setPendingDelete] = useState<MonthListItem | null>(null)
+
+  const nextMonth = useMemo(() => {
+    if (!pendingDelete) return null
+    const key = monthKey(pendingDelete)
+    return (
+      months
+        .filter((month) => monthKey(month) > key)
+        .sort((a, b) => monthKey(a) - monthKey(b))[0] ?? null
+    )
+  }, [months, pendingDelete])
 
   return (
-    <div className="mx-auto flex min-h-svh max-w-3xl flex-col gap-8 px-4 py-8 sm:px-6">
-      <header className="flex flex-col gap-4 text-left sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-sm uppercase tracking-[0.18em] text-(--muted)">
-            {t('home.eyebrow')}
-          </p>
-          <h1 className="mt-1 text-3xl font-semibold tracking-tight text-(--ink) sm:text-4xl">
-            {t('home.title')}
-          </h1>
-          <p className="mt-2 max-w-xl text-(--muted)">{t('home.subtitle')}</p>
-        </div>
-        <div className="flex items-center gap-3 self-start sm:self-auto">
-          <button
-            type="button"
-            disabled={creating}
-            onClick={() => void addNextMonth()}
-            className="btn-primary px-4 py-2 text-sm disabled:opacity-50"
-          >
-            {creating ? t('home.addingNextMonth') : t('home.addNextMonth')}
-          </button>
-          <UserButton />
-        </div>
-      </header>
-
-      <QueryStatus
-        loading={loading}
-        hasData={hasData}
-        error={error}
-        actionError={actionError}
+    <div className="flex min-h-svh w-full bg-[#f7f6ef] text-[#202a20]">
+      <AppSidebar
+        activeKey="months"
+        focusLabel={focus?.label ?? null}
+        focusYear={focus?.year ?? null}
+        focusMonth={focus?.month ?? null}
       />
 
-      {pulseState.pulse ? (
-        <WeekPulse pulse={pulseState.pulse} currency={pulseState.currency} />
-      ) : null}
+      <div className="flex min-w-0 flex-1 flex-col">
+        <HomeMobileHeader currency={currency} />
 
-      {hasData && months.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-(--line) bg-white/70 px-4 py-8 text-center text-(--muted)">
-          {t('home.emptyMonths')}
-        </div>
-      ) : null}
+        <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-[18px] px-5 py-5 lg:max-w-none lg:gap-[22px] lg:px-9 lg:py-7">
+          <HomeDesktopToolbar currency={currency} />
 
-      {months.length > 0 ? (
-        <div className="grid gap-3">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-(--muted)">
-            {t('home.monthsHeading')}
-          </h2>
-          <MonthList
+          <HomePageHeading
+            creating={creating}
+            onAddNextMonth={() => void addNextMonth()}
+          />
+
+          <QueryStatus
+            loading={loading}
+            hasData={hasData}
+            error={error}
+            actionError={actionError}
+          />
+
+          {pulseState.pulse || (hasData && pulseState.loading) ? (
+            <HomePulseSection
+              pulse={pulseState.pulse}
+              currency={pulseState.currency}
+              loading={!pulseState.pulse}
+            />
+          ) : null}
+
+          <HomeMonthsSection
             months={months}
             currency={currency}
-            onDelete={(month) => {
-              void (async () => {
-                const ok = await requestConfirm(
-                  t('home.confirmDeleteMonth', { label: month.label }),
-                )
-                if (ok) await removeMonth(month)
-              })()
-            }}
+            hasData={hasData}
+            highlightedYear={highlightedMonth?.year ?? null}
+            highlightedMonth={highlightedMonth?.month ?? null}
+            onDelete={setPendingDelete}
           />
-        </div>
-      ) : null}
+        </main>
+      </div>
 
-      <ConfirmDialog {...confirmProps} />
+      <DeleteMonthConfirm
+        open={pendingDelete != null}
+        month={pendingDelete}
+        nextMonth={nextMonth}
+        onCancel={() => setPendingDelete(null)}
+        onConfirm={() => {
+          const target = pendingDelete
+          setPendingDelete(null)
+          if (target) void removeMonth(target)
+        }}
+      />
     </div>
   )
 }

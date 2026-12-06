@@ -25,9 +25,6 @@ export function balanceToCents(value: string): number | null {
   return Math.round(parsed * 100)
 }
 
-/** @deprecated Use amountToCents */
-export const eurosToCents = amountToCents
-
 export function centsToInput(amountCents: number): string {
   return (amountCents / 100).toFixed(2)
 }

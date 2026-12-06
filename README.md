@@ -40,7 +40,6 @@ Worth a look if you’re reviewing the code:
 
 - Modular GraphQL schema on the server (auth → months → items → goals)
 - Client hooks + GraphQL ops for month workspace, home pulse, first-run setup
-- Feature flags for optional wealth/Kraken (`FEATURES.kraken` is **off**)
 - i18n-ready copy; warm UI tokens shared across landing + app
 
 ---
@@ -66,8 +65,6 @@ pnpm dev
 - GraphQL: http://localhost:4000/graphql (`Authorization: Bearer <Clerk session JWT>`)
 
 **Add next month** copies non-one-off items and bank balance from the latest month.
-
-Feature flags: `client/src/lib/features.ts` and `server/src/features.ts` (keep in sync).
 
 ---
 

@@ -1,68 +1,170 @@
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { formatMoney } from '../../../lib/format'
+import { monthPath, type MonthRelation } from '../../../lib/homePulse'
 import type { MonthListItem } from '../../../lib/types'
-import { TrashIcon } from './TrashIcon'
+import { ActionsMenu } from '../../ui/ActionsMenu'
 
 type Props = {
   month: MonthListItem
   currency: string
+  relation: MonthRelation
+  justAdded?: boolean
   onDelete: (month: MonthListItem) => void
 }
 
-export function MonthListRow({ month, currency, onDelete }: Props) {
+type MonthStats = {
+  income: string
+  expense: string
+  left: string
+  cash: string
+  leftClass: string
+}
+
+function MonthIdentity({
+  label,
+  status,
+}: {
+  label: string
+  status: string
+}) {
+  return (
+    <div className="flex min-w-0 flex-1 flex-col gap-0.5 text-left">
+      <p className="truncate text-base font-bold leading-[22px] text-[#202a20]">
+        {label}
+      </p>
+      <p className="text-[11px] font-medium leading-[15px] text-[#526054]">
+        {status}
+      </p>
+    </div>
+  )
+}
+
+export function MonthListRow({
+  month,
+  currency,
+  relation,
+  justAdded = false,
+  onDelete,
+}: Props) {
   const { t } = useTranslation()
-  const leftNegative = month.summary.leftCents < 0
+  const navigate = useNavigate()
+  const status = justAdded
+    ? t('home.monthRow.copied')
+    : t(`home.monthRow.${relation}`)
+  const openLabel = t('home.monthRow.openAria', { label: month.label })
   const deleteLabel = t('home.monthRow.deleteAria', { label: month.label })
+  const actionsLabel = t('home.monthRow.actions', { label: month.label })
+  const href = monthPath(month.year, month.month)
+  const handleDelete = () => onDelete(month)
+
+  const stats: MonthStats = {
+    income: formatMoney(month.summary.incomeCents, currency),
+    expense: formatMoney(month.summary.expenseCents, currency),
+    left: formatMoney(month.summary.leftCents, currency),
+    cash:
+      justAdded && month.bankBalanceCents === 0
+        ? t('home.monthRow.cashNotSet')
+        : formatMoney(month.bankBalanceCents, currency),
+    leftClass:
+      month.summary.leftCents < 0 ? 'text-[#d6453a]' : 'text-[#233b2b]',
+  }
+
+  const mobileStats = (
+    [
+      ['in', t('home.monthRow.in'), stats.income, 'text-[#202a20]'],
+      ['out', t('home.monthRow.out'), stats.expense, 'text-[#202a20]'],
+      ['left', t('home.monthRow.left'), stats.left, stats.leftClass],
+      ['cash', t('home.monthRow.cash'), stats.cash, 'text-[#202a20]'],
+    ] as const
+  )
 
   return (
-    <li className="flex items-center gap-2.5">
-      <Link
-        to={`/months/${month.year}/${month.month}`}
-        className="month-row group flex min-w-0 flex-1 flex-col gap-3 rounded-2xl border border-(--line) px-4 py-4 shadow-[0_8px_24px_rgb(42_34_28_/_0.06)] transition duration-200 hover:-translate-y-0.5 hover:border-(--accent) hover:shadow-[0_12px_28px_rgb(224_122_74_/_0.14)] sm:flex-row sm:items-center sm:justify-between"
-      >
-        <div className="text-left">
-          <p className="display text-lg font-semibold tracking-tight text-(--ink)">
-            {month.label}
-          </p>
-          <p className="mt-1 text-sm text-(--muted)">
-            {t('home.monthRow.bankSavings', {
-              amount: formatMoney(month.bankBalanceCents, currency),
-            })}
-          </p>
+    <li className="rounded-[14px] border border-[#dbdfd3] bg-white lg:overflow-hidden">
+      <div className="flex flex-col gap-[9px] p-[14px] lg:hidden">
+        <div className="flex items-center gap-1.5">
+          <Link to={href} className="min-w-0 flex-1" aria-label={openLabel}>
+            <MonthIdentity label={month.label} status={status} />
+          </Link>
+          {justAdded ? null : (
+            <ActionsMenu
+              label={actionsLabel}
+              items={[
+                {
+                  id: 'open',
+                  label: t('home.monthRow.menuOpen'),
+                  onSelect: () => navigate(href),
+                },
+                {
+                  id: 'delete',
+                  label: t('home.monthRow.delete'),
+                  onSelect: handleDelete,
+                  tone: 'danger',
+                },
+              ]}
+            />
+          )}
         </div>
-        <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm sm:justify-end">
-          <span className="font-medium text-(--income)">
-            {t('home.monthRow.in', {
-              amount: formatMoney(month.summary.incomeCents, currency),
-            })}
-          </span>
-          <span className="font-medium text-(--expense)">
-            {t('home.monthRow.out', {
-              amount: formatMoney(month.summary.expenseCents, currency),
-            })}
-          </span>
-          <span
-            className="font-semibold"
-            style={{
-              color: leftNegative ? 'var(--left-neg)' : 'var(--left)',
-            }}
+
+        <Link to={href} className="flex gap-[5px]" aria-label={openLabel}>
+          {mobileStats.map(([key, label, value, className]) => (
+            <div key={key} className="flex min-w-0 flex-1 flex-col gap-[3px]">
+              <span className="text-[11px] font-medium leading-[15px] text-[#526054]">
+                {label}
+              </span>
+              <span
+                className={`truncate text-xs font-bold leading-[17px] ${className}`}
+              >
+                {value}
+              </span>
+            </div>
+          ))}
+        </Link>
+      </div>
+
+      <div className="hidden min-h-16 items-center lg:flex">
+        <div className="flex min-w-0 flex-1 items-center gap-3 px-[14px] py-3">
+          <MonthIdentity label={month.label} status={status} />
+          <p className="min-w-0 flex-1 truncate text-[15px] font-bold leading-5 text-[#202a20]">
+            {stats.income}
+          </p>
+          <p className="min-w-0 flex-1 truncate text-[15px] font-bold leading-5 text-[#202a20]">
+            {stats.expense}
+          </p>
+          <p
+            className={`min-w-0 flex-1 truncate text-[15px] font-bold leading-5 ${stats.leftClass}`}
           >
-            {t('home.monthRow.left', {
-              amount: formatMoney(month.summary.leftCents, currency),
-            })}
-          </span>
+            {stats.left}
+          </p>
+          <p className="min-w-0 flex-1 truncate text-[15px] font-bold leading-5 text-[#202a20]">
+            {stats.cash}
+          </p>
+          {justAdded ? (
+            <div className="h-8 w-[70px] shrink-0" />
+          ) : (
+            <Link
+              to={href}
+              aria-label={openLabel}
+              className="inline-flex h-8 w-[70px] shrink-0 items-center justify-center rounded-lg bg-[#e9f1db] px-[11px] text-[12px] font-semibold leading-4 text-[#233b2b]"
+            >
+              {t('home.monthRow.open')}
+            </Link>
+          )}
         </div>
-      </Link>
-      <button
-        type="button"
-        onClick={() => onDelete(month)}
-        className="month-row-delete shrink-0 rounded-2xl border border-(--expense-border) bg-(--expense-soft) p-3 text-(--expense) shadow-[0_6px_16px_rgb(214_69_58_/_0.12)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#ffd2cb] hover:shadow-[0_10px_22px_rgb(214_69_58_/_0.18)]"
-        aria-label={deleteLabel}
-        title={deleteLabel}
-      >
-        <TrashIcon />
-      </button>
+
+        <div className="flex h-16 w-[90px] shrink-0 items-center justify-center bg-[#f8f9f4]">
+          {justAdded ? null : (
+            <button
+              type="button"
+              onClick={handleDelete}
+              aria-label={deleteLabel}
+              className="inline-flex h-11 w-[67px] items-center justify-center rounded-lg border border-[#e9d5d0] bg-[#fdf5f3] px-[11px] text-[12px] font-semibold leading-4 text-[#923b33]"
+            >
+              {t('home.monthRow.delete')}
+            </button>
+          )}
+        </div>
+      </div>
     </li>
   )
 }
