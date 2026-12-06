@@ -37,15 +37,13 @@ export function HomeMonthsSection({
       ) : null}
 
       {months.length > 0 ? (
-        <div className="mt-2">
-          <MonthList
-            months={months}
-            currency={currency}
-            highlightedYear={highlightedYear}
-            highlightedMonth={highlightedMonth}
-            onDelete={onDelete}
-          />
-        </div>
+        <MonthList
+          months={months}
+          currency={currency}
+          highlightedYear={highlightedYear}
+          highlightedMonth={highlightedMonth}
+          onDelete={onDelete}
+        />
       ) : null}
     </section>
   )

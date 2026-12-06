@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { HomeMonthsSection } from '../components/Home/sections/HomeMonthsSection'
 import { HomePulseSection } from '../components/Home/sections/HomePulseSection'
 import { AppSidebar } from '../components/Home/shared/AppSidebar'
@@ -8,7 +8,6 @@ import { HomeMobileHeader } from '../components/Home/shared/HomeMobileHeader'
 import { HomePageHeading } from '../components/Home/shared/HomePageHeading'
 import { MonthsAddedBanner } from '../components/Home/shared/MonthsAddedBanner'
 import { MonthsDeletedBanner } from '../components/Home/shared/MonthsDeletedBanner'
-import { Modal } from '../components/ui/Modal'
 import { QueryStatus } from '../components/ui/QueryStatus'
 import { useHomeMonths } from '../hooks/useHomeMonths'
 import { useHomePulse } from '../hooks/useHomePulse'
@@ -34,7 +33,6 @@ export function HomePage() {
   } = useHomeMonths()
   const pulseState = useHomePulse()
   const focus = pulseState.focus
-  const deleteTitleId = useId()
   const [pendingDelete, setPendingDelete] = useState<MonthListItem | null>(null)
 
   const nextMonth = useMemo(() => {
@@ -98,26 +96,17 @@ export function HomePage() {
         </main>
       </div>
 
-      <Modal
+      <DeleteMonthConfirm
         open={pendingDelete != null}
-        onClose={() => setPendingDelete(null)}
-        labelledBy={deleteTitleId}
-        variant="task"
-      >
-        {pendingDelete ? (
-          <DeleteMonthConfirm
-            month={pendingDelete}
-            nextMonth={nextMonth}
-            titleId={deleteTitleId}
-            onCancel={() => setPendingDelete(null)}
-            onConfirm={() => {
-              const target = pendingDelete
-              setPendingDelete(null)
-              void removeMonth(target)
-            }}
-          />
-        ) : null}
-      </Modal>
+        month={pendingDelete}
+        nextMonth={nextMonth}
+        onCancel={() => setPendingDelete(null)}
+        onConfirm={() => {
+          const target = pendingDelete
+          setPendingDelete(null)
+          if (target) void removeMonth(target)
+        }}
+      />
     </div>
   )
 }
