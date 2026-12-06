@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 import brandMark from '../../../assets/brand-mark.svg'
 
 type Props = {
@@ -9,7 +10,11 @@ export function BrandMark({ showLabel = true }: Props) {
   const { t } = useTranslation()
 
   return (
-    <div className="flex min-w-0 items-center gap-2">
+    <Link
+      to="/"
+      className="flex min-w-0 items-center gap-2"
+      aria-label={t('landing.brand')}
+    >
       <div className="flex shrink-0 items-center rounded-lg bg-[#233b2b] p-1.5">
         <img
           src={brandMark}
@@ -24,6 +29,6 @@ export function BrandMark({ showLabel = true }: Props) {
           {t('landing.brand')}
         </p>
       ) : null}
-    </div>
+    </Link>
   )
 }
