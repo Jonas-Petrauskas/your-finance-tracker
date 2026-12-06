@@ -169,3 +169,38 @@ button:disabled,
 .bar-expense {
   background: linear-gradient(90deg, var(--expense), #f07840);
 }
+
+:root {
+  --toastify-color-success: #e9f1db;
+  --toastify-text-color-success: #233b2b;
+  --toastify-icon-color-success: #233b2b;
+  --toastify-color-progress-success: #7ea36b;
+}
+
+.app-toast-container {
+  z-index: 1000;
+  top: 40px;
+}
+
+@media (max-width: 480px) {
+  .app-toast-container.Toastify__toast-container--top-right {
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 0;
+    transform: none;
+  }
+}
+
+.Toastify__toast--success {
+  background: #e9f1db;
+  color: #233b2b;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgb(35 59 43 / 0.12);
+}
+
+.Toastify__close-button--light {
+  color: #233b2b;
+  opacity: 0.55;
+}

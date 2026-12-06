@@ -6,8 +6,6 @@ import { DeleteMonthConfirm } from '../components/Home/shared/DeleteMonthConfirm
 import { HomeDesktopToolbar } from '../components/Home/shared/HomeDesktopToolbar'
 import { HomeMobileHeader } from '../components/Home/shared/HomeMobileHeader'
 import { HomePageHeading } from '../components/Home/shared/HomePageHeading'
-import { MonthsAddedBanner } from '../components/Home/shared/MonthsAddedBanner'
-import { MonthsDeletedBanner } from '../components/Home/shared/MonthsDeletedBanner'
 import { QueryStatus } from '../components/ui/QueryStatus'
 import { useHomeMonths } from '../hooks/useHomeMonths'
 import { useHomePulse } from '../hooks/useHomePulse'
@@ -28,8 +26,7 @@ export function HomePage() {
     creating,
     addNextMonth,
     removeMonth,
-    monthAddedNotice,
-    monthDeletedNotice,
+    highlightedMonth,
   } = useHomeMonths()
   const pulseState = useHomePulse()
   const focus = pulseState.focus
@@ -65,12 +62,6 @@ export function HomePage() {
             onAddNextMonth={() => void addNextMonth()}
           />
 
-          {monthAddedNotice ? (
-            <MonthsAddedBanner notice={monthAddedNotice} />
-          ) : monthDeletedNotice ? (
-            <MonthsDeletedBanner notice={monthDeletedNotice} />
-          ) : null}
-
           <QueryStatus
             loading={loading}
             hasData={hasData}
@@ -89,8 +80,8 @@ export function HomePage() {
             months={months}
             currency={currency}
             hasData={hasData}
-            highlightedYear={monthAddedNotice?.year ?? null}
-            highlightedMonth={monthAddedNotice?.month ?? null}
+            highlightedYear={highlightedMonth?.year ?? null}
+            highlightedMonth={highlightedMonth?.month ?? null}
             onDelete={setPendingDelete}
           />
         </main>

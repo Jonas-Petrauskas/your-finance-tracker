@@ -167,19 +167,6 @@ export function ItemForm({
     }
   }, [direction, category])
 
-  function applyBillKind(next: BillKind) {
-    setBillKind(next)
-    setDirection('EXPENSE')
-    if (next === 'bill') {
-      setCategory('BILL')
-      if (!billingDay.trim()) {
-        setBillingDay(String(new Date().getDate()))
-      }
-    } else {
-      setCategory('OTHER')
-    }
-  }
-
   function applyPlanDirection(next: Direction) {
     setDirection(next)
     setBillKind('expense')
@@ -309,69 +296,40 @@ export function ItemForm({
             <p className="text-sm leading-5 text-[#526054]">{subtitle}</p>
           </div>
 
-          {!isEdit ? (
+          {!isEdit && isPlan ? (
             <div className="flex flex-col gap-1.5">
               <p className="text-[13px] font-bold leading-[19px] text-[#202a20]">
                 {t('month.itemForm.chipsLabel')}
               </p>
               <div className="flex gap-1.5">
-                {isPlan
-                  ? (
-                      [
-                        {
-                          id: 'EXPENSE' as const,
-                          label: t('month.itemForm.kindExpense'),
-                        },
-                        {
-                          id: 'INCOME' as const,
-                          label: t('month.itemForm.kindIncome'),
-                        },
-                      ] as const
-                    ).map((option) => {
-                      const selected = direction === option.id
-                      return (
-                        <button
-                          key={option.id}
-                          type="button"
-                          onClick={() => applyPlanDirection(option.id)}
-                          className={`inline-flex items-center rounded-lg px-2.5 py-[7px] text-xs font-semibold leading-[17px] text-[#202a20] ${
-                            selected
-                              ? 'bg-[#e9f1db]'
-                              : 'border border-[#dbdfd3] bg-white'
-                          }`}
-                        >
-                          {option.label}
-                        </button>
-                      )
-                    })
-                  : (
-                      [
-                        {
-                          id: 'bill' as const,
-                          label: t('month.itemForm.kindBill'),
-                        },
-                        {
-                          id: 'expense' as const,
-                          label: t('month.itemForm.kindExpense'),
-                        },
-                      ] as const
-                    ).map((option) => {
-                      const selected = billKind === option.id
-                      return (
-                        <button
-                          key={option.id}
-                          type="button"
-                          onClick={() => applyBillKind(option.id)}
-                          className={`inline-flex items-center rounded-lg px-2.5 py-[7px] text-xs font-semibold leading-[17px] text-[#202a20] ${
-                            selected
-                              ? 'bg-[#e9f1db]'
-                              : 'border border-[#dbdfd3] bg-white'
-                          }`}
-                        >
-                          {option.label}
-                        </button>
-                      )
-                    })}
+                {(
+                  [
+                    {
+                      id: 'EXPENSE' as const,
+                      label: t('month.itemForm.kindExpense'),
+                    },
+                    {
+                      id: 'INCOME' as const,
+                      label: t('month.itemForm.kindIncome'),
+                    },
+                  ] as const
+                ).map((option) => {
+                  const selected = direction === option.id
+                  return (
+                    <button
+                      key={option.id}
+                      type="button"
+                      onClick={() => applyPlanDirection(option.id)}
+                      className={`inline-flex items-center rounded-lg px-2.5 py-[7px] text-xs font-semibold leading-[17px] text-[#202a20] ${
+                        selected
+                          ? 'bg-[#e9f1db]'
+                          : 'border border-[#dbdfd3] bg-white'
+                      }`}
+                    >
+                      {option.label}
+                    </button>
+                  )
+                })}
               </div>
             </div>
           ) : null}
@@ -424,22 +382,26 @@ export function ItemForm({
               <div className="relative">
                 <input
                   ref={dueDateInputRef}
-                  className={`absolute inset-0 opacity-0 ${
-                    isPlan && !dueDateIso ? 'pointer-events-none' : ''
-                  }`}
+                  className="sr-only"
                   type="date"
-                  value={dueDateIso}
+                  value={dueDateIso || dueDateMin}
                   min={dueDateMin}
                   max={dueDateMax}
+                  tabIndex={-1}
                   onChange={(event) => {
                     const value = event.target.value
                     if (!value) {
-                      setBillingDay('')
+                      if (isPlan) setBillingDay('')
                       return
                     }
                     const day = Number(value.slice(8, 10))
                     setBillingDay(String(day))
                   }}
+                />
+                <button
+                  type="button"
+                  onClick={openDueDatePicker}
+                  className={`${fieldClass} text-left`}
                   aria-label={
                     dueDateIso
                       ? formatDueDateDisplay(
@@ -452,33 +414,18 @@ export function ItemForm({
                         ? t('month.itemForm.dueDateOptionalLabel')
                         : t('month.itemForm.dueDateLabel')
                   }
-                />
-                {isPlan && !dueDateIso ? (
-                  <button
-                    type="button"
-                    onClick={openDueDatePicker}
-                    className={`${fieldClass} text-left`}
-                  >
-                    {t('month.itemForm.noDueDate')}
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={openDueDatePicker}
-                    className={`${fieldClass} pointer-events-none text-left`}
-                    tabIndex={-1}
-                    aria-hidden
-                  >
-                    {dueDateIso
-                      ? formatDueDateDisplay(
-                          year,
-                          month,
-                          Number(billingDay),
-                          i18n.language,
-                        )
+                >
+                  {dueDateIso
+                    ? formatDueDateDisplay(
+                        year,
+                        month,
+                        Number(billingDay),
+                        i18n.language,
+                      )
+                    : isPlan
+                      ? t('month.itemForm.noDueDate')
                       : t('month.itemForm.dueDateLabel')}
-                  </button>
-                )}
+                </button>
               </div>
               {isPlan && dueDateIso ? (
                 <button

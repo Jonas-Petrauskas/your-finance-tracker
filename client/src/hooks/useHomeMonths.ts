@@ -1,14 +1,13 @@
 import { useMutation, useQuery } from '@apollo/client'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { MonthsAddedNotice } from '../components/Home/shared/MonthsAddedBanner'
-import type { MonthsDeletedNotice } from '../components/Home/shared/MonthsDeletedBanner'
 import {
   CREATE_NEXT_MONTH,
   DELETE_MONTH,
   GET_HOME,
 } from '../graphql/operations'
 import { graphqlErrorMessage } from '../lib/format'
+import { notifySuccess } from '../lib/notify'
 import type { MonthListItem } from '../lib/types'
 
 type HomeData = {
@@ -16,14 +15,17 @@ type HomeData = {
   settings: { currency: string }
 }
 
+type HighlightedMonth = {
+  year: number
+  month: number
+}
+
 export function useHomeMonths() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { data, loading, error } = useQuery<HomeData>(GET_HOME)
   const [actionError, setActionError] = useState<string | null>(null)
-  const [monthAddedNotice, setMonthAddedNotice] =
-    useState<MonthsAddedNotice | null>(null)
-  const [monthDeletedNotice, setMonthDeletedNotice] =
-    useState<MonthsDeletedNotice | null>(null)
+  const [highlightedMonth, setHighlightedMonth] =
+    useState<HighlightedMonth | null>(null)
   const [createNextMonth, { loading: creating }] = useMutation(
     CREATE_NEXT_MONTH,
     { refetchQueries: [{ query: GET_HOME }] },
@@ -33,16 +35,10 @@ export function useHomeMonths() {
   })
 
   useEffect(() => {
-    if (!monthAddedNotice) return
-    const timer = window.setTimeout(() => setMonthAddedNotice(null), 3600)
+    if (!highlightedMonth) return
+    const timer = window.setTimeout(() => setHighlightedMonth(null), 3600)
     return () => window.clearTimeout(timer)
-  }, [monthAddedNotice])
-
-  useEffect(() => {
-    if (!monthDeletedNotice) return
-    const timer = window.setTimeout(() => setMonthDeletedNotice(null), 3600)
-    return () => window.clearTimeout(timer)
-  }, [monthDeletedNotice])
+  }, [highlightedMonth])
 
   const currency = data?.settings.currency ?? 'EUR'
   const months = data?.months ?? []
@@ -53,9 +49,14 @@ export function useHomeMonths() {
       const result = await createNextMonth()
       const created = result.data?.createNextMonth as MonthListItem | undefined
       if (created) {
-        setMonthDeletedNotice(null)
-        setMonthAddedNotice({
-          label: created.label,
+        const monthName = new Intl.DateTimeFormat(i18n.language, {
+          month: 'long',
+        }).format(new Date(created.year, created.month - 1, 1))
+        notifySuccess({
+          title: t('home.savedBannerTitle', { label: created.label }),
+          hint: t('home.savedBannerHint', { month: monthName }),
+        })
+        setHighlightedMonth({
           year: created.year,
           month: created.month,
         })
@@ -71,8 +72,10 @@ export function useHomeMonths() {
     try {
       setActionError(null)
       await deleteMonth({ variables: { id: month.id } })
-      setMonthAddedNotice(null)
-      setMonthDeletedNotice({ label: month.label })
+      setHighlightedMonth(null)
+      notifySuccess({
+        title: t('home.deletedBannerTitle', { label: month.label }),
+      })
     } catch (err) {
       setActionError(graphqlErrorMessage(err, t('errors.deleteMonth')))
     }
@@ -88,7 +91,6 @@ export function useHomeMonths() {
     creating,
     addNextMonth,
     removeMonth,
-    monthAddedNotice,
-    monthDeletedNotice,
+    highlightedMonth,
   }
 }
