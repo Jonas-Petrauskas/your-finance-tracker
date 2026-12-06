@@ -1,16 +1,19 @@
 import {
   useEffect,
   useId,
-  useLayoutEffect,
   useRef,
   useState,
   type KeyboardEvent,
 } from 'react'
 import { createPortal } from 'react-dom'
+import { CheckIcon, ChevronIcon } from './icons'
+import { useAnchoredMenuPosition } from './useAnchoredMenuPosition'
 
 export type SelectOption<T extends string> = {
   value: T
   label: string
+  /** Optional symbol shown beside the option label in the menu. */
+  symbol?: string
 }
 
 type Props<T extends string> = {
@@ -22,16 +25,16 @@ type Props<T extends string> = {
   disabled?: boolean
   showCheck?: boolean
   compact?: boolean
-  /** Compact pill used in the home header (Figma currency chip). */
+  /** Compact pill used in headers (e.g. currency chip). */
   variant?: 'default' | 'chip'
   leadingIcon?: string
 }
 
-type MenuPosition = {
-  top: number
-  left: number
-  width: number
-}
+const chipTriggerClass =
+  'inline-flex items-center justify-center gap-[7px] rounded-[10px] border border-[#dbdfd3] bg-white px-[9px] py-[7px] text-[12px] font-semibold leading-[17px] text-[#202a20] outline-none focus:border-[#233b2b] disabled:opacity-50'
+
+const fieldTriggerClass =
+  'flex w-full items-center rounded-[9px] border bg-[#f7f6ef] text-left text-[15px] font-medium leading-[21px] text-[#202a20] outline-none focus:border-[#233b2b] disabled:opacity-50'
 
 export function SelectMenu<T extends string>({
   value,
@@ -53,7 +56,6 @@ export function SelectMenu<T extends string>({
   const buttonRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLUListElement>(null)
   const [open, setOpen] = useState(false)
-  const [position, setPosition] = useState<MenuPosition | null>(null)
   const [activeIndex, setActiveIndex] = useState(() =>
     Math.max(
       0,
@@ -62,36 +64,14 @@ export function SelectMenu<T extends string>({
   )
 
   const selected = options.find((option) => option.value === value) ?? options[0]
-
-  useLayoutEffect(() => {
-    if (!open || !buttonRef.current) {
-      setPosition(null)
-      return
-    }
-
-    function updatePosition() {
-      const rect = buttonRef.current?.getBoundingClientRect()
-      if (!rect) return
-      const menuHeight = menuRef.current?.offsetHeight ?? 220
-      const spaceBelow = window.innerHeight - rect.bottom
-      const gap = 6
-      const openUpward = spaceBelow < menuHeight + gap + 8 && rect.top > spaceBelow
-      const minWidth = isChip ? Math.max(rect.width, 112) : rect.width
-      setPosition({
-        top: openUpward ? rect.top - menuHeight - gap : rect.bottom + gap,
-        left: isChip ? rect.right - minWidth : rect.left,
-        width: minWidth,
-      })
-    }
-
-    updatePosition()
-    window.addEventListener('resize', updatePosition)
-    window.addEventListener('scroll', updatePosition, true)
-    return () => {
-      window.removeEventListener('resize', updatePosition)
-      window.removeEventListener('scroll', updatePosition, true)
-    }
-  }, [open, options.length, isChip])
+  const position = useAnchoredMenuPosition({
+    open,
+    anchorRef: buttonRef,
+    menuRef,
+    alignEnd: isChip,
+    minWidth: isChip ? 128 : undefined,
+    contentKey: `${isChip ? 'chip' : 'field'}-${options.length}`,
+  })
 
   useEffect(() => {
     if (!open) return
@@ -131,15 +111,17 @@ export function SelectMenu<T extends string>({
   function onTriggerKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
     if (disabled) return
 
-    if (event.key === 'ArrowDown' || event.key === 'Enter' || event.key === ' ') {
+    if (
+      event.key === 'ArrowDown' ||
+      event.key === 'Enter' ||
+      event.key === ' '
+    ) {
       event.preventDefault()
       openMenu()
       return
     }
 
-    if (event.key === 'Escape') {
-      setOpen(false)
-    }
+    if (event.key === 'Escape') setOpen(false)
   }
 
   function onListKeyDown(event: KeyboardEvent<HTMLUListElement>) {
@@ -169,6 +151,12 @@ export function SelectMenu<T extends string>({
     }
   }
 
+  const triggerClass = isChip
+    ? `${chipTriggerClass} ${open ? 'border-[#233b2b]' : ''}`
+    : `${fieldTriggerClass} ${
+        compact ? 'gap-1.5 px-2.5 py-1.5' : 'justify-between gap-3 px-3 py-[11px]'
+      } ${open ? 'border-[#233b2b]' : 'border-[#dbdfd3]'}`
+
   return (
     <div
       ref={rootRef}
@@ -182,6 +170,7 @@ export function SelectMenu<T extends string>({
           {label}
         </span>
       ) : null}
+
       <button
         ref={buttonRef}
         type="button"
@@ -192,25 +181,11 @@ export function SelectMenu<T extends string>({
         aria-controls={listboxId}
         aria-label={isChip ? (label ?? selected?.label) : undefined}
         aria-labelledby={!isChip && label ? `${buttonId}-label` : undefined}
-        onClick={() => {
-          if (open) setOpen(false)
-          else openMenu()
-        }}
+        onClick={() => (open ? setOpen(false) : openMenu())}
         onKeyDown={onTriggerKeyDown}
-        className={
-          isChip
-            ? `inline-flex items-center justify-center gap-[7px] rounded-[10px] border border-[#dbdfd3] bg-white px-[9px] py-[7px] text-[12px] font-semibold leading-[17px] text-[#202a20] outline-none focus:border-[#233b2b] disabled:opacity-50 ${
-                open ? 'border-[#233b2b]' : ''
-              }`
-            : `flex w-full items-center rounded-[9px] border bg-[#f7f6ef] text-left text-[15px] font-medium leading-[21px] text-[#202a20] outline-none focus:border-[#233b2b] ${
-                compact
-                  ? 'gap-1.5 px-2.5 py-1.5'
-                  : 'justify-between gap-3 px-3 py-[11px]'
-              } ${
-                open ? 'border-[#233b2b]' : 'border-[#dbdfd3]'
-              } disabled:opacity-50`
-        }
+        className={triggerClass}
       >
+        <span className="min-w-0 truncate">{selected?.label}</span>
         {isChip && leadingIcon ? (
           <img
             src={leadingIcon}
@@ -221,9 +196,7 @@ export function SelectMenu<T extends string>({
               open ? 'rotate-180' : ''
             }`}
           />
-        ) : null}
-        <span className="min-w-0 truncate">{selected?.label}</span>
-        {!isChip ? (
+        ) : !isChip ? (
           <span
             className={`shrink-0 text-[#526054] transition-transform duration-150 ${
               open ? 'rotate-180' : ''
@@ -235,7 +208,7 @@ export function SelectMenu<T extends string>({
         ) : null}
       </button>
 
-      {open && position && typeof document !== 'undefined'
+      {open && position
         ? createPortal(
             <ul
               ref={menuRef}
@@ -262,10 +235,10 @@ export function SelectMenu<T extends string>({
                       aria-selected={isSelected}
                       onMouseEnter={() => setActiveIndex(index)}
                       onClick={() => selectValue(option.value)}
-                      className={`flex w-full items-center text-left outline-none ${
+                      className={`flex w-full items-center justify-between gap-2 text-left outline-none ${
                         compact || isChip
-                          ? 'justify-between gap-2 px-3 py-2 text-[13px] font-semibold leading-[19px]'
-                          : 'justify-between gap-2 px-3 py-2.5 text-sm font-medium'
+                          ? 'px-3 py-2 text-[13px] font-semibold leading-[19px]'
+                          : 'px-3 py-2.5 text-sm font-medium'
                       } ${
                         isSelected
                           ? 'bg-[#e9f1db] text-[#233b2b]'
@@ -275,7 +248,13 @@ export function SelectMenu<T extends string>({
                       }`}
                     >
                       <span className="min-w-0 truncate">{option.label}</span>
-                      {showCheck && isSelected ? <CheckIcon /> : null}
+                      {option.symbol ? (
+                        <span className="shrink-0 tabular-nums text-[#526054]">
+                          {option.symbol}
+                        </span>
+                      ) : showCheck && isSelected ? (
+                        <CheckIcon />
+                      ) : null}
                     </button>
                   </li>
                 )
@@ -285,40 +264,5 @@ export function SelectMenu<T extends string>({
           )
         : null}
     </div>
-  )
-}
-
-function ChevronIcon() {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 20 20"
-      fill="currentColor"
-      className="h-4 w-4"
-    >
-      <path
-        fillRule="evenodd"
-        d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z"
-        clipRule="evenodd"
-      />
-    </svg>
-  )
-}
-
-function CheckIcon() {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 20 20"
-      fill="currentColor"
-      className="h-4 w-4 shrink-0"
-      aria-hidden
-    >
-      <path
-        fillRule="evenodd"
-        d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z"
-        clipRule="evenodd"
-      />
-    </svg>
   )
 }
