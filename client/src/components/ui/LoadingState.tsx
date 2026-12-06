@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import brandMark from '../../assets/home/brand-mark.svg'
+import brandMark from '../../assets/brand-mark.svg'
 
 type Props = {
   label?: string

@@ -15,20 +15,13 @@
     "enable": "Enable",
     "disable": "Disable",
     "backToHome": "← All months",
-    "income": "Income",
-    "expenses": "Expenses",
-    "bankSavings": "Cash savings",
-    "cashSavings": "Cash savings",
-    "today": "today",
     "fields": {
       "name": "Name",
       "amount": "Amount",
       "category": "Category",
-      "direction": "Direction",
       "currency": "Currency"
     },
     "direction": {
-      "expense": "Expense",
       "income": "Income"
     },
     "category": {
@@ -38,8 +31,7 @@
       "BANK": "Bank",
       "GOVERNMENT": "Government",
       "OTHER": "Other"
-    },
-    "billingDayOrdinal": "{{day}}"
+    }
   },
   "landing": {
     "brand": "Finance Tracker",
@@ -173,7 +165,6 @@
     "addNextMonth": "Add next month",
     "addingNextMonth": "Adding…",
     "emptyMonths": "No months yet. Tap “Add next month” to start tracking.",
-    "confirmDeleteMonth": "Delete “{{label}}” and all of its items? This cannot be undone.",
     "deleteMonth": {
       "eyebrow": "REMOVE A MONTH",
       "title": "Delete {{label}}?",
@@ -263,22 +254,15 @@
       "leftOver": "Left over",
       "cashSavings": "Cash + savings",
       "viewWealth": "View wealth",
-      "netWorth": "Net worth",
-      "openWealth": "Wealth →",
       "compare": {
         "title": "Compared to last month",
-        "hint": "Based on your plan totals (income and expenses).",
         "empty": "Add another month to compare spending.",
         "spendingDown": "Spending is down",
         "spendingUp": "Spending is up",
         "spendingSame": "Spending is steady",
         "lessPlanned": "{{amount}} less planned than in {{month}}.",
         "morePlanned": "{{amount}} more planned than in {{month}}.",
-        "samePlanned": "About the same planned as in {{month}}.",
-        "spentMore": "You spent {{amount}} more than last month.",
-        "spentLess": "You spent {{amount}} less than last month.",
-        "spentSame": "You spent about the same as last month.",
-        "ofIncome": "Spent {{pct}}% of income this month"
+        "samePlanned": "About the same planned as in {{month}}."
       }
     },
     "plan": {
@@ -300,10 +284,6 @@
       "savedBannerTitle": "Plan item added",
       "savedBannerHint": "{{name}} is now in your {{month}} plan."
     },
-    "summary": {
-      "leftThisMonth": "Left this month",
-      "cashflowPlan": "Cashflow plan"
-    },
     "wealth": {
       "subtitle": "See how much cash and savings you have today.",
       "balancesTitle": "Your balances",
@@ -318,24 +298,10 @@
       "projectedHint": "If all remaining money comes in and goes out as planned.",
       "projectedBreakdownPositive": "{{cash}} available today + {{left}} left this month.",
       "projectedBreakdownNegative": "{{cash}} available today − {{left}} left this month.",
-      "seeGoals": "See savings goals",
-      "netWorthNow": "Net worth now",
-      "sourceCashOnly": "Cash savings",
-      "projectedAfterMonth": "Projected after month",
-      "projectedBankOnly": "Cash + savings + left",
-      "savingsHint": "Enter cash and savings you hold this month. This is manual — not linked to a bank account."
-    },
-    "runway": {
-      "title": "Weekly runway",
-      "intro_one": "Based on what’s left this month and {{count}} day remaining.",
-      "intro_other": "Based on what’s left this month and {{count}} days remaining.",
-      "perDay": "Per day",
-      "perWeek": "Per week",
-      "unpaidExpenses": "Unpaid expenses"
+      "seeGoals": "See savings goals"
     },
     "bills": {
       "subtitle": "See what’s due and tick it off when you’ve paid.",
-      "title": "Billing calendar",
       "empty": "Add a bill with a due day to see when charges hit this month.",
       "emptyCta": "Add a bill",
       "addBill": "Add bill",
@@ -344,17 +310,11 @@
       "dueSoonEmpty": "Nothing unpaid with a due date.",
       "dueSoonSummary_one": "{{count}} unpaid bill · {{amount}}",
       "dueSoonSummary_other": "{{count}} unpaid bills · {{amount}}",
-      "hint": "Mark bills paid when they clear. Unpaid expenses feed the runway total.",
-      "dayTotalOut": "{{amount}} out",
-      "flowIn": "in",
-      "flowOut": "out",
       "markUnpaid": "Mark unpaid",
-      "markPaid": "Mark paid",
       "unpaidBadge": "Unpaid",
       "paidBadge": "✓ Paid",
       "paidBannerTitle": "{{name}} marked paid",
       "paidBannerHint": "Nice — that’s one less bill to think about.",
-      "paidCelebrate": "Nice — marked paid.",
       "savedBannerTitle": "{{name}} bill added",
       "savedBannerHintDated": "You’ll find it under {{date}}.",
       "savedBannerHintUndated": "You’ll find it under No due date.",
@@ -363,7 +323,6 @@
     },
     "itemForm": {
       "editTitle": "Edit item",
-      "addTitle": "Add monthly item",
       "addTitleBill": "Add a bill",
       "addTitleExpense": "Add an expense",
       "addTitlePlan": "Add a plan item",
@@ -371,58 +330,28 @@
       "addSubtitleExpense": "Capture a spend that belongs in this month.",
       "addSubtitlePlan": "Add money coming in or going out.",
       "chipsLabel": "What is it?",
-      "kindBill": "Bill",
       "kindExpense": "Expense",
       "kindIncome": "Income",
-      "chips": {
-        "rent": "Rent",
-        "netflix": "Netflix",
-        "electricity": "Electricity",
-        "phone": "Phone",
-        "salary": "Salary",
-        "groceries": "Groceries",
-        "other": "Other"
-      },
       "namePlaceholder": "Internet, rent, Netflix…",
       "namePlaceholderPlan": "Coffee, salary, groceries…",
       "amountPlaceholder": "65.00",
-      "billingDayLabel": "Due day (optional, 1–31)",
-      "billingDayPlaceholder": "e.g. 1 for rent, 15 for Netflix",
       "dueDateLabel": "Due date",
       "dueDateOptionalLabel": "Due date (optional)",
       "noDueDate": "No due date",
       "clearDueDate": "Clear due date",
-      "moreShow": "More options",
-      "moreHide": "Hide options",
-      "frequencyMonthly": "Monthly",
-      "frequencyOneOff": "One-off",
-      "frequencyOneTime": "One-time",
-      "notesLabel": "Notes (optional)",
       "recurrenceLabel": "How often?",
       "recurrenceMonthly": "Monthly",
       "recurrenceOneTime": "One-time",
-      "activeHelp": "Active (counts toward monthly totals)",
-      "oneOffHelp": "One-off (does not copy to next month)",
-      "submitAdd": "Add item",
       "submitSaveBill": "Save bill",
       "submitSaveExpense": "Save expense",
       "submitSaveItem": "Save item"
     },
-    "itemList": {
-      "oneOff": "one-off",
-      "chargedOn": "Charged on the {{day}}",
-      "disabled": "Disabled for this month",
-      "markedPaid": "Marked paid"
-    },
     "settings": {
-      "bankSavingsAria": "Cash savings amount",
       "cashSavingsAria": "Cash available amount",
-      "savingsAria": "Savings amount",
-      "currencyAria": "Currency"
+      "savingsAria": "Savings amount"
     },
     "goals": {
       "pageSubtitle": "See which goals your available money can cover.",
-      "title": "Goals & buffers",
       "subtitle": "Progress vs net worth now ({{amount}}).",
       "availableLabel": "AVAILABLE CASH",
       "availableHint": "Compared with cash + savings you’ve entered in Wealth.",
@@ -438,7 +367,6 @@
       "editTitle": "Edit goal",
       "addSubtitle": "Set a target and track it against your available cash and savings.",
       "editSubtitle": "Update the name or target for this goal.",
-      "progress": "{{pct}}% of {{target}}",
       "namePlaceholder": "Emergency fund",
       "targetPlaceholder": "5000",
       "submitAdd": "Add goal",
@@ -459,7 +387,6 @@
       "positiveAmount": "Enter a positive amount",
       "positiveTarget": "Enter a positive target amount",
       "billingDayRange": "Billing day must be between 1 and 31",
-      "billingDayRangeShort": "Billing day must be 1–31",
       "nonNegativeBalance": "Enter a balance of 0 or more"
     }
   }

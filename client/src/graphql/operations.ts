@@ -40,11 +40,6 @@ export const GET_HOME = gql`
     settings {
       currency
     }
-    goals {
-      id
-      name
-      targetCents
-    }
   }
 `
 
