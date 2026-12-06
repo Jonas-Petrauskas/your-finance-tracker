@@ -40,6 +40,7 @@ model Month {
   year             Int
   month            Int
   bankBalanceCents Int             @default(0)
+  savingsCents     Int             @default(0)
   createdAt        DateTime        @default(now())
   updatedAt        DateTime        @updatedAt
   items            RecurringItem[]

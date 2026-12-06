@@ -9,6 +9,7 @@ type Props = {
   summary: MonthlySummary
   currency: string
   bankBalanceCents: number
+  savingsCents?: number
   variant?: SummaryVariant
 }
 
@@ -16,13 +17,15 @@ export function SummaryStrip({
   summary,
   currency,
   bankBalanceCents,
+  savingsCents = 0,
   variant = 'cashflow',
 }: Props) {
   const { t } = useTranslation()
   const leftNegative = summary.leftCents < 0
-  const netWorthCents = computeNetWorthCents(bankBalanceCents)
+  const netWorthCents = computeNetWorthCents(bankBalanceCents, savingsCents)
   const projectedCents = computeProjectedCents({
     bankBalanceCents,
+    savingsCents,
     leftCents: summary.leftCents,
   })
 
@@ -90,7 +93,7 @@ export function SummaryStrip({
           {formatMoney(netWorthCents, currency)}
         </p>
         <p className="mt-1 text-xs text-(--muted)">
-          {t('month.wealth.sourceCashOnly')}
+          {t('month.wealth.cashPlusSavings')}
         </p>
       </div>
       <div className="tile tile-left sm:col-span-2">

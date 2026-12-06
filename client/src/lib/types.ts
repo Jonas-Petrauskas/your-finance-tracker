@@ -39,6 +39,7 @@ export type Month = {
   month: number
   label: string
   bankBalanceCents: number
+  savingsCents: number
   items: RecurringItem[]
   summary: MonthlySummary
 }
@@ -49,6 +50,7 @@ export type MonthListItem = {
   month: number
   label: string
   bankBalanceCents: number
+  savingsCents: number
   summary: MonthlySummary
 }
 

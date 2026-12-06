@@ -7,6 +7,7 @@ type Props = {
   currency: string
   monthId: string
   bankBalanceCents: number
+  savingsCents: number
   year: number
   month: number
   onOpenGoals: () => void
@@ -17,6 +18,7 @@ export function WealthTab({
   currency,
   monthId,
   bankBalanceCents,
+  savingsCents,
   year,
   month,
   onOpenGoals,
@@ -29,10 +31,12 @@ export function WealthTab({
         month={month}
         currency={currency}
         bankBalanceCents={bankBalanceCents}
+        savingsCents={savingsCents}
       />
       <WealthProjectedBuffer
         currency={currency}
         bankBalanceCents={bankBalanceCents}
+        savingsCents={savingsCents}
         leftCents={summary.leftCents}
         onOpenGoals={onOpenGoals}
       />

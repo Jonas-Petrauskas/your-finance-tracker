@@ -72,7 +72,10 @@ export function useMonthWorkspace() {
     onDeletedEditing: form.closeForm,
   })
 
-  const netWorthCents = computeNetWorthCents(monthRecord?.bankBalanceCents ?? 0)
+  const netWorthCents = computeNetWorthCents(
+    monthRecord?.bankBalanceCents ?? 0,
+    monthRecord?.savingsCents ?? 0,
+  )
 
   async function submitItem(input: ItemInput) {
     if (form.editing) {

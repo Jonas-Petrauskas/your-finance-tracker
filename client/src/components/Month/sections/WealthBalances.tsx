@@ -10,6 +10,7 @@ type Props = {
   month: number
   currency: string
   bankBalanceCents: number
+  savingsCents: number
 }
 
 export function WealthBalances({
@@ -18,19 +19,28 @@ export function WealthBalances({
   month,
   currency,
   bankBalanceCents,
+  savingsCents,
 }: Props) {
   const { t } = useTranslation()
   const { loading, save } = useSetBankBalance(year, month)
   const [editing, setEditing] = useState(false)
-  const [value, setValue] = useState(centsToInput(bankBalanceCents))
+  const [cashValue, setCashValue] = useState(centsToInput(bankBalanceCents))
+  const [savingsValue, setSavingsValue] = useState(centsToInput(savingsCents))
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    setValue(centsToInput(bankBalanceCents))
-  }, [bankBalanceCents])
+    setCashValue(centsToInput(bankBalanceCents))
+    setSavingsValue(centsToInput(savingsCents))
+  }, [bankBalanceCents, savingsCents])
 
-  const savingsCents = 0
-  const netWorthCents = computeNetWorthCents(bankBalanceCents)
+  const netWorthCents = computeNetWorthCents(bankBalanceCents, savingsCents)
+
+  function resetForm() {
+    setEditing(false)
+    setError(null)
+    setCashValue(centsToInput(bankBalanceCents))
+    setSavingsValue(centsToInput(savingsCents))
+  }
 
   return (
     <section className="flex min-w-0 flex-1 flex-col gap-3 rounded-2xl border border-[#dbdfd3] bg-white p-[17px]">
@@ -48,13 +58,16 @@ export function WealthBalances({
           className="flex flex-col gap-3"
           onSubmit={(event) => {
             event.preventDefault()
-            const amountCents = balanceToCents(value)
-            if (amountCents === null) {
+            const cashCents = balanceToCents(cashValue)
+            const nextSavingsCents = balanceToCents(savingsValue)
+            if (cashCents === null || nextSavingsCents === null) {
               setError(t('errors.validation.nonNegativeBalance'))
               return
             }
             setError(null)
-            void save(monthId, amountCents).then(() => setEditing(false))
+            void save(monthId, cashCents, nextSavingsCents).then(() =>
+              setEditing(false),
+            )
           }}
         >
           <label className="flex flex-col gap-1 text-sm">
@@ -62,11 +75,23 @@ export function WealthBalances({
               {t('month.wealth.cashAvailable')}
             </span>
             <input
-              className="rounded-[10px] border border-[#dbdfd3] bg-white px-3 py-2 text-[#202a20]"
+              className="rounded-[9px] border border-[#dbdfd3] bg-[#f7f6ef] px-3 py-[11px] text-[15px] font-medium leading-[21px] text-[#202a20] outline-none focus:border-[#233b2b]"
               inputMode="decimal"
-              value={value}
-              onChange={(event) => setValue(event.target.value)}
+              value={cashValue}
+              onChange={(event) => setCashValue(event.target.value)}
               aria-label={t('month.settings.cashSavingsAria')}
+            />
+          </label>
+          <label className="flex flex-col gap-1 text-sm">
+            <span className="font-semibold text-[#202a20]">
+              {t('month.wealth.savings')}
+            </span>
+            <input
+              className="rounded-[9px] border border-[#dbdfd3] bg-[#f7f6ef] px-3 py-[11px] text-[15px] font-medium leading-[21px] text-[#202a20] outline-none focus:border-[#233b2b]"
+              inputMode="decimal"
+              value={savingsValue}
+              onChange={(event) => setSavingsValue(event.target.value)}
+              aria-label={t('month.settings.savingsAria')}
             />
           </label>
           {error ? (
@@ -82,11 +107,7 @@ export function WealthBalances({
             </button>
             <button
               type="button"
-              onClick={() => {
-                setEditing(false)
-                setError(null)
-                setValue(centsToInput(bankBalanceCents))
-              }}
+              onClick={resetForm}
               className="inline-flex items-center justify-center rounded-[10px] border border-[#dbdfd3] bg-white px-[13px] py-[11px] text-[13px] font-semibold leading-[18px] text-[#202a20]"
             >
               {t('common.cancel')}
@@ -117,7 +138,7 @@ export function WealthBalances({
                 {t('month.wealth.savings')}
               </p>
               <p className="text-xs leading-[17px] text-[#526054]">
-                {t('month.wealth.savingsNotSetup')}
+                {t('month.wealth.manuallyEntered')}
               </p>
             </div>
             <p className="shrink-0 text-sm font-bold leading-[19px] tabular-nums text-[#202a20]">

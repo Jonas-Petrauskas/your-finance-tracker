@@ -205,6 +205,7 @@ export function MonthPage() {
                     currency={currency}
                     monthId={monthRecord.id}
                     bankBalanceCents={monthRecord.bankBalanceCents}
+                    savingsCents={monthRecord.savingsCents}
                     year={year}
                     month={month}
                     onOpenGoals={() => setTab('goals')}

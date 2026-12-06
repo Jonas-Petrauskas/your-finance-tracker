@@ -26,6 +26,7 @@ const MONTH_LIST_FIELDS = `
   month
   label
   bankBalanceCents
+  savingsCents
   summary {
     ${MONTH_SUMMARY_FIELDS}
   }
@@ -55,6 +56,7 @@ export const GET_MONTH = gql`
       month
       label
       bankBalanceCents
+      savingsCents
       items {
         ${ITEM_FIELDS}
       }
@@ -125,11 +127,20 @@ export const SET_CURRENCY = gql`
   }
 `
 
-export const SET_MONTH_BANK_BALANCE = gql`
-  mutation SetMonthBankBalance($monthId: ID!, $amountCents: Int!) {
-    setMonthBankBalance(monthId: $monthId, amountCents: $amountCents) {
+export const SET_MONTH_BALANCES = gql`
+  mutation SetMonthBalances(
+    $monthId: ID!
+    $bankBalanceCents: Int!
+    $savingsCents: Int!
+  ) {
+    setMonthBalances(
+      monthId: $monthId
+      bankBalanceCents: $bankBalanceCents
+      savingsCents: $savingsCents
+    ) {
       id
       bankBalanceCents
+      savingsCents
     }
   }
 `

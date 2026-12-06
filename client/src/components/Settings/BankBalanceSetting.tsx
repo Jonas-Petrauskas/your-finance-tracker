@@ -4,6 +4,7 @@ import { BankBalanceSettingView } from './BankBalanceSettingView'
 type Props = {
   monthId: string
   bankBalanceCents: number
+  savingsCents: number
   year: number
   month: number
 }
@@ -11,6 +12,7 @@ type Props = {
 export function BankBalanceSetting({
   monthId,
   bankBalanceCents,
+  savingsCents,
   year,
   month,
 }: Props) {
@@ -19,8 +21,11 @@ export function BankBalanceSetting({
   return (
     <BankBalanceSettingView
       bankBalanceCents={bankBalanceCents}
+      savingsCents={savingsCents}
       loading={loading}
-      onSave={(amountCents) => save(monthId, amountCents)}
+      onSave={(cashCents, nextSavingsCents) =>
+        save(monthId, cashCents, nextSavingsCents)
+      }
     />
   )
 }
