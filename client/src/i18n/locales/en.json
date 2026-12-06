@@ -4,6 +4,8 @@
   },
   "common": {
     "loading": "Loading…",
+    "loadingTitle": "Getting things ready",
+    "loadingHint": "Pulling in your months and balances.",
     "save": "Save",
     "saveChanges": "Save changes",
     "cancel": "Cancel",
@@ -198,6 +200,7 @@
     },
     "attention": {
       "badge": "NEEDS YOUR ATTENTION",
+      "loading": "Loading attention panel",
       "billsDue_one": "{{count}} bill due soon",
       "billsDue_other": "{{count}} bills due soon",
       "none": "Nothing due soon",
@@ -205,6 +208,7 @@
     },
     "pulse": {
       "badge": "WEEK PULSE",
+      "loading": "Loading week pulse",
       "perDay": "per day left to spend",
       "leftLine": "{{amount}} for the next {{days}} days, after upcoming bills.",
       "billsNone": "No bills due soon",

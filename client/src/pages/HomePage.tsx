@@ -69,10 +69,11 @@ export function HomePage() {
             actionError={actionError}
           />
 
-          {pulseState.pulse ? (
+          {pulseState.pulse || (hasData && pulseState.loading) ? (
             <HomePulseSection
               pulse={pulseState.pulse}
               currency={pulseState.currency}
+              loading={!pulseState.pulse}
             />
           ) : null}
 
