@@ -34,6 +34,7 @@ export async function createNextMonthForUser(userId: string) {
         year: now.getFullYear(),
         month: now.getMonth() + 1,
         bankBalanceCents: 0,
+        savingsCents: 0,
       },
     })
   }
@@ -72,6 +73,7 @@ export async function createNextMonthForUser(userId: string) {
       year: next.year,
       month: next.month,
       bankBalanceCents: latest.bankBalanceCents,
+      savingsCents: latest.savingsCents,
       items: { create: sourceItems },
     },
   })

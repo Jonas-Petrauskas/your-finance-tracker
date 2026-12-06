@@ -11,6 +11,7 @@ export const monthsTypeDefs = /* GraphQL */ `
     month: Int!
     label: String!
     bankBalanceCents: Int!
+    savingsCents: Int!
     items: [RecurringItem!]!
     summary: MonthlySummary!
   }

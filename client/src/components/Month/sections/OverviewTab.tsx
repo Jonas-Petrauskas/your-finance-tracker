@@ -44,6 +44,7 @@ export function OverviewTab({
           month,
           label,
           bankBalanceCents: 0,
+          savingsCents: 0,
           summary,
         },
         items,

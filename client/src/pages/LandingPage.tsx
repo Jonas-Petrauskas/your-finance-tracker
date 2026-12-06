@@ -1,7 +1,7 @@
 import { SignInButton, useAuth } from '@clerk/react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import brandMark from '../assets/landing/brand-mark.svg'
+import brandMark from '../assets/brand-mark.svg'
 import iconArrow from '../assets/landing/icon-arrow.svg'
 import { LandingFeatures } from '../components/Landing/LandingFeatures'
 import { LandingFooter } from '../components/Landing/LandingFooter'

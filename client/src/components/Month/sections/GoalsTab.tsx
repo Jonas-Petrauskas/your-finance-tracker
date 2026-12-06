@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useConfirmDialog } from '../../../hooks/useConfirmDialog'
 import { useGoalsMutations } from '../../../hooks/useGoalsMutations'
@@ -32,6 +32,7 @@ export function GoalsTab({
   const mutations = useGoalsMutations(year, month)
   const [showForm, setShowForm] = useState(false)
   const [editing, setEditing] = useState<Goal | null>(null)
+  const lastOpenAddSignalRef = useRef(openAddSignal)
 
   const formOpen = showForm || editing != null
 
@@ -51,7 +52,9 @@ export function GoalsTab({
   }
 
   useEffect(() => {
-    if (openAddSignal > 0) openAdd()
+    if (openAddSignal <= lastOpenAddSignalRef.current) return
+    lastOpenAddSignalRef.current = openAddSignal
+    openAdd()
   }, [openAddSignal])
 
   async function handleSubmit(input: GoalInput) {
@@ -105,6 +108,7 @@ export function GoalsTab({
         <GoalForm
           key={editing?.id ?? 'create'}
           initial={editing}
+          currency={currency}
           submitting={mutations.creating || mutations.updating}
           onCancel={closeForm}
           onSubmit={handleSubmit}

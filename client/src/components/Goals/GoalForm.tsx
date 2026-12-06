@@ -1,17 +1,28 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { amountToCents, centsToInput } from '../../lib/format'
 import type { Goal, GoalInput } from '../../lib/types'
 
 type Props = {
   initial?: Goal | null
+  currency: string
   submitting?: boolean
   onSubmit: (input: GoalInput) => Promise<unknown>
   onCancel: () => void
 }
 
-export function GoalForm({ initial, submitting, onSubmit, onCancel }: Props) {
-  const { t } = useTranslation()
+const fieldClass =
+  'w-full rounded-[9px] border border-[#dbdfd3] bg-[#f7f6ef] px-3 py-[11px] text-[15px] font-medium leading-[21px] text-[#202a20] outline-none placeholder:text-[#526054]/60 focus:border-[#233b2b]'
+
+export function GoalForm({
+  initial,
+  currency,
+  submitting,
+  onSubmit,
+  onCancel,
+}: Props) {
+  const { t, i18n } = useTranslation()
+  const titleId = useId()
   const [name, setName] = useState(initial?.name ?? '')
   const [target, setTarget] = useState(
     initial ? centsToInput(initial.targetCents) : '',
@@ -24,9 +35,24 @@ export function GoalForm({ initial, submitting, onSubmit, onCancel }: Props) {
     setError(null)
   }, [initial])
 
+  const currencySymbol = useMemo(() => {
+    try {
+      const parts = new Intl.NumberFormat(i18n.language, {
+        style: 'currency',
+        currency,
+      }).formatToParts(0)
+      return parts.find((part) => part.type === 'currency')?.value ?? ''
+    } catch {
+      return ''
+    }
+  }, [currency, i18n.language])
+
+  const isEdit = initial != null
+
   return (
     <form
-      className="grid gap-3 p-5 text-left"
+      className="flex flex-col gap-[17px] p-[18px] lg:p-8"
+      aria-labelledby={titleId}
       onSubmit={(event) => {
         event.preventDefault()
         const targetCents = amountToCents(target)
@@ -47,23 +73,29 @@ export function GoalForm({ initial, submitting, onSubmit, onCancel }: Props) {
         })
       }}
     >
-      <div className="flex items-center justify-between gap-2">
-        <h2 className="display text-lg font-semibold tracking-tight text-(--ink)">
-          {initial ? t('month.goals.editTitle') : t('month.goals.addTitle')}
-        </h2>
-        <button
-          type="button"
-          onClick={onCancel}
-          className="rounded-md px-2 py-1 text-sm font-medium text-(--muted) hover:bg-(--accent-soft)/60 hover:text-(--ink)"
+      <div className="flex flex-col gap-1.5">
+        <p className="text-[10px] font-bold leading-[14px] tracking-[1.2px] text-[#526054]">
+          {t('month.goals.formEyebrow')}
+        </p>
+        <h2
+          id={titleId}
+          className="text-[28px] font-bold leading-[32px] tracking-[-1.2px] text-[#202a20] lg:text-[35px] lg:leading-[38px] lg:tracking-[-1.54px]"
         >
-          {t('common.cancel')}
-        </button>
+          {isEdit ? t('month.goals.editTitle') : t('month.goals.addTitle')}
+        </h2>
+        <p className="text-sm leading-5 text-[#526054]">
+          {isEdit
+            ? t('month.goals.editSubtitle')
+            : t('month.goals.addSubtitle')}
+        </p>
       </div>
 
-      <label className="grid gap-1 text-sm">
-        <span className="text-(--muted)">{t('common.fields.name')}</span>
+      <label className="flex flex-col gap-[5px]">
+        <span className="text-[13px] font-bold leading-[19px] text-[#202a20]">
+          {t('common.fields.name')}
+        </span>
         <input
-          className="rounded-md border border-(--line) px-3 py-2"
+          className={fieldClass}
           value={name}
           onChange={(event) => setName(event.target.value)}
           placeholder={t('month.goals.namePlaceholder')}
@@ -71,26 +103,43 @@ export function GoalForm({ initial, submitting, onSubmit, onCancel }: Props) {
         />
       </label>
 
-      <label className="grid gap-1 text-sm">
-        <span className="text-(--muted)">{t('common.fields.amount')}</span>
-        <input
-          className="rounded-md border border-(--line) px-3 py-2"
-          inputMode="decimal"
-          value={target}
-          onChange={(event) => setTarget(event.target.value)}
-          placeholder={t('month.goals.targetPlaceholder')}
-          required
-        />
+      <label className="flex flex-col gap-[5px]">
+        <span className="text-[13px] font-bold leading-[19px] text-[#202a20]">
+          {t('common.fields.amount')}
+        </span>
+        <div className="relative">
+          {currencySymbol ? (
+            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[15px] font-medium leading-[21px] text-[#202a20]">
+              {currencySymbol}
+            </span>
+          ) : null}
+          <input
+            className={`${fieldClass} ${currencySymbol ? 'pl-7' : ''}`}
+            inputMode="decimal"
+            value={target}
+            onChange={(event) => setTarget(event.target.value)}
+            placeholder={t('month.goals.targetPlaceholder')}
+            required
+          />
+        </div>
       </label>
 
-      {error ? <p className="text-sm text-(--expense)">{error}</p> : null}
+      {error ? <p className="text-sm text-[#8b3a2a]">{error}</p> : null}
 
       <button
         type="submit"
         disabled={submitting}
-        className="btn-primary px-4 py-2 text-sm disabled:opacity-50"
+        className="inline-flex w-full items-center justify-center rounded-[10px] bg-[#233b2b] px-[14px] py-[11px] text-[13px] font-bold leading-[19px] text-white disabled:opacity-50"
       >
-        {initial ? t('common.saveChanges') : t('month.goals.submitAdd')}
+        {isEdit ? t('common.saveChanges') : t('month.goals.submitAdd')}
+      </button>
+
+      <button
+        type="button"
+        onClick={onCancel}
+        className="inline-flex w-full items-center justify-center rounded-[10px] border border-[#dbdfd3] bg-white px-[14px] py-[11px] text-[13px] font-bold leading-[19px] text-[#202a20]"
+      >
+        {t('common.cancel')}
       </button>
     </form>
   )

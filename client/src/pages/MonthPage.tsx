@@ -42,10 +42,6 @@ export function MonthPage() {
     actions,
     netWorthCents,
     submitItem,
-    billSavedNotice,
-    clearBillSavedNotice,
-    planSavedNotice,
-    clearPlanSavedNotice,
   } = useMonthWorkspace()
 
   const label =
@@ -84,6 +80,10 @@ export function MonthPage() {
               month={month}
               label={label}
             />
+          ) : null}
+
+          {monthRecord ? (
+            <MonthTabNav tab={tab} onChange={setTab} />
           ) : null}
 
           <MonthPageHeading
@@ -143,8 +143,6 @@ export function MonthPage() {
 
           {monthRecord ? (
             <>
-              <MonthTabNav tab={tab} onChange={setTab} />
-
               <div
                 role="tabpanel"
                 aria-labelledby={`month-tab-${tab}`}
@@ -171,8 +169,6 @@ export function MonthPage() {
                     items={items}
                     expenses={expenses}
                     incomes={incomes}
-                    savedNotice={planSavedNotice}
-                    onClearSavedNotice={clearPlanSavedNotice}
                     onOpenAdd={() =>
                       form.openAdd({ tab: 'plan', intent: 'plan' })
                     }
@@ -196,8 +192,6 @@ export function MonthPage() {
                     label={label}
                     items={items}
                     currency={currency}
-                    savedNotice={billSavedNotice}
-                    onClearSavedNotice={clearBillSavedNotice}
                     onTogglePaid={(item) => void actions.togglePaid(item)}
                     onOpenAdd={() =>
                       form.openAdd({ tab: 'bills', intent: 'bill' })
@@ -211,6 +205,7 @@ export function MonthPage() {
                     currency={currency}
                     monthId={monthRecord.id}
                     bankBalanceCents={monthRecord.bankBalanceCents}
+                    savingsCents={monthRecord.savingsCents}
                     year={year}
                     month={month}
                     onOpenGoals={() => setTab('goals')}
@@ -234,11 +229,7 @@ export function MonthPage() {
       </div>
 
       {monthRecord ? (
-        <Modal
-          open={form.formOpen}
-          onClose={form.closeForm}
-          variant="task"
-        >
+        <Modal open={form.formOpen} onClose={form.closeForm}>
           <ItemForm
             key={`${form.editing?.id ?? 'create'}-${form.intent}`}
             initial={form.editing}

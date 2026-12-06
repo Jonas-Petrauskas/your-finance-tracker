@@ -39,6 +39,7 @@ export type Month = {
   month: number
   label: string
   bankBalanceCents: number
+  savingsCents: number
   items: RecurringItem[]
   summary: MonthlySummary
 }
@@ -49,6 +50,7 @@ export type MonthListItem = {
   month: number
   label: string
   bankBalanceCents: number
+  savingsCents: number
   summary: MonthlySummary
 }
 
@@ -75,33 +77,11 @@ export type GoalInput = {
 
 import i18n from '../i18n'
 
-function ordinalSuffix(day: number, locale: string): string {
-  try {
-    const plural = new Intl.PluralRules(locale, { type: 'ordinal' })
-    const suffixes: Record<string, string> = {
-      one: 'st',
-      two: 'nd',
-      few: 'rd',
-      other: 'th',
-    }
-    return suffixes[plural.select(day)] ?? 'th'
-  } catch {
-    return 'th'
-  }
-}
-
-export function formatBillingDay(day: number | null | undefined): string | null {
-  if (day == null) return null
-  return i18n.t('common.billingDayOrdinal', {
-    day: `${day}${ordinalSuffix(day, i18n.language)}`,
-  })
-}
-
 export function categoryLabel(category: Category): string {
   return i18n.t(`common.category.${category}`)
 }
 
-export const EXPENSE_CATEGORIES: Category[] = [
+const EXPENSE_CATEGORIES: Category[] = [
   'SUBSCRIPTION',
   'RENT',
   'BILL',
@@ -109,7 +89,7 @@ export const EXPENSE_CATEGORIES: Category[] = [
   'OTHER',
 ]
 
-export const INCOME_CATEGORIES: Category[] = ['GOVERNMENT', 'OTHER']
+const INCOME_CATEGORIES: Category[] = ['GOVERNMENT', 'OTHER']
 
 export function categoriesForDirection(direction: Direction): Category[] {
   return direction === 'INCOME' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES
@@ -119,16 +99,4 @@ export function defaultDirectionForCategory(category: Category): Direction {
   if (category === 'GOVERNMENT') return 'INCOME'
   if (category === 'OTHER') return 'EXPENSE'
   return 'EXPENSE'
-}
-
-export function categoryOrderForItems(
-  items: { category: Category }[],
-  preferred: Category[],
-): Category[] {
-  const present = new Set(items.map((item) => item.category))
-  const ordered = preferred.filter((category) => present.has(category))
-  for (const category of present) {
-    if (!ordered.includes(category)) ordered.push(category)
-  }
-  return ordered
 }

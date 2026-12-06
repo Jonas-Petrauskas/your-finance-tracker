@@ -10,6 +10,7 @@ export type MonthRow = {
   year: number
   month: number
   bankBalanceCents: number
+  savingsCents: number
 }
 
 export const monthsResolvers = {
@@ -63,17 +64,27 @@ export const monthsResolvers = {
       await prisma.month.delete({ where: { id } })
       return true
     },
-    setMonthBankBalance: async (
+    setMonthBalances: async (
       _: unknown,
-      { monthId, amountCents }: { monthId: string; amountCents: number },
+      {
+        monthId,
+        bankBalanceCents,
+        savingsCents,
+      }: {
+        monthId: string
+        bankBalanceCents: number
+        savingsCents: number
+      },
       ctx: GraphQLContext,
     ) => {
       const user = requireUser(ctx)
       await requireOwnedMonth(user.id, monthId)
-      const value = validateBankBalance(amountCents)
       return prisma.month.update({
         where: { id: monthId },
-        data: { bankBalanceCents: value },
+        data: {
+          bankBalanceCents: validateBankBalance(bankBalanceCents),
+          savingsCents: validateBankBalance(savingsCents),
+        },
       })
     },
   },

@@ -1,9 +1,11 @@
 import { useTranslation } from 'react-i18next'
 import { formatMoney } from '../../../lib/format'
+import { computeNetWorthCents, computeProjectedCents } from '../../../lib/wealth'
 
 type Props = {
   currency: string
   bankBalanceCents: number
+  savingsCents: number
   leftCents: number
   onOpenGoals: () => void
 }
@@ -11,11 +13,17 @@ type Props = {
 export function WealthProjectedBuffer({
   currency,
   bankBalanceCents,
+  savingsCents,
   leftCents,
   onOpenGoals,
 }: Props) {
   const { t } = useTranslation()
-  const projectedCents = bankBalanceCents + leftCents
+  const netWorthCents = computeNetWorthCents(bankBalanceCents, savingsCents)
+  const projectedCents = computeProjectedCents({
+    bankBalanceCents,
+    savingsCents,
+    leftCents,
+  })
 
   return (
     <section className="flex min-w-0 flex-1 flex-col gap-2.5 rounded-2xl border border-[#dbdfd3] bg-[#e9f1db] p-[17px]">
@@ -33,10 +41,15 @@ export function WealthProjectedBuffer({
       </p>
 
       <p className="text-[13px] leading-[18px] text-[#526054]">
-        {t('month.wealth.projectedBreakdown', {
-          cash: formatMoney(bankBalanceCents, currency),
-          left: formatMoney(leftCents, currency),
-        })}
+        {t(
+          leftCents < 0
+            ? 'month.wealth.projectedBreakdownNegative'
+            : 'month.wealth.projectedBreakdownPositive',
+          {
+            cash: formatMoney(netWorthCents, currency),
+            left: formatMoney(Math.abs(leftCents), currency),
+          },
+        )}
       </p>
 
       <button

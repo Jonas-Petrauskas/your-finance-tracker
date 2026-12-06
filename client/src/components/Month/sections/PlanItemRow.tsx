@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next'
-import iconDots from '../../../assets/home/icon-dots.svg'
 import { formatMoney } from '../../../lib/format'
 import { billDayLabel } from '../../../lib/homePulse'
 import { categoryLabel, type RecurringItem } from '../../../lib/types'
+import { ActionsMenu } from '../../ui/ActionsMenu'
 
 type Props = {
   item: RecurringItem
@@ -44,64 +44,63 @@ export function PlanItemRow({
   }
 
   return (
-    <div
-      className={`flex items-center gap-2.5 ${item.active ? '' : 'opacity-55'}`}
-    >
-      <button
-        type="button"
-        onClick={() => onEdit(item)}
-        className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
+    <div className="flex items-center gap-2.5">
+      <div
+        className={`flex min-w-0 flex-1 items-center gap-2.5 rounded-[10px] px-2.5 py-2 ${
+          item.active ? '' : 'bg-[#f0f2e9]'
+        }`}
       >
-        <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
-          <span className="truncate text-sm font-semibold leading-[19px] text-[#202a20]">
-            {item.name}
-          </span>
-          <span className="truncate text-xs leading-[17px] text-[#526054]">
+        <div className="flex min-w-0 flex-1 flex-col gap-[3px]">
+          <div className="flex min-w-0 items-center gap-1.5">
+            <p
+              className={`truncate text-sm font-semibold leading-[19px] ${
+                item.active ? 'text-[#202a20]' : 'text-[#526054]'
+              }`}
+            >
+              {item.name}
+            </p>
+            {!item.active ? (
+              <span className="shrink-0 rounded-md bg-[#dbdfd3] px-1.5 py-0.5 text-[10px] font-bold uppercase leading-[14px] tracking-[0.04em] text-[#526054]">
+                {t('month.plan.statusOff')}
+              </span>
+            ) : null}
+          </div>
+          <p className="truncate text-xs leading-[17px] text-[#526054]">
             {t('month.plan.meta', { category, detail })}
-          </span>
-        </span>
-        <span className="shrink-0 text-sm font-bold leading-[19px] tabular-nums text-[#202a20]">
-          {formatMoney(item.amountCents, currency)}
-        </span>
-      </button>
-
-      <details className="relative shrink-0">
-        <summary
-          className="flex cursor-pointer list-none items-center rounded-[7px] bg-[#f0f2e9] p-[7px] marker:content-none [&::-webkit-details-marker]:hidden"
-          aria-label={t('month.plan.itemActions')}
-        >
-          <img
-            src={iconDots}
-            alt=""
-            width={17}
-            height={17}
-            className="size-[17px]"
-          />
-        </summary>
-        <div className="absolute top-full right-0 z-10 mt-1 min-w-[140px] overflow-hidden rounded-[10px] border border-[#dbdfd3] bg-white py-1 shadow-sm">
-          <button
-            type="button"
-            className="block w-full px-3 py-2 text-left text-sm text-[#202a20] hover:bg-[#f0f2e9]"
-            onClick={() => onEdit(item)}
-          >
-            {t('common.edit')}
-          </button>
-          <button
-            type="button"
-            className="block w-full px-3 py-2 text-left text-sm text-[#202a20] hover:bg-[#f0f2e9]"
-            onClick={() => onToggleActive(item)}
-          >
-            {item.active ? t('common.disable') : t('common.enable')}
-          </button>
-          <button
-            type="button"
-            className="block w-full px-3 py-2 text-left text-sm text-[#d6453a] hover:bg-[#ffe1dc]"
-            onClick={() => onDelete(item)}
-          >
-            {t('common.delete')}
-          </button>
+          </p>
         </div>
-      </details>
+        <p
+          className={`shrink-0 text-sm font-bold leading-[19px] tabular-nums ${
+            item.active
+              ? 'text-[#202a20]'
+              : 'text-[#526054] line-through decoration-[#526054]/70 decoration-2'
+          }`}
+        >
+          {formatMoney(item.amountCents, currency)}
+        </p>
+      </div>
+
+      <ActionsMenu
+        label={t('month.plan.itemActions')}
+        items={[
+          {
+            id: 'edit',
+            label: t('common.edit'),
+            onSelect: () => onEdit(item),
+          },
+          {
+            id: 'toggle',
+            label: item.active ? t('common.disable') : t('common.enable'),
+            onSelect: () => onToggleActive(item),
+          },
+          {
+            id: 'delete',
+            label: t('common.delete'),
+            onSelect: () => onDelete(item),
+            tone: 'danger',
+          },
+        ]}
+      />
     </div>
   )
 }

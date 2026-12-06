@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import brandMark from '../assets/landing/brand-mark.svg'
+import brandMark from '../assets/brand-mark.svg'
 import iconBack from '../assets/landing/icon-back.svg'
 
 type LegalDoc = 'privacy' | 'terms'

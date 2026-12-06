@@ -40,13 +40,14 @@ export function OverviewCashflow({ summary, currency }: Props) {
       {cards.map((card) => (
         <div
           key={card.key}
-          className={`flex min-w-0 flex-1 flex-col gap-1.5 rounded-2xl border border-[#dbdfd3] p-4 ${card.className}`}
+          className={`flex min-w-0 flex-1 flex-col gap-1 rounded-2xl border border-[#dbdfd3] px-2.5 py-3 sm:gap-1.5 sm:p-4 ${card.className}`}
         >
-          <p className="text-xs font-semibold leading-[17px] text-[#526054]">
+          <p className="truncate text-[11px] font-semibold leading-[15px] text-[#526054] sm:text-xs sm:leading-[17px]">
             {card.label}
           </p>
           <p
-            className={`text-[22px] font-bold leading-8 sm:text-[27px] sm:leading-[37px] ${card.valueClass}`}
+            title={card.value}
+            className={`min-w-0 break-words text-[15px] font-bold leading-[19px] tracking-tight tabular-nums sm:text-[22px] sm:leading-8 lg:text-[27px] lg:leading-[37px] ${card.valueClass}`}
           >
             {card.value}
           </p>

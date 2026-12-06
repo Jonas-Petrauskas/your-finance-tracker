@@ -1,9 +1,10 @@
 import { useQuery } from '@apollo/client'
-import { useCallback, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useParams, useSearchParams } from 'react-router-dom'
-import type { BillsSavedNotice } from '../components/Month/sections/BillsSavedBanner'
-import type { PlanSavedNotice } from '../components/Month/sections/PlanSavedBanner'
 import { GET_MONTH } from '../graphql/operations'
+import { billDayLabel } from '../lib/homePulse'
+import { notifySuccess } from '../lib/notify'
+import { clampBillingDay } from '../lib/runway'
 import type { Goal, ItemInput, Month } from '../lib/types'
 import { computeNetWorthCents } from '../lib/wealth'
 import { useItemFormState, type MonthTab } from './useItemFormState'
@@ -31,6 +32,7 @@ function tabFromSearch(value: string | null): MonthTab | null {
 }
 
 export function useMonthWorkspace() {
+  const { t, i18n } = useTranslation()
   const params = useParams()
   const [searchParams, setSearchParams] = useSearchParams()
   const year = Number(params.year)
@@ -52,18 +54,6 @@ export function useMonthWorkspace() {
   }
 
   const form = useItemFormState(setTab)
-  const [billSavedNotice, setBillSavedNotice] =
-    useState<BillsSavedNotice | null>(null)
-  const [planSavedNotice, setPlanSavedNotice] =
-    useState<PlanSavedNotice | null>(null)
-
-  const clearBillSavedNotice = useCallback(() => {
-    setBillSavedNotice(null)
-  }, [])
-
-  const clearPlanSavedNotice = useCallback(() => {
-    setPlanSavedNotice(null)
-  }, [])
 
   const monthRecord = data?.monthByDate ?? null
   const currency = data?.settings.currency ?? 'EUR'
@@ -82,7 +72,10 @@ export function useMonthWorkspace() {
     onDeletedEditing: form.closeForm,
   })
 
-  const netWorthCents = computeNetWorthCents(monthRecord?.bankBalanceCents ?? 0)
+  const netWorthCents = computeNetWorthCents(
+    monthRecord?.bankBalanceCents ?? 0,
+    monthRecord?.savingsCents ?? 0,
+  )
 
   async function submitItem(input: ItemInput) {
     if (form.editing) {
@@ -95,15 +88,35 @@ export function useMonthWorkspace() {
     if (!created) return
 
     if (intent === 'bill') {
-      setBillSavedNotice({
-        name: input.name,
-        billingDay: input.billingDay ?? null,
+      const hint =
+        input.billingDay != null
+          ? t('month.bills.savedBannerHintDated', {
+              date: billDayLabel(
+                year,
+                month,
+                clampBillingDay(input.billingDay, year, month),
+                i18n.language,
+              ),
+            })
+          : t('month.bills.savedBannerHintUndated')
+      notifySuccess({
+        title: t('month.bills.savedBannerTitle', { name: input.name }),
+        hint,
       })
       return
     }
 
     if (intent === 'plan') {
-      setPlanSavedNotice({ name: input.name })
+      const monthName = new Intl.DateTimeFormat(i18n.language, {
+        month: 'long',
+      }).format(new Date(year, month - 1, 1))
+      notifySuccess({
+        title: t('month.plan.savedBannerTitle'),
+        hint: t('month.plan.savedBannerHint', {
+          name: input.name,
+          month: monthName,
+        }),
+      })
     }
   }
 
@@ -126,9 +139,5 @@ export function useMonthWorkspace() {
     actions,
     netWorthCents,
     submitItem,
-    billSavedNotice,
-    clearBillSavedNotice,
-    planSavedNotice,
-    clearPlanSavedNotice,
   }
 }
