@@ -21,8 +21,10 @@ export function BillsDueSoon({
 }: Props) {
   const { t, i18n } = useTranslation()
 
-  const unpaid = bills.filter((item) => !item.paid)
-  const unpaidTotal = unpaid.reduce((sum, item) => sum + item.amountCents, 0)
+  const open = bills.filter((item) => !item.paid)
+  const openExpenseTotal = open
+    .filter((item) => item.direction === 'EXPENSE')
+    .reduce((sum, item) => sum + item.amountCents, 0)
 
   return (
     <section className="flex min-w-0 flex-1 flex-col gap-2.5 rounded-2xl border border-[#dbdfd3] bg-white p-[15px]">
@@ -31,17 +33,18 @@ export function BillsDueSoon({
           {t('month.bills.dueSoon')}
         </h2>
         <p className="text-[13px] leading-[18px] text-[#526054]">
-          {unpaid.length === 0
+          {open.length === 0
             ? t('month.bills.dueSoonEmpty')
             : t('month.bills.dueSoonSummary', {
-                count: unpaid.length,
-                amount: formatMoney(unpaidTotal, currency),
+                count: open.length,
+                amount: formatMoney(openExpenseTotal, currency),
               })}
         </p>
       </div>
 
       {bills.map((item) => {
         const day = clampBillingDay(item.billingDay ?? 1, year, month)
+        const isIncome = item.direction === 'INCOME'
         return (
           <div key={item.id} className="flex flex-col gap-2.5">
             <div className="h-px w-full bg-[#dbdfd3]" />
@@ -52,9 +55,11 @@ export function BillsDueSoon({
                 </p>
                 <p className="text-xs leading-[17px] text-[#526054]">
                   {billDayLabel(year, month, day, i18n.language)}
+                  {isIncome ? ` · ${t('common.direction.income')}` : ''}
                 </p>
               </div>
               <p className="shrink-0 text-sm font-bold leading-[19px] tabular-nums text-[#202a20]">
+                {isIncome ? '+' : ''}
                 {formatMoney(item.amountCents, currency)}
               </p>
             </div>
@@ -69,8 +74,16 @@ export function BillsDueSoon({
               }
             >
               {item.paid
-                ? t('month.bills.paidBadge')
-                : t('month.bills.unpaidBadge')}
+                ? t(
+                    isIncome
+                      ? 'month.bills.receivedBadge'
+                      : 'month.bills.paidBadge',
+                  )
+                : t(
+                    isIncome
+                      ? 'month.bills.expectedBadge'
+                      : 'month.bills.unpaidBadge',
+                  )}
             </button>
           </div>
         )

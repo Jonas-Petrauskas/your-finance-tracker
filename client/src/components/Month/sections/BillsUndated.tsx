@@ -19,34 +19,46 @@ export function BillsUndated({ items, currency, onTogglePaid }: Props) {
         {t('month.bills.undatedHeading')}
       </h2>
 
-      {items.map((item) => (
-        <button
-          key={item.id}
-          type="button"
-          onClick={() => onTogglePaid(item)}
-          className={`flex w-full items-center gap-2.5 text-left ${
-            item.paid ? 'opacity-55' : ''
-          }`}
-        >
-          <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
-            <span
-              className={`truncate text-sm font-semibold leading-[19px] text-[#202a20] ${
-                item.paid ? 'line-through' : ''
-              }`}
-            >
-              {item.name}
+      {items.map((item) => {
+        const isIncome = item.direction === 'INCOME'
+        return (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => onTogglePaid(item)}
+            className={`flex w-full items-center gap-2.5 text-left ${
+              item.paid ? 'opacity-55' : ''
+            }`}
+          >
+            <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
+              <span
+                className={`truncate text-sm font-semibold leading-[19px] text-[#202a20] ${
+                  item.paid ? 'line-through' : ''
+                }`}
+              >
+                {item.name}
+              </span>
+              <span className="text-xs leading-[17px] text-[#526054]">
+                {item.paid
+                  ? t(
+                      isIncome
+                        ? 'month.bills.markExpected'
+                        : 'month.bills.markUnpaid',
+                    )
+                  : t(
+                      isIncome
+                        ? 'month.bills.markReceived'
+                        : 'month.bills.undatedHint',
+                    )}
+              </span>
             </span>
-            <span className="text-xs leading-[17px] text-[#526054]">
-              {item.paid
-                ? t('month.bills.markUnpaid')
-                : t('month.bills.undatedHint')}
+            <span className="shrink-0 text-sm font-bold leading-[19px] tabular-nums text-[#202a20]">
+              {isIncome ? '+' : ''}
+              {formatMoney(item.amountCents, currency)}
             </span>
-          </span>
-          <span className="shrink-0 text-sm font-bold leading-[19px] tabular-nums text-[#202a20]">
-            {formatMoney(item.amountCents, currency)}
-          </span>
-        </button>
-      ))}
+          </button>
+        )
+      })}
     </section>
   )
 }

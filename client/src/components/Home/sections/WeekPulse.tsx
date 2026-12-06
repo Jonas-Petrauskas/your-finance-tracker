@@ -13,9 +13,15 @@ type Props = {
   currency: string
   /** Desktop pulse card omits bills footer (shown in AttentionPanel). */
   showActions?: boolean
+  onLogSpend?: () => void
 }
 
-export function WeekPulse({ pulse, currency, showActions = true }: Props) {
+export function WeekPulse({
+  pulse,
+  currency,
+  showActions = true,
+  onLogSpend,
+}: Props) {
   const { t } = useTranslation()
   const days = weekDayChips()
   const range = weekRangeLabel()
@@ -72,6 +78,22 @@ export function WeekPulse({ pulse, currency, showActions = true }: Props) {
 
       <WeekDayStrip days={days} />
 
+      {onLogSpend ? (
+        <button
+          type="button"
+          onClick={onLogSpend}
+          className="flex w-full items-center justify-center gap-[7px] rounded-[10px] bg-[#ddf29b] px-[13px] py-[11px] text-[13px] font-semibold leading-[18px] text-[#202a20]"
+        >
+          <span
+            className="flex size-[15px] items-center justify-center text-[18px] font-medium leading-none"
+            aria-hidden
+          >
+            +
+          </span>
+          {t('home.pulse.actionSpentToday')}
+        </button>
+      ) : null}
+
       {showActions ? (
         <>
           <div className="h-px w-full bg-[#526853]" />
@@ -87,7 +109,7 @@ export function WeekPulse({ pulse, currency, showActions = true }: Props) {
 
           <Link
             to={pulse.action.href}
-            className="flex w-full items-center justify-center rounded-[10px] bg-[#ddf29b] px-[13px] py-[11px] text-[13px] font-semibold leading-[18px] text-[#202a20]"
+            className="flex w-full items-center justify-center rounded-[10px] border border-[#526853] bg-transparent px-[13px] py-[11px] text-[13px] font-semibold leading-[18px] text-[#ddf29b]"
           >
             {actionLabel}
           </Link>
