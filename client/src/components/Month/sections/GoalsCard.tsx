@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatMoney } from '../../../lib/format'
 import type { Goal } from '../../../lib/types'
@@ -20,7 +19,6 @@ export function GoalsCard({
   onDelete,
 }: Props) {
   const { t } = useTranslation()
-  const [menuOpen, setMenuOpen] = useState(false)
   const pct = Math.min(
     100,
     Math.round((availableCents / Math.max(goal.targetCents, 1)) * 100),
@@ -28,11 +26,7 @@ export function GoalsCard({
   const covered = availableCents >= goal.targetCents
 
   return (
-    <article
-      className={`relative flex min-w-0 flex-1 flex-col gap-[9px] rounded-2xl border border-[#dbdfd3] bg-white p-4 ${
-        menuOpen ? 'z-30' : ''
-      }`}
-    >
+    <article className="relative flex min-w-0 flex-1 flex-col gap-[9px] rounded-2xl border border-[#dbdfd3] bg-white p-4">
       <div className="flex items-start gap-2">
         <button
           type="button"
@@ -45,7 +39,6 @@ export function GoalsCard({
         </button>
         <ActionsMenu
           label={t('month.goals.itemActions')}
-          onOpenChange={setMenuOpen}
           items={[
             {
               id: 'edit',

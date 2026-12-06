@@ -290,7 +290,8 @@
       "meta": "{{category}} · {{detail}}",
       "metaMonthly": "monthly",
       "metaOneOff": "one-off",
-      "metaTurnedOff": "turned off",
+      "metaTurnedOff": "not counted this month",
+      "statusOff": "Off",
       "metaDue": "due {{date}}",
       "savedBannerTitle": "Plan item added",
       "savedBannerHint": "{{name}} is now in your {{month}} plan."

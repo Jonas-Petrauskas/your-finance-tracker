@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router-dom'
 import { formatMoney } from '../../../lib/format'
@@ -50,7 +49,6 @@ export function MonthListRow({
 }: Props) {
   const { t } = useTranslation()
   const navigate = useNavigate()
-  const [menuOpen, setMenuOpen] = useState(false)
   const status = justAdded
     ? t('home.monthRow.copied')
     : t(`home.monthRow.${relation}`)
@@ -82,11 +80,7 @@ export function MonthListRow({
   )
 
   return (
-    <li
-      className={`rounded-[14px] border border-[#dbdfd3] bg-white lg:overflow-hidden ${
-        menuOpen ? 'relative z-30' : ''
-      }`}
-    >
+    <li className="rounded-[14px] border border-[#dbdfd3] bg-white lg:overflow-hidden">
       <div className="flex flex-col gap-[9px] p-[14px] lg:hidden">
         <div className="flex items-center gap-1.5">
           <Link to={href} className="min-w-0 flex-1" aria-label={openLabel}>
@@ -95,7 +89,6 @@ export function MonthListRow({
           {justAdded ? null : (
             <ActionsMenu
               label={actionsLabel}
-              onOpenChange={setMenuOpen}
               items={[
                 {
                   id: 'open',
