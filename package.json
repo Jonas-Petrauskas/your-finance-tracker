@@ -10,7 +10,10 @@
     "db:migrate:deploy": "pnpm --filter server db:migrate:deploy",
     "db:generate": "pnpm --filter server db:generate",
     "start:server": "pnpm --filter server start",
-    "build:client": "pnpm --filter client build"
+    "build:client": "pnpm --filter client build",
+    "typecheck": "pnpm --filter server typecheck && pnpm --filter client typecheck",
+    "lint": "pnpm --filter client lint",
+    "check": "pnpm db:generate && pnpm typecheck && pnpm lint && pnpm build:client"
   },
   "devDependencies": {
     "concurrently": "^9.2.1"
