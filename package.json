@@ -13,7 +13,8 @@
     "build:client": "pnpm --filter client build",
     "typecheck": "pnpm --filter server typecheck && pnpm --filter client typecheck",
     "lint": "pnpm --filter client lint",
-    "check": "pnpm db:generate && pnpm typecheck && pnpm lint && pnpm build:client"
+    "test": "pnpm --filter server test && pnpm --filter client test",
+    "check": "pnpm db:generate && pnpm typecheck && pnpm lint && pnpm test && pnpm build:client"
   },
   "devDependencies": {
     "concurrently": "^9.2.1"
