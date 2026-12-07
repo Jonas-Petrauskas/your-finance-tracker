@@ -1,0 +1,29 @@
+# Render Blueprint — API only (Neon DB stays external).
+# Apply / sync from the Render dashboard, or use as the source of truth for settings.
+# Frontend stays on Cloudflare Pages (not managed here).
+
+services:
+  - type: web
+    name: your-finance-tracker-api
+    runtime: node
+    plan: free
+    region: oregon
+    # Production API — keep in sync with Cloudflare production branch
+    branch: main
+    autoDeployTrigger: commit
+    buildCommand: pnpm install --frozen-lockfile && pnpm db:generate
+    startCommand: pnpm start:server:deploy
+    healthCheckPath: /graphql
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CORS_ORIGIN
+        value: https://your-finance-tracker.pages.dev
+      - key: CLERK_AUTHORIZED_PARTIES
+        value: https://your-finance-tracker.pages.dev
+      - key: DATABASE_URL
+        sync: false
+      - key: CLERK_SECRET_KEY
+        sync: false
+      - key: PORT
+        value: "4000"
