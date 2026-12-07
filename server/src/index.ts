@@ -1,9 +1,11 @@
 import { createServer } from 'node:http'
+import { useDisableIntrospection } from '@graphql-yoga/plugin-disable-introspection'
 import { createYoga } from 'graphql-yoga'
 import { resolveUserFromRequest, type GraphQLContext } from './auth.js'
 import { schema } from './graphql/schema.js'
 
 const PORT = Number(process.env.PORT) || 4000
+const isProd = process.env.NODE_ENV === 'production'
 
 const corsOrigin = process.env.CORS_ORIGIN
   ? process.env.CORS_ORIGIN.split(',').map((origin) => origin.trim()).filter(Boolean)
@@ -15,6 +17,8 @@ const corsOrigin = process.env.CORS_ORIGIN
 const yoga = createYoga<GraphQLContext>({
   schema,
   graphqlEndpoint: '/graphql',
+  graphiql: !isProd,
+  plugins: isProd ? [useDisableIntrospection()] : [],
   cors: {
     origin: corsOrigin,
     credentials: true,

@@ -17,6 +17,20 @@ const clerk = createClerkClient({
   secretKey: process.env.CLERK_SECRET_KEY ?? '',
 })
 
+const DEFAULT_AUTHORIZED_PARTIES = [
+  'http://localhost:5173',
+  'https://your-finance-tracker.pages.dev',
+]
+
+function authorizedPartiesFromEnv(): string[] {
+  const raw = process.env.CLERK_AUTHORIZED_PARTIES
+  if (!raw) return DEFAULT_AUTHORIZED_PARTIES
+  return raw
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean)
+}
+
 export function requireUser(ctx: GraphQLContext): AuthUser {
   if (!ctx.user) {
     throw new GraphQLError('Unauthorized', {
@@ -44,7 +58,10 @@ export async function resolveUserFromRequest(
     })
   }
 
-  const payload = await verifyToken(token, { secretKey })
+  const payload = await verifyToken(token, {
+    secretKey,
+    authorizedParties: authorizedPartiesFromEnv(),
+  })
   const clerkId = payload.sub
   if (!clerkId) return null
 

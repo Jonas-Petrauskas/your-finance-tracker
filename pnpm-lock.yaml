@@ -233,6 +233,9 @@ importers:
       '@clerk/backend':
         specifier: 3.33.0
         version: 3.33.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@graphql-yoga/plugin-disable-introspection':
+        specifier: ^3.1.1
+        version: 3.1.1(graphql-yoga@5.24.6(graphql@16.15.0))(graphql@16.15.0)
       '@prisma/client':
         specifier: ^6.19.0
         version: 6.19.3(prisma@6.19.3(typescript@5.9.3))(typescript@5.9.3)
@@ -523,6 +526,13 @@ packages:
   '@graphql-yoga/logger@2.0.2':
     resolution: {integrity: sha512-k2QGHCcH10O+GGe1sgXn0paaP9GCK91wxkuNQaA4IvXBF/RcdBLaX15UeZLW9kMG8kfz7bL0r4Yu+BXYe0JOaw==}
     engines: {node: '>=18.0.0'}
+
+  '@graphql-yoga/plugin-disable-introspection@3.1.1':
+    resolution: {integrity: sha512-wIUCqXt+lavaw5zlyip0yrDU7/Ddcjoo1sU96JnWsJAwhPaueatbM/csMk/jFp5D4eaKMdTKhQsBhcZI+fYkkg==}
+    engines: {node: '>=22.15.0'}
+    peerDependencies:
+      graphql: ^16.0.0 || ^17.0.0
+      graphql-yoga: ^6.1.1
 
   '@graphql-yoga/subscription@5.1.1':
     resolution: {integrity: sha512-I48DpyPTxYzmO5TwvKOXxiLI/tsbyeYNhb4/6/oJEBn6nlb8snHL0G0Fw1LC2ApNW1QKYuCPRDTp9yUwVBqhNQ==}
@@ -1788,6 +1798,12 @@ snapshots:
   '@graphql-yoga/logger@2.0.2':
     dependencies:
       tslib: 2.9.1
+
+  '@graphql-yoga/plugin-disable-introspection@3.1.1(graphql-yoga@5.24.6(graphql@16.15.0))(graphql@16.15.0)':
+    dependencies:
+      '@whatwg-node/promise-helpers': 2.0.2
+      graphql: 16.15.0
+      graphql-yoga: 5.24.6(graphql@16.15.0)
 
   '@graphql-yoga/subscription@5.1.1':
     dependencies:
