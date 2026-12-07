@@ -1,5 +1,7 @@
 {
   "compilerOptions": {
+    "composite": true,
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.tsbuildinfo",
     "target": "ES2022",
     "lib": ["ES2022"],
     "module": "NodeNext",
@@ -9,7 +11,7 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "outDir": "dist",
+    "noEmit": true,
     "rootDir": "src",
     "resolveJsonModule": true,
     "noUnusedLocals": true,
