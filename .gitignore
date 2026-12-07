@@ -1,6 +1,8 @@
 node_modules
+.pnpm-store
 dist
 dist-ssr
+*.tsbuildinfo
 *.local
 .DS_Store
 *.log
@@ -17,9 +19,8 @@ server/prisma/*.db
 server/prisma/*.db-journal
 server/prisma/dev.db
 
-# Local product notes (do not push)
-PRODUCT_BRAINSTORM.md
-todo.md
+# Local tracking notes (do not push)
+notes/
 
 # Editor
 .vscode/*

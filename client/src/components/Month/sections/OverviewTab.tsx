@@ -1,62 +1,88 @@
+import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { formatMoney } from '../../../lib/format'
+import { buildHomePulse } from '../../../lib/homePulse'
 import type { MonthlySummary, RecurringItem } from '../../../lib/types'
-import { SummaryStrip } from '../../ui/SummaryStrip'
-import { WeeklyRunway } from '../../ui/WeeklyRunway'
+import { WeekPulse } from '../../Home/sections/WeekPulse'
+import { OverviewCashflow } from './OverviewCashflow'
+import { OverviewSpendCompare } from './OverviewSpendCompare'
+import { OverviewWealthShortcut } from './OverviewWealthShortcut'
 
 type Props = {
   year: number
   month: number
+  label: string
   summary: MonthlySummary
-  bankBalanceCents: number
   items: RecurringItem[]
   currency: string
   netWorthCents: number
   onOpenWealth: () => void
+  onLogSpend?: () => void
 }
 
 export function OverviewTab({
   year,
   month,
+  label,
   summary,
-  bankBalanceCents,
   items,
   currency,
   netWorthCents,
   onOpenWealth,
+  onLogSpend,
 }: Props) {
-  const { t } = useTranslation()
+  const { i18n } = useTranslation()
+  const shortLabel =
+    label.split(' ')[0] ??
+    new Date(year, month - 1, 1).toLocaleDateString(i18n.language, {
+      month: 'long',
+    })
+
+  const pulse = useMemo(
+    () =>
+      buildHomePulse({
+        focus: {
+          id: 'overview-focus',
+          year,
+          month,
+          label,
+          bankBalanceCents: 0,
+          savingsCents: 0,
+          summary,
+        },
+        items,
+      }),
+    [year, month, label, summary, items],
+  )
 
   return (
-    <>
-      <SummaryStrip
-        variant="cashflow"
-        summary={summary}
+    <div className="flex flex-col gap-[14px] lg:gap-[18px]">
+      <OverviewCashflow summary={summary} currency={currency} />
+
+      <div className="flex flex-col gap-[14px] lg:flex-row lg:gap-[18px]">
+        <div className="min-w-0 flex-1">
+          <WeekPulse
+            pulse={pulse}
+            currency={currency}
+            showActions={false}
+            onLogSpend={onLogSpend}
+          />
+        </div>
+        <div className="min-w-0 flex-1">
+          <OverviewSpendCompare
+            year={year}
+            month={month}
+            summary={summary}
+            currency={currency}
+            currentShortLabel={shortLabel}
+          />
+        </div>
+      </div>
+
+      <OverviewWealthShortcut
+        netWorthCents={netWorthCents}
         currency={currency}
-        bankBalanceCents={bankBalanceCents}
+        onOpenWealth={onOpenWealth}
       />
-      <WeeklyRunway
-        year={year}
-        month={month}
-        leftCents={summary.leftCents}
-        items={items}
-        currency={currency}
-      />
-      <button
-        type="button"
-        onClick={onOpenWealth}
-        className="tile tile-wealth w-full transition hover:brightness-[0.98]"
-      >
-        <p className="text-xs font-semibold uppercase tracking-wide text-teal-800">
-          {t('month.overview.netWorth')}
-        </p>
-        <p className="mt-1 text-lg font-bold text-(--ink)">
-          {formatMoney(netWorthCents, currency)}
-          <span className="ml-2 text-sm font-semibold text-(--accent)">
-            {t('month.overview.openWealth')}
-          </span>
-        </p>
-      </button>
-    </>
+    </div>
   )
 }

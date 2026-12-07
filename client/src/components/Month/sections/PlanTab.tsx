@@ -1,101 +1,83 @@
+import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import {
-  EXPENSE_CATEGORIES,
-  INCOME_CATEGORIES,
-  type ItemInput,
-  type RecurringItem,
-} from '../../../lib/types'
-import { ItemForm } from '../../ui/ItemForm'
-import { ItemList } from '../../ui/ItemList'
+import type { RecurringItem } from '../../../lib/types'
+import { PlanMoneySection } from './PlanMoneySection'
 
 type Props = {
+  year: number
+  month: number
   currency: string
   items: RecurringItem[]
   expenses: RecurringItem[]
   incomes: RecurringItem[]
-  formOpen: boolean
-  editing: RecurringItem | null
-  submitting: boolean
-  onOpenAdd: () => void
-  onCloseForm: () => void
-  onSubmit: (input: ItemInput) => Promise<void>
   onEdit: (item: RecurringItem) => void
   onDelete: (item: RecurringItem) => void
   onToggleActive: (item: RecurringItem) => void
+  onOpenAdd: () => void
+}
+
+function sortPlanItems(items: RecurringItem[]): RecurringItem[] {
+  return [...items].sort((a, b) => {
+    if (a.active !== b.active) return a.active ? -1 : 1
+    return b.amountCents - a.amountCents
+  })
 }
 
 export function PlanTab({
+  year,
+  month,
   currency,
   items,
   expenses,
   incomes,
-  formOpen,
-  editing,
-  submitting,
-  onOpenAdd,
-  onCloseForm,
-  onSubmit,
   onEdit,
   onDelete,
   onToggleActive,
+  onOpenAdd,
 }: Props) {
   const { t } = useTranslation()
+  const sortedIncomes = useMemo(() => sortPlanItems(incomes), [incomes])
+  const sortedExpenses = useMemo(() => sortPlanItems(expenses), [expenses])
+
+  if (items.length === 0) {
+    return (
+      <div className="rounded-2xl border border-dashed border-[#dbdfd3] bg-white px-4 py-8 text-center text-[#526054]">
+        {t('month.plan.empty')}{' '}
+        <button
+          type="button"
+          onClick={onOpenAdd}
+          className="font-semibold text-[#233b2b] underline-offset-2 hover:underline"
+        >
+          {t('month.plan.emptyCta')}
+        </button>
+        .
+      </div>
+    )
+  }
 
   return (
-    <>
-      {formOpen ? (
-        <ItemForm
-          key={editing?.id ?? 'create'}
-          initial={editing}
-          submitting={submitting}
-          onCancel={onCloseForm}
-          onSubmit={onSubmit}
-        />
-      ) : (
-        <div className="flex justify-end">
-          <button
-            type="button"
-            onClick={onOpenAdd}
-            className="btn-primary px-4 py-2 text-sm"
-          >
-            {t('month.plan.addItem')}
-          </button>
-        </div>
-      )}
-      {items.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-(--line) bg-white/70 px-4 py-8 text-center text-(--muted)">
-          {t('month.plan.empty')}{' '}
-          <button
-            type="button"
-            onClick={onOpenAdd}
-            className="text-(--accent) underline-offset-2 hover:underline"
-          >
-            {t('month.plan.emptyCta')}
-          </button>
-          .
-        </div>
-      ) : (
-        <div className="grid gap-8">
-          <ItemList
-            title={t('common.expenses')}
-            items={expenses}
-            currency={currency}
-            categoryOrder={EXPENSE_CATEGORIES}
-            onEdit={onEdit}
-            onDelete={onDelete}
-            onToggleActive={onToggleActive}
-          />
-          <ItemList
-            title={t('common.income')}
-            items={incomes}
-            currency={currency}
-            categoryOrder={INCOME_CATEGORIES}
-            onEdit={onEdit}
-            onDelete={onDelete}
-            onToggleActive={onToggleActive}
-          />
-        </div>
-      )}
-    </>
+    <div className="flex flex-col gap-[14px] lg:flex-row lg:items-start lg:gap-[18px]">
+      <PlanMoneySection
+        title={t('month.plan.moneyIn')}
+        items={sortedIncomes}
+        currency={currency}
+        year={year}
+        month={month}
+        onEdit={onEdit}
+        onDelete={onDelete}
+        onToggleActive={onToggleActive}
+      />
+      <PlanMoneySection
+        title={t('month.plan.moneyOut')}
+        items={sortedExpenses}
+        currency={currency}
+        year={year}
+        month={month}
+        showInactiveNote
+        onEdit={onEdit}
+        onDelete={onDelete}
+        onToggleActive={onToggleActive}
+      />
+    </div>
   )
 }

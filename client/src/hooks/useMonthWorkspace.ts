@@ -1,11 +1,13 @@
 import { useQuery } from '@apollo/client'
-import { useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { useParams, useSearchParams } from 'react-router-dom'
 import { GET_MONTH } from '../graphql/operations'
+import { billDayLabel } from '../lib/homePulse'
+import { notifySuccess } from '../lib/notify'
+import { clampBillingDay } from '../lib/runway'
 import type { Goal, ItemInput, Month } from '../lib/types'
 import { computeNetWorthCents } from '../lib/wealth'
 import { useItemFormState, type MonthTab } from './useItemFormState'
-import { useKrakenBalance } from './useKrakenBalance'
 import { useMonthItemActions } from './useMonthItemActions'
 
 type MonthData = {
@@ -14,8 +16,25 @@ type MonthData = {
   goals: Goal[]
 }
 
+const MONTH_TABS: readonly MonthTab[] = [
+  'overview',
+  'plan',
+  'bills',
+  'wealth',
+  'goals',
+]
+
+function tabFromSearch(value: string | null): MonthTab | null {
+  if (value && (MONTH_TABS as readonly string[]).includes(value)) {
+    return value as MonthTab
+  }
+  return null
+}
+
 export function useMonthWorkspace() {
+  const { t, i18n } = useTranslation()
   const params = useParams()
+  const [searchParams, setSearchParams] = useSearchParams()
   const year = Number(params.year)
   const month = Number(params.month)
   const valid = Number.isInteger(year) && Number.isInteger(month)
@@ -25,7 +44,15 @@ export function useMonthWorkspace() {
     skip: !valid,
   })
 
-  const [tab, setTab] = useState<MonthTab>('overview')
+  const tab = tabFromSearch(searchParams.get('tab')) ?? 'overview'
+
+  function setTab(next: MonthTab) {
+    setSearchParams(
+      next === 'overview' ? {} : { tab: next },
+      { replace: true },
+    )
+  }
+
   const form = useItemFormState(setTab)
 
   const monthRecord = data?.monthByDate ?? null
@@ -35,27 +62,62 @@ export function useMonthWorkspace() {
   const incomes = items.filter((item) => item.direction === 'INCOME')
   const goals = data?.goals ?? []
 
-  const kraken = useKrakenBalance(monthRecord, { skip: !valid })
   const actions = useMonthItemActions({
     monthId: monthRecord?.id,
     year,
     month,
     editing: form.editing,
-    onCreated: () => form.setShowForm(false),
+    onCreated: form.closeForm,
     onUpdated: form.closeForm,
     onDeletedEditing: form.closeForm,
   })
 
-  const netWorthCents = computeNetWorthCents({
-    bankBalanceCents: monthRecord?.bankBalanceCents ?? 0,
-    kraken: kraken.displayKraken,
-    currency,
-    krakenLoading: kraken.krakenLoading,
-  })
+  const netWorthCents = computeNetWorthCents(
+    monthRecord?.bankBalanceCents ?? 0,
+    monthRecord?.savingsCents ?? 0,
+  )
 
   async function submitItem(input: ItemInput) {
-    if (form.editing) await actions.update(input)
-    else await actions.create(input)
+    if (form.editing) {
+      await actions.update(input)
+      return
+    }
+
+    const intent = form.intent
+    const created = await actions.create(input)
+    if (!created) return
+
+    if (intent === 'bill') {
+      const hint =
+        input.billingDay != null
+          ? t('month.bills.savedBannerHintDated', {
+              date: billDayLabel(
+                year,
+                month,
+                clampBillingDay(input.billingDay, year, month),
+                i18n.language,
+              ),
+            })
+          : t('month.bills.savedBannerHintUndated')
+      notifySuccess({
+        title: t('month.bills.savedBannerTitle', { name: input.name }),
+        hint,
+      })
+      return
+    }
+
+    if (intent === 'plan') {
+      const monthName = new Intl.DateTimeFormat(i18n.language, {
+        month: 'long',
+      }).format(new Date(year, month - 1, 1))
+      notifySuccess({
+        title: t('month.plan.savedBannerTitle'),
+        hint: t('month.plan.savedBannerHint', {
+          name: input.name,
+          month: monthName,
+        }),
+      })
+    }
   }
 
   return {
@@ -75,7 +137,6 @@ export function useMonthWorkspace() {
     setTab,
     form,
     actions,
-    kraken,
     netWorthCents,
     submitItem,
   }

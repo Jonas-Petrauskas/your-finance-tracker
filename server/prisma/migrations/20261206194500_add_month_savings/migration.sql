@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "Month" ADD COLUMN "savingsCents" INTEGER NOT NULL DEFAULT 0;

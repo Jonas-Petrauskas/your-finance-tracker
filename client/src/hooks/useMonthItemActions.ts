@@ -7,7 +7,7 @@ import {
   SET_ITEM_PAID,
   UPDATE_ITEM,
 } from '../graphql/operations'
-import { monthRefetch } from '../lib/apolloRefetch'
+import { homeAndMonthRefetch } from '../lib/apolloRefetch'
 import { graphqlErrorMessage } from '../lib/format'
 import { itemToInput } from '../lib/items'
 import type { ItemInput, RecurringItem } from '../lib/types'
@@ -33,7 +33,7 @@ export function useMonthItemActions({
 }: Options) {
   const { t } = useTranslation()
   const [formError, setFormError] = useState<string | null>(null)
-  const refetch = [monthRefetch(year, month)]
+  const refetch = homeAndMonthRefetch(year, month)
 
   const [createItem, { loading: creating }] = useMutation(CREATE_ITEM, {
     refetchQueries: refetch,
@@ -48,14 +48,16 @@ export function useMonthItemActions({
     refetchQueries: refetch,
   })
 
-  async function create(input: ItemInput) {
-    if (!monthId) return
+  async function create(input: ItemInput): Promise<boolean> {
+    if (!monthId) return false
     try {
       setFormError(null)
       await createItem({ variables: { monthId, input } })
       onCreated?.()
+      return true
     } catch (err) {
       setFormError(graphqlErrorMessage(err, t('errors.createItem')))
+      return false
     }
   }
 
@@ -94,9 +96,6 @@ export function useMonthItemActions({
   }
 
   async function remove(item: RecurringItem) {
-    if (!window.confirm(t('month.confirmDeleteItem', { name: item.name }))) {
-      return
-    }
     try {
       setFormError(null)
       await deleteItem({ variables: { id: item.id } })

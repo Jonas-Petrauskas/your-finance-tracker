@@ -4,28 +4,26 @@
   },
   "common": {
     "loading": "Loading…",
+    "loadingTitle": "Getting things ready",
+    "loadingHint": "Pulling in your months and balances.",
     "save": "Save",
     "saveChanges": "Save changes",
     "cancel": "Cancel",
     "edit": "Edit",
     "delete": "Delete",
+    "confirmTitle": "Confirm delete",
     "enable": "Enable",
     "disable": "Disable",
     "backToHome": "← All months",
-    "income": "Income",
-    "expenses": "Expenses",
-    "bankSavings": "Bank savings",
-    "today": "today",
     "fields": {
       "name": "Name",
       "amount": "Amount",
       "category": "Category",
-      "direction": "Direction",
       "currency": "Currency"
     },
     "direction": {
-      "expense": "Expense",
-      "income": "Income"
+      "income": "Income",
+      "expense": "Expense"
     },
     "category": {
       "SUBSCRIPTION": "Subscriptions",
@@ -34,162 +32,367 @@
       "BANK": "Bank",
       "GOVERNMENT": "Government",
       "OTHER": "Other"
-    },
-    "billingDayOrdinal": "{{day}}"
+    }
   },
   "landing": {
-    "brand": "Monthly spending",
-    "headline": "See what’s left before the month runs out.",
-    "blurb": "A quiet personal tracker for income, bills, runway, and buffers—kept local on your machine.",
-    "cta": "Track your spending",
-    "featuresTitle": "What you get",
-    "featuresIntro": "Open a month, plan the cashflow, and keep an eye on wealth without a spreadsheet.",
+    "brand": "Finance Tracker",
+    "signIn": "Sign in",
+    "openApp": "Open app",
+    "eyebrow": "PERSONAL BUDGETING MADE SIMPLE",
+    "headlineLine1": "Know what’s left.",
+    "headlineLine2": "Know what’s next.",
+    "blurb": "Make a monthly plan, keep track of bills, and see how much you can spend this week.",
+    "cta": "Get started",
+    "ctaSignedIn": "Check my week",
+    "pulsePreview": {
+      "eyebrow": "WEEK PULSE  /  EXAMPLE",
+      "amount": "$42",
+      "perDay": "per day left to spend",
+      "dueSoon": "2 bills due soon",
+      "days": {
+        "m": "M",
+        "t": "T",
+        "w": "W",
+        "t2": "T",
+        "f": "F",
+        "s": "S",
+        "s2": "S"
+      }
+    },
+    "featuresEyebrow": "THREE THINGS TO GET DONE",
+    "featuresTitle": "Start with the basics",
     "features": {
-      "plan": {
-        "title": "Monthly plan",
-        "description": "Recurring income and expenses plus one-offs. Add the next month and carry forward what still applies."
+      "pulse": {
+        "title": "See what’s left",
+        "description": "Check how much you can spend this week without forgetting bills."
       },
       "bills": {
-        "title": "Bills & runway",
-        "description": "Billing days on a calendar, mark what’s paid, and a weekly runway from what’s still left."
+        "title": "Stay ahead of bills",
+        "description": "See upcoming due dates and mark bills paid as you go."
       },
-      "wealth": {
-        "title": "Wealth & goals",
-        "description": "Bank balance, optional Kraken snapshot, and buffers tracked against your net worth."
+      "goal": {
+        "title": "Plan for a goal",
+        "description": "Compare a goal with the cash or savings you’ve set aside."
+      }
+    },
+    "footer": {
+      "wordmark": "FINANCE TRACKER  /  PERSONAL BUDGETING",
+      "navLabel": "Legal",
+      "privacy": "Privacy",
+      "terms": "Terms"
+    }
+  },
+  "legal": {
+    "back": "Back",
+    "eyebrow": "PUBLIC PAGE",
+    "placeholderTitle": "Prototype placeholder",
+    "placeholderBody": "Use your existing policy text here before publishing. This preview is not the legal policy.",
+    "backToLanding": "Back to landing",
+    "footerNote": "These pages describe how Finance Tracker works today. They are written in plain language for a friends demo and are not a substitute for formal legal counsel.",
+    "privacy": {
+      "title": "Privacy",
+      "subtitle": "How your information would be handled.",
+      "updated": "Last updated: 26 November 2026",
+      "s1": {
+        "heading": "Who this is for",
+        "body": "Finance Tracker is a personal cashflow companion shared as a private demo. This notice explains what information the app handles when you sign in and use it."
+      },
+      "s2": {
+        "heading": "What we collect",
+        "body": "Account details through Clerk (such as your name, email, and sign-in provider like Google). Spending data you enter yourself: months, planned income and expenses, bills, payment status, goals, currency preference, and optional notes. We do not connect to your bank or pull transactions automatically in this demo."
+      },
+      "s3": {
+        "heading": "Why we use it",
+        "body": "To keep you signed in, show your week pulse and bills, save your plan across months, and keep each person’s data separate from everyone else’s. We do not sell your data or use it for advertising."
+      },
+      "s4": {
+        "heading": "Where it lives",
+        "body": "Sign-in is handled by Clerk. App data is stored in a hosted Postgres database (Neon) and served by the app’s backend host. The website is served from a static host (Cloudflare Pages). Those providers process data only to run the service."
+      },
+      "s5": {
+        "heading": "How long we keep it",
+        "body": "We keep your account and spending data while you use the demo. If you want it removed, delete or disconnect your account in the account menu and ask the person running this demo to erase remaining database records tied to you."
+      },
+      "s6": {
+        "heading": "Your choices",
+        "body": "You can stop using the app at any time. You can ask what data we hold about you and ask for deletion. Because this is a small demo, requests are handled manually by the operator—not through an automated portal."
+      },
+      "s7": {
+        "heading": "Contact",
+        "body": "Questions about privacy: reach the person who invited you to this demo. If you need a formal contact later, it will be listed here."
+      }
+    },
+    "terms": {
+      "title": "Terms",
+      "subtitle": "What to know before using Finance Tracker.",
+      "updated": "Last updated: 26 November 2026",
+      "s1": {
+        "heading": "What Finance Tracker is",
+        "body": "Finance Tracker is a simple tool to check whether your week looks okay—bills, planned spend, and what’s left. It is provided as a personal / friends demo, not as a bank, advisor, or regulated financial service."
+      },
+      "s2": {
+        "heading": "Not financial advice",
+        "body": "Numbers and summaries in the app are based on what you enter. They are for personal organization only. Nothing here is investment, tax, credit, or legal advice. Decisions about money remain yours."
+      },
+      "s3": {
+        "heading": "Your account",
+        "body": "You sign in with Clerk (for example Google). Keep your sign-in secure. You are responsible for the accuracy of the amounts and bills you add, and for how you use the information shown."
+      },
+      "s4": {
+        "heading": "Acceptable use",
+        "body": "Use the app for your own household cashflow tracking. Do not try to break the service, access someone else’s data, abuse the API, or use it for anything illegal. The operator may suspend access if misuse is clear."
+      },
+      "s5": {
+        "heading": "Availability",
+        "body": "The demo may change, break, pause, or shut down without notice. Features can appear or disappear as the product evolves. There is no uptime guarantee and no paid SLA."
+      },
+      "s6": {
+        "heading": "Limitation",
+        "body": "The service is provided “as is.” To the fullest extent allowed by law, the operator is not liable for losses from relying on the app, downtime, data loss, or third-party outages (Clerk, hosting, database). Use a backup of anything important."
+      },
+      "s7": {
+        "heading": "Changes",
+        "body": "These terms may be updated as the demo grows. The “Last updated” date at the top will change when they do. Continued use after an update means you accept the revised terms for this demo."
       }
     }
   },
   "home": {
-    "eyebrow": "Personal money",
-    "title": "Monthly spending",
-    "subtitle": "Open a month for runway, bills, and totals. Goals live in Setup.",
-    "setupLink": "Setup →",
+    "eyebrow": "HOME  /  MONEY CHECK-IN",
+    "title": "Your money, at a glance",
+    "subtitle": "See what’s left to spend and what needs your attention.",
+    "personalWorkspace": "Personal workspace",
+    "monthsHeading": "Your months",
+    "monthsSubtitle": "Select any month to open it. Delete is a separate action.",
     "addNextMonth": "Add next month",
     "addingNextMonth": "Adding…",
-    "emptyMonths": "No months yet. Click “Add next month” to start tracking.",
-    "confirmDeleteMonth": "Delete “{{label}}” and all of its items? This cannot be undone.",
-    "monthRow": {
-      "bankSavings": "Bank savings {{amount}}",
-      "in": "In {{amount}}",
-      "out": "Out {{amount}}",
-      "left": "Left {{amount}}",
-      "deleteAria": "Delete {{label}}"
+    "emptyMonths": "No months yet. Tap “Add next month” to start tracking.",
+    "deleteMonth": {
+      "eyebrow": "REMOVE A MONTH",
+      "title": "Delete {{label}}?",
+      "body": "This removes {{name}}’s plan, bills, and balances. {{nextName}} won’t change.",
+      "bodySolo": "This removes {{name}}’s plan, bills, and balances.",
+      "warning": "This can’t be undone.",
+      "keep": "Keep {{name}}",
+      "confirm": "Delete {{name}}"
     },
-    "compare": {
-      "title": "Month-over-month",
-      "empty": "Add another month to compare expenses and leftover.",
-      "hint": "Expense bars and leftover trend across your months.",
-      "rowLeft": "Left {{amount}}",
-      "expenseDelta": " · expenses {{delta}}",
-      "rowTotals": "Out {{out}} · In {{in}}"
+    "savedBannerTitle": "{{label}} added",
+    "savedBannerHint": "Recurring plan items were copied into {{month}}.",
+    "deletedBannerTitle": "{{label}} deleted",
+    "sidebar": {
+      "workspace": "WORKSPACE",
+      "navAria": "Workspace",
+      "months": "Months",
+      "overview": "Overview",
+      "plan": "Plan",
+      "bills": "Bills",
+      "wealth": "Wealth",
+      "goals": "Goals",
+      "personalBudget": "Your personal budget",
+      "noMonth": "No month yet"
+    },
+    "attention": {
+      "badge": "NEEDS YOUR ATTENTION",
+      "loading": "Loading attention panel",
+      "billsDue_one": "{{count}} bill due soon",
+      "billsDue_other": "{{count}} bills due soon",
+      "none": "Nothing due soon",
+      "emptyHint": "You’re clear for the next few days."
+    },
+    "pulse": {
+      "badge": "WEEK PULSE",
+      "loading": "Loading week pulse",
+      "perDay": "per day left to spend",
+      "leftLine": "{{amount}} for the next {{days}} days, after upcoming bills.",
+      "billsNone": "No bills due soon",
+      "billsSoon_one": "{{count}} bill due soon · {{amount}}",
+      "billsSoon_other": "{{count}} bills due soon · {{amount}}",
+      "actionAddBill": "Add a bill",
+      "actionReview": "Review bills",
+      "actionSpentToday": "Spent today"
+    },
+    "monthRow": {
+      "current": "Current month",
+      "previous": "Previous month",
+      "upcoming": "Upcoming",
+      "copied": "Recurring items copied",
+      "in": "In",
+      "out": "Out",
+      "left": "Left",
+      "cash": "Cash",
+      "cashNotSet": "Not set",
+      "open": "Open ›",
+      "menuOpen": "Open",
+      "delete": "Delete",
+      "actions": "Actions for {{label}}",
+      "openAria": "Open {{label}}",
+      "deleteAria": "Delete {{label}}",
+      "columns": {
+        "month": "MONTH",
+        "in": "IN",
+        "out": "OUT",
+        "left": "LEFT",
+        "cash": "CASH"
+      }
     }
   },
   "month": {
     "titleFallback": "Month",
     "notFound": "That month does not exist yet. Go back and add the next month from the home page.",
+    "sidebar": {
+      "tagline": "A little clarity,\nevery payday."
+    },
     "tabs": {
       "ariaLabel": "Month sections",
       "overview": "Overview",
       "plan": "Plan",
       "bills": "Bills",
-      "wealth": "Wealth"
+      "wealth": "Wealth",
+      "goals": "Goals"
     },
     "overview": {
-      "netWorth": "Net worth",
-      "openWealth": "Wealth →"
+      "subtitle": "Know what’s coming in, going out, and left over.",
+      "moneyIn": "Money in",
+      "moneyOut": "Money out",
+      "leftOver": "Left over",
+      "cashSavings": "Cash + savings",
+      "viewWealth": "View wealth",
+      "compare": {
+        "title": "Compared to last month",
+        "empty": "Add another month to compare spending.",
+        "spendingDown": "Spending is down",
+        "spendingUp": "Spending is up",
+        "spendingSame": "Spending is steady",
+        "lessPlanned": "{{amount}} less planned than in {{month}}.",
+        "morePlanned": "{{amount}} more planned than in {{month}}.",
+        "samePlanned": "About the same planned as in {{month}}."
+      }
     },
     "plan": {
-      "addItem": "+ Add item",
+      "subtitle": "List your income and expenses before the month gets away from you.",
+      "addItem": "Add item",
       "empty": "No items for this month yet.",
-      "emptyCta": "Add a subscription, rent, or income"
-    },
-    "summary": {
-      "leftThisMonth": "Left this month",
-      "cashflowPlan": "Cashflow plan"
+      "emptyCta": "Add a subscription, rent, or income",
+      "moneyIn": "Money coming in",
+      "moneyOut": "Money going out",
+      "plannedTotal": "{{amount}} planned",
+      "inactiveNote": "Turned-off items don’t count toward totals.",
+      "itemActions": "Item actions",
+      "meta": "{{category}} · {{detail}}",
+      "metaMonthly": "monthly",
+      "metaOneOff": "one-off",
+      "metaTurnedOff": "not counted this month",
+      "statusOff": "Off",
+      "metaDue": "due {{date}}",
+      "savedBannerTitle": "Plan item added",
+      "savedBannerHint": "{{name}} is now in your {{month}} plan."
     },
     "wealth": {
-      "netWorthNow": "Net worth now",
-      "sourceBoth": "Bank + Kraken",
-      "sourceBankUnavailable": "Bank only (Kraken unavailable)",
-      "sourceBankWrongCurrency": "Bank only — Kraken is {{currency}}",
-      "projectedAfterMonth": "Projected after month",
-      "projectedBoth": "Bank + Kraken + left",
-      "projectedBankOnly": "Bank + left (Kraken excluded)"
-    },
-    "runway": {
-      "title": "Weekly runway",
-      "intro_one": "Based on what’s left this month and {{count}} day remaining.",
-      "intro_other": "Based on what’s left this month and {{count}} days remaining.",
-      "perDay": "Per day",
-      "perWeek": "Per week",
-      "unpaidExpenses": "Unpaid expenses"
+      "subtitle": "See how much cash and savings you have today.",
+      "balancesTitle": "Your balances",
+      "balancesHint": "Enter what you have today. No bank connection needed.",
+      "cashAvailable": "Cash available",
+      "manuallyEntered": "Manually entered",
+      "savings": "Savings",
+      "cashPlusSavings": "Cash + savings",
+      "availableNetWorth": "Available net worth",
+      "updateBalances": "Update balances",
+      "projectedTitle": "Projected cash buffer",
+      "projectedHint": "If all remaining money comes in and goes out as planned.",
+      "projectedBreakdownPositive": "{{cash}} available today + {{left}} left this month.",
+      "projectedBreakdownNegative": "{{cash}} available today − {{left}} left this month.",
+      "seeGoals": "See savings goals"
     },
     "bills": {
-      "title": "Billing calendar",
-      "empty": "Add a billing day on items to see when charges hit this month.",
-      "hint": "Mark bills paid when they clear. Unpaid expenses feed the runway total.",
-      "dayTotalOut": "{{amount}} out",
-      "flowIn": "in",
-      "flowOut": "out",
+      "subtitle": "See what’s due and tick it off when you’ve paid or received.",
+      "empty": "Add a bill or payday with a due day to see when money moves this month.",
+      "emptyCta": "Add a bill",
+      "addBill": "Add bill",
+      "calendarHint": "Due dates at a glance.",
+      "dueSoon": "Due soon",
+      "dueSoonEmpty": "Nothing open with a due date.",
+      "dueSoonSummary_one": "{{count}} still open · {{amount}} out",
+      "dueSoonSummary_other": "{{count}} still open · {{amount}} out",
       "markUnpaid": "Mark unpaid",
-      "markPaid": "Mark paid",
-      "undatedHeading": "No billing day"
+      "markExpected": "Mark expected",
+      "markReceived": "Mark received",
+      "unpaidBadge": "Unpaid",
+      "paidBadge": "✓ Paid",
+      "expectedBadge": "Expected",
+      "receivedBadge": "✓ Received",
+      "paidBannerTitle": "{{name}} marked paid",
+      "paidBannerHint": "Nice — that’s one less bill to think about.",
+      "receivedBannerTitle": "{{name}} marked received",
+      "receivedBannerHint": "Nice — that payday is sorted.",
+      "savedBannerTitle": "{{name}} bill added",
+      "savedBannerHintDated": "You’ll find it under {{date}}.",
+      "savedBannerHintUndated": "You’ll find it under No due date.",
+      "undatedHeading": "No due date",
+      "undatedHint": "Not on the calendar"
     },
     "itemForm": {
       "editTitle": "Edit item",
-      "addTitle": "Add monthly item",
-      "namePlaceholder": "Rent, Netflix, groceries…",
-      "amountPlaceholder": "120.00",
-      "billingDayLabel": "Billing day (optional, 1–31)",
-      "billingDayPlaceholder": "e.g. 1 for rent, 15 for Netflix",
-      "notesLabel": "Notes (optional)",
-      "activeHelp": "Active (counts toward monthly totals)",
-      "oneOffHelp": "One-off (does not copy to next month)",
-      "submitAdd": "Add item"
-    },
-    "itemList": {
-      "oneOff": "one-off",
-      "chargedOn": "Charged on the {{day}}",
-      "disabled": "Disabled for this month",
-      "markedPaid": "Marked paid"
-    },
-    "kraken": {
-      "title": "Kraken total ({{currency}})",
-      "refresh": "Refresh",
-      "refreshing": "Refreshing…",
-      "earn": "Earn {{amount}}",
-      "spot": "Spot {{amount}}",
-      "liveCached": "Live (cached)",
-      "live": "Live",
-      "snapshot": "Snapshot for this month"
+      "addTitleBill": "Add a bill",
+      "addTitleExpense": "Add an expense",
+      "addTitlePlan": "Add a plan item",
+      "addSubtitleBill": "Track a payment and give it a due date.",
+      "addSubtitleExpense": "Capture a spend that belongs in this month.",
+      "addSubtitlePlan": "Add money coming in or going out.",
+      "chipsLabel": "What is it?",
+      "kindExpense": "Expense",
+      "kindIncome": "Income",
+      "namePlaceholder": "Internet, rent, Netflix…",
+      "namePlaceholderPlan": "Coffee, salary, groceries…",
+      "logSpendEyebrow": "QUICK ADD",
+      "logSpendTitle": "Spent today",
+      "logSpendSubtitle": "Add what you just spent. What’s left per day updates right away.",
+      "logSpendWhatLabel": "What for? (optional)",
+      "logSpendNamePlaceholder": "Coffee, lunch, groceries…",
+      "logSpendDefaultName": "Today",
+      "logSpendSubmit": "Add",
+      "logSpendBannerTitle": "Added",
+      "logSpendBannerHint": "{{name}} is counted in {{month}}.",
+      "amountPlaceholder": "65.00",
+      "dueDateLabel": "Due date",
+      "dueDateOptionalLabel": "Due date (optional)",
+      "noDueDate": "No due date",
+      "clearDueDate": "Clear due date",
+      "recurrenceLabel": "How often?",
+      "recurrenceMonthly": "Monthly",
+      "recurrenceOneTime": "One-time",
+      "submitSaveBill": "Save bill",
+      "submitSaveExpense": "Save expense",
+      "submitSaveItem": "Save item"
     },
     "settings": {
-      "bankSavingsAria": "Bank savings amount",
-      "currencyAria": "Currency code"
+      "cashSavingsAria": "Cash available amount",
+      "savingsAria": "Savings amount"
     },
     "goals": {
-      "manageInSetup": "Manage in Setup",
-      "addInSetup": "Add one in Setup"
-    },
-    "confirmDeleteItem": "Delete “{{name}}”?"
-  },
-  "setup": {
-    "title": "Setup",
-    "subtitle": "Goals track buffers against your net worth.",
-    "goals": {
-      "title": "Goals & buffers",
+      "pageSubtitle": "See which goals your available money can cover.",
       "subtitle": "Progress vs net worth now ({{amount}}).",
+      "availableLabel": "AVAILABLE CASH",
+      "availableHint": "Compared with cash + savings you’ve entered in Wealth.",
+      "compareHint": "Compared with available cash + savings.",
+      "statusCovered": "Covered",
+      "statusShort": "{{pct}}% covered",
+      "itemActions": "Goal actions",
       "empty": "No goals yet.",
-      "progress": "{{pct}}% of {{target}}",
+      "emptyCta": "Add a goal",
+      "addButton": "Add goal",
+      "formEyebrow": "GOALS",
+      "addTitle": "Add a goal",
+      "editTitle": "Edit goal",
+      "addSubtitle": "Set a target and track it against your available cash and savings.",
+      "editSubtitle": "Update the name or target for this goal.",
       "namePlaceholder": "Emergency fund",
       "targetPlaceholder": "5000",
       "submitAdd": "Add goal",
-      "cancelEdit": "Cancel edit",
       "confirmDelete": "Delete “{{name}}”?"
-    }
+    },
+    "confirmDeleteItem": "Delete “{{name}}”?"
   },
   "errors": {
-    "graphqlUnreachable": "Could not reach GraphQL. Is the server running on port 4000?",
+    "graphqlUnreachable": "Could not reach the API. Check that you are signed in and the server is running.",
     "createNextMonth": "Could not create next month",
     "deleteMonth": "Could not delete month",
     "createItem": "Could not create item",
@@ -201,7 +404,6 @@
       "positiveAmount": "Enter a positive amount",
       "positiveTarget": "Enter a positive target amount",
       "billingDayRange": "Billing day must be between 1 and 31",
-      "billingDayRangeShort": "Billing day must be 1–31",
       "nonNegativeBalance": "Enter a balance of 0 or more"
     }
   }

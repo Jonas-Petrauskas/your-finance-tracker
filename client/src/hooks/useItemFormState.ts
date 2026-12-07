@@ -1,22 +1,26 @@
 import { useState } from 'react'
+import type { ItemFormIntent } from '../components/ui/ItemForm'
 import type { RecurringItem } from '../lib/types'
 
-export type MonthTab = 'overview' | 'plan' | 'bills' | 'wealth'
+export type MonthTab = 'overview' | 'plan' | 'bills' | 'wealth' | 'goals'
 
 export function useItemFormState(setTab?: (tab: MonthTab) => void) {
   const [editing, setEditing] = useState<RecurringItem | null>(null)
   const [showForm, setShowForm] = useState(false)
+  const [intent, setIntent] = useState<ItemFormIntent>('plan')
 
   const formOpen = showForm || editing != null
 
-  function openAdd() {
+  function openAdd(options?: { tab?: MonthTab; intent?: ItemFormIntent }) {
     setEditing(null)
+    setIntent(options?.intent ?? 'plan')
     setShowForm(true)
-    setTab?.('plan')
+    setTab?.(options?.tab ?? 'plan')
   }
 
   function openEdit(item: RecurringItem) {
     setEditing(item)
+    setIntent('plan')
     setShowForm(true)
     setTab?.('plan')
   }
@@ -24,11 +28,13 @@ export function useItemFormState(setTab?: (tab: MonthTab) => void) {
   function closeForm() {
     setEditing(null)
     setShowForm(false)
+    setIntent('plan')
   }
 
   return {
     editing,
     formOpen,
+    intent,
     openAdd,
     openEdit,
     closeForm,

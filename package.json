@@ -7,7 +7,16 @@
     "dev:client": "pnpm --filter client dev",
     "dev:server": "pnpm --filter server dev",
     "db:migrate": "pnpm --filter server db:migrate",
-    "db:generate": "pnpm --filter server db:generate"
+    "db:migrate:deploy": "pnpm --filter server db:migrate:deploy",
+    "db:migrate:deploy:retry": "pnpm --filter server db:migrate:deploy:retry",
+    "db:generate": "pnpm --filter server db:generate",
+    "start:server": "pnpm --filter server start",
+    "start:server:deploy": "pnpm --filter server start:deploy",
+    "build:client": "pnpm --filter client build",
+    "typecheck": "pnpm --filter server typecheck && pnpm --filter client typecheck",
+    "lint": "pnpm --filter client lint",
+    "test": "pnpm --filter server test && pnpm --filter client test",
+    "check": "pnpm db:generate && pnpm typecheck && pnpm lint && pnpm test && pnpm build:client"
   },
   "devDependencies": {
     "concurrently": "^9.2.1"
