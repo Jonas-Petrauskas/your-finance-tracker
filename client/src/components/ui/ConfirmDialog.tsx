@@ -61,7 +61,7 @@ export function ConfirmDialog({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={messageId}
-        className="relative z-10 w-full max-w-sm rounded-2xl border border-(--line) bg-white p-5 shadow-xl"
+        className="relative z-10 w-full max-w-sm rounded-2xl border border-(--line) bg-[var(--panel)] p-5 shadow-xl"
       >
         <h2
           id={titleId}
@@ -76,7 +76,7 @@ export function ConfirmDialog({
           <button
             ref={cancelRef}
             type="button"
-            className="rounded-md border border-(--line) bg-white px-3 py-2 text-sm font-medium text-(--ink)"
+            className="rounded-md border border-(--line) bg-[var(--panel)] px-3 py-2 text-sm font-medium text-(--ink)"
             onClick={onCancel}
           >
             {cancelLabel ?? t('common.cancel')}

@@ -15,7 +15,7 @@ export function MonthTabNav({ tab, onChange }: Props) {
     <nav className="lg:hidden" aria-label={t('month.tabs.ariaLabel')}>
       <div
         role="tablist"
-        className="flex gap-0.5 rounded-[11px] bg-[#f0f2e9] p-[3px]"
+        className="flex gap-0.5 rounded-[11px] bg-[var(--bank-soft)] p-[3px]"
       >
         {TAB_IDS.map((id) => {
           const selected = tab === id
@@ -29,8 +29,8 @@ export function MonthTabNav({ tab, onChange }: Props) {
               onClick={() => onChange(id)}
               className={
                 selected
-                  ? 'flex min-w-0 flex-1 items-center justify-center rounded-lg bg-[#233b2b] py-2.5 text-[11px] font-bold leading-[15px] text-white'
-                  : 'flex min-w-0 flex-1 items-center justify-center py-2.5 text-[11px] font-semibold leading-[15px] text-[#526054]'
+                  ? 'flex min-w-0 flex-1 items-center justify-center rounded-lg bg-[var(--brand)] py-2.5 text-[11px] font-bold leading-[15px] text-[var(--panel)]'
+                  : 'flex min-w-0 flex-1 items-center justify-center py-2.5 text-[11px] font-semibold leading-[15px] text-[var(--muted)]'
               }
             >
               {t(`month.tabs.${id}`)}

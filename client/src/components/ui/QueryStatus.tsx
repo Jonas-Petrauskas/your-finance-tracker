@@ -22,17 +22,17 @@ export function QueryStatus({
     <>
       {loading && !hasData ? <LoadingState /> : null}
       {error ? (
-        <p className="rounded-[10px] border border-[#e9d5d0] bg-[#fdf5f3] px-3 py-2 text-[13px] font-semibold text-[#923b33]">
+        <p className="rounded-[10px] border border-[var(--expense-border)] bg-[var(--expense-soft)] px-3 py-2 text-[13px] font-semibold text-[var(--expense)]">
           {t('errors.graphqlUnreachable')}
         </p>
       ) : null}
       {actionError ? (
-        <p className="rounded-[10px] border border-[#e9d5d0] bg-[#fdf5f3] px-3 py-2 text-[13px] font-semibold text-[#923b33]">
+        <p className="rounded-[10px] border border-[var(--expense-border)] bg-[var(--expense-soft)] px-3 py-2 text-[13px] font-semibold text-[var(--expense)]">
           {actionError}
         </p>
       ) : null}
       {emptyMessage ? (
-        <p className="rounded-[10px] border border-[#dbdfd3] bg-white px-3 py-2 text-[13px] text-[#526054]">
+        <p className="rounded-[10px] border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-[13px] text-[var(--muted)]">
           {emptyMessage}
         </p>
       ) : null}

@@ -16,22 +16,22 @@ export function OverviewCashflow({ summary, currency }: Props) {
       key: 'in',
       label: t('month.overview.moneyIn'),
       value: formatMoney(summary.incomeCents, currency),
-      className: 'bg-white',
-      valueClass: 'text-[#202a20]',
+      className: 'bg-[var(--panel)]',
+      valueClass: 'text-[var(--ink)]',
     },
     {
       key: 'out',
       label: t('month.overview.moneyOut'),
       value: formatMoney(summary.expenseCents, currency),
-      className: 'bg-white',
-      valueClass: 'text-[#202a20]',
+      className: 'bg-[var(--panel)]',
+      valueClass: 'text-[var(--ink)]',
     },
     {
       key: 'left',
       label: t('month.overview.leftOver'),
       value: formatMoney(summary.leftCents, currency),
-      className: leftNegative ? 'bg-[#ffe1dc]' : 'bg-[#e9f1db]',
-      valueClass: leftNegative ? 'text-[#d6453a]' : 'text-[#202a20]',
+      className: leftNegative ? 'bg-[var(--expense-soft)]' : 'bg-[var(--brand-soft)]',
+      valueClass: leftNegative ? 'text-[var(--expense)]' : 'text-[var(--ink)]',
     },
   ] as const
 
@@ -40,9 +40,9 @@ export function OverviewCashflow({ summary, currency }: Props) {
       {cards.map((card) => (
         <div
           key={card.key}
-          className={`flex min-w-0 flex-1 flex-col gap-1 rounded-2xl border border-[#dbdfd3] px-2.5 py-3 sm:gap-1.5 sm:p-4 ${card.className}`}
+          className={`flex min-w-0 flex-1 flex-col gap-1 rounded-2xl border border-[var(--line)] px-2.5 py-3 sm:gap-1.5 sm:p-4 ${card.className}`}
         >
-          <p className="truncate text-[11px] font-semibold leading-[15px] text-[#526054] sm:text-xs sm:leading-[17px]">
+          <p className="truncate text-[11px] font-semibold leading-[15px] text-[var(--muted)] sm:text-xs sm:leading-[17px]">
             {card.label}
           </p>
           <p

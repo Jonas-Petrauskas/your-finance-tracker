@@ -91,7 +91,6 @@ export function MonthPage() {
           ) : null}
 
           <MonthPageHeading
-            eyebrow={label.toUpperCase()}
             title={t(`month.tabs.${tab}`)}
             subtitle={
               tab === 'goals'
@@ -116,7 +115,7 @@ export function MonthPage() {
                         : { tab: 'plan', intent: 'plan' },
                     )
                   }}
-                  className="inline-flex shrink-0 items-center justify-center gap-[7px] rounded-[10px] bg-[#233b2b] px-[13px] py-[11px] text-[13px] font-semibold leading-[18px] text-white"
+                  className="inline-flex shrink-0 items-center justify-center gap-[7px] rounded-[10px] bg-[var(--brand)] px-[13px] py-[11px] text-[13px] font-semibold leading-[18px] text-[var(--panel)]"
                 >
                   <img
                     src={iconPlus}

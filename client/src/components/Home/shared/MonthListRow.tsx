@@ -30,10 +30,10 @@ function MonthIdentity({
 }) {
   return (
     <div className="flex min-w-0 flex-1 flex-col gap-0.5 text-left">
-      <p className="truncate text-base font-bold leading-[22px] text-[#202a20]">
+      <p className="truncate text-base font-bold leading-[22px] text-[var(--ink)]">
         {label}
       </p>
-      <p className="text-[11px] font-medium leading-[15px] text-[#526054]">
+      <p className="text-[11px] font-medium leading-[15px] text-[var(--muted)]">
         {status}
       </p>
     </div>
@@ -67,20 +67,20 @@ export function MonthListRow({
         ? t('home.monthRow.cashNotSet')
         : formatMoney(month.bankBalanceCents, currency),
     leftClass:
-      month.summary.leftCents < 0 ? 'text-[#d6453a]' : 'text-[#233b2b]',
+      month.summary.leftCents < 0 ? 'text-[var(--expense)]' : 'text-[var(--brand)]',
   }
 
   const mobileStats = (
     [
-      ['in', t('home.monthRow.in'), stats.income, 'text-[#202a20]'],
-      ['out', t('home.monthRow.out'), stats.expense, 'text-[#202a20]'],
+      ['in', t('home.monthRow.in'), stats.income, 'text-[var(--ink)]'],
+      ['out', t('home.monthRow.out'), stats.expense, 'text-[var(--ink)]'],
       ['left', t('home.monthRow.left'), stats.left, stats.leftClass],
-      ['cash', t('home.monthRow.cash'), stats.cash, 'text-[#202a20]'],
+      ['cash', t('home.monthRow.cash'), stats.cash, 'text-[var(--ink)]'],
     ] as const
   )
 
   return (
-    <li className="rounded-[14px] border border-[#dbdfd3] bg-white lg:overflow-hidden">
+    <li className="rounded-[14px] border border-[var(--line)] bg-[var(--panel)] lg:overflow-hidden">
       <div className="flex flex-col gap-[9px] p-[14px] lg:hidden">
         <div className="flex items-center gap-1.5">
           <Link to={href} className="min-w-0 flex-1" aria-label={openLabel}>
@@ -109,7 +109,7 @@ export function MonthListRow({
         <Link to={href} className="flex gap-[5px]" aria-label={openLabel}>
           {mobileStats.map(([key, label, value, className]) => (
             <div key={key} className="flex min-w-0 flex-1 flex-col gap-[3px]">
-              <span className="text-[11px] font-medium leading-[15px] text-[#526054]">
+              <span className="text-[11px] font-medium leading-[15px] text-[var(--muted)]">
                 {label}
               </span>
               <span
@@ -125,10 +125,10 @@ export function MonthListRow({
       <div className="hidden min-h-16 items-center lg:flex">
         <div className="flex min-w-0 flex-1 items-center gap-3 px-[14px] py-3">
           <MonthIdentity label={month.label} status={status} />
-          <p className="min-w-0 flex-1 truncate text-[15px] font-bold leading-5 text-[#202a20]">
+          <p className="min-w-0 flex-1 truncate text-[15px] font-bold leading-5 text-[var(--ink)]">
             {stats.income}
           </p>
-          <p className="min-w-0 flex-1 truncate text-[15px] font-bold leading-5 text-[#202a20]">
+          <p className="min-w-0 flex-1 truncate text-[15px] font-bold leading-5 text-[var(--ink)]">
             {stats.expense}
           </p>
           <p
@@ -136,7 +136,7 @@ export function MonthListRow({
           >
             {stats.left}
           </p>
-          <p className="min-w-0 flex-1 truncate text-[15px] font-bold leading-5 text-[#202a20]">
+          <p className="min-w-0 flex-1 truncate text-[15px] font-bold leading-5 text-[var(--ink)]">
             {stats.cash}
           </p>
           {justAdded ? (
@@ -152,13 +152,13 @@ export function MonthListRow({
           )}
         </div>
 
-        <div className="flex h-16 w-[90px] shrink-0 items-center justify-center bg-[#f8f9f4]">
+        <div className="flex h-16 w-[90px] shrink-0 items-center justify-center bg-[var(--bank-soft)]">
           {justAdded ? null : (
             <button
               type="button"
               onClick={handleDelete}
               aria-label={deleteLabel}
-              className="inline-flex h-11 w-[67px] items-center justify-center rounded-lg border border-[#e9d5d0] bg-[#fdf5f3] px-[11px] text-[12px] font-semibold leading-4 text-[#923b33]"
+              className="inline-flex h-11 w-[67px] items-center justify-center rounded-lg border border-[var(--expense-border)] bg-[var(--expense-soft)] px-[11px] text-[12px] font-semibold leading-4 text-[var(--expense)]"
             >
               {t('home.monthRow.delete')}
             </button>

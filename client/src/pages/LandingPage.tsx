@@ -2,13 +2,12 @@ import { SignInButton, useAuth } from '@clerk/react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import brandMark from '../assets/brand-mark.svg'
-import iconArrow from '../assets/landing/icon-arrow.svg'
 import { LandingFeatures } from '../components/Landing/LandingFeatures'
 import { LandingFooter } from '../components/Landing/LandingFooter'
 import { LandingWeekPreview } from '../components/Landing/LandingWeekPreview'
 
 const signInClass =
-  'rounded-[10px] border border-[#dbdfd3] bg-white px-3.5 py-[11px] text-[13px] font-bold text-[#202a20]'
+  'rounded-xl border border-[var(--line)] bg-[var(--panel)] px-3.5 py-[11px] text-[13px] font-semibold text-[var(--ink)] transition-colors hover:border-[var(--brand-accent)] hover:bg-[var(--brand-soft)]'
 
 function LandingSignIn() {
   const { t } = useTranslation()
@@ -40,14 +39,11 @@ function LandingCta() {
   const { isLoaded, isSignedIn } = useAuth()
 
   const label = (
-    <>
-      <img src={iconArrow} alt="" width={16} height={16} className="shrink-0" />
-      <span>{isSignedIn ? t('landing.ctaSignedIn') : t('landing.cta')}</span>
-    </>
+    <span>{isSignedIn ? t('landing.ctaSignedIn') : t('landing.cta')}</span>
   )
 
   const className =
-    'inline-flex w-full items-center justify-center gap-2 rounded-[10px] bg-[#ddf29b] px-3.5 py-[11px] text-[13px] font-bold text-[#202a20] lg:w-auto'
+    'inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[var(--brand-accent)] px-4 py-[11px] text-[13px] font-semibold text-[var(--ink)] transition-colors hover:bg-[var(--ink)] hover:text-[var(--panel)] lg:w-auto'
 
   if (!isLoaded) {
     return (
@@ -78,10 +74,10 @@ export function LandingPage() {
   const { t } = useTranslation()
 
   return (
-    <div className="flex min-h-svh w-full flex-col bg-[#f7f6ef] text-[#202a20]">
-      <header className="flex items-center gap-2.5 bg-white px-5 py-[15px] lg:px-11">
+    <div className="flex min-h-svh w-full flex-col bg-[var(--paper)] text-[var(--ink)]">
+      <header className="flex items-center gap-2.5 border-b border-[var(--line)] bg-[var(--panel)] px-5 py-[15px] lg:px-11">
         <div className="flex min-w-0 flex-1 items-center gap-2">
-          <div className="flex shrink-0 items-center rounded-lg bg-[#233b2b] p-1.5">
+          <div className="flex shrink-0 items-center rounded-lg bg-[var(--brand)] p-1.5">
             <img
               src={brandMark}
               alt=""
@@ -90,24 +86,21 @@ export function LandingPage() {
               className="size-[19px]"
             />
           </div>
-          <p className="truncate text-[15px] font-bold leading-[21px] text-[#202a20]">
+          <p className="truncate text-[15px] font-bold leading-[21px] text-[var(--ink)]">
             {t('landing.brand')}
           </p>
         </div>
         <LandingSignIn />
       </header>
 
-      <main className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-6 px-5 py-[22px] lg:gap-6 lg:px-11 lg:py-[34px]">
-        <section className="flex w-full flex-col items-stretch gap-6 rounded-[21px] bg-[#233b2b] p-[19px] lg:flex-row lg:items-center lg:gap-[42px] lg:p-10">
-          <div className="flex min-w-0 flex-1 flex-col gap-[15px]">
-            <p className="text-[10px] font-bold tracking-[1.2px] text-[#ddf29b]">
-              {t('landing.eyebrow')}
-            </p>
-            <h1 className="display text-[33px] font-bold leading-9 tracking-[-1.4px] text-white lg:text-[56px] lg:leading-[60px]">
+      <main className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-10 px-5 py-[22px] lg:gap-12 lg:px-11 lg:py-[34px]">
+        <section className="flex w-full flex-col items-stretch gap-8 lg:flex-row lg:items-center lg:gap-12">
+          <div className="flex min-w-0 flex-1 flex-col gap-4">
+            <h1 className="display text-[33px] font-bold leading-9 tracking-[-0.03em] text-[var(--ink)] lg:text-[52px] lg:leading-[56px]">
               <span className="block">{t('landing.headlineLine1')}</span>
               <span className="block">{t('landing.headlineLine2')}</span>
             </h1>
-            <p className="text-sm leading-5 text-[#c9dcbf] lg:text-[17px] lg:leading-6">
+            <p className="max-w-[42ch] text-sm leading-5 text-[var(--muted)] lg:text-[17px] lg:leading-6">
               {t('landing.blurb')}
             </p>
             <LandingCta />

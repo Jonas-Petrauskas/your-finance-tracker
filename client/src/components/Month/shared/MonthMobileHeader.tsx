@@ -15,11 +15,11 @@ export function MonthMobileHeader({ currency, year, month }: Props) {
   const { t } = useTranslation()
 
   return (
-    <header className="flex items-center gap-2.5 bg-white px-5 py-[15px] lg:hidden">
+    <header className="flex items-center gap-2.5 bg-[var(--panel)] px-5 py-[15px] lg:hidden">
       <div className="flex min-w-0 flex-1 items-center gap-2">
         <Link
           to="/months"
-          className="flex shrink-0 items-center rounded-[9px] bg-[#e9f1db] p-2"
+          className="flex shrink-0 items-center rounded-[9px] bg-[var(--brand-soft)] p-2"
           aria-label={t('common.backToHome')}
         >
           <img

@@ -20,7 +20,7 @@ export function MonthDesktopToolbar({
 
   return (
     <div className="hidden items-center gap-2.5 lg:flex">
-      <p className="min-w-0 flex-1 text-[13px] font-medium leading-[18px] text-[#526054]">
+      <p className="min-w-0 flex-1 text-[13px] font-medium leading-[18px] text-[var(--muted)]">
         <Link to="/months" className="hover:underline">
           {t('home.sidebar.months')}
         </Link>

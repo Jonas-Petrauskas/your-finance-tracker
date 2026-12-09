@@ -77,7 +77,7 @@ export function AppSidebar({
 
       <div className="h-px w-full bg-[var(--line)]" />
 
-      <p className="text-[10px] font-bold tracking-[0.12em] text-[var(--muted)]">
+      <p className="text-[13px] font-semibold text-[var(--muted)]">
         {t('home.sidebar.workspace')}
       </p>
 
@@ -119,13 +119,13 @@ export function AppSidebar({
         })}
       </nav>
 
-      <div className="h-px w-full bg-[#dbdfd3]" />
+      <div className="h-px w-full bg-[var(--line)]" />
 
       <div className="flex flex-col gap-1">
-        <p className="text-[10px] font-bold uppercase text-[#526054]">
+        <p className="text-[13px] font-semibold text-[var(--muted)]">
           {focusLabel ?? t('home.sidebar.noMonth')}
         </p>
-        <p className="whitespace-pre-line text-[13px] font-medium leading-[18px] text-[#526054]">
+        <p className="whitespace-pre-line text-[13px] font-medium leading-[18px] text-[var(--muted)]">
           {note}
         </p>
       </div>

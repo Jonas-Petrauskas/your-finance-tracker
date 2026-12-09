@@ -26,14 +26,14 @@ export function GoalsCard({
   const covered = availableCents >= goal.targetCents
 
   return (
-    <article className="relative flex min-w-0 flex-1 flex-col gap-[9px] rounded-2xl border border-[#dbdfd3] bg-white p-4">
+    <article className="relative flex min-w-0 flex-1 flex-col gap-[9px] rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-4">
       <div className="flex items-start gap-2">
         <button
           type="button"
           onClick={() => onEdit(goal)}
           className="min-w-0 flex-1 text-left"
         >
-          <p className="text-lg font-bold leading-[25px] text-[#202a20]">
+          <p className="text-lg font-bold leading-[25px] text-[var(--ink)]">
             {goal.name}
           </p>
         </button>
@@ -60,23 +60,23 @@ export function GoalsCard({
         onClick={() => onEdit(goal)}
         className="flex flex-col gap-[9px] text-left"
       >
-        <p className="text-[25px] font-bold leading-[35px] tabular-nums text-[#202a20]">
+        <p className="text-[25px] font-bold leading-[35px] tabular-nums text-[var(--ink)]">
           {formatMoney(goal.targetCents, currency)}
         </p>
-        <p className="text-xs leading-[17px] text-[#526054]">
+        <p className="text-xs leading-[17px] text-[var(--muted)]">
           {t('month.goals.compareHint')}
         </p>
-        <div className="h-[7px] w-full overflow-hidden rounded bg-[#f0f2e9]">
+        <div className="h-[7px] w-full overflow-hidden rounded bg-[var(--bank-soft)]">
           <div
-            className="h-full rounded bg-[#233b2b]"
+            className="h-full rounded bg-[var(--brand)]"
             style={{ width: `${pct}%` }}
           />
         </div>
         <span
           className={`inline-flex w-fit items-center rounded-[7px] px-2 py-1 text-[11px] font-semibold leading-[15px] ${
             covered
-              ? 'bg-[#e9f1db] text-[#233b2b]'
-              : 'bg-[#f8e8c8] text-[#64461b]'
+              ? 'bg-[var(--brand-soft)] text-[var(--brand)]'
+              : 'bg-[var(--warn-soft)] text-[var(--ink)]'
           }`}
         >
           {covered

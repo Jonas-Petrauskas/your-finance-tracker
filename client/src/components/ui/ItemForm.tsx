@@ -78,7 +78,7 @@ function toIsoDate(year: number, month: number, day: number): string {
 }
 
 const fieldClass =
-  'w-full rounded-[9px] border border-[#dbdfd3] bg-[#f7f6ef] px-3 py-[11px] text-[15px] font-medium leading-[21px] text-[#202a20] outline-none placeholder:text-[#526054]/60 focus:border-[#233b2b]'
+  'w-full rounded-[9px] border border-[var(--line)] bg-[var(--paper)] px-3 py-[11px] text-[15px] font-medium leading-[21px] text-[var(--ink)] outline-none placeholder:text-[var(--muted)]/60 focus:border-[var(--brand)]'
 
 export function ItemForm({
   initial,
@@ -279,21 +279,20 @@ export function ItemForm({
       }}
     >
           <div className="flex flex-col gap-1.5">
-            <p className="text-[10px] font-bold leading-[14px] tracking-[1.2px] text-[#526054]">
-              {monthLabel.toUpperCase()}
-            </p>
             <h2
               id={titleId}
-              className="text-[28px] font-bold leading-[32px] tracking-[-1.2px] text-[#202a20] lg:text-[35px] lg:leading-[38px] lg:tracking-[-1.54px]"
+              className="text-[28px] font-bold leading-[32px] tracking-[-0.03em] text-[var(--ink)] lg:text-[35px] lg:leading-[38px]"
             >
               {title}
             </h2>
-            <p className="text-sm leading-5 text-[#526054]">{subtitle}</p>
+            <p className="text-sm leading-5 text-[var(--muted)]">
+              {monthLabel} · {subtitle}
+            </p>
           </div>
 
           {showDirectionChips ? (
             <div className="flex flex-col gap-1.5">
-              <p className="text-[13px] font-bold leading-[19px] text-[#202a20]">
+              <p className="text-[13px] font-bold leading-[19px] text-[var(--ink)]">
                 {t('month.itemForm.chipsLabel')}
               </p>
               <div className="flex flex-wrap gap-1.5">
@@ -304,10 +303,10 @@ export function ItemForm({
                       key={option.id}
                       type="button"
                       onClick={() => applyDirection(option.id)}
-                      className={`inline-flex items-center rounded-lg px-2.5 py-[7px] text-xs font-semibold leading-[17px] text-[#202a20] ${
+                      className={`inline-flex items-center rounded-lg px-2.5 py-[7px] text-xs font-semibold leading-[17px] text-[var(--ink)] ${
                         selected
-                          ? 'bg-[#e9f1db]'
-                          : 'border border-[#dbdfd3] bg-white'
+                          ? 'bg-[var(--brand-soft)]'
+                          : 'border border-[var(--line)] bg-[var(--panel)]'
                       }`}
                     >
                       {option.label}
@@ -319,7 +318,7 @@ export function ItemForm({
           ) : null}
 
           <label className="flex flex-col gap-[5px]">
-            <span className="text-[13px] font-bold leading-[19px] text-[#202a20]">
+            <span className="text-[13px] font-bold leading-[19px] text-[var(--ink)]">
               {t('common.fields.name')}
             </span>
             <input
@@ -337,12 +336,12 @@ export function ItemForm({
 
           <div className="flex gap-2">
             <label className="flex min-w-0 flex-1 flex-col gap-[5px]">
-              <span className="text-[13px] font-bold leading-[19px] text-[#202a20]">
+              <span className="text-[13px] font-bold leading-[19px] text-[var(--ink)]">
                 {t('common.fields.amount')}
               </span>
               <div className="relative">
                 {currencySymbol ? (
-                  <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[15px] font-medium leading-[21px] text-[#202a20]">
+                  <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[15px] font-medium leading-[21px] text-[var(--ink)]">
                     {currencySymbol}
                   </span>
                 ) : null}
@@ -358,7 +357,7 @@ export function ItemForm({
             </label>
 
             <div className="flex min-w-0 flex-1 flex-col gap-[5px]">
-              <span className="text-[13px] font-bold leading-[19px] text-[#202a20]">
+              <span className="text-[13px] font-bold leading-[19px] text-[var(--ink)]">
                 {isPlan
                   ? t('month.itemForm.dueDateOptionalLabel')
                   : t('month.itemForm.dueDateLabel')}
@@ -415,7 +414,7 @@ export function ItemForm({
                 <button
                   type="button"
                   onClick={() => setBillingDay('')}
-                  className="self-start text-xs font-semibold text-[#526054] underline-offset-2 hover:underline"
+                  className="self-start text-xs font-semibold text-[var(--muted)] underline-offset-2 hover:underline"
                 >
                   {t('month.itemForm.clearDueDate')}
                 </button>
@@ -424,7 +423,7 @@ export function ItemForm({
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <p className="text-[13px] font-bold leading-[19px] text-[#202a20]">
+            <p className="text-[13px] font-bold leading-[19px] text-[var(--ink)]">
               {t('month.itemForm.recurrenceLabel')}
             </p>
             <div className="flex gap-1.5">
@@ -451,10 +450,10 @@ export function ItemForm({
                       setOneOff(option.oneOff)
                       setActive(true)
                     }}
-                    className={`inline-flex min-w-0 flex-1 items-center justify-center rounded-lg px-2.5 py-[7px] text-xs font-semibold leading-[17px] text-[#202a20] ${
+                    className={`inline-flex min-w-0 flex-1 items-center justify-center rounded-lg px-2.5 py-[7px] text-xs font-semibold leading-[17px] text-[var(--ink)] ${
                       selected
-                        ? 'bg-[#e9f1db]'
-                        : 'border border-[#dbdfd3] bg-white'
+                        ? 'bg-[var(--brand-soft)]'
+                        : 'border border-[var(--line)] bg-[var(--panel)]'
                     }`}
                   >
                     {option.label}
@@ -480,13 +479,13 @@ export function ItemForm({
           ) : null}
 
           {error ? (
-            <p className="text-sm text-[#8b3a2a]">{error}</p>
+            <p className="text-sm text-[var(--expense)]">{error}</p>
           ) : null}
 
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex w-full items-center justify-center rounded-[10px] bg-[#233b2b] px-[14px] py-[11px] text-[13px] font-bold leading-[19px] text-white disabled:opacity-50"
+            className="inline-flex w-full items-center justify-center rounded-[10px] bg-[var(--brand)] px-[14px] py-[11px] text-[13px] font-bold leading-[19px] text-[var(--panel)] disabled:opacity-50"
           >
             {submitLabel}
           </button>
@@ -495,7 +494,7 @@ export function ItemForm({
             <button
               type="button"
               onClick={onCancel}
-              className="inline-flex w-full items-center justify-center rounded-[10px] border border-[#dbdfd3] bg-white px-[14px] py-[11px] text-[13px] font-bold leading-[19px] text-[#202a20]"
+              className="inline-flex w-full items-center justify-center rounded-[10px] border border-[var(--line)] bg-[var(--panel)] px-[14px] py-[11px] text-[13px] font-bold leading-[19px] text-[var(--ink)]"
             >
               {t('common.cancel')}
             </button>

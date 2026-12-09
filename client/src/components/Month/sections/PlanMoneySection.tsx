@@ -35,12 +35,12 @@ export function PlanMoneySection({
   if (items.length === 0) return null
 
   return (
-    <section className="flex min-w-0 flex-1 flex-col gap-[11px] rounded-2xl border border-[#dbdfd3] bg-white p-4">
+    <section className="flex min-w-0 flex-1 flex-col gap-[11px] rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-4">
       <div className="flex flex-col gap-[5px]">
-        <h2 className="text-[22px] font-bold leading-[30px] text-[#202a20]">
+        <h2 className="text-[22px] font-bold leading-[30px] text-[var(--ink)]">
           {title}
         </h2>
-        <p className="text-[13px] leading-[18px] text-[#526054]">
+        <p className="text-[13px] leading-[18px] text-[var(--muted)]">
           {t('month.plan.plannedTotal', {
             amount: formatMoney(plannedCents, currency),
           })}
@@ -50,7 +50,7 @@ export function PlanMoneySection({
       {items.map((item, index) => (
         <div key={item.id} className="flex flex-col gap-[11px]">
           {index > 0 || items.length > 1 ? (
-            <div className="h-px w-full bg-[#dbdfd3]" />
+            <div className="h-px w-full bg-[var(--line)]" />
           ) : null}
           <PlanItemRow
             item={item}
@@ -65,7 +65,7 @@ export function PlanMoneySection({
       ))}
 
       {showInactiveNote && hasInactive ? (
-        <p className="text-xs leading-[17px] text-[#526054]">
+        <p className="text-xs leading-[17px] text-[var(--muted)]">
           {t('month.plan.inactiveNote')}
         </p>
       ) : null}

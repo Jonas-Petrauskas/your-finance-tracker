@@ -134,7 +134,7 @@ export function ActionsMenu({ label, items, onOpenChange }: Props) {
         aria-expanded={open}
         aria-haspopup="menu"
         onClick={() => updateOpen(!open)}
-        className="flex items-center rounded-[7px] bg-[#f0f2e9] p-[7px]"
+        className="flex items-center rounded-[7px] bg-[var(--brand-soft)] p-[7px] shadow-[inset_0_0_0_1.5px_var(--brand-accent)] transition-colors hover:bg-[var(--warn-soft)]"
       >
         <img
           src={iconDots}
@@ -155,7 +155,7 @@ export function ActionsMenu({ label, items, onOpenChange }: Props) {
                 left: position.left,
                 width: position.width,
               }}
-              className="fixed z-[70] overflow-hidden rounded-[10px] border border-[#dbdfd3] bg-white shadow-sm"
+              className="fixed z-[70] overflow-hidden rounded-[10px] border border-[var(--line)] bg-[var(--panel)] shadow-sm"
             >
               {items.map((item) => {
                 const isDanger = item.tone === 'danger'
@@ -166,8 +166,8 @@ export function ActionsMenu({ label, items, onOpenChange }: Props) {
                     role="menuitem"
                     className={`block w-full px-3 py-2 text-left text-sm ${
                       isDanger
-                        ? 'text-[#d6453a] lg:hover:bg-[#ffe1dc]'
-                        : 'text-[#202a20] lg:hover:bg-[#f0f2e9]'
+                        ? 'text-[var(--expense)] lg:hover:bg-[var(--expense-soft)]'
+                        : 'text-[var(--ink)] lg:hover:bg-[var(--bank-soft)]'
                     }`}
                     onClick={() => {
                       updateOpen(false)

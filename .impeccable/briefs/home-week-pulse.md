@@ -2,14 +2,14 @@
 
 ## Direction contract
 
-**THESIS:** Week left is a warm backglass score — playful Soft Ledger money honesty, not a green fintech dashboard and not a pinball costume.
+**THESIS:** Week left as a Soft Ledger score with conviction — warm paper world, amber at full strength for today and due, not pinball and not green fintech.
 
-**OWN-WORLD:** Cream glass ground (#F7E8D0 → #FFE8A3), slate ink (#1F242B), coral due/today (#E07A3D), gold rim (#D4A017). Display score face (Anton) for the pulse amount; Figtree for UI. Density is generous with one isolated due plate.
+**OWN-WORLD:** Warm paper (#F4F1EA), soft panel (#FFFCF7), slate ink (#2A3038), richer amber accent (#C17F32). Figtree only — score is weight/size. Amber border on pulse; solid amber today chip and due CTA. No glow, gold rim, gradient glass, Anton, or eyebrow kickers.
 
-**STORY:** Visitor sees how much they can spend per day, which day of the week they’re on, and one clear next unpaid bill — then can log spend or open bills.
+**STORY:** Visitor sees how much they can spend per day, which day they’re on, and one clear next unpaid bill — then can log spend or open bills.
 
-**FIRST VIEWPORT:** Slate app shell; cream backglass pulse card with large score amount; week as lit lamp strip (coral on today); coral-isolated due CTA when a bill is soon; secondary bill rows quiet beneath. Logo may recolor to slate + coral/cream.
+**FIRST VIEWPORT:** Warm paper shell; pulse panel with amber rim as the peak; large Figtree amount (range as quiet meta); week chips with solid amber today; solid amber due CTA; quieter bill rows. Logo slate + amber.
 
-**FORM:** Pinball Backglass Pulse · grounded · seed:3eb1c917d1ff986a
+**FORM:** Pinball Backglass Pulse · quieter · bolder · polish · seed:3eb1c917d1ff986a
 
-**RAISES KEPT:** One seal-like accent for due (not scattered coral); Pay action isolated with space; magnitude by scale/weight of the score numeral.
+**RAISES KEPT:** One accent job for due/today; Pay action isolated in amber; magnitude by type scale.

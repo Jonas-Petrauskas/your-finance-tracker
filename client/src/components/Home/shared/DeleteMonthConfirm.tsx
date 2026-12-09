@@ -60,7 +60,7 @@ export function DeleteMonthConfirm({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <button
         type="button"
-        className="absolute inset-0 bg-[#202a20]/40 backdrop-blur-[2px]"
+        className="absolute inset-0 bg-[var(--ink)]/40 backdrop-blur-[2px]"
         aria-label={t('home.deleteMonth.keep', { name })}
         onClick={onCancel}
       />
@@ -69,27 +69,27 @@ export function DeleteMonthConfirm({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={messageId}
-        className="relative z-10 flex w-full max-w-[510px] flex-col gap-[17px] rounded-2xl border border-[#dbdfd3] bg-white p-[18px] shadow-xl lg:p-8"
+        className="relative z-10 flex w-full max-w-[510px] flex-col gap-[17px] rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-[18px] shadow-xl lg:p-8"
       >
         <div className="flex flex-col gap-1.5">
-          <p className="text-[10px] font-bold leading-[14px] tracking-[1.2px] text-[#526054]">
+          <p className="text-[10px] font-bold leading-[14px] tracking-[1.2px] text-[var(--muted)]">
             {t('home.deleteMonth.eyebrow')}
           </p>
           <h2
             id={titleId}
-            className="text-[28px] font-bold leading-[32px] tracking-[-1.2px] text-[#202a20] lg:text-[35px] lg:leading-[38px] lg:tracking-[-1.54px]"
+            className="text-[28px] font-bold leading-[32px] tracking-[-1.2px] text-[var(--ink)] lg:text-[35px] lg:leading-[38px] lg:tracking-[-1.54px]"
           >
             {t('home.deleteMonth.title', { label: month.label })}
           </h2>
-          <p id={messageId} className="text-sm leading-5 text-[#526054]">
+          <p id={messageId} className="text-sm leading-5 text-[var(--muted)]">
             {nextName
               ? t('home.deleteMonth.body', { name, nextName })
               : t('home.deleteMonth.bodySolo', { name })}
           </p>
         </div>
 
-        <div className="rounded-[10px] bg-[#f9ece8] p-3">
-          <p className="text-[13px] font-bold leading-[19px] text-[#923b33]">
+        <div className="rounded-[10px] bg-[var(--expense-soft)] p-3">
+          <p className="text-[13px] font-bold leading-[19px] text-[var(--expense)]">
             {t('home.deleteMonth.warning')}
           </p>
         </div>
@@ -98,7 +98,7 @@ export function DeleteMonthConfirm({
           ref={cancelRef}
           type="button"
           onClick={onCancel}
-          className="inline-flex w-full items-center justify-center rounded-[10px] border border-[#dbdfd3] bg-white px-[14px] py-[11px] text-[13px] font-bold leading-[19px] text-[#202a20]"
+          className="inline-flex w-full items-center justify-center rounded-[10px] border border-[var(--line)] bg-[var(--panel)] px-[14px] py-[11px] text-[13px] font-bold leading-[19px] text-[var(--ink)]"
         >
           {t('home.deleteMonth.keep', { name })}
         </button>
@@ -106,7 +106,7 @@ export function DeleteMonthConfirm({
         <button
           type="button"
           onClick={onConfirm}
-          className="inline-flex w-full items-center justify-center rounded-[10px] bg-[#923b33] px-[14px] py-[11px] text-[13px] font-bold leading-[19px] text-white"
+          className="inline-flex w-full items-center justify-center rounded-[10px] bg-[var(--expense)] px-[14px] py-[11px] text-[13px] font-bold leading-[19px] text-[var(--panel)]"
         >
           {t('home.deleteMonth.confirm', { name })}
         </button>

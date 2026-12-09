@@ -1,37 +1,37 @@
 import { useTranslation } from 'react-i18next'
-import calendarSm from '../../assets/landing/icon-calendar-sm.svg'
 
 const DAY_KEYS = ['m', 't', 'w', 't2', 'f', 's', 's2'] as const
 
 export function LandingWeekPreview() {
   const { t } = useTranslation()
-  // Figma highlights Wednesday (index 2) as the “today” example.
   const todayIndex = 2
 
   return (
-    <div className="flex w-full flex-col gap-[13px] rounded-[16px] bg-[#ddf29b] p-4 lg:p-[25px]">
-      <p className="text-[10px] font-bold tracking-[1.2px] text-[#233b2b]">
-        {t('landing.pulsePreview.eyebrow')}
-      </p>
-      <p className="text-[45px] font-bold leading-[49px] tracking-[-1.98px] text-[#233b2b] lg:text-[61px] lg:leading-[66px] lg:tracking-[-2.68px]">
+    <div
+      className="flex w-full flex-col gap-3 rounded-2xl border-2 border-[var(--brand-accent)] bg-[var(--panel)] p-5 text-[var(--ink)] lg:p-6"
+      aria-label={t('landing.pulsePreview.eyebrow')}
+    >
+      <p className="score text-[52px] tabular-nums text-[var(--ink)] lg:text-[64px]">
         {t('landing.pulsePreview.amount')}
       </p>
-      <p className="text-base font-semibold leading-[23px] text-[#233b2b]">
+      <p className="text-[15px] font-semibold leading-[22px] text-[var(--muted)]">
         {t('landing.pulsePreview.perDay')}
       </p>
-      <div className="flex w-full gap-[5px]">
+      <div className="flex w-full gap-1" aria-hidden>
         {DAY_KEYS.map((key, index) => {
           const active = index === todayIndex
           return (
             <div
               key={key}
-              className={`flex flex-1 flex-col items-center rounded-[6px] py-1.5 ${
-                active ? 'bg-[#233b2b]' : 'bg-[#c8de84]'
+              className={`flex min-h-10 flex-1 flex-col items-center justify-center rounded-lg py-1.5 ${
+                active
+                  ? 'bg-[var(--brand-accent)] text-[var(--ink)]'
+                  : 'text-[var(--muted)]'
               }`}
             >
               <span
-                className={`text-[11px] font-bold leading-4 ${
-                  active ? 'text-white' : 'text-[#233b2b]'
+                className={`text-[11px] leading-4 ${
+                  active ? 'font-bold' : 'font-medium'
                 }`}
               >
                 {t(`landing.pulsePreview.days.${key}`)}
@@ -40,18 +40,9 @@ export function LandingWeekPreview() {
           )
         })}
       </div>
-      <div className="flex w-full items-center gap-[7px] rounded-lg bg-white px-2.5 py-2.5">
-        <img
-          src={calendarSm}
-          alt=""
-          width={15}
-          height={15}
-          className="shrink-0"
-        />
-        <p className="flex-1 text-xs font-semibold leading-[17px] text-[#233b2b]">
-          {t('landing.pulsePreview.dueSoon')}
-        </p>
-      </div>
+      <p className="rounded-xl bg-[var(--brand-accent)] px-3 py-2.5 text-[13px] font-semibold leading-[18px] text-[var(--ink)]">
+        {t('landing.pulsePreview.dueSoon')}
+      </p>
     </div>
   )
 }

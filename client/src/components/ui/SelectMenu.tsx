@@ -31,10 +31,10 @@ type Props<T extends string> = {
 }
 
 const chipTriggerClass =
-  'inline-flex items-center justify-center gap-[7px] rounded-[10px] border border-[#dbdfd3] bg-white px-[9px] py-[7px] text-[12px] font-semibold leading-[17px] text-[#202a20] outline-none focus:border-[#233b2b] disabled:opacity-50'
+  'inline-flex items-center justify-center gap-[7px] rounded-[10px] border border-[var(--line)] bg-[var(--panel)] px-[9px] py-[7px] text-[12px] font-semibold leading-[17px] text-[var(--ink)] outline-none focus:border-[var(--brand)] disabled:opacity-50'
 
 const fieldTriggerClass =
-  'flex w-full items-center rounded-[9px] border bg-[#f7f6ef] text-left text-[15px] font-medium leading-[21px] text-[#202a20] outline-none focus:border-[#233b2b] disabled:opacity-50'
+  'flex w-full items-center rounded-[9px] border bg-[var(--paper)] text-left text-[15px] font-medium leading-[21px] text-[var(--ink)] outline-none focus:border-[var(--brand)] disabled:opacity-50'
 
 export function SelectMenu<T extends string>({
   value,
@@ -152,10 +152,10 @@ export function SelectMenu<T extends string>({
   }
 
   const triggerClass = isChip
-    ? `${chipTriggerClass} ${open ? 'border-[#233b2b]' : ''}`
+    ? `${chipTriggerClass} ${open ? 'border-[var(--brand)]' : ''}`
     : `${fieldTriggerClass} ${
         compact ? 'gap-1.5 px-2.5 py-1.5' : 'justify-between gap-3 px-3 py-[11px]'
-      } ${open ? 'border-[#233b2b]' : 'border-[#dbdfd3]'}`
+      } ${open ? 'border-[var(--brand)]' : 'border-[var(--line)]'}`
 
   return (
     <div
@@ -165,7 +165,7 @@ export function SelectMenu<T extends string>({
       {label && !isChip ? (
         <span
           id={`${buttonId}-label`}
-          className="text-[13px] font-bold leading-[19px] text-[#202a20]"
+          className="text-[13px] font-bold leading-[19px] text-[var(--ink)]"
         >
           {label}
         </span>
@@ -198,7 +198,7 @@ export function SelectMenu<T extends string>({
           />
         ) : !isChip ? (
           <span
-            className={`shrink-0 text-[#526054] transition-transform duration-150 ${
+            className={`shrink-0 text-[var(--muted)] transition-transform duration-150 ${
               open ? 'rotate-180' : ''
             }`}
             aria-hidden
@@ -222,7 +222,7 @@ export function SelectMenu<T extends string>({
                 left: position.left,
                 width: position.width,
               }}
-              className="fixed z-[60] flex max-h-64 flex-col overflow-auto rounded-[10px] border border-[#dbdfd3] bg-white shadow-sm outline-none"
+              className="fixed z-[60] flex max-h-64 flex-col overflow-auto rounded-[10px] border border-[var(--line)] bg-[var(--panel)] shadow-sm outline-none"
             >
               {options.map((option, index) => {
                 const isSelected = option.value === value
@@ -241,15 +241,15 @@ export function SelectMenu<T extends string>({
                           : 'px-3 py-2.5 text-sm font-medium'
                       } ${
                         isSelected
-                          ? 'bg-[#e9f1db] text-[#233b2b]'
+                          ? 'bg-[var(--brand-soft)] text-[var(--brand)]'
                           : isActive
-                            ? 'bg-[#f0f2e9] text-[#202a20]'
-                            : 'text-[#202a20]'
+                            ? 'bg-[var(--bank-soft)] text-[var(--ink)]'
+                            : 'text-[var(--ink)]'
                       }`}
                     >
                       <span className="min-w-0 truncate">{option.label}</span>
                       {option.symbol ? (
-                        <span className="shrink-0 tabular-nums text-[#526054]">
+                        <span className="shrink-0 tabular-nums text-[var(--muted)]">
                           {option.symbol}
                         </span>
                       ) : showCheck && isSelected ? (

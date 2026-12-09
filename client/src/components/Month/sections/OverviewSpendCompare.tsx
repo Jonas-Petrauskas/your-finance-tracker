@@ -58,42 +58,42 @@ export function OverviewSpendCompare({
     : 0
 
   return (
-    <section className="flex w-full flex-col gap-3 rounded-2xl border border-[#dbdfd3] bg-white p-[18px] text-left">
+    <section className="flex w-full flex-col gap-3 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-[18px] text-left">
       <div className="flex flex-col gap-[5px]">
-        <p className="text-[22px] font-bold leading-[30px] text-[#202a20]">
+        <p className="text-[22px] font-bold leading-[30px] text-[var(--ink)]">
           {title}
         </p>
-        <p className="text-[13px] leading-[18px] text-[#526054]">{subtitle}</p>
+        <p className="text-[13px] leading-[18px] text-[var(--muted)]">{subtitle}</p>
       </div>
 
       {compare.hasPrevious ? (
         <>
           <div className="flex items-center gap-1.5">
-            <p className="min-w-0 flex-1 text-[13px] font-semibold leading-[18px] text-[#202a20]">
+            <p className="min-w-0 flex-1 text-[13px] font-semibold leading-[18px] text-[var(--ink)]">
               {currentShortLabel}
             </p>
-            <p className="text-[13px] font-bold leading-[18px] text-[#202a20]">
+            <p className="text-[13px] font-bold leading-[18px] text-[var(--ink)]">
               {formatMoney(compare.currentExpenseCents, currency)}
             </p>
           </div>
-          <div className="h-[7px] w-full overflow-hidden rounded bg-[#f0f2e9]">
+          <div className="h-[7px] w-full overflow-hidden rounded bg-[var(--bank-soft)]">
             <div
-              className="h-full rounded bg-[#233b2b]"
+              className="h-full rounded bg-[var(--brand)]"
               style={{ width: `${currentPct}%` }}
             />
           </div>
 
           <div className="flex items-center gap-1.5">
-            <p className="min-w-0 flex-1 text-[13px] font-semibold leading-[18px] text-[#202a20]">
+            <p className="min-w-0 flex-1 text-[13px] font-semibold leading-[18px] text-[var(--ink)]">
               {compare.previousShortLabel}
             </p>
-            <p className="text-[13px] font-bold leading-[18px] text-[#202a20]">
+            <p className="text-[13px] font-bold leading-[18px] text-[var(--ink)]">
               {formatMoney(compare.previousExpenseCents ?? 0, currency)}
             </p>
           </div>
-          <div className="h-[7px] w-full overflow-hidden rounded bg-[#f0f2e9]">
+          <div className="h-[7px] w-full overflow-hidden rounded bg-[var(--bank-soft)]">
             <div
-              className="h-full rounded bg-[#91a180]"
+              className="h-full rounded bg-[var(--brand-accent)]"
               style={{ width: `${previousPct}%` }}
             />
           </div>

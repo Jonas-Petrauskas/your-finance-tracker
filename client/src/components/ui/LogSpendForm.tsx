@@ -13,7 +13,7 @@ type Props = {
 }
 
 const fieldClass =
-  'w-full rounded-[9px] border border-[#dbdfd3] bg-[#f7f6ef] px-3 py-[11px] text-[15px] font-medium leading-[21px] text-[#202a20] outline-none placeholder:text-[#526054]/60 focus:border-[#233b2b]'
+  'w-full rounded-[9px] border border-[var(--line)] bg-[var(--paper)] px-3 py-[11px] text-[15px] font-medium leading-[21px] text-[var(--ink)] outline-none placeholder:text-[var(--muted)]/60 focus:border-[var(--brand)]'
 
 export function LogSpendForm({
   currency,
@@ -78,27 +78,24 @@ export function LogSpendForm({
       }}
     >
       <div className="flex flex-col gap-1.5">
-        <p className="text-[10px] font-bold leading-[14px] tracking-[1.2px] text-[#526054]">
-          {t('month.itemForm.logSpendEyebrow')}
-        </p>
         <h2
           id={titleId}
-          className="text-[28px] font-bold leading-[32px] tracking-[-1.2px] text-[#202a20] lg:text-[35px] lg:leading-[38px]"
+          className="text-[28px] font-bold leading-[32px] tracking-[-0.03em] text-[var(--ink)] lg:text-[35px] lg:leading-[38px]"
         >
           {t('month.itemForm.logSpendTitle')}
         </h2>
-        <p className="text-sm leading-5 text-[#526054]">
+        <p className="text-sm leading-5 text-[var(--muted)]">
           {t('month.itemForm.logSpendSubtitle')}
         </p>
       </div>
 
       <label className="flex flex-col gap-[5px]">
-        <span className="text-[13px] font-bold leading-[19px] text-[#202a20]">
+        <span className="text-[13px] font-bold leading-[19px] text-[var(--ink)]">
           {t('common.fields.amount')}
         </span>
         <div className="relative">
           {currencySymbol ? (
-            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[15px] font-medium leading-[21px] text-[#202a20]">
+            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[15px] font-medium leading-[21px] text-[var(--ink)]">
               {currencySymbol}
             </span>
           ) : null}
@@ -115,7 +112,7 @@ export function LogSpendForm({
       </label>
 
       <label className="flex flex-col gap-[5px]">
-        <span className="text-[13px] font-bold leading-[19px] text-[#202a20]">
+        <span className="text-[13px] font-bold leading-[19px] text-[var(--ink)]">
           {t('month.itemForm.logSpendWhatLabel')}
         </span>
         <input
@@ -126,12 +123,12 @@ export function LogSpendForm({
         />
       </label>
 
-      {error ? <p className="text-sm text-[#8b3a2a]">{error}</p> : null}
+      {error ? <p className="text-sm text-[var(--expense)]">{error}</p> : null}
 
       <button
         type="submit"
         disabled={submitting}
-        className="inline-flex w-full items-center justify-center rounded-[10px] bg-[#233b2b] px-[14px] py-[11px] text-[13px] font-bold leading-[19px] text-white disabled:opacity-50"
+        className="inline-flex w-full items-center justify-center rounded-[10px] bg-[var(--brand)] px-[14px] py-[11px] text-[13px] font-bold leading-[19px] text-[var(--panel)] disabled:opacity-50"
       >
         {t('month.itemForm.logSpendSubmit')}
       </button>
@@ -140,7 +137,7 @@ export function LogSpendForm({
         <button
           type="button"
           onClick={onCancel}
-          className="inline-flex w-full items-center justify-center rounded-[10px] border border-[#dbdfd3] bg-white px-[14px] py-[11px] text-[13px] font-bold leading-[19px] text-[#202a20]"
+          className="inline-flex w-full items-center justify-center rounded-[10px] border border-[var(--line)] bg-[var(--panel)] px-[14px] py-[11px] text-[13px] font-bold leading-[19px] text-[var(--ink)]"
         >
           {t('common.cancel')}
         </button>

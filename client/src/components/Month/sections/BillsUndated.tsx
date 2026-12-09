@@ -14,8 +14,8 @@ export function BillsUndated({ items, currency, onTogglePaid }: Props) {
   if (items.length === 0) return null
 
   return (
-    <section className="flex w-full flex-col gap-[7px] rounded-2xl border border-[#dbdfd3] bg-white p-[14px]">
-      <h2 className="text-base font-bold leading-[22px] text-[#202a20]">
+    <section className="flex w-full flex-col gap-[7px] rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-[14px]">
+      <h2 className="text-base font-bold leading-[22px] text-[var(--ink)]">
         {t('month.bills.undatedHeading')}
       </h2>
 
@@ -32,13 +32,13 @@ export function BillsUndated({ items, currency, onTogglePaid }: Props) {
           >
             <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
               <span
-                className={`truncate text-sm font-semibold leading-[19px] text-[#202a20] ${
+                className={`truncate text-sm font-semibold leading-[19px] text-[var(--ink)] ${
                   item.paid ? 'line-through' : ''
                 }`}
               >
                 {item.name}
               </span>
-              <span className="text-xs leading-[17px] text-[#526054]">
+              <span className="text-xs leading-[17px] text-[var(--muted)]">
                 {item.paid
                   ? t(
                       isIncome
@@ -52,7 +52,7 @@ export function BillsUndated({ items, currency, onTogglePaid }: Props) {
                     )}
               </span>
             </span>
-            <span className="shrink-0 text-sm font-bold leading-[19px] tabular-nums text-[#202a20]">
+            <span className="shrink-0 text-sm font-bold leading-[19px] tabular-nums text-[var(--ink)]">
               {isIncome ? '+' : ''}
               {formatMoney(item.amountCents, currency)}
             </span>

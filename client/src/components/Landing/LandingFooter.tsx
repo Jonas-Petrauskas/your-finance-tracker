@@ -5,8 +5,8 @@ export function LandingFooter() {
   const { t } = useTranslation()
 
   return (
-    <footer className="flex w-full flex-col gap-2.5 bg-[#f0f2e9] px-5 py-4 lg:flex-row lg:items-center lg:gap-2.5 lg:px-11">
-      <p className="min-w-0 flex-1 text-[10px] font-bold leading-[14px] tracking-wide text-[#526054]">
+    <footer className="flex w-full flex-col gap-2.5 border-t border-[var(--line)] bg-[var(--bank-soft)] px-5 py-4 lg:flex-row lg:items-center lg:gap-2.5 lg:px-11">
+      <p className="min-w-0 flex-1 text-[13px] font-medium leading-[18px] text-[var(--muted)]">
         {t('landing.footer.wordmark')}
       </p>
       <nav
@@ -15,13 +15,13 @@ export function LandingFooter() {
       >
         <Link
           to="/privacy"
-          className="rounded-[10px] border border-[#dbdfd3] bg-white px-3.5 py-[11px] text-[13px] font-bold text-[#202a20]"
+          className="rounded-xl border border-[var(--line)] bg-[var(--panel)] px-3.5 py-[11px] text-[13px] font-semibold text-[var(--ink)] transition-colors hover:border-[var(--brand-accent)]"
         >
           {t('landing.footer.privacy')}
         </Link>
         <Link
           to="/terms"
-          className="rounded-[10px] border border-[#dbdfd3] bg-white px-3.5 py-[11px] text-[13px] font-bold text-[#202a20]"
+          className="rounded-xl border border-[var(--line)] bg-[var(--panel)] px-3.5 py-[11px] text-[13px] font-semibold text-[var(--ink)] transition-colors hover:border-[var(--brand-accent)]"
         >
           {t('landing.footer.terms')}
         </Link>

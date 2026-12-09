@@ -45,22 +45,15 @@ export function WeekPulse({
 
   return (
     <section
-      className={`flex w-full flex-col gap-3 rounded-[18px] border-[3px] border-[var(--rim)] bg-[linear-gradient(160deg,var(--glass-hi)_0%,var(--glass)_45%,#e8c9a0_100%)] text-left text-[var(--ink)] ${
-        showActions ? 'p-4' : 'min-h-[297px] p-6'
+      className={`flex w-full flex-col gap-4 rounded-2xl border-2 border-[var(--brand-accent)] bg-[var(--panel)] text-left text-[var(--ink)] ${
+        showActions ? 'p-5' : 'min-h-[297px] p-6'
       }`}
+      aria-label={t('home.pulse.badge')}
     >
-      <div className="flex items-center gap-2">
-        <p className="min-w-0 flex-1 text-[10px] font-bold tracking-[0.14em] text-[var(--muted)]">
-          {t('home.pulse.badge')}
-        </p>
-        <p className="shrink-0 text-[11px] font-semibold leading-[15px] text-[var(--muted)]">
-          {range}
-        </p>
-      </div>
-
       <div className="flex flex-col gap-1">
+        <p className="text-[12px] font-medium text-[var(--muted)]">{range}</p>
         <p
-          className={`score font-normal ${
+          className={`score tabular-nums ${
             showActions ? 'text-[52px]' : 'text-[64px]'
           } ${
             pulse.dailyBudgetCents < 0
@@ -70,7 +63,7 @@ export function WeekPulse({
         >
           {formatMoney(pulse.dailyBudgetCents, currency)}
         </p>
-        <p className="text-base font-semibold leading-[22px] text-[var(--ink)]/75">
+        <p className="text-[15px] font-semibold leading-[22px] text-[var(--muted)]">
           {t('home.pulse.perDay')}
         </p>
       </div>
@@ -88,7 +81,7 @@ export function WeekPulse({
         <button
           type="button"
           onClick={onLogSpend}
-          className="flex w-full items-center justify-center gap-[7px] rounded-[12px] border-2 border-[var(--ink)] bg-[var(--panel)] px-[13px] py-[11px] text-[13px] font-semibold leading-[18px] text-[var(--ink)]"
+          className="flex min-h-11 w-full items-center justify-center gap-[7px] rounded-xl border border-[var(--line)] bg-[var(--paper)] px-[13px] py-[11px] text-[13px] font-semibold leading-[18px] text-[var(--ink)] transition-colors hover:border-[var(--brand-accent)] hover:bg-[var(--brand-soft)]"
         >
           <span
             className="flex size-[15px] items-center justify-center text-[18px] font-medium leading-none"
@@ -102,28 +95,18 @@ export function WeekPulse({
 
       {showActions ? (
         <>
-          {nextBill ? (
-            <Link
-              to={pulse.action.href}
-              className="flex w-full flex-col gap-1 rounded-[12px] bg-[var(--brand)] px-4 py-3 text-left"
-            >
-              <span className="text-[10px] font-bold tracking-[0.12em] text-[var(--brand-accent)]">
-                {t('home.pulse.dueBadge')}
-              </span>
-              <span className="text-[14px] font-bold leading-[19px] text-[var(--glass-hi)]">
-                {actionLabel}
-              </span>
-            </Link>
-          ) : (
-            <Link
-              to={pulse.action.href}
-              className="flex w-full items-center justify-center rounded-[12px] bg-[var(--brand)] px-[13px] py-[11px] text-[13px] font-semibold leading-[18px] text-[var(--glass-hi)]"
-            >
-              {actionLabel}
-            </Link>
-          )}
+          <Link
+            to={pulse.action.href}
+            className={`flex min-h-11 w-full items-center justify-center rounded-xl px-[13px] py-[11px] text-[13px] font-semibold leading-[18px] transition-colors ${
+              nextBill
+                ? 'bg-[var(--brand-accent)] text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--panel)]'
+                : 'border border-[var(--line)] text-[var(--ink)] hover:border-[var(--brand-accent)]'
+            }`}
+          >
+            {actionLabel}
+          </Link>
 
-          <p className="text-[13px] font-semibold leading-[18px] text-[var(--ink)]">
+          <p className="text-[13px] font-medium leading-[18px] text-[var(--muted)]">
             {pulse.unpaidSoonCount === 0
               ? t('home.pulse.billsNone')
               : t('home.pulse.billsSoon', {
@@ -132,13 +115,15 @@ export function WeekPulse({
                 })}
           </p>
 
-          {pulse.unpaidSoon.slice(nextBill ? 1 : 0, 3).map((bill) => (
+          {pulse.unpaidSoon.slice(0, 3).map((bill) => (
             <div
               key={bill.id}
-              className="flex justify-between border-t border-[var(--ink)]/10 py-2.5 text-[13px] font-semibold"
+              className="flex justify-between border-t border-[var(--line)] py-2.5 text-[13px] font-medium"
             >
               <span>{bill.name}</span>
-              <span>{formatMoney(bill.amountCents, currency)}</span>
+              <span className="tabular-nums text-[var(--muted)]">
+                {formatMoney(bill.amountCents, currency)}
+              </span>
             </div>
           ))}
         </>

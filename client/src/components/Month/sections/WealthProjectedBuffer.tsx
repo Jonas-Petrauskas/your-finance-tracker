@@ -26,21 +26,21 @@ export function WealthProjectedBuffer({
   })
 
   return (
-    <section className="flex min-w-0 flex-1 flex-col gap-2.5 rounded-2xl border border-[#dbdfd3] bg-[#e9f1db] p-[17px]">
+    <section className="flex min-w-0 flex-1 flex-col gap-2.5 rounded-2xl border border-[var(--line)] bg-[var(--brand-soft)] p-[17px]">
       <div className="flex flex-col gap-[5px]">
-        <h2 className="text-[22px] font-bold leading-[30px] text-[#202a20]">
+        <h2 className="text-[22px] font-bold leading-[30px] text-[var(--ink)]">
           {t('month.wealth.projectedTitle')}
         </h2>
-        <p className="text-[13px] leading-[18px] text-[#526054]">
+        <p className="text-[13px] leading-[18px] text-[var(--muted)]">
           {t('month.wealth.projectedHint')}
         </p>
       </div>
 
-      <p className="text-[36px] font-bold leading-10 tracking-[-1.4px] text-[#202a20]">
+      <p className="text-[36px] font-bold leading-10 tracking-[-1.4px] text-[var(--ink)]">
         {formatMoney(projectedCents, currency)}
       </p>
 
-      <p className="text-[13px] leading-[18px] text-[#526054]">
+      <p className="text-[13px] leading-[18px] text-[var(--muted)]">
         {t(
           leftCents < 0
             ? 'month.wealth.projectedBreakdownNegative'
@@ -55,7 +55,7 @@ export function WealthProjectedBuffer({
       <button
         type="button"
         onClick={onOpenGoals}
-        className="inline-flex w-fit items-center justify-center rounded-[10px] border border-[#dbdfd3] bg-white px-[9px] py-[7px] text-xs font-semibold leading-[17px] text-[#202a20]"
+        className="inline-flex w-fit items-center justify-center rounded-[10px] border border-[var(--line)] bg-[var(--panel)] px-[9px] py-[7px] text-xs font-semibold leading-[17px] text-[var(--ink)]"
       >
         {t('month.wealth.seeGoals')}
       </button>

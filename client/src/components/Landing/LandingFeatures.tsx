@@ -13,24 +13,21 @@ export function LandingFeatures() {
   const { t } = useTranslation()
 
   return (
-    <section className="flex w-full flex-col gap-2.5">
-      <p className="text-[10px] font-bold tracking-[1.2px] text-[#526054]">
-        {t('landing.featuresEyebrow')}
-      </p>
-      <h2 className="display text-[27px] font-bold leading-[39px] text-[#202a20] lg:text-[34px] lg:leading-[37px] lg:tracking-[-1.5px]">
+    <section className="flex w-full flex-col gap-4">
+      <h2 className="display text-[27px] font-bold leading-[34px] text-[var(--ink)] lg:text-[34px] lg:leading-[38px] lg:tracking-[-0.03em]">
         {t('landing.featuresTitle')}
       </h2>
-      <ul className="mt-1 flex flex-col gap-[11px] lg:flex-row">
+      <ul className="flex flex-col divide-y divide-[var(--line)] border-y border-[var(--line)] lg:flex-row lg:divide-x lg:divide-y-0 lg:border-x lg:border-y-0">
         {FEATURES.map(({ key, icon }) => (
           <li
             key={key}
-            className="flex min-w-0 flex-1 flex-col gap-[7px] rounded-[16px] border border-[#dbdfd3] bg-white p-[15px]"
+            className="flex min-w-0 flex-1 flex-col gap-2 py-4 lg:px-5 lg:py-0 first:lg:pl-0 last:lg:pr-0"
           >
             <img src={icon} alt="" width={20} height={20} className="shrink-0" />
-            <h3 className="text-[17px] font-bold leading-6 text-[#202a20]">
+            <h3 className="text-[17px] font-semibold leading-6 text-[var(--ink)]">
               {t(`landing.features.${key}.title`)}
             </h3>
-            <p className="text-[13px] leading-[19px] text-[#526054]">
+            <p className="text-[13px] leading-[19px] text-[var(--muted)]">
               {t(`landing.features.${key}.description`)}
             </p>
           </li>
