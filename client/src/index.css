@@ -1,33 +1,37 @@
 @import 'tailwindcss';
 
 :root {
-  /* Sage paper system — matched to app surfaces */
-  --ink: #202a20;
-  --muted: #526054;
-  --paper: #f7f6ef;
-  --panel: #ffffff;
-  --line: #dbdfd3;
-  --brand: #233b2b;
-  --brand-soft: #e9f1db;
-  --brand-accent: #ddf29b;
+  /* Soft Ledger · Pinball Backglass — warm cream, slate, coral due */
+  --ink: #1f242b;
+  --muted: #5c6570;
+  --paper: #f7e8d0;
+  --panel: #fff6e8;
+  --line: #e5c98a;
+  --brand: #1f242b;
+  --brand-soft: #ffe8a3;
+  --brand-accent: #e07a3d;
   --income: #3a9b6e;
   --income-soft: #e9f1db;
   --income-border: #dbdfd3;
   --expense: #923b33;
   --expense-soft: #fdf5f3;
   --expense-border: #e9d5d0;
-  --left: #233b2b;
-  --left-soft: #e9f1db;
-  --left-border: #dbdfd3;
-  --left-neg: #923b33;
-  --accent: #233b2b;
-  --accent-soft: #e9f1db;
-  --accent-strong: #1a2e21;
-  --bank-soft: #f0f2e9;
-  --bank-border: #dbdfd3;
-  --wealth-soft: #e9f1db;
-  --wealth-border: #dbdfd3;
-  --warn-soft: #f8e8c8;
+  --left: #1f242b;
+  --left-soft: #ffe8a3;
+  --left-border: #e5c98a;
+  --left-neg: #c45c26;
+  --accent: #e07a3d;
+  --accent-soft: #ffe8a3;
+  --accent-strong: #1f242b;
+  --bank-soft: #fff3e0;
+  --bank-border: #e5c98a;
+  --wealth-soft: #ffe8a3;
+  --wealth-border: #e5c98a;
+  --warn-soft: #ffe8a3;
+  --glass: #f7e8d0;
+  --glass-hi: #ffe8a3;
+  --rim: #d4a017;
+  --score: 'Anton', 'Figtree', sans-serif;
 }
 
 html,
@@ -51,8 +55,14 @@ body {
 h1,
 h2,
 .display {
-  font-family: 'Plus Jakarta Sans', 'Figtree', sans-serif;
+  font-family: 'Figtree', 'Segoe UI', sans-serif;
   letter-spacing: -0.02em;
+}
+
+.score {
+  font-family: var(--score);
+  letter-spacing: 0.02em;
+  line-height: 0.95;
 }
 
 button:not(:disabled),
@@ -67,10 +77,10 @@ button:disabled {
 }
 
 :root {
-  --toastify-color-success: #e9f1db;
-  --toastify-text-color-success: #233b2b;
-  --toastify-icon-color-success: #233b2b;
-  --toastify-color-progress-success: #7ea36b;
+  --toastify-color-success: #ffe8a3;
+  --toastify-text-color-success: #1f242b;
+  --toastify-icon-color-success: #1f242b;
+  --toastify-color-progress-success: #e07a3d;
 }
 
 .app-toast-container {
@@ -90,14 +100,14 @@ button:disabled {
 }
 
 .Toastify__toast--success {
-  background: #e9f1db;
-  color: #233b2b;
+  background: #ffe8a3;
+  color: #1f242b;
   border-radius: 10px;
-  box-shadow: 0 8px 24px rgb(35 59 43 / 0.12);
+  box-shadow: 0 8px 24px rgb(31 36 43 / 0.12);
 }
 
 .Toastify__close-button--light {
-  color: #233b2b;
+  color: #1f242b;
   opacity: 0.55;
 }
 

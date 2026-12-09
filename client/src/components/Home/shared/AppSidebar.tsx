@@ -72,12 +72,12 @@ export function AppSidebar({
   const note = footerNote ?? t('home.sidebar.personalBudget')
 
   return (
-    <aside className="hidden w-[218px] shrink-0 flex-col gap-[18px] self-stretch bg-[#f0f1e7] px-[22px] py-7 lg:flex">
+    <aside className="hidden w-[218px] shrink-0 flex-col gap-[18px] self-stretch bg-[var(--bank-soft)] px-[22px] py-7 lg:flex">
       <BrandMark />
 
-      <div className="h-px w-full bg-[#dbdfd3]" />
+      <div className="h-px w-full bg-[var(--line)]" />
 
-      <p className="text-[10px] font-bold tracking-[1.2px] text-[#526054]">
+      <p className="text-[10px] font-bold tracking-[0.12em] text-[var(--muted)]">
         {t('home.sidebar.workspace')}
       </p>
 
@@ -87,8 +87,8 @@ export function AppSidebar({
           const active = item.key === activeKey
           const className = `flex w-full items-center gap-2.5 rounded-[9px] p-[11px] text-left text-[14px] leading-[19px] ${
             active
-              ? 'bg-[#ddf29b] font-bold text-[#202a20]'
-              : 'font-medium text-[#202a20]'
+              ? 'bg-[var(--brand-soft)] font-bold text-[var(--ink)]'
+              : 'font-medium text-[var(--ink)]'
           } ${item.to == null ? 'cursor-not-allowed opacity-40' : ''}`
 
           const icon = (

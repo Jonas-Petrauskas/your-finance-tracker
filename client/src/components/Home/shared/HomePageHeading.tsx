@@ -15,7 +15,7 @@ export function HomePageHeading({ creating, onAddNextMonth }: Props) {
         <p className="text-[10px] font-bold tracking-[1.2px] text-[#526054]">
           {t('home.eyebrow')}
         </p>
-        <h1 className="display text-[37px] font-bold leading-[41px] tracking-[-1.4px] text-[#202a20] lg:text-[48px] lg:leading-[53px] lg:tracking-[-1.8px]">
+        <h1 className="display text-[37px] font-bold leading-[41px] tracking-[-1.4px] text-[var(--ink)] lg:text-[48px] lg:leading-[53px] lg:tracking-[-1.8px]">
           {t('home.title')}
         </h1>
         <p className="text-[13px] leading-[18px] text-[#526054] lg:text-[15px] lg:leading-[21px]">

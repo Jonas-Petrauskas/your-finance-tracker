@@ -145,7 +145,7 @@ export function MonthListRow({
             <Link
               to={href}
               aria-label={openLabel}
-              className="inline-flex h-8 w-[70px] shrink-0 items-center justify-center rounded-lg bg-[#e9f1db] px-[11px] text-[12px] font-semibold leading-4 text-[#233b2b]"
+              className="inline-flex h-8 w-[70px] shrink-0 items-center justify-center rounded-lg bg-[var(--brand-soft)] px-[11px] text-[12px] font-semibold leading-4 text-[var(--ink)]"
             >
               {t('home.monthRow.open')}
             </Link>

@@ -21,6 +21,7 @@ server/prisma/dev.db
 
 # Local tracking notes (do not push)
 notes/
+impecable-guide.png
 
 # Editor
 .vscode/*

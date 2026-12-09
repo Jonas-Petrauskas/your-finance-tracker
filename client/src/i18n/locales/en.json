@@ -208,6 +208,8 @@
       "billsSoon_other": "{{count}} bills due soon · {{amount}}",
       "actionAddBill": "Add a bill",
       "actionReview": "Review bills",
+      "actionPayDue": "Pay {{name}} · {{amount}}",
+      "dueBadge": "DUE SOON",
       "actionSpentToday": "Spent today"
     },
     "monthRow": {

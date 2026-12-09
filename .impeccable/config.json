@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-12-09T18:50:46.392Z",
+        "reason": "legacy heading face; Home redesign moves display to Anton + Figtree, Plus Jakarta retained only until landing cleanup"
+      }
+    ]
+  }
+}

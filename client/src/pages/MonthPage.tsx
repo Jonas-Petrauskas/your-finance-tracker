@@ -60,7 +60,7 @@ export function MonthPage() {
     : 'overview') as SidebarNavKey
 
   return (
-    <div className="flex min-h-svh w-full bg-[#f7f6ef] text-[#202a20]">
+    <div className="flex min-h-svh w-full bg-[var(--paper)] text-[var(--ink)]">
       <AppSidebar
         activeKey={activeKey}
         focusLabel={monthRecord?.label ?? null}
