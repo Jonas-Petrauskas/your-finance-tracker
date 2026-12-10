@@ -19,14 +19,14 @@ function LandingSignIn() {
 
   if (isSignedIn) {
     return (
-      <Link to="/months" className={signInClass}>
+      <Link to="/setup" className={signInClass}>
         {t('landing.openApp')}
       </Link>
     )
   }
 
   return (
-    <SignInButton mode="modal" forceRedirectUrl="/months">
+    <SignInButton mode="modal" forceRedirectUrl="/setup">
       <button type="button" className={signInClass}>
         {t('landing.signIn')}
       </button>
@@ -55,14 +55,14 @@ function LandingCta() {
 
   if (isSignedIn) {
     return (
-      <Link to="/months" className={className}>
+      <Link to="/setup" className={className}>
         {label}
       </Link>
     )
   }
 
   return (
-    <SignInButton mode="modal" forceRedirectUrl="/months">
+    <SignInButton mode="modal" forceRedirectUrl="/setup">
       <button type="button" className={className}>
         {label}
       </button>

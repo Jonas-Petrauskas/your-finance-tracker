@@ -5,6 +5,7 @@ import { HomePage } from './pages/HomePage'
 import { LandingPage } from './pages/LandingPage'
 import { PrivacyPage, TermsPage } from './pages/LegalPage'
 import { MonthPage } from './pages/MonthPage'
+import { SetupPage } from './pages/SetupPage'
 
 export default function App() {
   return (
@@ -21,7 +22,14 @@ export default function App() {
             </RequireAuth>
           }
         />
-        <Route path="/setup" element={<Navigate to="/months" replace />} />
+        <Route
+          path="/setup"
+          element={
+            <RequireAuth>
+              <SetupPage />
+            </RequireAuth>
+          }
+        />
         <Route
           path="/months/:year/:month"
           element={

@@ -393,6 +393,40 @@
     },
     "confirmDeleteItem": "Delete “{{name}}”?"
   },
+  "setup": {
+    "loading": "Getting your setup ready",
+    "progress": "Step {{current}} of {{total}}",
+    "continue": "Continue",
+    "finish": "See my week",
+    "saving": "Saving…",
+    "back": "Back",
+    "billsLater": "You can add bills anytime after this.",
+    "openHome": "Open home",
+    "paydayItemName": "Payday",
+    "payday": {
+      "title": "When do you get paid?",
+      "subtitle": "We’ll use this so your week left stays honest after payday.",
+      "dayLabel": "Payday each month",
+      "dayOption": "Day {{day}}",
+      "amountLabel": "Typical pay amount"
+    },
+    "cash": {
+      "title": "Cash on hand?",
+      "subtitle": "What’s in your spending account right now — roughly is fine.",
+      "amountLabel": "Available cash"
+    },
+    "banner": {
+      "title": "Finish setup to check your week",
+      "body": "Add payday and cash on hand — takes about a minute.",
+      "cta": "Continue setup"
+    },
+    "errors": {
+      "paydayDay": "Pick a payday between the 1st and 28th.",
+      "paydayAmount": "Enter a positive pay amount.",
+      "cash": "Enter cash of 0 or more.",
+      "save": "Could not save setup. Try again."
+    }
+  },
   "errors": {
     "graphqlUnreachable": "Could not reach the API. Check that you are signed in and the server is running.",
     "createNextMonth": "Could not create next month",

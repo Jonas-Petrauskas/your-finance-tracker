@@ -1,6 +1,8 @@
+import { useAuth } from '@clerk/react'
 import { useMutation } from '@apollo/client'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link, Navigate } from 'react-router-dom'
 import { HomeMonthsSection } from '../components/Home/sections/HomeMonthsSection'
 import { HomePulseSection } from '../components/Home/sections/HomePulseSection'
 import { AppSidebar } from '../components/Home/shared/AppSidebar'
@@ -17,6 +19,10 @@ import { useHomePulse } from '../hooks/useHomePulse'
 import { homeAndMonthRefetch } from '../lib/apolloRefetch'
 import { graphqlErrorMessage } from '../lib/format'
 import { notifySuccess } from '../lib/notify'
+import {
+  markSetupCompleted,
+  readSetupProgress,
+} from '../lib/setupProgress'
 import type { ItemInput, MonthListItem } from '../lib/types'
 
 function monthKey(month: MonthListItem) {
@@ -25,6 +31,7 @@ function monthKey(month: MonthListItem) {
 
 export function HomePage() {
   const { t, i18n } = useTranslation()
+  const { userId } = useAuth()
   const {
     months,
     currency,
@@ -42,6 +49,16 @@ export function HomePage() {
   const [pendingDelete, setPendingDelete] = useState<MonthListItem | null>(null)
   const [logSpendOpen, setLogSpendOpen] = useState(false)
   const [logSpendError, setLogSpendError] = useState<string | null>(null)
+  const setup = readSetupProgress(userId)
+
+  useEffect(() => {
+    if (!userId || setup.completed || !hasData) return
+    const looksConfigured = months.some(
+      (month) =>
+        month.bankBalanceCents > 0 || month.summary.incomeCents > 0,
+    )
+    if (looksConfigured) markSetupCompleted(userId)
+  }, [userId, setup.completed, hasData, months])
 
   const [createItem, { loading: loggingSpend }] = useMutation(CREATE_ITEM, {
     refetchQueries: focus
@@ -84,6 +101,10 @@ export function HomePage() {
     }
   }
 
+  if (!loading && hasData && months.length === 0 && !setup.completed) {
+    return <Navigate to="/setup" replace />
+  }
+
   return (
     <div className="flex min-h-svh w-full bg-[var(--paper)] text-[var(--ink)]">
       <AppSidebar
@@ -103,6 +124,25 @@ export function HomePage() {
             creating={creating}
             onAddNextMonth={() => void addNextMonth()}
           />
+
+          {!setup.completed ? (
+            <div className="flex flex-col gap-3 rounded-2xl border border-[var(--brand-accent)] bg-[var(--brand-soft)] p-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="min-w-0 flex-1">
+                <p className="text-[15px] font-semibold text-[var(--ink)]">
+                  {t('setup.banner.title')}
+                </p>
+                <p className="mt-1 text-[13px] leading-[18px] text-[var(--muted)]">
+                  {t('setup.banner.body')}
+                </p>
+              </div>
+              <Link
+                to="/setup"
+                className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-accent)] px-4 text-[13px] font-semibold text-[var(--ink)] transition-colors hover:bg-[var(--ink)] hover:text-[var(--panel)]"
+              >
+                {t('setup.banner.cta')}
+              </Link>
+            </div>
+          ) : null}
 
           <QueryStatus
             loading={loading}
