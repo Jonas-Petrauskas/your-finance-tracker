@@ -1,5 +1,5 @@
 import type { InternalRefetchQueriesInclude } from '@apollo/client'
-import { GET_HOME, GET_MONTH } from '../graphql/operations'
+import { GET_HOME, GET_LABELS, GET_MONTH } from '../graphql/operations'
 
 export function homeAndMonthRefetch(
   year?: number,
@@ -9,9 +9,10 @@ export function homeAndMonthRefetch(
     return [
       { query: GET_HOME },
       { query: GET_MONTH, variables: { year, month } },
+      { query: GET_LABELS },
     ]
   }
-  return [{ query: GET_HOME }]
+  return [{ query: GET_HOME }, { query: GET_LABELS }]
 }
 
 export function monthRefetch(year: number, month: number) {

@@ -8,6 +8,7 @@ export const transactionsTypeDefs = /* GraphQL */ `
     category: Category!
     occurredOn: Int!
     notes: String
+    label: Label
   }
 
   input TransactionInput {
@@ -17,5 +18,6 @@ export const transactionsTypeDefs = /* GraphQL */ `
     category: Category
     occurredOn: Int!
     notes: String
+    labelName: String
   }
 `

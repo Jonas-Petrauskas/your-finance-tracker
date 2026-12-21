@@ -19,6 +19,7 @@ function tx(
     monthId: 'm1',
     category: 'FOOD',
     notes: null,
+    label: null,
     ...partial,
   }
 }
@@ -128,11 +129,20 @@ describe('filterTransactions', () => {
     category: 'INCOME',
   })
 
-  it('matches name, category, and amount', () => {
+  it('matches name, category, amount, and label', () => {
+    const labeled = tx({
+      id: '4',
+      name: 'Coffee',
+      kind: 'EXPENSE',
+      amountCents: 300,
+      occurredOn: 21,
+      label: { id: 'l1', name: 'Must Haves' },
+    })
     expect(transactionMatchesQuery(coffee, 'cof', 'Food', '€3.00')).toBe(true)
     expect(transactionMatchesQuery(coffee, 'food', 'Food', '€3.00')).toBe(true)
     expect(transactionMatchesQuery(coffee, '3.00', 'Food', '€3.00')).toBe(true)
     expect(transactionMatchesQuery(coffee, 'rent', 'Food', '€3.00')).toBe(false)
+    expect(transactionMatchesQuery(labeled, 'must', 'Food', '€3.00')).toBe(true)
   })
 
   it('keeps one category and drops the rest', () => {

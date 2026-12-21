@@ -369,7 +369,10 @@
       "incomeNamePlaceholder": "Bonus, refund, gift…",
       "expenseNamePlaceholder": "Coffee, lunch, groceries…",
       "transferNamePlaceholder": "To savings, cash out…",
-      "dayLabel": "Day of month",
+      "dateLabel": "Date",
+      "label": "Label",
+      "labelOptional": "Optional",
+      "labelPlaceholder": "Coffee, Lunch, or a new label",
       "submitAdd": "Add",
       "itemActions": "Transaction actions",
       "savedBannerTitle": "{{name}} added",
@@ -543,7 +546,7 @@
       "positiveAmount": "Enter a positive amount",
       "positiveTarget": "Enter a positive target amount",
       "billingDayRange": "Billing day must be between 1 and 31",
-      "occurredOnRange": "Day must be between 1 and {{lastDay}}",
+      "occurredOnRange": "Date must be in this month.",
       "nonNegativeBalance": "Enter a balance of 0 or more"
     }
   }

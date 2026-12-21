@@ -22,6 +22,10 @@ const TRANSACTION_FIELDS = `
   category
   occurredOn
   notes
+  label {
+    id
+    name
+  }
 `
 
 const MONTH_SUMMARY_FIELDS = `
@@ -152,6 +156,15 @@ export const UPDATE_TRANSACTION = gql`
 export const DELETE_TRANSACTION = gql`
   mutation DeleteTransaction($id: ID!) {
     deleteTransaction(id: $id)
+  }
+`
+
+export const GET_LABELS = gql`
+  query GetLabels {
+    labels {
+      id
+      name
+    }
   }
 `
 

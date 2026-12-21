@@ -69,6 +69,7 @@ export function TransactionsDayList({
                       {transaction.kind !== 'TRANSFER'
                         ? ` · ${categoryLabel(transaction.category)}`
                         : ` · ${t('month.transactions.transferListHint')}`}
+                      {transaction.label ? ` · ${transaction.label.name}` : ''}
                     </p>
                   </div>
                   <p

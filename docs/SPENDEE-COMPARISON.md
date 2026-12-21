@@ -81,7 +81,7 @@ Week number today: daily amount = month leftover / days left in the month. Home 
 | Search and filters | Command palette, transaction search, period filters | None | Later, after the week number is honest. |
 | Phone nav | App sections always reachable | Phone uses bottom navigation | Home, Scheduled bills, Transactions, Budgets, and More. |
 | Categories | Full Spendee lists, custom, colors, icons | Short fixed lists | Expand a bit. No custom categories. |
-| Labels | Second tag on transactions | None | Add labels. |
+| Labels | Second tag on transactions | Optional label on the add form and row. Starters: Coffee, Lunch, Must Haves, Wants. | Done. |
 | Merchant ranking | Premium counterparties | None | Out of scope. |
 | Wallets chart | 7D / 1M / 1Y / MAX | Manual cash and savings | Out of scope. |
 | Appearance | Light, dark, system | Light Soft Ledger only | Quiet dark default, plus light and system. |
@@ -93,8 +93,8 @@ Week number today: daily amount = month leftover / days left in the month. Home 
 2. Home hierarchy: pulse first, Add next month below, correct next action, phone paths to Scheduled and Transactions.
 3. One fast add path with category, labels, and keep open.
 4. Scheduled calendar: today status and clickable days.
-5. Transactions: search, This month, category filter, income-and-spend graph, spend by category. Date control waits with the add form.
-6. Expand categories a bit. Add labels.
+5. Transactions: search, This month, category filter, income-and-spend graph, spend by category. Done, including label search.
+6. Expand categories a bit. Add labels. Done: starter labels, custom labels, date control on the add form.
 7. Category and total budgets. Done: month cap and category caps with spent versus cap.
 8. CSV/XLSX import and CSV export, with no bank-connect language.
 9. Quiet dark appearance, plus light, system, and language settings.

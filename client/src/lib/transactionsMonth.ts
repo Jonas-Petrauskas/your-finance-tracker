@@ -100,6 +100,7 @@ export function transactionMatchesQuery(
     formattedAmount,
     amount,
     String(transaction.amountCents / 100),
+    transaction.label?.name ?? '',
   ]
     .join(' ')
     .toLowerCase()

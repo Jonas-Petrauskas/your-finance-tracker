@@ -52,6 +52,7 @@ model User {
   updatedAt       DateTime         @updatedAt
   months          Month[]
   goals           Goal[]
+  labels          Label[]
   settings        Settings?
   onboardingState OnboardingState?
 }
@@ -103,10 +104,26 @@ model Transaction {
   category    Category
   occurredOn  Int
   notes       String?
+  labelId     String?
+  label       Label?          @relation(fields: [labelId], references: [id], onDelete: SetNull)
   createdAt   DateTime        @default(now())
   updatedAt   DateTime        @updatedAt
 
   @@index([monthId])
+  @@index([labelId])
+}
+
+model Label {
+  id           String        @id @default(cuid())
+  userId       String
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name         String
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  transactions Transaction[]
+
+  @@unique([userId, name])
+  @@index([userId])
 }
 
 model CategoryBudget {

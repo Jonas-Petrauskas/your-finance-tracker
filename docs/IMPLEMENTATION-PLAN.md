@@ -71,21 +71,25 @@ Done when a bill due today is visibly unpaid until marked paid, and a day click 
 
 ## Step 6. Transactions page
 
-Status: graph, search, This month, and category filter done in this pass. Date control and labels wait.
+Status: done in this pass. Search includes label. The add form uses a real date control.
 
 - Search, This month, and category filter.
 - Income-and-spend graph beside spend by category.
 - Day list.
 - Add transaction sits at the bottom. Header Add still logs a transaction.
-- Real date control and labels wait for the add-form step.
+- Search matches name, amount, category, and label.
+- The add form uses a date control limited to the open month.
 
 Done when the Transactions page can answer what was spent this month and in which categories.
 
 ## Step 7. Categories and labels
 
+Status: done in this pass.
+
 - Expand categories a bit toward Spendee. Keep a short list. No custom categories.
 - Starter labels can include Coffee, Lunch, Must Haves, Wants, plus the person's own labels.
 - Home log spend and the add path both store a real category.
+- Labels show on the transaction row. The add form can pick a starter label or type a new one.
 
 Done when Coffee is not saved as Other unless the person chose Other.
 

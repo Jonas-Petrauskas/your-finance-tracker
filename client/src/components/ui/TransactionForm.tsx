@@ -1,17 +1,23 @@
+import { useQuery } from '@apollo/client'
 import { useCallback, useEffect, useId, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { GET_LABELS } from '../../graphql/operations'
 import { amountToCents, centsToInput } from '../../lib/format'
+import { defaultOccurredOn } from '../../lib/monthDate'
 import { daysInMonth } from '../../lib/runway'
 import {
   categoriesForTransactionKind,
   categoryLabel,
   defaultCategoryForTransactionKind,
   type Category,
+  type Label,
   type Transaction,
   type TransactionInput,
   type TransactionKind,
 } from '../../lib/types'
 import { ConfirmDialog } from './ConfirmDialog'
+import { LabelField } from './LabelField'
+import { MonthDateField } from './MonthDateField'
 import { SelectMenu, type SelectOption } from './SelectMenu'
 
 type Props = {
@@ -26,16 +32,12 @@ type Props = {
   submitting?: boolean
 }
 
+type LabelsData = {
+  labels: Label[]
+}
+
 const fieldClass =
   'w-full rounded-[9px] border border-[var(--line)] bg-[var(--panel-raised)] px-3 py-[11px] text-[15px] font-medium leading-[21px] text-[var(--ink)] outline-none placeholder:text-[var(--muted)] focus:border-[var(--brand)]'
-
-function defaultOccurredOn(year: number, month: number) {
-  const today = new Date()
-  if (today.getFullYear() === year && today.getMonth() + 1 === month) {
-    return today.getDate()
-  }
-  return 1
-}
 
 export function TransactionForm({
   initial,
@@ -51,6 +53,8 @@ export function TransactionForm({
   const { t, i18n } = useTranslation()
   const titleId = useId()
   const isEdit = initial != null
+  const { data: labelsData } = useQuery<LabelsData>(GET_LABELS)
+  const labels = labelsData?.labels ?? []
   const [kind, setKind] = useState<TransactionKind>(initial?.kind ?? 'EXPENSE')
   const [name, setName] = useState(initial?.name ?? '')
   const [amount, setAmount] = useState(
@@ -62,6 +66,7 @@ export function TransactionForm({
   const [occurredOn, setOccurredOn] = useState(
     initial?.occurredOn ?? defaultOccurredOn(year, month),
   )
+  const [labelName, setLabelName] = useState(initial?.label?.name ?? '')
   const [error, setError] = useState<string | null>(null)
   const [askDiscard, setAskDiscard] = useState(false)
 
@@ -71,6 +76,7 @@ export function TransactionForm({
     setAmount(initial ? centsToInput(initial.amountCents) : '')
     setCategory(initial?.category ?? 'FOOD')
     setOccurredOn(initial?.occurredOn ?? defaultOccurredOn(year, month))
+    setLabelName(initial?.label?.name ?? '')
     setError(null)
     setAskDiscard(false)
   }, [initial, year, month])
@@ -81,7 +87,8 @@ export function TransactionForm({
       name.trim() !== '' ||
       kind !== 'EXPENSE' ||
       category !== 'FOOD' ||
-      occurredOn !== defaultOccurredOn(year, month))
+      occurredOn !== defaultOccurredOn(year, month) ||
+      labelName.trim() !== '')
 
   const requestClose = useCallback(() => {
     if (dirty) {
@@ -164,13 +171,14 @@ export function TransactionForm({
             category: kind === 'TRANSFER' ? 'OTHER' : category,
             occurredOn,
             notes: initial?.notes ?? null,
+            labelName: labelName.trim() ? labelName.trim() : null,
           }).then(() => {
             if (!initial) {
               setName('')
               setAmount('')
               setKind('EXPENSE')
               setCategory('FOOD')
-              setOccurredOn(defaultOccurredOn(year, month))
+              setLabelName('')
             }
           })
         }}
@@ -257,17 +265,16 @@ export function TransactionForm({
           />
         </label>
 
-        <label className="flex flex-col gap-[5px]">
-          <span className="text-[13px] font-bold leading-[19px] text-[var(--ink)]">
-            {t('month.transactions.dayLabel')}
-          </span>
-          <input
-            className={fieldClass}
-            inputMode="numeric"
-            value={String(occurredOn)}
-            onChange={(event) => setOccurredOn(Number(event.target.value))}
-          />
-        </label>
+        <MonthDateField
+          label={t('month.transactions.dateLabel')}
+          year={year}
+          month={month}
+          day={occurredOn}
+          onChange={(day) => {
+            if (day != null) setOccurredOn(day)
+          }}
+          className={fieldClass}
+        />
 
         {kind !== 'TRANSFER' ? (
           <SelectMenu
@@ -277,6 +284,16 @@ export function TransactionForm({
             onChange={(next) => setCategory(next)}
           />
         ) : null}
+
+        <LabelField
+          label={t('month.transactions.label')}
+          optionalLabel={t('month.transactions.labelOptional')}
+          placeholder={t('month.transactions.labelPlaceholder')}
+          value={labelName}
+          labels={labels}
+          onChange={setLabelName}
+          className={fieldClass}
+        />
 
         {error ? (
           <p className="text-sm text-[var(--expense)]">{error}</p>

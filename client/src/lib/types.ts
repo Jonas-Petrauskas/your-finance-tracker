@@ -29,6 +29,11 @@ export type RecurringItem = {
   paid: boolean
 }
 
+export type Label = {
+  id: string
+  name: string
+}
+
 export type Transaction = {
   id: string
   monthId: string
@@ -38,6 +43,7 @@ export type Transaction = {
   category: Category
   occurredOn: number
   notes: string | null
+  label: Label | null
 }
 
 export type CategoryBudget = {
@@ -104,6 +110,7 @@ export type TransactionInput = {
   category?: Category | null
   occurredOn: number
   notes?: string | null
+  labelName?: string | null
 }
 
 export type GoalInput = {

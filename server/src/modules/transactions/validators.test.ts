@@ -22,6 +22,7 @@ describe('validateTransactionInput', () => {
       category: 'FOOD',
       occurredOn: 21,
       notes: null,
+      labelName: null,
     })
   })
 
@@ -68,5 +69,37 @@ describe('validateTransactionInput', () => {
         2,
       ),
     ).toThrow(/1 to 28/)
+  })
+
+  it('keeps an optional label and drops a blank one', () => {
+    expect(
+      validateTransactionInput(
+        {
+          kind: 'EXPENSE',
+          name: 'Coffee',
+          amountCents: 350,
+          category: 'DRINKS',
+          occurredOn: 21,
+          labelName: '  Coffee  ',
+        },
+        2026,
+        12,
+      ).labelName,
+    ).toBe('Coffee')
+
+    expect(
+      validateTransactionInput(
+        {
+          kind: 'EXPENSE',
+          name: 'Coffee',
+          amountCents: 350,
+          category: 'DRINKS',
+          occurredOn: 21,
+          labelName: '   ',
+        },
+        2026,
+        12,
+      ).labelName,
+    ).toBeNull()
   })
 })

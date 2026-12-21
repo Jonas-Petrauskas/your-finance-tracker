@@ -44,6 +44,8 @@ Confirmed now:
 - EUR-first, with a currency setting for EUR, USD, GBP, and BRL.
 - Current routes: `/`, `/privacy`, `/terms`, `/months`, `/months/:year/:month`, `/settings`. `/setup` currently redirects to `/months`.
 - Transactions support income, expense, and log-only transfer.
+- Transactions can carry one optional label. Starter labels are Coffee, Lunch, Must Haves, and Wants. The person can add their own labels.
+- The add form uses a date control limited to the open month.
 - Scheduled items are monthly. Paid or received is a ritual and does not change leftover.
 
 Confirmed from the 21 Dec 2026 Spendee review:

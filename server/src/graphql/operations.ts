@@ -6,6 +6,7 @@ export const operationsTypeDefs = /* GraphQL */ `
     monthByDate(year: Int!, month: Int!): Month
     settings: Settings!
     goals: [Goal!]!
+    labels: [Label!]!
   }
 
   type Mutation {

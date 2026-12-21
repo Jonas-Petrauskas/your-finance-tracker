@@ -28,6 +28,7 @@ function tx(
     category: 'FOOD',
     occurredOn: 21,
     notes: null,
+    label: null,
     ...partial,
   }
 }

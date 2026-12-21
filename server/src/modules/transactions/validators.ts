@@ -1,5 +1,6 @@
 import type { Category, TransactionKind } from '../../generated/prisma/index.js'
 import { daysInMonth } from '../../lib/dates.js'
+import { validateOptionalLabelName } from '../labels/validators.js'
 
 const INCOME_CATEGORIES = new Set<Category>([
   'INCOME',
@@ -24,6 +25,7 @@ export type TransactionInput = {
   category?: Category | null
   occurredOn: number
   notes?: string | null
+  labelName?: string | null
 }
 
 function defaultCategory(kind: TransactionKind): Category {
@@ -77,5 +79,6 @@ export function validateTransactionInput(
     category,
     occurredOn: input.occurredOn,
     notes: input.notes?.trim() ? input.notes.trim() : null,
+    labelName: validateOptionalLabelName(input.labelName),
   }
 }
