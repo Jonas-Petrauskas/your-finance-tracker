@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useId, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { amountToCents, centsToInput } from '../../lib/format'
 import { daysInMonth } from '../../lib/runway'
@@ -106,27 +106,6 @@ export function ItemForm({
 
   const dueDateMax = toIsoDate(year, month, daysInMonth(year, month))
   const dueDateMin = toIsoDate(year, month, 1)
-
-  useEffect(() => {
-    setName(initial?.name ?? '')
-    setAmount(initial ? centsToInput(initial.amountCents) : '')
-    setDirection(initial?.direction ?? 'EXPENSE')
-    setCategory(initial?.category ?? 'BILL')
-    setBillingDay(
-      initial?.billingDay != null
-        ? String(initial.billingDay)
-        : todayBillingDay(year, month),
-    )
-    setActive(initial?.active ?? true)
-    setError(null)
-  }, [initial, year, month])
-
-  useEffect(() => {
-    const allowed = categoriesForDirection(direction)
-    if (!allowed.includes(category)) {
-      setCategory(allowed[0]!)
-    }
-  }, [direction, category])
 
   function applyDirection(next: Direction) {
     setDirection(next)

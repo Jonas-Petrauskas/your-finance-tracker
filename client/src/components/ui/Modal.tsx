@@ -24,7 +24,10 @@ export function Modal({
   const fallbackTitleId = useId()
   const panelRef = useRef<HTMLDivElement>(null)
   const onCloseRef = useRef(onClose)
-  onCloseRef.current = onClose
+
+  useEffect(() => {
+    onCloseRef.current = onClose
+  }, [onClose])
 
   useLayoutEffect(() => {
     if (!open) return

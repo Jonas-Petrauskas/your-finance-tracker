@@ -30,9 +30,12 @@ export function ActionsMenu({ label, items, onOpenChange }: Props) {
   const buttonRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
   const onOpenChangeRef = useRef(onOpenChange)
-  onOpenChangeRef.current = onOpenChange
   const [open, setOpen] = useState(false)
   const [position, setPosition] = useState<MenuPosition | null>(null)
+
+  useEffect(() => {
+    onOpenChangeRef.current = onOpenChange
+  }, [onOpenChange])
 
   function updateOpen(next: boolean) {
     setOpen(next)

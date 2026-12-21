@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSetBankBalance } from '../../../hooks/useSetBankBalance'
 import { balanceToCents, centsToInput, formatMoney } from '../../../lib/format'
@@ -27,11 +27,6 @@ export function WealthBalances({
   const [cashValue, setCashValue] = useState(centsToInput(bankBalanceCents))
   const [savingsValue, setSavingsValue] = useState(centsToInput(savingsCents))
   const [error, setError] = useState<string | null>(null)
-
-  useEffect(() => {
-    setCashValue(centsToInput(bankBalanceCents))
-    setSavingsValue(centsToInput(savingsCents))
-  }, [bankBalanceCents, savingsCents])
 
   const netWorthCents = computeNetWorthCents(bankBalanceCents, savingsCents)
 
@@ -164,7 +159,12 @@ export function WealthBalances({
 
           <button
             type="button"
-            onClick={() => setEditing(true)}
+            onClick={() => {
+              setCashValue(centsToInput(bankBalanceCents))
+              setSavingsValue(centsToInput(savingsCents))
+              setError(null)
+              setEditing(true)
+            }}
             className="inline-flex w-fit items-center justify-center rounded-[10px] bg-[var(--brand)] px-[13px] py-[11px] text-[13px] font-semibold leading-[18px] text-[var(--on-accent)]"
           >
             {t('month.wealth.updateBalances')}

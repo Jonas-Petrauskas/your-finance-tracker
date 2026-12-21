@@ -1,8 +1,9 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import iconPlus from '../assets/home/icon-plus.svg'
 import type { SidebarNavKey } from '../components/Home/shared/AppSidebar'
 import { SignedInShell } from '../components/Home/shared/SignedInShell'
+import { GoalForm } from '../components/Goals/GoalForm'
 import { BudgetsTab } from '../components/Month/sections/BudgetsTab'
 import { GoalsTab } from '../components/Month/sections/GoalsTab'
 import { OverviewTab } from '../components/Month/sections/OverviewTab'
@@ -10,18 +11,28 @@ import { ScheduledTab } from '../components/Month/sections/ScheduledTab'
 import { TransactionsTab } from '../components/Month/sections/TransactionsTab'
 import { WealthTab } from '../components/Month/sections/WealthTab'
 import { MonthPageHeading } from '../components/Month/shared/MonthPageHeading'
+import { BudgetForm, type BudgetFormValue } from '../components/ui/BudgetForm'
 import { ConfirmDialog } from '../components/ui/ConfirmDialog'
 import { ItemForm } from '../components/ui/ItemForm'
 import { Modal } from '../components/ui/Modal'
 import { QueryStatus } from '../components/ui/QueryStatus'
 import { TransactionForm } from '../components/ui/TransactionForm'
+import { useBudgetFormState } from '../hooks/useBudgetFormState'
+import { useBudgetMutations } from '../hooks/useBudgetMutations'
 import { useConfirmDialog } from '../hooks/useConfirmDialog'
+import { useGoalFormState } from '../hooks/useGoalFormState'
+import { useGoalsMutations } from '../hooks/useGoalsMutations'
 import { useMonthWorkspace } from '../hooks/useMonthWorkspace'
+import {
+  categoryLabel,
+  type CategoryBudget,
+  type Goal,
+  type GoalInput,
+} from '../lib/types'
 
 export function MonthPage() {
   const { t } = useTranslation()
   const { requestConfirm, confirmProps } = useConfirmDialog()
-  const [goalsAddSignal, setGoalsAddSignal] = useState(0)
   const {
     year,
     month,
@@ -49,6 +60,10 @@ export function MonthPage() {
     closeTransactionForm,
   } = useMonthWorkspace()
   const transactionCloseRef = useRef(closeTransactionForm)
+  const budgetForm = useBudgetFormState()
+  const goalForm = useGoalFormState()
+  const budgetMutations = useBudgetMutations(year, month)
+  const goalMutations = useGoalsMutations(year, month)
 
   const label =
     monthRecord?.label ??
@@ -63,6 +78,49 @@ export function MonthPage() {
     : 'overview') as SidebarNavKey
 
   const headingAction = monthRecord && tab === 'goals'
+  const usedBudgetCategories =
+    monthRecord?.budgets.map((budget) => budget.category) ?? []
+
+  async function submitBudget(value: BudgetFormValue) {
+    if (!monthRecord) return false
+    const saved =
+      value.kind === 'month'
+        ? await budgetMutations.saveMonthCap(monthRecord.id, value.amountCents)
+        : await budgetMutations.saveCategoryCap(
+            monthRecord.id,
+            value.category,
+            value.amountCents,
+          )
+    if (saved) budgetForm.closeForm()
+    return saved
+  }
+
+  async function submitGoal(input: GoalInput) {
+    const saved = goalForm.editing
+      ? await goalMutations.update(goalForm.editing.id, input)
+      : await goalMutations.create(input)
+    if (saved) goalForm.closeForm()
+  }
+
+  function confirmDeleteCategory(budget: CategoryBudget) {
+    void (async () => {
+      const ok = await requestConfirm(
+        t('month.budgets.confirmDelete', {
+          name: categoryLabel(budget.category),
+        }),
+      )
+      if (ok) await budgetMutations.removeCategoryCap(budget.id)
+    })()
+  }
+
+  function confirmDeleteGoal(goal: Goal) {
+    void (async () => {
+      const ok = await requestConfirm(
+        t('month.goals.confirmDelete', { name: goal.name }),
+      )
+      if (ok) await goalMutations.remove(goal.id)
+    })()
+  }
 
   return (
     <SignedInShell
@@ -97,11 +155,7 @@ export function MonthPage() {
               headingAction ? (
                 <button
                   type="button"
-                  onClick={() => {
-                    if (tab === 'goals') {
-                      setGoalsAddSignal((value) => value + 1)
-                    }
-                  }}
+                  onClick={goalForm.openAdd}
                   className="inline-flex min-h-11 shrink-0 items-center justify-center gap-[7px] rounded-[12px] bg-[var(--brand)] px-[13px] py-[11px] text-[13px] font-semibold leading-[18px] text-[var(--on-accent)]"
                 >
                   <img
@@ -122,9 +176,15 @@ export function MonthPage() {
             hasData={hasData}
             error={error}
             actionError={
-              form.formOpen || transactionFormOpen
+              form.formOpen ||
+              transactionFormOpen ||
+              budgetForm.formOpen ||
+              goalForm.formOpen
                 ? null
-                : (actions.formError ?? transactionActions.formError)
+                : (actions.formError ??
+                  transactionActions.formError ??
+                  budgetMutations.formError ??
+                  goalMutations.formError)
             }
             emptyMessage={
               !loading && hasData && !monthRecord ? t('month.notFound') : null
@@ -191,15 +251,42 @@ export function MonthPage() {
 
               {tab === 'budgets' ? (
                 <BudgetsTab
-                  monthId={monthRecord.id}
-                  year={year}
-                  month={month}
                   monthCapCents={monthRecord.monthCapCents}
                   budgets={monthRecord.budgets}
                   items={items}
                   transactions={transactions}
                   expenseCents={monthRecord.summary.expenseCents}
                   currency={currency}
+                  formError={
+                    budgetForm.formOpen ? null : budgetMutations.formError
+                  }
+                  onAdd={budgetForm.openAdd}
+                  onEditMonth={() => {
+                    if (monthRecord.monthCapCents == null) return
+                    budgetForm.openEdit({
+                      kind: 'month',
+                      amountCents: monthRecord.monthCapCents,
+                    })
+                  }}
+                  onEditCategory={(budget) =>
+                    budgetForm.openEdit({
+                      kind: 'category',
+                      id: budget.id,
+                      category: budget.category,
+                      amountCents: budget.amountCents,
+                    })
+                  }
+                  onDeleteMonth={() => {
+                    void (async () => {
+                      const ok = await requestConfirm(
+                        t('month.budgets.confirmDeleteMonth'),
+                      )
+                      if (ok) {
+                        await budgetMutations.saveMonthCap(monthRecord.id, null)
+                      }
+                    })()
+                  }}
+                  onDeleteCategory={confirmDeleteCategory}
                 />
               ) : null}
 
@@ -221,9 +308,9 @@ export function MonthPage() {
                   goals={goals}
                   currency={currency}
                   availableCents={netWorthCents}
-                  year={year}
-                  month={month}
-                  openAddSignal={goalsAddSignal}
+                  onAdd={goalForm.openAdd}
+                  onEdit={goalForm.openEdit}
+                  onDelete={confirmDeleteGoal}
                 />
               ) : null}
             </div>
@@ -268,6 +355,55 @@ export function MonthPage() {
               transactionCloseRef.current = requestClose
             }}
             onSubmit={submitTransaction}
+          />
+        </Modal>
+      ) : null}
+
+      {monthRecord ? (
+        <Modal open={budgetForm.formOpen} onClose={budgetForm.closeForm}>
+          <BudgetForm
+            key={
+              budgetForm.editing?.kind === 'category'
+                ? budgetForm.editing.id
+                : budgetForm.editing?.kind === 'month'
+                  ? 'month'
+                  : 'create'
+            }
+            currency={currency}
+            monthCapCents={monthRecord.monthCapCents}
+            usedCategories={usedBudgetCategories}
+            editing={
+              budgetForm.editing?.kind === 'month'
+                ? {
+                    kind: 'month',
+                    amountCents: budgetForm.editing.amountCents,
+                  }
+                : budgetForm.editing?.kind === 'category'
+                  ? {
+                      kind: 'category',
+                      category: budgetForm.editing.category,
+                      amountCents: budgetForm.editing.amountCents,
+                    }
+                  : null
+            }
+            submitting={budgetMutations.saving}
+            formError={budgetMutations.formError}
+            onCancel={budgetForm.closeForm}
+            onSubmit={submitBudget}
+          />
+        </Modal>
+      ) : null}
+
+      {monthRecord ? (
+        <Modal open={goalForm.formOpen} onClose={goalForm.closeForm}>
+          <GoalForm
+            key={goalForm.editing?.id ?? 'create'}
+            initial={goalForm.editing}
+            currency={currency}
+            submitting={goalMutations.creating || goalMutations.updating}
+            submitError={goalMutations.formError}
+            onCancel={goalForm.closeForm}
+            onSubmit={submitGoal}
           />
         </Modal>
       ) : null}

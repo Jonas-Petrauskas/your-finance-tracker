@@ -1,5 +1,20 @@
 import { daysInMonth } from './runway'
-import { weekContaining } from './homePulse'
+
+function startOfDay(date: Date) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate())
+}
+
+/** Monday-start week containing `today`. */
+export function weekContaining(today = new Date()) {
+  const start = startOfDay(today)
+  const day = start.getDay()
+  const mondayOffset = day === 0 ? -6 : 1 - day
+  const monday = new Date(start)
+  monday.setDate(start.getDate() + mondayOffset)
+  const sunday = new Date(monday)
+  sunday.setDate(monday.getDate() + 6)
+  return { monday, sunday }
+}
 
 export type ScheduledWeekDay = {
   year: number

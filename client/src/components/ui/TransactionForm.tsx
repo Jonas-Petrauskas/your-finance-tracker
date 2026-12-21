@@ -72,17 +72,6 @@ export function TransactionForm({
   const [error, setError] = useState<string | null>(null)
   const [askDiscard, setAskDiscard] = useState(false)
 
-  useEffect(() => {
-    setKind(initial?.kind ?? 'EXPENSE')
-    setName(initial?.name ?? '')
-    setAmount(initial ? centsToInput(initial.amountCents) : '')
-    setCategory(initial?.category ?? 'FOOD')
-    setOccurredOn(initial?.occurredOn ?? defaultOccurredOn(year, month))
-    setLabelName(initial?.label?.name ?? '')
-    setError(null)
-    setAskDiscard(false)
-  }, [initial, year, month])
-
   const dirty =
     !isEdit &&
     (amount.trim() !== '' ||

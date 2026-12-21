@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useState } from 'react'
+import { useId, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { amountToCents, centsToInput } from '../../lib/format'
 import {
@@ -64,17 +64,6 @@ export function BudgetForm({
     editing ? centsToInput(editing.amountCents) : '',
   )
   const [error, setError] = useState<string | null>(null)
-
-  useEffect(() => {
-    setScope(editing?.kind ?? (canSetMonth ? 'month' : 'category'))
-    setCategory(
-      editing?.kind === 'category'
-        ? editing.category
-        : (availableCategories[0] ?? 'FOOD'),
-    )
-    setAmount(editing ? centsToInput(editing.amountCents) : '')
-    setError(null)
-  }, [availableCategories, canSetMonth, editing])
 
   const currencySymbol = useMemo(() => {
     try {

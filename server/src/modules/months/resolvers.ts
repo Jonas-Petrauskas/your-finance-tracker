@@ -1,9 +1,9 @@
 import { requireUser, type GraphQLContext } from '../../auth.js'
 import { prisma } from '../../db.js'
-import { monthLabel, validateYearMonth } from '../../lib/dates.js'
-import { validateBankBalance } from '../../lib/money.js'
+import { monthLabel } from '../../lib/dates.js'
 import { requireOwnedMonth } from '../authz.js'
 import { createNextMonthForUser, summarizeMonth } from './service.js'
+import { validateMonthBalances, validateYearMonth } from './validators.js'
 
 export type MonthRow = {
   id: string
@@ -86,10 +86,7 @@ export const monthsResolvers = {
       await requireOwnedMonth(user.id, monthId)
       return prisma.month.update({
         where: { id: monthId },
-        data: {
-          bankBalanceCents: validateBankBalance(bankBalanceCents),
-          savingsCents: validateBankBalance(savingsCents),
-        },
+        data: validateMonthBalances(bankBalanceCents, savingsCents),
       })
     },
   },

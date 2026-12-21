@@ -36,7 +36,6 @@ export type HomePulseSnapshot = {
   daysRemaining: number
   unpaidSoon: PulseDueItem[]
   unpaidSoonCount: number
-  unpaidExpenseCents: number
   incomplete: boolean
   cashCents: number
   wealthCents: number
@@ -109,7 +108,6 @@ export function buildHomePulse(params: {
     focus.year,
     focus.month,
     focus.summary.leftCents,
-    items,
     today,
   )
   const unpaidSoon = listUnpaidSoon(focus.year, focus.month, items, today)
@@ -147,7 +145,6 @@ export function buildHomePulse(params: {
     daysRemaining: runway.daysRemaining,
     unpaidSoon,
     unpaidSoonCount: unpaidSoon.length,
-    unpaidExpenseCents: runway.unpaidExpenseCents,
     incomplete,
     cashCents: focus.bankBalanceCents,
     wealthCents: focus.bankBalanceCents + focus.savingsCents,
@@ -169,57 +166,6 @@ export function monthRelation(
     return 'upcoming'
   }
   return 'previous'
-}
-
-export type WeekDayChip = {
-  weekday: string
-  date: number
-  isToday: boolean
-  isPast: boolean
-}
-
-const WEEKDAY_LABELS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'] as const
-
-function startOfDay(date: Date) {
-  return new Date(date.getFullYear(), date.getMonth(), date.getDate())
-}
-
-/** Monday-start week containing `today`. */
-export function weekContaining(today = new Date()) {
-  const start = startOfDay(today)
-  const day = start.getDay()
-  const mondayOffset = day === 0 ? -6 : 1 - day
-  const monday = new Date(start)
-  monday.setDate(start.getDate() + mondayOffset)
-  const sunday = new Date(monday)
-  sunday.setDate(monday.getDate() + 6)
-  return { monday, sunday }
-}
-
-export function weekDayChips(today = new Date()): WeekDayChip[] {
-  const { monday } = weekContaining(today)
-  const todayStart = startOfDay(today)
-
-  return WEEKDAY_LABELS.map((weekday, index) => {
-    const day = new Date(monday)
-    day.setDate(monday.getDate() + index)
-    const dayStart = startOfDay(day)
-    return {
-      weekday,
-      date: day.getDate(),
-      isToday: dayStart.getTime() === todayStart.getTime(),
-      isPast: dayStart.getTime() < todayStart.getTime(),
-    }
-  })
-}
-
-/** e.g. "DEC 7–13" */
-export function weekRangeLabel(today = new Date(), locale = 'en') {
-  const { monday, sunday } = weekContaining(today)
-  const month = monday
-    .toLocaleDateString(locale, { month: 'short' })
-    .toUpperCase()
-  return `${month} ${monday.getDate()}–${sunday.getDate()}`
 }
 
 /** e.g. "Dec 10" for a billing day in a given month. */

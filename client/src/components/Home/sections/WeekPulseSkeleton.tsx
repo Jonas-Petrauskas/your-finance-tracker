@@ -1,22 +1,11 @@
 import { useTranslation } from 'react-i18next'
 
-type Props = {
-  /** Match desktop pulse card sizing (pairs with AttentionPanel skeleton). */
-  tall?: boolean
-  showActions?: boolean
-}
-
-export function WeekPulseSkeleton({
-  tall = false,
-  showActions = true,
-}: Props) {
+export function WeekPulseSkeleton() {
   const { t } = useTranslation()
 
   return (
     <section
-      className={`flex w-full flex-col gap-[13px] rounded-[18px] border border-[var(--line)] bg-[var(--panel)] text-left ${
-        showActions ? 'p-4' : 'min-h-[168px] p-6'
-      } ${tall ? 'min-h-[168px]' : ''}`}
+      className="flex w-full flex-col gap-[13px] rounded-[18px] border border-[var(--line)] bg-[var(--panel)] p-4 text-left"
       role="status"
       aria-live="polite"
       aria-busy="true"
@@ -28,11 +17,7 @@ export function WeekPulseSkeleton({
       </div>
 
       <div className="flex flex-col gap-2">
-        <div
-          className={`page-loader-bar rounded-[12px] ${
-            showActions ? 'h-14 w-44' : 'h-16 w-52'
-          }`}
-        />
+        <div className="page-loader-bar h-14 w-44 rounded-[12px]" />
         <div className="page-loader-bar h-4 w-36 rounded-full" />
       </div>
 
@@ -46,28 +31,6 @@ export function WeekPulseSkeleton({
           />
         ))}
       </div>
-    </section>
-  )
-}
-
-export function AttentionPanelSkeleton() {
-  const { t } = useTranslation()
-
-  return (
-    <section
-      className="flex min-h-[297px] w-full flex-col gap-[17px] rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-[21px] text-left"
-      role="status"
-      aria-busy="true"
-      aria-label={t('home.attention.loading')}
-    >
-      <div className="page-loader-bar h-2.5 w-28 rounded-full" />
-      <div className="page-loader-bar h-8 w-48 rounded-[10px]" />
-      <div className="flex flex-col gap-4">
-        <div className="page-loader-bar h-12 w-full rounded-[10px]" />
-        <div className="page-loader-bar h-12 w-full rounded-[10px]" />
-        <div className="page-loader-bar h-12 w-full rounded-[10px]" />
-      </div>
-      <div className="mt-auto page-loader-bar h-11 w-full rounded-[10px]" />
     </section>
   )
 }

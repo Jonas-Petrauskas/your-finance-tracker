@@ -1,5 +1,5 @@
 import { useQuery } from '@apollo/client'
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams, useSearchParams } from 'react-router-dom'
 import { GET_MONTH } from '../graphql/operations'
@@ -7,11 +7,12 @@ import { billDayLabel } from '../lib/homePulse'
 import { resolveMonthTab, type MonthTab } from '../lib/monthTab'
 import { notifySuccess } from '../lib/notify'
 import { clampBillingDay } from '../lib/runway'
-import type { Goal, ItemInput, Month, Transaction, TransactionInput } from '../lib/types'
+import type { Goal, ItemInput, Month, TransactionInput } from '../lib/types'
 import { computeNetWorthCents } from '../lib/wealth'
 import { useItemFormState } from './useItemFormState'
 import { useMonthItemActions } from './useMonthItemActions'
 import { useMonthTransactionActions } from './useMonthTransactionActions'
+import { useTransactionFormState } from './useTransactionFormState'
 
 type MonthData = {
   monthByDate: Month | null
@@ -45,10 +46,7 @@ export function useMonthWorkspace() {
   }
 
   const form = useItemFormState(setTab)
-  const [editingTransaction, setEditingTransaction] = useState<Transaction | null>(
-    null,
-  )
-  const [transactionFormOpen, setTransactionFormOpen] = useState(false)
+  const transactionForm = useTransactionFormState(setTab)
 
   const monthRecord = data?.monthByDate ?? null
   const currency = data?.settings.currency ?? 'EUR'
@@ -71,31 +69,14 @@ export function useMonthWorkspace() {
     monthRecord?.savingsCents ?? 0,
   )
 
-  function openAddTransaction() {
-    setEditingTransaction(null)
-    setTransactionFormOpen(true)
-    setTab('transactions')
-  }
-
-  function openEditTransaction(transaction: Transaction) {
-    setEditingTransaction(transaction)
-    setTransactionFormOpen(true)
-    setTab('transactions')
-  }
-
-  function closeTransactionForm() {
-    setEditingTransaction(null)
-    setTransactionFormOpen(false)
-  }
-
   const transactionActions = useMonthTransactionActions({
     monthId: monthRecord?.id,
     year,
     month,
-    editing: editingTransaction,
+    editing: transactionForm.editing,
     onCreated: () => undefined,
-    onUpdated: closeTransactionForm,
-    onDeletedEditing: closeTransactionForm,
+    onUpdated: transactionForm.closeForm,
+    onDeletedEditing: transactionForm.closeForm,
   })
 
   async function submitItem(input: ItemInput) {
@@ -126,7 +107,7 @@ export function useMonthWorkspace() {
   }
 
   async function submitTransaction(input: TransactionInput) {
-    if (editingTransaction) {
+    if (transactionForm.editing) {
       const updated = await transactionActions.update(input)
       if (!updated) throw new Error('save-failed')
       return
@@ -160,14 +141,14 @@ export function useMonthWorkspace() {
     setTab,
     form,
     actions,
-    transactionFormOpen: transactionFormOpen || editingTransaction != null,
-    editingTransaction,
+    transactionFormOpen: transactionForm.formOpen,
+    editingTransaction: transactionForm.editing,
     transactionActions,
     netWorthCents,
     submitItem,
     submitTransaction,
-    openAddTransaction,
-    openEditTransaction,
-    closeTransactionForm,
+    openAddTransaction: transactionForm.openAdd,
+    openEditTransaction: transactionForm.openEdit,
+    closeTransactionForm: transactionForm.closeForm,
   }
 }

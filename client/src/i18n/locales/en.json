@@ -14,7 +14,6 @@
     "confirmTitle": "Confirm delete",
     "enable": "Enable",
     "disable": "Disable",
-    "backToHome": "← All months",
     "stay": "Stay",
     "discard": "Discard",
     "unsavedTitle": "Leave this form?",
@@ -27,8 +26,7 @@
       "currency": "Currency"
     },
     "direction": {
-      "income": "Income",
-      "expense": "Expense"
+      "income": "Income"
     },
     "category": {
       "SUBSCRIPTION": "Subscriptions",
@@ -170,10 +168,6 @@
     }
   },
   "home": {
-    "eyebrow": "HOME  /  MONEY CHECK-IN",
-    "title": "Your money, at a glance",
-    "subtitle": "See what’s left to spend and what needs your attention.",
-    "personalWorkspace": "Personal workspace",
     "add": "Add",
     "monthsHeading": "Your months",
     "monthsSubtitle": "Select any month to open it. Delete is a separate action.",
@@ -181,7 +175,6 @@
     "addingNextMonth": "Adding…",
     "emptyMonths": "No months yet. Tap “Add next month” to start tracking.",
     "deleteMonth": {
-      "eyebrow": "REMOVE A MONTH",
       "title": "Delete {{label}}?",
       "body": "This removes {{name}}’s scheduled bills, transactions, and balances. {{nextName}} won’t change.",
       "bodySolo": "This removes {{name}}’s scheduled bills, transactions, and balances.",
@@ -193,9 +186,7 @@
     "savedBannerHint": "Scheduled bills were copied into {{month}}.",
     "deletedBannerTitle": "{{label}} deleted",
     "sidebar": {
-      "workspace": "WORKSPACE",
       "navAria": "Workspace",
-      "months": "Home",
       "overview": "Overview",
       "scheduled": "Scheduled bills",
       "transactions": "Transactions",
@@ -217,30 +208,14 @@
       "title": "More",
       "close": "Close"
     },
-    "attention": {
-      "badge": "NEEDS YOUR ATTENTION",
-      "loading": "Loading attention panel",
-      "billsDue_one": "{{count}} bill due soon",
-      "billsDue_other": "{{count}} bills due soon",
-      "none": "Nothing due soon",
-      "emptyHint": "You’re clear for the next few days."
-    },
     "pulse": {
-      "badge": "WEEK PULSE",
       "loading": "Loading week pulse",
       "perDay": "per day left to spend",
-      "leftLine": "{{amount}} leftover across {{days}} days left.",
       "honestLine": "{{leftover}} leftover · {{days}} days left in {{month}}. Cash {{cash}} is unused in this daily number.",
       "cashUnused": "Cash {{cash}} is unused in this daily number.",
       "incompleteTitle": "This month is incomplete",
       "incompleteBody": "Payday is in, and no bills are listed yet. {{days}} days remain in {{month}}. Add your first bill before a daily amount is shown.",
-      "actionFirstBill": "Add your first bill",
-      "billsNone": "No bills due soon",
-      "billsSoon_one": "{{count}} bill due soon · {{amount}}",
-      "billsSoon_other": "{{count}} bills due soon · {{amount}}",
-      "actionAddBill": "Add a bill",
-      "actionReview": "Review bills",
-      "actionSpentToday": "Spent today"
+      "actionFirstBill": "Add your first bill"
     },
     "monthRow": {
       "current": "Current month",
@@ -286,17 +261,14 @@
     "titleFallback": "Month",
     "notFound": "That month does not exist yet. Go back and add the next month from the home page.",
     "tabs": {
-      "ariaLabel": "Month sections",
       "overview": "Overview",
       "scheduled": "Bills",
       "transactions": "Spend",
       "budgets": "Budgets",
       "wealth": "Wealth",
-      "goals": "Goals",
-      "more": "More"
+      "goals": "Goals"
     },
     "budgets": {
-      "heading": "Budgets",
       "subtitle": "A cap is a spend limit for this month. It does not change leftover or the daily amount.",
       "empty": "No month or category caps yet. A cap does not change leftover or the daily amount.",
       "addButton": "Add budget",
@@ -321,12 +293,9 @@
       "allCapsSet": "This month already has a cap for every spend category."
     },
     "scheduled": {
-      "subtitle": "See what’s due this month and tick items off when you’ve paid or received.",
       "weekHint": "This week first, then the month.",
       "addButton": "Add scheduled bill",
       "empty": "Add a recurring bill or payday to see when money moves this month.",
-      "emptyCta": "Add a scheduled bill",
-      "datedHeading": "This month",
       "datedEmpty": "No dated scheduled items yet.",
       "dayEmpty": "Nothing due this day.",
       "todayNote": "{{name}} {{status}}",
@@ -335,16 +304,12 @@
       "savedBannerTitle": "{{name}} added"
     },
     "transactions": {
-      "subtitle": "Log one-off income, everyday spend, and transfers.",
       "addButton": "Add transaction",
       "empty": "Add food, drinks, or anything else you spent or received.",
-      "emptyCta": "Add a transaction",
       "searchPlaceholder": "Search transactions",
       "searchClear": "Clear",
       "thisMonth": "This month",
       "allCategories": "All Categories",
-      "periodMenu": "Period",
-      "categoryMenu": "Category",
       "chartTitle": "Income and spend · This month",
       "byCategory": "By category",
       "categoryEmpty": "No spend in this view.",
@@ -353,20 +318,12 @@
       "bucketAria": "{{range}}: income {{income}}, spend {{spend}}",
       "addTitle": "Add transaction",
       "editTitle": "Edit transaction",
-      "chooseKind": "Choose income, expenses, or transfer.",
       "kindIncome": "Income",
       "kindExpense": "Expenses",
       "kindTransfer": "Transfer",
-      "kindIncomeHint": "Money that came in once.",
-      "kindExpenseHint": "Food, drinks, or anything you bought.",
-      "kindTransferHint": "Record a move of money. Cash and leftover stay the same.",
       "transferListHint": "Log only. Cash and leftover stay the same.",
-      "addIncomeTitle": "Add income",
-      "addExpenseTitle": "Add expense",
-      "addTransferTitle": "Add transfer",
       "addSubtitle": "This counts toward leftover for this month.",
       "transferHint": "Transfers are a log only. They do not change cash, savings, or leftover.",
-      "changeKind": "Choose a different type",
       "incomeNamePlaceholder": "Bonus, refund, gift…",
       "expenseNamePlaceholder": "Coffee, lunch, groceries…",
       "transferNamePlaceholder": "To savings, cash out…",
@@ -397,25 +354,6 @@
         "samePlanned": "About the same planned as in {{month}}."
       }
     },
-    "plan": {
-      "subtitle": "List your income and expenses before the month gets away from you.",
-      "addItem": "Add item",
-      "empty": "No items for this month yet.",
-      "emptyCta": "Add a subscription, rent, or income",
-      "moneyIn": "Money coming in",
-      "moneyOut": "Money going out",
-      "plannedTotal": "{{amount}} planned",
-      "inactiveNote": "Turned-off items don’t count toward totals.",
-      "itemActions": "Item actions",
-      "meta": "{{category}} · {{detail}}",
-      "metaMonthly": "monthly",
-      "metaOneOff": "one-off",
-      "metaTurnedOff": "not counted this month",
-      "statusOff": "Off",
-      "metaDue": "due {{date}}",
-      "savedBannerTitle": "Plan item added",
-      "savedBannerHint": "{{name}} is now in your {{month}} plan."
-    },
     "wealth": {
       "subtitle": "See how much cash and savings you have today.",
       "balancesTitle": "Your balances",
@@ -433,11 +371,6 @@
       "seeGoals": "See savings goals"
     },
     "bills": {
-      "subtitle": "See what’s due and tick it off when you’ve paid or received.",
-      "empty": "Add a bill or payday with a due day to see when money moves this month.",
-      "emptyCta": "Add a bill",
-      "addBill": "Add bill",
-      "calendarHint": "Due dates at a glance.",
       "weekdays": {
         "mon": "Mon",
         "tue": "Tue",
@@ -447,13 +380,6 @@
         "sat": "Sat",
         "sun": "Sun"
       },
-      "dueSoon": "Due soon",
-      "dueSoonEmpty": "Nothing open with a due date.",
-      "dueSoonSummary_one": "{{count}} still open · {{amount}} out",
-      "dueSoonSummary_other": "{{count}} still open · {{amount}} out",
-      "markUnpaid": "Mark unpaid",
-      "markExpected": "Mark expected",
-      "markReceived": "Mark received",
       "unpaidBadge": "Unpaid",
       "paidBadge": "✓ Paid",
       "expectedBadge": "Expected",
@@ -462,7 +388,6 @@
       "paidBannerHint": "Leftover and the daily amount stay the same.",
       "receivedBannerTitle": "{{name}} marked received",
       "receivedBannerHint": "Leftover and the daily amount stay the same.",
-      "savedBannerTitle": "{{name}} bill added",
       "savedBannerHintDated": "You’ll find it under {{date}}.",
       "savedBannerHintUndated": "You’ll find it under No due date.",
       "undatedHeading": "No due date",
@@ -476,24 +401,10 @@
       "kindExpense": "Expense",
       "kindIncome": "Income",
       "namePlaceholder": "Internet, rent, Netflix…",
-      "namePlaceholderPlan": "Coffee, salary, groceries…",
-      "logSpendEyebrow": "QUICK ADD",
-      "logSpendTitle": "Spent today",
-      "logSpendSubtitle": "Add what you just spent. What’s left per day updates right away.",
-      "logSpendWhatLabel": "What for? (optional)",
-      "logSpendNamePlaceholder": "Coffee, lunch, groceries…",
-      "logSpendDefaultName": "Today",
-      "logSpendSubmit": "Add",
-      "logSpendBannerTitle": "Added",
-      "logSpendBannerHint": "{{name}} is counted in {{month}}.",
       "amountPlaceholder": "65.00",
-      "dueDateLabel": "Due date",
       "dueDateOptionalLabel": "Due date (optional)",
       "noDueDate": "No due date",
       "clearDueDate": "Clear due date",
-      "recurrenceLabel": "How often?",
-      "recurrenceMonthly": "Monthly",
-      "recurrenceOneTime": "One-time",
       "submitSaveScheduled": "Save scheduled bill"
     },
     "settings": {
@@ -502,7 +413,6 @@
     },
     "goals": {
       "pageSubtitle": "See which goals your cash and savings can cover.",
-      "subtitle": "Compared with cash + savings ({{amount}}).",
       "availableLabel": "Cash + savings",
       "availableHint": "Each goal is compared with cash + savings. Leftover is not included.",
       "compareHint": "Compared with cash + savings.",
@@ -512,7 +422,6 @@
       "empty": "No goals yet.",
       "emptyCta": "Add a goal",
       "addButton": "Add goal",
-      "formEyebrow": "GOALS",
       "addTitle": "Add a goal",
       "editTitle": "Edit goal",
       "addSubtitle": "Set a target and track it against cash + savings.",
@@ -576,6 +485,9 @@
     "deleteTransaction": "Could not delete transaction",
     "saveBudget": "Could not save cap",
     "deleteBudget": "Could not remove cap",
+    "createGoal": "Could not add goal",
+    "updateGoal": "Could not update goal",
+    "deleteGoal": "Could not delete goal",
     "validation": {
       "nameRequired": "Name is required",
       "categoryRequired": "Choose a category",

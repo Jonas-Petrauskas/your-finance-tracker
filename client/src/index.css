@@ -51,8 +51,6 @@
   --panel: #ffffff;
   --line: #dbdfd3;
   --brand: #233b2b;
-  --brand-soft: #e9f1db;
-  --brand-accent: #ddf29b;
   --income: #3a9b6e;
   --expense: #923b33;
   --on-accent: #121412;
@@ -74,8 +72,6 @@ html:has(.app-signed-in),
   --panel-raised: #242824;
   --line: #343a34;
   --brand: #c7bba6;
-  --brand-soft: #242824;
-  --brand-accent: #c7bba6;
   --income: #8fbf9a;
   --expense: #d0897c;
   --paid: #7d9a78;
@@ -141,8 +137,6 @@ html[data-signed-appearance='light'] .app-signed-in {
   --panel-raised: #ffffff;
   --line: #dbdfd3;
   --brand: #233b2b;
-  --brand-soft: #e9f1db;
-  --brand-accent: #ddf29b;
   --income: #3a9b6e;
   --expense: #923b33;
   --on-accent: #121412;
@@ -209,7 +203,6 @@ button:disabled {
   --toastify-color-success: #e9f1db;
   --toastify-text-color-success: #233b2b;
   --toastify-icon-color-success: #233b2b;
-  --toastify-color-progress-success: #7ea36b;
 }
 
 .app-toast-container {
@@ -339,18 +332,6 @@ html[data-signed-appearance='light'] .app-signed-in .page-loader-ring {
   box-shadow: 0 0 0 0 rgb(221 242 155 / 0.35);
 }
 
-.page-loader-bar-on-dark {
-  background: linear-gradient(
-    90deg,
-    #31493a 0%,
-    #3b5542 40%,
-    #476350 60%,
-    #31493a 100%
-  );
-  background-size: 200% 100%;
-  animation: page-loader-shimmer 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
 @keyframes page-loader-glow {
   0%,
   100% {
@@ -387,16 +368,11 @@ html[data-signed-appearance='light'] .app-signed-in .page-loader-ring {
 @media (prefers-reduced-motion: reduce) {
   .page-loader-ring,
   .page-loader-mark,
-  .page-loader-bar,
-  .page-loader-bar-on-dark {
+  .page-loader-bar {
     animation: none;
   }
 
   .page-loader-bar {
     background: #eef1e6;
-  }
-
-  .page-loader-bar-on-dark {
-    background: #31493a;
   }
 }

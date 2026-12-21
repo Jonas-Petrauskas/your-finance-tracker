@@ -1,6 +1,4 @@
-import { useMutation } from '@apollo/client'
 import { useMemo, useRef, useState } from 'react'
-import { useTranslation } from 'react-i18next'
 import { HomeMonthsSection } from '../components/Home/sections/HomeMonthsSection'
 import { HomeSquares } from '../components/Home/sections/HomeSquares'
 import { HomeWeekCheck } from '../components/Home/sections/HomeWeekCheck'
@@ -11,20 +9,16 @@ import { SignedInShell } from '../components/Home/shared/SignedInShell'
 import { Modal } from '../components/ui/Modal'
 import { QueryStatus } from '../components/ui/QueryStatus'
 import { TransactionForm } from '../components/ui/TransactionForm'
-import { CREATE_TRANSACTION, GET_HOME } from '../graphql/operations'
+import { useAddMonthTransaction } from '../hooks/useAddMonthTransaction'
 import { useHomeMonths } from '../hooks/useHomeMonths'
 import { useHomePulse } from '../hooks/useHomePulse'
-import { homeAndMonthRefetch } from '../lib/apolloRefetch'
-import { graphqlErrorMessage } from '../lib/format'
-import { notifySuccess } from '../lib/notify'
-import type { MonthListItem, TransactionInput } from '../lib/types'
+import type { MonthListItem } from '../lib/types'
 
 function monthKey(month: MonthListItem) {
   return month.year * 12 + month.month
 }
 
 export function HomePage() {
-  const { t } = useTranslation()
   const {
     months,
     currency,
@@ -42,17 +36,8 @@ export function HomePage() {
   const focus = pulseState.focus
   const [pendingDelete, setPendingDelete] = useState<MonthListItem | null>(null)
   const [addOpen, setAddOpen] = useState(false)
-  const [addError, setAddError] = useState<string | null>(null)
   const addCloseRef = useRef<() => void>(() => setAddOpen(false))
-
-  const [createTransaction, { loading: saving }] = useMutation(
-    CREATE_TRANSACTION,
-    {
-      refetchQueries: focus
-        ? homeAndMonthRefetch(focus.year, focus.month)
-        : [{ query: GET_HOME }],
-    },
-  )
+  const { saving, addError, submitAdd } = useAddMonthTransaction(focus)
 
   const nextMonth = useMemo(() => {
     if (!pendingDelete) return null
@@ -63,26 +48,6 @@ export function HomePage() {
         .sort((a, b) => monthKey(a) - monthKey(b))[0] ?? null
     )
   }, [months, pendingDelete])
-
-  async function submitAdd(input: TransactionInput) {
-    if (!focus) return
-    try {
-      setAddError(null)
-      await createTransaction({
-        variables: { monthId: focus.id, input },
-      })
-      notifySuccess({
-        title: t('month.transactions.savedBannerTitle', { name: input.name }),
-        hint:
-          input.kind === 'TRANSFER'
-            ? t('month.transactions.transferHint')
-            : t('month.transactions.savedBannerHint'),
-      })
-    } catch (err) {
-      setAddError(graphqlErrorMessage(err, t('errors.createTransaction')))
-      throw err
-    }
-  }
 
   return (
     <SignedInShell

@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useState } from 'react'
+import { useId, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { amountToCents, centsToInput } from '../../lib/format'
 import type { Goal, GoalInput } from '../../lib/types'
@@ -7,6 +7,7 @@ type Props = {
   initial?: Goal | null
   currency: string
   submitting?: boolean
+  submitError?: string | null
   onSubmit: (input: GoalInput) => Promise<unknown>
   onCancel: () => void
 }
@@ -18,6 +19,7 @@ export function GoalForm({
   initial,
   currency,
   submitting,
+  submitError,
   onSubmit,
   onCancel,
 }: Props) {
@@ -28,12 +30,6 @@ export function GoalForm({
     initial ? centsToInput(initial.targetCents) : '',
   )
   const [error, setError] = useState<string | null>(null)
-
-  useEffect(() => {
-    setName(initial?.name ?? '')
-    setTarget(initial ? centsToInput(initial.targetCents) : '')
-    setError(null)
-  }, [initial])
 
   const currencySymbol = useMemo(() => {
     try {
@@ -121,7 +117,9 @@ export function GoalForm({
         </div>
       </label>
 
-      {error ? <p className="text-sm text-[var(--expense)]">{error}</p> : null}
+      {error || submitError ? (
+        <p className="text-sm text-[var(--expense)]">{error ?? submitError}</p>
+      ) : null}
 
       <button
         type="submit"

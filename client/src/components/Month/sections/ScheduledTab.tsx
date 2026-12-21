@@ -1,7 +1,13 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { notifySuccess } from '../../../lib/notify'
-import { clampBillingDay } from '../../../lib/runway'
+import {
+  datedScheduledItems,
+  firstUnpaidOnDay,
+  itemsOnScheduledDay,
+  scheduledDaySets,
+  undatedScheduledItems,
+} from '../../../lib/scheduledLists'
 import {
   defaultScheduledDay,
   scheduledDayHeading,
@@ -9,6 +15,8 @@ import {
 } from '../../../lib/scheduledWeek'
 import type { RecurringItem } from '../../../lib/types'
 import { BillsMonthCalendar } from './BillsMonthCalendar'
+import { ScheduledAddButton } from './ScheduledAddButton'
+import { ScheduledEmpty } from './ScheduledEmpty'
 import { ScheduledItemList } from './ScheduledItemList'
 import { ScheduledWeekStrip } from './ScheduledWeekStrip'
 
@@ -42,48 +50,14 @@ export function ScheduledTab({
   )
 
   const datedItems = useMemo(
-    () =>
-      items
-        .filter((item) => item.billingDay != null)
-        .sort((a, b) => {
-          if (a.active !== b.active) return a.active ? -1 : 1
-          const dayA = clampBillingDay(a.billingDay ?? 1, year, month)
-          const dayB = clampBillingDay(b.billingDay ?? 1, year, month)
-          if (dayA !== dayB) return dayA - dayB
-          return a.name.localeCompare(b.name)
-        }),
+    () => datedScheduledItems(items, year, month),
     [items, year, month],
   )
-
-  const undated = useMemo(
-    () =>
-      items
-        .filter((item) => item.billingDay == null)
-        .sort((a, b) => {
-          if (a.active !== b.active) return a.active ? -1 : 1
-          return a.name.localeCompare(b.name)
-        }),
-    [items],
+  const undated = useMemo(() => undatedScheduledItems(items), [items])
+  const { unpaidDays, paidDays } = useMemo(
+    () => scheduledDaySets(datedItems, year, month),
+    [datedItems, year, month],
   )
-
-  const unpaidDays = useMemo(() => {
-    const days = new Set<number>()
-    for (const item of datedItems) {
-      if (!item.active || item.paid || item.billingDay == null) continue
-      days.add(clampBillingDay(item.billingDay, year, month))
-    }
-    return days
-  }, [datedItems, year, month])
-
-  const paidDays = useMemo(() => {
-    const days = new Set<number>()
-    for (const item of datedItems) {
-      if (!item.active || !item.paid || item.billingDay == null) continue
-      const day = clampBillingDay(item.billingDay, year, month)
-      if (!unpaidDays.has(day)) days.add(day)
-    }
-    return days
-  }, [datedItems, unpaidDays, year, month])
 
   const todayDay =
     today.getFullYear() === year && today.getMonth() + 1 === month
@@ -96,24 +70,13 @@ export function ScheduledTab({
   )
 
   const dayItems = useMemo(
-    () =>
-      datedItems.filter(
-        (item) =>
-          item.billingDay != null &&
-          clampBillingDay(item.billingDay, year, month) === selectedDay,
-      ),
+    () => itemsOnScheduledDay(datedItems, selectedDay, year, month),
     [datedItems, selectedDay, year, month],
   )
 
   const todayNote = useMemo(() => {
     if (todayDay == null) return null
-    const dueToday = datedItems.find(
-      (item) =>
-        item.active &&
-        !item.paid &&
-        item.billingDay != null &&
-        clampBillingDay(item.billingDay, year, month) === todayDay,
-    )
+    const dueToday = firstUnpaidOnDay(datedItems, todayDay, year, month)
     if (!dueToday) return null
     const status =
       dueToday.direction === 'INCOME'
@@ -145,27 +108,8 @@ export function ScheduledTab({
     onTogglePaid(item)
   }
 
-  const addButton = (
-    <button
-      type="button"
-      onClick={onOpenAdd}
-      className="inline-flex min-h-12 w-full items-center justify-center rounded-[12px] bg-[var(--brand)] px-4 text-[15px] font-bold text-[var(--on-accent)]"
-    >
-      {t('month.scheduled.addButton')}
-    </button>
-  )
-
   if (items.length === 0) {
-    return (
-      <div className="flex flex-col gap-4">
-        <div className="rounded-2xl border border-dashed border-[var(--line)] bg-[var(--panel)] px-4 py-8 text-center text-[var(--muted)]">
-          {t('month.scheduled.empty')}
-        </div>
-        <div className="sticky bottom-[calc(80px+env(safe-area-inset-bottom,0px))] z-30 md:static">
-          {addButton}
-        </div>
-      </div>
-    )
+    return <ScheduledEmpty onOpenAdd={onOpenAdd} />
   }
 
   return (
@@ -219,7 +163,7 @@ export function ScheduledTab({
         />
       ) : null}
       <div className="sticky bottom-[calc(80px+env(safe-area-inset-bottom,0px))] z-30 bg-[var(--paper)] py-2 md:static md:bg-transparent md:py-0">
-        {addButton}
+        <ScheduledAddButton onOpenAdd={onOpenAdd} />
       </div>
     </div>
   )

@@ -2,8 +2,6 @@ import { useState } from 'react'
 import type { MonthTab } from '../lib/monthTab'
 import type { RecurringItem } from '../lib/types'
 
-export type { MonthTab }
-
 export function useItemFormState(setTab?: (tab: MonthTab) => void) {
   const [editing, setEditing] = useState<RecurringItem | null>(null)
   const [showForm, setShowForm] = useState(false)
@@ -33,6 +31,5 @@ export function useItemFormState(setTab?: (tab: MonthTab) => void) {
     openAdd,
     openEdit,
     closeForm,
-    setShowForm,
   }
 }

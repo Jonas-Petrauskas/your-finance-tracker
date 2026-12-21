@@ -1,20 +1,19 @@
-import { useMutation, useQuery } from '@apollo/client'
+import { useQuery } from '@apollo/client'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { SignedInShell } from '../components/Home/shared/SignedInShell'
-import { AccountFilesSetting } from '../components/Settings/AccountFilesSetting'
+import { AccountExportSetting } from '../components/Settings/AccountExportSetting'
+import { AccountImportSetting } from '../components/Settings/AccountImportSetting'
 import { AppearanceSetting } from '../components/Settings/AppearanceSetting'
 import { CurrencySetting } from '../components/Settings/CurrencySetting'
 import { LanguageSetting } from '../components/Settings/LanguageSetting'
 import { Modal } from '../components/ui/Modal'
 import { QueryStatus } from '../components/ui/QueryStatus'
 import { TransactionForm } from '../components/ui/TransactionForm'
-import { CREATE_TRANSACTION, GET_HOME } from '../graphql/operations'
-import { homeAndMonthRefetch } from '../lib/apolloRefetch'
-import { graphqlErrorMessage } from '../lib/format'
+import { GET_HOME } from '../graphql/operations'
+import { useAddMonthTransaction } from '../hooks/useAddMonthTransaction'
 import { pickFocusMonth } from '../lib/homePulse'
-import { notifySuccess } from '../lib/notify'
-import type { MonthListItem, TransactionInput } from '../lib/types'
+import type { MonthListItem } from '../lib/types'
 
 type HomeData = {
   months: MonthListItem[]
@@ -29,37 +28,8 @@ export function SettingsPage() {
   const language = data?.settings.language ?? 'en'
   const focus = pickFocusMonth(data?.months ?? [])
   const [addOpen, setAddOpen] = useState(false)
-  const [addError, setAddError] = useState<string | null>(null)
   const addCloseRef = useRef<() => void>(() => setAddOpen(false))
-
-  const [createTransaction, { loading: saving }] = useMutation(
-    CREATE_TRANSACTION,
-    {
-      refetchQueries: focus
-        ? homeAndMonthRefetch(focus.year, focus.month)
-        : [{ query: GET_HOME }],
-    },
-  )
-
-  async function submitAdd(input: TransactionInput) {
-    if (!focus) return
-    try {
-      setAddError(null)
-      await createTransaction({
-        variables: { monthId: focus.id, input },
-      })
-      notifySuccess({
-        title: t('month.transactions.savedBannerTitle', { name: input.name }),
-        hint:
-          input.kind === 'TRANSFER'
-            ? t('month.transactions.transferHint')
-            : t('month.transactions.savedBannerHint'),
-      })
-    } catch (err) {
-      setAddError(graphqlErrorMessage(err, t('errors.createTransaction')))
-      throw err
-    }
-  }
+  const { saving, addError, submitAdd } = useAddMonthTransaction(focus)
 
   return (
     <SignedInShell
@@ -111,11 +81,12 @@ export function SettingsPage() {
               />
             </div>
           </section>
-          <AccountFilesSetting
+          <AccountImportSetting
             months={data?.months ?? []}
             year={focus?.year}
             month={focus?.month}
           />
+          <AccountExportSetting />
         </main>
 
       {focus ? (

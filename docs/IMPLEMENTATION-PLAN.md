@@ -88,7 +88,7 @@ Status: done in this pass.
 
 - Expand categories a bit toward Spendee. Keep a short list. No custom categories.
 - Starter labels can include Coffee, Lunch, Must Haves, Wants, plus the person's own labels.
-- Home log spend and the add path both store a real category.
+- The add path stores a real category.
 - Labels show on the transaction row. The add form can pick a starter label or type a new one.
 
 Done when Coffee is not saved as Other unless the person chose Other.
