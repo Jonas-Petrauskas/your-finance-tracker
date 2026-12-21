@@ -84,8 +84,8 @@ Week number today: daily amount = month leftover / days left in the month. Home 
 | Labels | Second tag on transactions | Optional label on the add form and row. Starters: Coffee, Lunch, Must Haves, Wants. | Done. |
 | Merchant ranking | Premium counterparties | None | Out of scope. |
 | Wallets chart | 7D / 1M / 1Y / MAX | Manual cash and savings | Out of scope. |
-| Appearance | Light, dark, system | Light Soft Ledger only | Quiet dark default, plus light and system. |
-| Language | Language setting | English UI | Add a language setting. |
+| Appearance | Light, dark, system | Quiet dark default, plus light and system | Done. Light keeps Soft Ledger. |
+| Language | Language setting | English, persisted | Done for English in this pass. |
 
 ## What to fix, in order
 
@@ -97,7 +97,7 @@ Week number today: daily amount = month leftover / days left in the month. Home 
 6. Expand categories a bit. Add labels. Done: starter labels, custom labels, date control on the add form.
 7. Category and total budgets. Done: month cap and category caps with spent versus cap.
 8. CSV/XLSX import and CSV export, with no bank-connect language. Done: Settings preview, skippable failed rows, account CSV download.
-9. Quiet dark appearance, plus light, system, and language settings.
+9. Quiet dark appearance, plus light, system, and language settings. Done: Settings persists appearance and English.
 10. Wealth and goals copy.
 
 Search waits until the week number is honest. Landing, setup, and legal stay out of this pass.

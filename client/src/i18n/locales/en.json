@@ -525,7 +525,16 @@
   },
   "settings": {
     "title": "Settings",
-    "later": "Appearance and language will sit here next. Currency is available now.",
+    "appearance": {
+      "label": "Appearance",
+      "dark": "Dark",
+      "light": "Light",
+      "system": "System"
+    },
+    "language": {
+      "label": "Language",
+      "english": "English"
+    },
     "import": {
       "title": "Import transactions",
       "hint": "Choose a CSV or XLSX file. This is a file import, not a bank connection.",

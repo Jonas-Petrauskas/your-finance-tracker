@@ -3,7 +3,9 @@ import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { SignedInShell } from '../components/Home/shared/SignedInShell'
 import { AccountFilesSetting } from '../components/Settings/AccountFilesSetting'
+import { AppearanceSetting } from '../components/Settings/AppearanceSetting'
 import { CurrencySetting } from '../components/Settings/CurrencySetting'
+import { LanguageSetting } from '../components/Settings/LanguageSetting'
 import { Modal } from '../components/ui/Modal'
 import { QueryStatus } from '../components/ui/QueryStatus'
 import { TransactionForm } from '../components/ui/TransactionForm'
@@ -16,13 +18,15 @@ import type { MonthListItem, TransactionInput } from '../lib/types'
 
 type HomeData = {
   months: MonthListItem[]
-  settings: { currency: string }
+  settings: { currency: string; appearance: string; language: string }
 }
 
 export function SettingsPage() {
   const { t } = useTranslation()
   const { data, loading, error } = useQuery<HomeData>(GET_HOME)
   const currency = data?.settings.currency ?? 'EUR'
+  const appearance = data?.settings.appearance ?? 'dark'
+  const language = data?.settings.language ?? 'en'
   const focus = pickFocusMonth(data?.months ?? [])
   const [addOpen, setAddOpen] = useState(false)
   const [addError, setAddError] = useState<string | null>(null)
@@ -75,14 +79,37 @@ export function SettingsPage() {
             error={Boolean(error)}
             actionError={addError}
           />
-          <section className="flex flex-col gap-3 rounded-[18px] border border-[var(--line)] bg-[var(--panel)] p-5">
-            <h2 className="text-[16px] font-bold text-[var(--ink)]">
-              {t('common.fields.currency')}
-            </h2>
-            <CurrencySetting currency={currency} />
-            <p className="text-[13px] leading-5 text-[var(--muted)]">
-              {t('settings.later')}
-            </p>
+          <section className="flex flex-col gap-5 rounded-[18px] border border-[var(--line)] bg-[var(--panel)] p-5">
+            <div className="flex flex-col gap-3">
+              <h2 className="text-[16px] font-bold text-[var(--ink)]">
+                {t('common.fields.currency')}
+              </h2>
+              <CurrencySetting
+                currency={currency}
+                year={focus?.year}
+                month={focus?.month}
+              />
+            </div>
+            <div className="flex flex-col gap-3">
+              <h2 className="text-[16px] font-bold text-[var(--ink)]">
+                {t('settings.appearance.label')}
+              </h2>
+              <AppearanceSetting
+                appearance={appearance}
+                year={focus?.year}
+                month={focus?.month}
+              />
+            </div>
+            <div className="flex flex-col gap-3">
+              <h2 className="text-[16px] font-bold text-[var(--ink)]">
+                {t('settings.language.label')}
+              </h2>
+              <LanguageSetting
+                language={language}
+                year={focus?.year}
+                month={focus?.month}
+              />
+            </div>
           </section>
           <AccountFilesSetting
             months={data?.months ?? []}

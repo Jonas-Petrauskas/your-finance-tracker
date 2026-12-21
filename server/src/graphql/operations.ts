@@ -21,6 +21,8 @@ export const operationsTypeDefs = /* GraphQL */ `
     updateTransaction(id: ID!, input: TransactionInput!): Transaction!
     deleteTransaction(id: ID!): Boolean!
     setCurrency(currency: String!): Settings!
+    setAppearance(appearance: String!): Settings!
+    setLanguage(language: String!): Settings!
     setMonthBalances(monthId: ID!, bankBalanceCents: Int!, savingsCents: Int!): Month!
     setMonthCap(monthId: ID!, amountCents: Int): Month!
     upsertCategoryBudget(monthId: ID!, category: Category!, amountCents: Int!): CategoryBudget!

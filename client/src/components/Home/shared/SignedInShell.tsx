@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
+import { useApplySignedSettings } from '../../../hooks/useApplySignedSettings'
 import {
   clearNavFocus,
   readNavFocus,
@@ -29,6 +30,7 @@ export function SignedInShell({
   onAdd,
   children,
 }: Props) {
+  useApplySignedSettings()
   const location = useLocation()
   const locationKey = `${location.pathname}${location.search}`
   const [more, setMore] = useState({ open: false, key: locationKey })

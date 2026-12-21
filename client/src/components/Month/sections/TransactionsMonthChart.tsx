@@ -48,7 +48,7 @@ export function TransactionsMonthChart({
                 className={`w-full rounded-t-[8px] ${
                   bucket.later || total === 0
                     ? 'bg-[var(--line)]'
-                    : 'bg-[#3a3428]'
+                    : 'bg-[var(--unpaid-soft)]'
                 }`}
                 style={{ height: bucket.later || total === 0 ? 4 : `${height}%` }}
                 title={t('month.transactions.bucketAria', {

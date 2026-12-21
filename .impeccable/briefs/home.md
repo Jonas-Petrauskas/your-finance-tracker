@@ -6,7 +6,7 @@ Job: honest week check in under a minute.
 Proof: leftover, days left in the month, daily amount = leftover / days left, cash labeled unused. Incomplete months hide the daily amount.
 Constraints: manual entry; paid status does not change leftover; transfers are log-only; no bank connection.
 Direction: DESIGN.md quiet dark, lighter text. Home is a compact week check, then four squares: Total wealth, Cash flow, Scheduled bills, Transactions, on desktop and phone.
-Open: appearance and language settings land after this shell. Budgets stay a month destination.
+Open: Budgets stay a month destination. Appearance and language live in Settings.
 
 ## Direction contract
 

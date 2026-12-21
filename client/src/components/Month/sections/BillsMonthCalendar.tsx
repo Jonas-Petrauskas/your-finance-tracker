@@ -85,9 +85,9 @@ export function BillsMonthCalendar({
               'flex min-h-11 min-w-0 items-center justify-center rounded-[8px] text-[13px] font-medium text-[var(--ink)]'
 
             if (isUnpaid) {
-              cellClass += ' bg-[#3a3428]'
+              cellClass += ' bg-[var(--unpaid-soft)]'
             } else if (isPaid) {
-              cellClass += ' bg-[#243028]'
+              cellClass += ' bg-[var(--paid-soft)]'
             }
 
             if (isToday || isSelected) {

@@ -116,6 +116,8 @@ Done when a file can be previewed and imported, and a CSV can be exported, with 
 
 ## Step 10. Appearance and language
 
+Status: done in this pass.
+
 - Ship the quiet dark system in `DESIGN.md`.
 - Settings: currency, appearance (light, dark, system), language.
 - Light appearance can keep Soft Ledger until a later light pass.

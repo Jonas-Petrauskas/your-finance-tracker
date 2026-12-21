@@ -90,7 +90,7 @@ Open:
 
 ## Brand Commitments
 
-Visual direction from the 21 Dec 2026 review: a quieter dark theme, without Spendee's flashy premium styling. Signed-in screens follow that quiet dark system. Landing and legal pages can keep Soft Ledger until a later pass. Appearance may also be light or system later. Do not treat leftover redesign artifacts as a locked brand.
+Visual direction from the 21 Dec 2026 review: a quieter dark theme, without Spendee's flashy premium styling. Signed-in screens follow that quiet dark system by default. Settings can switch appearance to light or system. Light keeps Soft Ledger paper and ink until a later light pass. Landing and legal pages can keep Soft Ledger. Do not treat leftover redesign artifacts as a locked brand.
 
 ## Evidence on Hand
 

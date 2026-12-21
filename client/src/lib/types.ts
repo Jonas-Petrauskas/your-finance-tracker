@@ -90,6 +90,8 @@ export type MonthListItem = {
 
 export type Settings = {
   currency: string
+  appearance: string
+  language: string
 }
 
 export type ItemInput = {

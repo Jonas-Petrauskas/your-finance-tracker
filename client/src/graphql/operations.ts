@@ -53,6 +53,8 @@ export const GET_HOME = gql`
     }
     settings {
       currency
+      appearance
+      language
     }
   }
 `
@@ -84,6 +86,8 @@ export const GET_MONTH = gql`
     }
     settings {
       currency
+      appearance
+      language
     }
     goals {
       id
@@ -172,6 +176,28 @@ export const SET_CURRENCY = gql`
   mutation SetCurrency($currency: String!) {
     setCurrency(currency: $currency) {
       currency
+      appearance
+      language
+    }
+  }
+`
+
+export const SET_APPEARANCE = gql`
+  mutation SetAppearance($appearance: String!) {
+    setAppearance(appearance: $appearance) {
+      currency
+      appearance
+      language
+    }
+  }
+`
+
+export const SET_LANGUAGE = gql`
+  mutation SetLanguage($language: String!) {
+    setLanguage(language: $language) {
+      currency
+      appearance
+      language
     }
   }
 `

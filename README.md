@@ -18,6 +18,7 @@ Sign in with Google → week check, then wealth, cash flow, scheduled bills, and
 - **Transactions** — search, This month, and category filter; income-and-spend graph beside spend by category; day list; add at the bottom. Search matches name, amount, category, and label. The add form uses a date in the open month and an optional label. Scheduled items carry forward; transactions stay on their month
 - **Budgets** — this month’s cap first when set, then category caps with spent and left of cap. Caps do not change leftover or the daily amount
 - **Import and export** — Settings can preview a CSV or XLSX transaction file and import selected rows. Export downloads a CSV of the signed-in account. File import is not a bank connection
+- **Settings** — currency, appearance (dark, light, or system), and language. Dark is the signed-in default. Light keeps Soft Ledger. Language is English in this pass
 - **Per-user data** — Clerk Google sign-in; everything scoped to the signed-in account
 
 Product direction: cashflow companion for people who bounce off dense finance apps—not a bank ledger or YNAB clone.

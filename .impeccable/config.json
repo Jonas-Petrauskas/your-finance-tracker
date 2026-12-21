@@ -138,6 +138,15 @@
         ],
         "createdAt": "2026-12-21T17:58:39.880Z",
         "reason": "Agent: DESIGN.md signed-in type uses Plus Jakarta Sans"
+      },
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "files": [
+          "client/src/index.css"
+        ],
+        "createdAt": "2026-12-21T18:54:03.746Z",
+        "reason": "Agent: DESIGN.md signed-in type already uses Plus Jakarta Sans. This CSS edit adds light-appearance tokens only."
       }
     ]
   }

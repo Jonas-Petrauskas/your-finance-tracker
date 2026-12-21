@@ -76,7 +76,7 @@ export function GoalsCard({
           className={`inline-flex w-fit items-center rounded-[7px] px-2 py-1 text-[11px] font-semibold leading-[15px] ${
             covered
               ? 'bg-[var(--panel-raised)] text-[var(--brand)]'
-              : 'bg-[#3a3428] text-[var(--unpaid)]'
+              : 'bg-[var(--unpaid-soft)] text-[var(--unpaid)]'
           }`}
         >
           {covered

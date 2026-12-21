@@ -152,10 +152,12 @@ model Goal {
 }
 
 model Settings {
-  id       String @id @default(cuid())
-  userId   String @unique
-  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
-  currency String @default("EUR")
+  id         String @id @default(cuid())
+  userId     String @unique
+  user       User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  currency   String @default("EUR")
+  appearance String @default("dark")
+  language   String @default("en")
 }
 
 model OnboardingState {
