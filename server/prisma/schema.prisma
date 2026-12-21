@@ -19,18 +19,28 @@ enum Category {
   BANK
   GOVERNMENT
   OTHER
+  INCOME
+  SALARY
+}
+
+enum OnboardingStep {
+  PAYDAY
+  CASH
+  BILLS
+  DONE
 }
 
 model User {
-  id        String    @id @default(cuid())
-  clerkId   String    @unique
-  email     String?
-  name      String?
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
-  months    Month[]
-  goals     Goal[]
-  settings  Settings?
+  id              String           @id @default(cuid())
+  clerkId         String           @unique
+  email           String?
+  name            String?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  months          Month[]
+  goals           Goal[]
+  settings        Settings?
+  onboardingState OnboardingState?
 }
 
 model Month {
@@ -85,4 +95,17 @@ model Settings {
   userId   String @unique
   user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
   currency String @default("EUR")
+}
+
+model OnboardingState {
+  id                String         @id @default(cuid())
+  userId            String         @unique
+  user              User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  currentStep       OnboardingStep @default(PAYDAY)
+  paydayDay         Int?
+  paydayAmountCents Int?
+  cashOnHandCents   Int?
+  completedAt       DateTime?
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
 }

@@ -1,7 +1,7 @@
 import type { Category, Direction } from '@prisma/client'
 
 const EXPENSE_ONLY = new Set<Category>(['SUBSCRIPTION', 'RENT', 'BILL', 'BANK'])
-const INCOME_ONLY = new Set<Category>(['GOVERNMENT'])
+const INCOME_ONLY = new Set<Category>(['INCOME', 'SALARY', 'GOVERNMENT'])
 
 export type ItemInput = {
   name: string

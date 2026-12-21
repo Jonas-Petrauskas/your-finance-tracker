@@ -31,6 +31,8 @@
       "BILL": "Bills",
       "BANK": "Bank",
       "GOVERNMENT": "Government",
+      "INCOME": "Income",
+      "SALARY": "Salary",
       "OTHER": "Other"
     }
   },

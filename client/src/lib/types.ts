@@ -6,6 +6,8 @@ export type Category =
   | 'BANK'
   | 'GOVERNMENT'
   | 'OTHER'
+  | 'INCOME'
+  | 'SALARY'
 
 export type RecurringItem = {
   id: string
@@ -89,14 +91,16 @@ const EXPENSE_CATEGORIES: Category[] = [
   'OTHER',
 ]
 
-const INCOME_CATEGORIES: Category[] = ['GOVERNMENT', 'OTHER']
+const INCOME_CATEGORIES: Category[] = ['INCOME', 'SALARY', 'GOVERNMENT', 'OTHER']
 
 export function categoriesForDirection(direction: Direction): Category[] {
   return direction === 'INCOME' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES
 }
 
 export function defaultDirectionForCategory(category: Category): Direction {
-  if (category === 'GOVERNMENT') return 'INCOME'
+  if (category === 'INCOME' || category === 'SALARY' || category === 'GOVERNMENT') {
+    return 'INCOME'
+  }
   if (category === 'OTHER') return 'EXPENSE'
   return 'EXPENSE'
 }

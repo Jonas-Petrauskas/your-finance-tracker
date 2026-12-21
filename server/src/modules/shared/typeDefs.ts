@@ -11,5 +11,7 @@ export const sharedTypeDefs = /* GraphQL */ `
     BANK
     GOVERNMENT
     OTHER
+    INCOME
+    SALARY
   }
 `

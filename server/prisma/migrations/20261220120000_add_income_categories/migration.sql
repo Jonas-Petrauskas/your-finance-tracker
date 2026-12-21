@@ -1,0 +1,3 @@
+-- AlterEnum
+ALTER TYPE "Category" ADD VALUE 'INCOME';
+ALTER TYPE "Category" ADD VALUE 'SALARY';

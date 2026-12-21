@@ -84,5 +84,14 @@ describe('validateItemInput', () => {
         category: 'RENT',
       }),
     ).toThrow(/only be used as an expense/)
+
+    expect(() =>
+      validateItemInput({
+        name: 'Salary',
+        amountCents: 100,
+        direction: 'EXPENSE',
+        category: 'SALARY',
+      }),
+    ).toThrow(/only be used as income/)
   })
 })
