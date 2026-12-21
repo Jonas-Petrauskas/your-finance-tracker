@@ -1,0 +1,12 @@
+---
+description: Client page, section, form, and hook placement
+globs: client/src/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Client UI
+
+- `pages/` compose. `components/<Area>/sections/` render one block. `hooks/` own data and mutations. `components/ui/` stay generic.
+- Forms own field state and validation messages. Pages open and close them.
+- After create, update, or delete, refetch Home and the open month.
+- Phone and desktop both need a path to Scheduled bills and Transactions.

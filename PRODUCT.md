@@ -10,11 +10,11 @@ web
 
 Primary users are EU adults who do not budget today. They have low patience for finance UI. They sign in, often on a phone or desktop, to answer whether they are fine this week, then leave.
 
-They are not looking for a dense accounting practice. Mid-month money questions should be answerable quickly.
+They are not looking for a dense accounting practice. Mid-month money questions should be answerable quickly. After the week check, the month workspace can hold a personal ledger: scheduled bills, everyday transactions, labels, category budgets, wealth, and goals.
 
 ## Product Purpose
 
-Finance Tracker is a calm cashflow companion. It helps someone see money left for the week, unpaid bills coming due, and one clear next action after sign-in.
+Finance Tracker is a calm cashflow companion with a personal month ledger behind it. Home answers the week check. The month holds the supporting work.
 
 Promise: know if you're fine this week, in under a minute.
 
@@ -22,50 +22,87 @@ Success means a useful week check with data that persists per signed-in account.
 
 ## Positioning
 
-Manual cashflow clarity without bank login. Neighboring products that require Open Banking, dense zero-based methodology, or a full bank ledger cannot truthfully claim the same week-check mechanism.
+Manual cashflow clarity without bank login. Neighboring products that require Open Banking, merchant ranking, or a wallet-first home cannot truthfully claim the same week-check mechanism.
+
+The month workspace may feel closer to a personal ledger: fast add, calendar, labels, category budgets, and file import. It stays a week-check product. It does not become a Spendee-style wallet app.
 
 ## Operating Context
 
 People use the product after Google sign-in. The weekly ritual is: open Home, read the week pulse, check scheduled bills if needed, and leave.
 
-Supporting work lives in the month workspace: overview, scheduled bills, transactions, wealth, and goals. Adding the next month carries scheduled items and bank balance forward. Transactions stay on the month they happened.
+Supporting work lives in the month workspace: overview, scheduled bills, transactions, budgets, wealth, and goals. Adding the next month carries scheduled items and bank balance forward. Transactions stay on the month they happened.
 
 Local development runs the Vite client at `http://localhost:5173` and the GraphQL API at `http://localhost:4000/graphql`.
 
 ## Capabilities and Constraints
 
-Confirmed:
+Confirmed now:
 - Week pulse, scheduled bills ritual, one-off transactions, wealth buffer, and savings goals.
 - Manual entry only. No bank sync.
 - Clerk Google sign-in. Each account sees only its own data.
 - Platform is web, used on phone and desktop.
 - EUR-first, with a currency setting for EUR, USD, GBP, and BRL.
 - Current routes: `/`, `/privacy`, `/terms`, `/months`, `/months/:year/:month`. `/setup` currently redirects to `/months`.
+- Transactions support income, expense, and log-only transfer.
+- Scheduled items are monthly. Paid or received is a ritual and does not change leftover.
+
+Confirmed from the 21 Dec 2026 Spendee review:
+- Keep the week-check formula: daily amount = month leftover / days left in the month. Change the copy so it names leftover, days left, and that cash is unused.
+- If payday is in and no bills exist, do not show a spendable daily amount. Say the day is incomplete and make Add your first bill the first action.
+- Show cash on Home beside the pulse, labeled as not used in the daily number.
+- Home hierarchy: week pulse first. Move Add next month below the check. Fix the Review bills action when nothing is due.
+- One add path: amount first, category required, keep the form open for the next spend, always-visible Add action.
+- Keep log-only transfers. Say on the form and the list that cash and leftover stay the same.
+- Add Spendee-style total and category budgets. Budgets do not replace the week check.
+- Keep the monthly paid / received ritual. Show unpaid or paid color even when the day is today. Make calendar days clickable.
+- Transactions page: month totals, spend-by-category summary, real date control.
+- Expand categories a bit toward Spendee, still a short list, no custom categories.
+- Add labels as a second tag on transactions.
+- Phone Home can reach Scheduled bills and Transactions without opening a month first. Use fewer, clearer month tabs.
+- Add CSV/XLSX import and CSV export. Import is file-based. It is not a bank connection.
+- Settings: currency, appearance (light, dark, or system), and language.
+- Clarify projected wealth so leftover is not read as extra cash already in hand.
+- Clarify that each goal is compared with the full cash + savings balance.
+
+Out of scope:
+- Merchant spend ranking and counterparties.
+- Wallets, bank accounts, and a wealth chart over 7D / 1M / 1Y / MAX.
+- Bank connections and Open Banking.
+- Wallet-first home.
+- Recurrence cadences beyond monthly.
+- Custom categories.
+- Search and command palette until the week number is honest.
+- Passcode and hide amounts.
+- First-run setup, landing rewrite, and legal pages in this pass.
 
 Preserve for future design work:
 - The week-check promise.
 - The current flows: week pulse, scheduled bills, transactions, wealth, and goals.
+- Manual entry. Never imply a bank connection.
 
 Open:
 - Binding product name. The UI currently says Finance Tracker; the document title says Personal money; the README title says Personal money.
 - Accessibility standard. None is recorded yet.
+- Exact expanded category names. The list stays short; custom categories stay out.
 
 ## Brand Commitments
 
-No binding visual identity was confirmed in init. Current UI copy uses Finance Tracker. Do not treat leftover redesign artifacts as a locked brand.
+Visual direction from the 21 Dec 2026 review: a quieter dark theme, without Spendee's flashy premium styling. Appearance may also be light or system. Soft Ledger remains the current shipped look until the redesign lands. Do not treat leftover redesign artifacts as a locked brand.
 
 ## Evidence on Hand
 
 - Live demo named in README: https://your-finance-tracker.pages.dev
 - Product copy in `README.md` and `client/src/i18n/locales/en.json`
+- Spendee walkthrough notes in `docs/SPENDEE-COMPARISON.md`
 - No testimonials, customer counts, press, or case studies. Do not fabricate them.
 - Privacy and terms pages are prototype placeholders, not published legal policy.
-- Do not claim bank sync. The product does not connect to a bank.
+- Do not claim bank sync. File import is not a bank connection.
 
 ## Product Principles
 
 1. Answer the week check in under a minute, then let the person leave.
-2. Keep supporting work one step away from the week check: scheduled bills, transactions, wealth, and goals.
-3. Stay manual. Never imply a bank connection.
+2. Keep supporting work one step away from the week check: scheduled bills, transactions, budgets, wealth, and goals.
+3. Stay manual. File import is allowed. Never imply a bank connection.
 4. Keep each signed-in account's data private.
 5. Prefer plain money facts over dense finance methodology.
+6. Borrow Spendee's add speed, calendar clarity, and always-visible primary action. Leave wallets, merchant ranking, and bank connect.

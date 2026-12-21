@@ -1,0 +1,12 @@
+---
+description: Server module layout, authz, and validators
+globs: server/src/**/*.ts
+alwaysApply: false
+---
+
+# Server modules
+
+- One domain per `server/src/modules/<name>/`: `typeDefs.ts`, `resolvers.ts`, `validators.ts`.
+- Ownership checks go through `server/src/modules/authz.ts`.
+- Validators reject bad money, dates, categories, and kinds before Prisma writes.
+- Schema changes need a new migration under `server/prisma/migrations/`.

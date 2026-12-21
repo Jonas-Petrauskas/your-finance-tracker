@@ -1,0 +1,130 @@
+---
+name: Finance Tracker
+description: Quiet dark cashflow companion with a personal month ledger
+colors:
+  void: "#121412"
+  panel: "#1b1e1b"
+  panel-raised: "#242824"
+  line: "#343a34"
+  ink: "#eceae3"
+  muted: "#a3aa9f"
+  sand: "#c7bba6"
+  sage: "#8fa387"
+  paid: "#7d9a78"
+  unpaid: "#c4a574"
+  income: "#8fbf9a"
+  expense: "#d0897c"
+  danger: "#d0897c"
+  light-paper: "#f7f6ef"
+  light-ink: "#202a20"
+  light-brand: "#233b2b"
+typography:
+  display:
+    fontFamily: "Plus Jakarta Sans, Figtree, sans-serif"
+    fontSize: "2.25rem"
+    fontWeight: 700
+    lineHeight: 1.15
+    letterSpacing: "-0.03em"
+  headline:
+    fontFamily: "Plus Jakarta Sans, Figtree, sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 700
+    lineHeight: 1.25
+    letterSpacing: "-0.02em"
+  body:
+    fontFamily: "Figtree, Segoe UI, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 500
+    lineHeight: 1.4
+  label:
+    fontFamily: "Figtree, Segoe UI, sans-serif"
+    fontSize: "0.6875rem"
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: "0.08em"
+rounded:
+  sm: "8px"
+  md: "12px"
+  lg: "18px"
+spacing:
+  xs: "8px"
+  sm: "12px"
+  md: "18px"
+  lg: "28px"
+components:
+  button-primary:
+    backgroundColor: "{colors.sand}"
+    textColor: "{colors.void}"
+    rounded: "{rounded.md}"
+    padding: "11px 13px"
+  button-secondary:
+    backgroundColor: "{colors.panel-raised}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.md}"
+    padding: "11px 13px"
+  pulse-card:
+    backgroundColor: "{colors.panel}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+    padding: "24px"
+---
+
+# Design
+
+This file locks the intended visual system after the 21 Dec 2026 Spendee review. The shipped app is still Soft Ledger: paper `#f7f6ef`, brand `#233b2b`, accent `#ddf29b`. The redesign has not landed. New UI work follows this document. Soft Ledger values stay in `light-paper`, `light-ink`, and `light-brand` for the light appearance.
+
+## Overview
+
+Quiet dark ledger. The first screen is the week check, not a widget board. Surfaces are low-contrast charcoal. Type stays Figtree and Plus Jakarta Sans. Accent is sand, used sparingly. Sage marks paid or received. Unpaid uses a muted amber, never a neon warning.
+
+Anti-references: Spendee premium rainbow, flashy orange, white page chrome, wallet-first dashboards, category-budget rings as the home hero.
+
+Appearance setting: dark, light, or system. Dark is the designed default. Light keeps Soft Ledger paper and ink until a later light pass.
+
+## Colors
+
+Dark ground is `void`. Cards sit on `panel` and `panel-raised`. Body text is `ink`. Secondary text is `muted`. Primary actions use `sand` on `void`. Paid and received use `paid`. Unpaid due days use `unpaid`. Income and expense amounts may use `income` and `expense` as text, not as large fills.
+
+Do not use pure white page backgrounds in the dark appearance. Do not use Spendee's bright green Add button as the brand.
+
+## Typography
+
+Display and headlines use Plus Jakarta Sans. Body, labels, and controls use Figtree. The week number is the largest type on Home. Labels stay small, tracked, and secondary.
+
+## Layout
+
+Home first viewport: week pulse, unused cash, one next action. Add next month sits below the check. Desktop keeps a labeled sidebar. Phone Home can reach Scheduled bills and Transactions without opening a month first. Month tabs stay few and readable, above 11px.
+
+The always-visible Add action lives in the header on desktop and as a reachable control on phone.
+
+## Elevation & Depth
+
+Flat tonal layering. No drop shadows. Separation comes from `panel` against `void` and a 1px `line`.
+
+## Shapes
+
+Controls use `md` radius. Cards use `lg`. Calendar day cells stay compact. Status is a fill or a mark, not a pill stack.
+
+## Components
+
+- Week pulse: leftover, days left in the month, daily amount, unused cash, one next action. Incomplete months show no spendable daily amount.
+- Add form: amount focused first, category required, keep open, Stay or Discard on a dirty close.
+- Scheduled calendar: Monday-start month. Today can still show unpaid or paid. A day click shows that day's items.
+- Transaction list: grouped by day, with month totals and a category summary.
+- Budget rows: category name, spent, cap, remaining. Quiet bars, not a dashboard of rings.
+- Nav: labeled destinations. Phone Home is not a dead end.
+
+## Do's and Don'ts
+
+Do:
+- Keep the week number honest in copy and layout.
+- Keep Add reachable from every signed-in screen.
+- Keep calendar status visible on today.
+- Keep dark surfaces quiet.
+
+Don't:
+- Copy Spendee's wallet home, merchant ranking, or premium chrome.
+- Use white pages in the dark appearance.
+- Hide unpaid status behind today's highlight.
+- Put Add next month above the week pulse.
+- Imply a bank connection in import UI.

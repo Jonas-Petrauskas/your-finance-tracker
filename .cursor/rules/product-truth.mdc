@@ -1,0 +1,15 @@
+---
+description: Product constraints that code and copy must keep
+alwaysApply: true
+---
+
+# Product truth
+
+Follow `PRODUCT.md` and `DESIGN.md`.
+
+- Home answers the week check. Daily amount = month leftover / days left in the month.
+- Cash is unused in that number. Paid status does not change leftover.
+- Transfers are log-only. Say that cash and leftover stay the same.
+- Manual entry and file import only. Never imply a bank connection.
+- Out of scope: wallets, bank accounts, merchant ranking, bank sync.
+- New UI follows the quiet dark direction in `DESIGN.md`. Soft Ledger is the current shipped look until that redesign lands.
