@@ -108,7 +108,7 @@ export function MonthPage() {
                     }
                     form.openAdd({ tab: 'scheduled' })
                   }}
-                  className="inline-flex shrink-0 items-center justify-center gap-[7px] rounded-[12px] bg-[var(--brand)] px-[13px] py-[11px] text-[13px] font-semibold leading-[18px] text-[var(--on-accent)]"
+                  className="inline-flex min-h-11 shrink-0 items-center justify-center gap-[7px] rounded-[12px] bg-[var(--brand)] px-[13px] py-[11px] text-[13px] font-semibold leading-[18px] text-[var(--on-accent)]"
                 >
                   <img
                     src={iconPlus}

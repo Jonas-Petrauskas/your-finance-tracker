@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { daysInMonth } from '../../../lib/runway'
 
-const WEEKDAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'] as const
+const WEEKDAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const
 
 type Props = {
   year: number
@@ -64,8 +64,8 @@ export function BillsMonthCalendar({
             key={`${weekday}-${index}`}
             className="flex min-w-0 flex-1 flex-col items-center py-[5px]"
           >
-            <span className="text-xs font-semibold leading-[17px] text-[var(--ink)]">
-              {weekday}
+            <span className="text-[11px] font-semibold leading-[14px] text-[var(--ink)]">
+              {t(`month.bills.weekdays.${weekday}`)}
             </span>
           </div>
         ))}

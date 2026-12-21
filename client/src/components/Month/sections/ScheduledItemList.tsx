@@ -101,8 +101,8 @@ export function ScheduledItemList({
                   onClick={() => onTogglePaid(item)}
                   className={
                     item.paid
-                      ? 'inline-flex w-fit items-center rounded-[7px] bg-[#243028] px-2 py-1 text-[11px] font-semibold leading-[15px] text-[var(--paid)]'
-                      : 'inline-flex w-fit items-center rounded-[7px] bg-[#3a3428] px-2 py-1 text-[11px] font-semibold leading-[15px] text-[var(--unpaid)]'
+                      ? 'inline-flex min-h-11 w-fit items-center rounded-[7px] bg-[#243028] px-3 py-2 text-[12px] font-semibold leading-[15px] text-[var(--paid)]'
+                      : 'inline-flex min-h-11 w-fit items-center rounded-[7px] bg-[#3a3428] px-3 py-2 text-[12px] font-semibold leading-[15px] text-[var(--unpaid)]'
                   }
                 >
                   {item.paid

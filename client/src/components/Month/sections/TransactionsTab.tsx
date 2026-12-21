@@ -82,11 +82,11 @@ export function TransactionsTab({
                   <p className="truncate text-sm font-semibold leading-[19px] text-[var(--ink)]">
                     {transaction.name}
                   </p>
-                  <p className="truncate text-xs leading-[17px] text-[var(--muted)]">
+                  <p className="text-xs leading-[17px] text-[var(--muted)]">
                     {t(`month.transactions.kind${transaction.kind === 'INCOME' ? 'Income' : transaction.kind === 'EXPENSE' ? 'Expense' : 'Transfer'}`)}
                     {transaction.kind !== 'TRANSFER'
                       ? ` · ${categoryLabel(transaction.category)}`
-                      : ''}
+                      : ` · ${t('month.transactions.transferListHint')}`}
                   </p>
                 </div>
                 <p className="shrink-0 text-sm font-bold leading-[19px] tabular-nums text-[var(--ink)]">

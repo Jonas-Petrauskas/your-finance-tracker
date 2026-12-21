@@ -134,7 +134,7 @@ export function ActionsMenu({ label, items, onOpenChange }: Props) {
         aria-expanded={open}
         aria-haspopup="menu"
         onClick={() => updateOpen(!open)}
-          className="flex items-center rounded-[7px] bg-[var(--panel)] p-[7px]"
+          className="flex min-h-11 min-w-11 items-center justify-center rounded-[7px] bg-[var(--panel)] p-[7px]"
         >
           <img
             src={iconDots}

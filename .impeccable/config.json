@@ -1,3 +1,144 @@
 {
-  "buildPath": "code"
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "files": [
+          ".impeccable/mocks/decision/month-sheet.html"
+        ],
+        "createdAt": "2026-12-21T17:02:53.875Z",
+        "reason": "Agent: DESIGN.md signed-in type uses Plus Jakarta Sans"
+      },
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "files": [
+          ".impeccable/mocks/decision/calendar-then-list.html"
+        ],
+        "createdAt": "2026-12-21T17:02:53.886Z",
+        "reason": "Agent: DESIGN.md signed-in type uses Plus Jakarta Sans"
+      },
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "files": [
+          ".impeccable/mocks/decision/week-and-month.html"
+        ],
+        "createdAt": "2026-12-21T17:02:53.897Z",
+        "reason": "Agent: DESIGN.md signed-in type uses Plus Jakarta Sans"
+      },
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "files": [
+          ".impeccable/mocks/decision/category-beside-days.html"
+        ],
+        "createdAt": "2026-12-21T17:27:12.351Z",
+        "reason": "Agent: DESIGN.md signed-in type uses Plus Jakarta Sans"
+      },
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "files": [
+          ".impeccable/mocks/decision/filters-over-days.html"
+        ],
+        "createdAt": "2026-12-21T17:27:12.366Z",
+        "reason": "Agent: DESIGN.md signed-in type uses Plus Jakarta Sans"
+      },
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "files": [
+          ".impeccable/mocks/decision/totals-then-days.html"
+        ],
+        "createdAt": "2026-12-21T17:27:12.379Z",
+        "reason": "Agent: DESIGN.md signed-in type uses Plus Jakarta Sans"
+      },
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "files": [
+          ".impeccable/mocks/decision/split-graph-days.html"
+        ],
+        "createdAt": "2026-12-21T17:34:33.324Z",
+        "reason": "Agent: DESIGN.md signed-in type uses Plus Jakarta Sans"
+      },
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "files": [
+          ".impeccable/mocks/decision/graph-and-categories.html"
+        ],
+        "createdAt": "2026-12-21T17:34:33.338Z",
+        "reason": "Agent: DESIGN.md signed-in type uses Plus Jakarta Sans"
+      },
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "files": [
+          ".impeccable/mocks/decision/compact-graph-days.html"
+        ],
+        "createdAt": "2026-12-21T17:34:33.350Z",
+        "reason": "Agent: DESIGN.md signed-in type uses Plus Jakarta Sans"
+      },
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "files": [
+          ".impeccable/mocks/decision/remaining-beside-rows.html"
+        ],
+        "createdAt": "2026-12-21T17:37:41.910Z",
+        "reason": "Agent: DESIGN.md signed-in type uses Plus Jakarta Sans"
+      },
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "files": [
+          ".impeccable/mocks/decision/total-then-cards.html"
+        ],
+        "createdAt": "2026-12-21T17:37:41.922Z",
+        "reason": "Agent: DESIGN.md signed-in type uses Plus Jakarta Sans"
+      },
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "files": [
+          ".impeccable/mocks/decision/remaining-first-rows.html"
+        ],
+        "createdAt": "2026-12-21T17:37:41.934Z",
+        "reason": "Agent: DESIGN.md signed-in type uses Plus Jakarta Sans"
+      },
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "files": [
+          ".impeccable/mocks/decision/week-and-month-phone.html"
+        ],
+        "createdAt": "2026-12-21T17:58:39.853Z",
+        "reason": "Agent: DESIGN.md signed-in type uses Plus Jakarta Sans"
+      },
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "files": [
+          ".impeccable/mocks/decision/graph-and-categories-phone.html"
+        ],
+        "createdAt": "2026-12-21T17:58:39.867Z",
+        "reason": "Agent: DESIGN.md signed-in type uses Plus Jakarta Sans"
+      },
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "files": [
+          ".impeccable/mocks/decision/total-then-cards-phone.html"
+        ],
+        "createdAt": "2026-12-21T17:58:39.880Z",
+        "reason": "Agent: DESIGN.md signed-in type uses Plus Jakarta Sans"
+      }
+    ]
+  }
 }
