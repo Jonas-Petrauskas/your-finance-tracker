@@ -71,10 +71,13 @@ Done when a bill due today is visibly unpaid until marked paid, and a day click 
 
 ## Step 6. Transactions page
 
-- Month totals for in, out, and leftover.
-- Spend-by-category summary.
-- Real date control instead of typing the day number.
-- Labels on transactions.
+Status: graph, search, This month, and category filter done in this pass. Date control and labels wait.
+
+- Search, This month, and category filter.
+- Income-and-spend graph beside spend by category.
+- Day list.
+- Add transaction sits at the bottom. Header Add still logs a transaction.
+- Real date control and labels wait for the add-form step.
 
 Done when the Transactions page can answer what was spent this month and in which categories.
 

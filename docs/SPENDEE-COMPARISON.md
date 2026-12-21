@@ -60,7 +60,7 @@ Home answers the week check. The month holds overview, scheduled bills, transact
 | Home `/months` | Week check, unused cash, four squares, month list with in, out, left, cash |
 | Overview | Money in, money out, leftover, last-month compare, cash + savings |
 | Scheduled bills | This week first, then a Monday-start month calendar; a day click lists that day’s items; paid / received toggle; add recurring income or bill |
-| Transactions | One-off income, expense, or log-only transfer, grouped by day |
+| Transactions | Search, This month, category filter, income-and-spend graph, spend by category, day list, add at the bottom |
 | Wealth | Manual cash and savings, projected buffer = cash + leftover |
 | Goals | Targets compared with cash + savings |
 | Landing | Still talks about a monthly plan. Example pulse uses $42 while the app is EUR |
@@ -93,7 +93,7 @@ Week number today: daily amount = month leftover / days left in the month. Home 
 2. Home hierarchy: pulse first, Add next month below, correct next action, phone paths to Scheduled and Transactions.
 3. One fast add path with category, labels, and keep open.
 4. Scheduled calendar: today status and clickable days.
-5. Transactions: month totals, category summary, real date control.
+5. Transactions: search, This month, category filter, income-and-spend graph, spend by category. Date control waits with the add form.
 6. Expand categories a bit. Add labels.
 7. Category and total budgets.
 8. CSV/XLSX import and CSV export, with no bank-connect language.

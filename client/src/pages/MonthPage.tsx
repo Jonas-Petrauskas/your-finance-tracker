@@ -62,8 +62,7 @@ export function MonthPage() {
     ? tab
     : 'overview') as SidebarNavKey
 
-  const headingAction =
-    monthRecord && (tab === 'transactions' || tab === 'goals')
+  const headingAction = monthRecord && tab === 'goals'
 
   return (
     <SignedInShell
@@ -77,22 +76,22 @@ export function MonthPage() {
         <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-[18px] px-5 py-5 lg:max-w-none lg:gap-[22px] lg:px-9 lg:py-7">
           <MonthPageHeading
             title={
-              tab === 'scheduled'
+              tab === 'scheduled' || tab === 'transactions'
                 ? label
-                : tab === 'transactions'
-                  ? t('home.sidebar.transactions')
-                  : tab === 'budgets'
-                    ? t('home.sidebar.budgets')
-                    : t(`month.tabs.${tab}`)
+                : tab === 'budgets'
+                  ? t('home.sidebar.budgets')
+                  : t(`month.tabs.${tab}`)
             }
             subtitle={
-              tab === 'goals'
-                ? t('month.goals.pageSubtitle')
-                : tab === 'scheduled'
-                  ? t('month.scheduled.weekHint')
-                  : t(`month.${tab}.subtitle`, {
-                      defaultValue: t('month.overview.subtitle'),
-                    })
+              tab === 'transactions'
+                ? undefined
+                : tab === 'goals'
+                  ? t('month.goals.pageSubtitle')
+                  : tab === 'scheduled'
+                    ? t('month.scheduled.weekHint')
+                    : t(`month.${tab}.subtitle`, {
+                        defaultValue: t('month.overview.subtitle'),
+                      })
             }
             action={
               headingAction ? (
@@ -101,11 +100,6 @@ export function MonthPage() {
                   onClick={() => {
                     if (tab === 'goals') {
                       setGoalsAddSignal((value) => value + 1)
-                      return
-                    }
-                    if (tab === 'transactions') {
-                      openAddTransaction()
-                      return
                     }
                   }}
                   className="inline-flex min-h-11 shrink-0 items-center justify-center gap-[7px] rounded-[12px] bg-[var(--brand)] px-[13px] py-[11px] text-[13px] font-semibold leading-[18px] text-[var(--on-accent)]"
@@ -117,9 +111,7 @@ export function MonthPage() {
                     height={15}
                     className="size-[15px] brightness-0"
                   />
-                  {tab === 'transactions'
-                    ? t('month.transactions.addButton')
-                    : t('month.goals.addButton')}
+                  {t('month.goals.addButton')}
                 </button>
               ) : null
             }
@@ -173,6 +165,7 @@ export function MonthPage() {
 
               {tab === 'transactions' ? (
                 <TransactionsTab
+                  key={`${year}-${month}`}
                   year={year}
                   month={month}
                   transactions={transactions}

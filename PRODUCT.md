@@ -55,7 +55,7 @@ Confirmed from the 21 Dec 2026 Spendee review:
 - Keep log-only transfers. Say on the form and the list that cash and leftover stay the same.
 - Add Spendee-style total and category budgets. Budgets do not replace the week check.
 - Keep the monthly paid / received ritual. Show unpaid or paid color even when the day is today. Scheduled bills shows this week first, then the month. Make calendar days clickable.
-- Transactions page: month totals, spend-by-category summary, real date control.
+- Transactions page: search, This month, category filter, income-and-spend graph, and spend by category. Real date control comes with the add form.
 - Expand categories a bit toward Spendee, still a short list, no custom categories.
 - Add labels as a second tag on transactions.
 - Phone Home can reach Scheduled bills and Transactions without opening a month first. Phone uses bottom navigation: Home, Scheduled bills, Transactions, Budgets, and More.
