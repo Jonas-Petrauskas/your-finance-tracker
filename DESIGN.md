@@ -135,7 +135,7 @@ Controls use `md` radius. Cards use `lg`. Calendar day cells stay compact. Statu
 - Week pulse: leftover, days left in the month, daily amount, unused cash. Incomplete months show no spendable daily amount.
 - Home squares: total wealth, cash flow leftover, scheduled bills, transactions.
 - Add form: amount focused first, category required, keep open, Stay or Discard on a dirty close.
-- Scheduled calendar: Monday-start month. Today can still show unpaid or paid. A day click shows that day's items.
+- Scheduled calendar: this week first, then a Monday-start month. Today can still show unpaid or paid. A day click shows that day's items. Phone week strip scrolls sideways. Add scheduled bill sits at the bottom of the page.
 - Transaction list: grouped by day, with month totals and a category summary.
 - Budget rows: category name, spent, cap, remaining. Quiet bars, not a dashboard of rings.
 - Nav: labeled destinations on desktop and tablet, with Home as the `/months` name. Phone uses bottom navigation. More opens every remaining page, account, and Settings. Current page is announced. More is a dialog.

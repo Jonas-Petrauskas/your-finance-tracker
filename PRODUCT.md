@@ -54,7 +54,7 @@ Confirmed from the 21 Dec 2026 Spendee review:
 - One add path: amount first, category required, keep the form open for the next spend, always-visible Add action.
 - Keep log-only transfers. Say on the form and the list that cash and leftover stay the same.
 - Add Spendee-style total and category budgets. Budgets do not replace the week check.
-- Keep the monthly paid / received ritual. Show unpaid or paid color even when the day is today. Make calendar days clickable.
+- Keep the monthly paid / received ritual. Show unpaid or paid color even when the day is today. Scheduled bills shows this week first, then the month. Make calendar days clickable.
 - Transactions page: month totals, spend-by-category summary, real date control.
 - Expand categories a bit toward Spendee, still a short list, no custom categories.
 - Add labels as a second tag on transactions.

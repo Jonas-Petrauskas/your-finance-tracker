@@ -59,7 +59,7 @@ Home answers the week check. The month holds overview, scheduled bills, transact
 | --- | --- |
 | Home `/months` | Week check, unused cash, four squares, month list with in, out, left, cash |
 | Overview | Money in, money out, leftover, last-month compare, cash + savings |
-| Scheduled bills | Month calendar, paid / received toggle, add recurring income or bill |
+| Scheduled bills | This week first, then a Monday-start month calendar; a day click lists that day’s items; paid / received toggle; add recurring income or bill |
 | Transactions | One-off income, expense, or log-only transfer, grouped by day |
 | Wealth | Manual cash and savings, projected buffer = cash + leftover |
 | Goals | Targets compared with cash + savings |
@@ -73,7 +73,7 @@ Week number today: daily amount = month leftover / days left in the month. Home 
 | --- | --- | --- | --- |
 | Primary question | How are my wallets and budgets doing? | Am I fine this week? | Keep the week check. Let the month feel closer to a personal ledger. |
 | Add spend | Header action, amount first, category, keep open | Spent today on Home, or a 2-step Transactions form | One add path: amount first, category required, keep open, always-visible Add |
-| Scheduled money | Recurring transactions, many cadences | Monthly scheduled bills and payday, paid ritual | Keep monthly paid ritual. Show status on today. Make days clickable. |
+| Scheduled money | Recurring transactions, many cadences | Monthly scheduled bills and payday, paid ritual | Keep monthly paid ritual. Show this week first, then the month. Show status on today. Make days clickable. |
 | Transfers | Real account-to-account movement | Log only. Cash and leftover stay the same | Keep log-only. Say so on the form and the list. |
 | Balances | Wallet balances update from transactions | Cash is typed in and ignored by leftover | Show cash on Home as unused in the daily number. |
 | Budgets | Total and category spend caps | None | Add total and category budgets. Do not replace the week check. |

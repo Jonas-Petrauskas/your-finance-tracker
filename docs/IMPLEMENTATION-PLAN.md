@@ -59,9 +59,13 @@ Done when logging coffee takes amount, category, save, and the next spend can st
 
 ## Step 5. Scheduled calendar
 
+Status: done in this pass.
+
 - Keep monthly recurrence and the paid / received ritual.
 - Today still shows unpaid or paid color.
+- This week first, then the month calendar.
 - Clicking a day shows that day's items.
+- Add scheduled bill sits at the bottom of the page. Header Add still logs a transaction.
 
 Done when a bill due today is visibly unpaid until marked paid, and a day click lists that day's items.
 

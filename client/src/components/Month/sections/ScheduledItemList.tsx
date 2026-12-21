@@ -35,7 +35,7 @@ export function ScheduledItemList({
 
   return (
     <section className="flex min-w-0 flex-1 flex-col gap-2.5 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-[15px]">
-      <h2 className="text-[22px] font-bold leading-[30px] text-[var(--ink)]">
+      <h2 className="display text-[18px] font-bold leading-6 text-[var(--ink)]">
         {title}
       </h2>
 
@@ -44,10 +44,12 @@ export function ScheduledItemList({
       ) : (
         items.map((item) => {
           const isIncome = item.direction === 'INCOME'
-          const day =
-            item.billingDay != null
-              ? billDayLabel(year, month, item.billingDay, i18n.language)
-              : t('month.bills.undatedHint')
+          const dueHint =
+            item.billingDay == null
+              ? t('month.bills.undatedHint')
+              : showDueDay
+                ? billDayLabel(year, month, item.billingDay, i18n.language)
+                : null
           return (
             <div key={item.id} className="flex flex-col gap-2.5">
               <div className="h-px w-full bg-[var(--line)]" />
@@ -61,10 +63,14 @@ export function ScheduledItemList({
                     {item.name}
                     {!item.active ? ` · ${t('month.scheduled.statusOff')}` : ''}
                   </p>
-                  <p className="text-xs leading-[17px] text-[var(--muted)]">
-                    {showDueDay ? day : t('month.bills.undatedHint')}
-                    {isIncome ? ` · ${t('common.direction.income')}` : ''}
-                  </p>
+                  {dueHint || isIncome ? (
+                    <p className="text-xs leading-[17px] text-[var(--muted)]">
+                      {dueHint}
+                      {isIncome
+                        ? `${dueHint ? ' · ' : ''}${t('common.direction.income')}`
+                        : ''}
+                    </p>
+                  ) : null}
                 </div>
                 <p className="shrink-0 text-sm font-bold leading-[19px] tabular-nums text-[var(--ink)]">
                   {isIncome ? '+' : ''}

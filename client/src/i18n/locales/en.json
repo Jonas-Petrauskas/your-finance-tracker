@@ -301,11 +301,14 @@
     },
     "scheduled": {
       "subtitle": "See what’s due this month and tick items off when you’ve paid or received.",
+      "weekHint": "This week first, then the month.",
       "addButton": "Add scheduled bill",
       "empty": "Add a recurring bill or payday to see when money moves this month.",
       "emptyCta": "Add a scheduled bill",
       "datedHeading": "This month",
       "datedEmpty": "No dated scheduled items yet.",
+      "dayEmpty": "Nothing due this day.",
+      "todayNote": "{{name}} {{status}}",
       "statusOff": "Off",
       "itemActions": "Scheduled item actions",
       "savedBannerTitle": "{{name}} added"

@@ -63,8 +63,7 @@ export function MonthPage() {
     : 'overview') as SidebarNavKey
 
   const headingAction =
-    monthRecord &&
-    (tab === 'scheduled' || tab === 'transactions' || tab === 'goals')
+    monthRecord && (tab === 'transactions' || tab === 'goals')
 
   return (
     <SignedInShell
@@ -79,7 +78,7 @@ export function MonthPage() {
           <MonthPageHeading
             title={
               tab === 'scheduled'
-                ? t('home.sidebar.scheduled')
+                ? label
                 : tab === 'transactions'
                   ? t('home.sidebar.transactions')
                   : tab === 'budgets'
@@ -89,9 +88,11 @@ export function MonthPage() {
             subtitle={
               tab === 'goals'
                 ? t('month.goals.pageSubtitle')
-                : t(`month.${tab}.subtitle`, {
-                    defaultValue: t('month.overview.subtitle'),
-                  })
+                : tab === 'scheduled'
+                  ? t('month.scheduled.weekHint')
+                  : t(`month.${tab}.subtitle`, {
+                      defaultValue: t('month.overview.subtitle'),
+                    })
             }
             action={
               headingAction ? (
@@ -106,7 +107,6 @@ export function MonthPage() {
                       openAddTransaction()
                       return
                     }
-                    form.openAdd({ tab: 'scheduled' })
                   }}
                   className="inline-flex min-h-11 shrink-0 items-center justify-center gap-[7px] rounded-[12px] bg-[var(--brand)] px-[13px] py-[11px] text-[13px] font-semibold leading-[18px] text-[var(--on-accent)]"
                 >
@@ -119,9 +119,7 @@ export function MonthPage() {
                   />
                   {tab === 'transactions'
                     ? t('month.transactions.addButton')
-                    : tab === 'goals'
-                      ? t('month.goals.addButton')
-                      : t('month.scheduled.addButton')}
+                    : t('month.goals.addButton')}
                 </button>
               ) : null
             }
@@ -153,9 +151,9 @@ export function MonthPage() {
 
               {tab === 'scheduled' ? (
                 <ScheduledTab
+                  key={`${year}-${month}`}
                   year={year}
                   month={month}
-                  label={label}
                   items={items}
                   currency={currency}
                   onTogglePaid={(item) => void actions.togglePaid(item)}
