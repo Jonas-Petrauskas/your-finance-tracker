@@ -32,7 +32,6 @@ type Props = {
   focusYear: number | null
   focusMonth: number | null
   activeKey?: SidebarNavKey
-  footerNote?: string
 }
 
 const NAV_ICONS = {
@@ -51,27 +50,26 @@ export function AppSidebar({
   focusYear,
   focusMonth,
   activeKey = 'months',
-  footerNote,
 }: Props) {
   const { t } = useTranslation()
   const { collapsed, toggleCollapsed } = useSidebarCollapsed()
   const items = sidebarItems(focusYear, focusMonth)
-  const note = footerNote ?? t('home.sidebar.personalBudget')
 
   return (
     <aside
-      className={`hidden shrink-0 flex-col border-r border-[var(--line)] bg-[var(--panel)] py-7 lg:sticky lg:top-0 lg:flex lg:h-svh lg:self-start ${
-        collapsed ? 'w-[76px] px-2' : 'w-[232px] px-[18px]'
+      className={`hidden shrink-0 flex-col border-r border-[var(--line)] bg-[var(--panel)] py-7 md:sticky md:top-0 md:flex md:h-svh md:self-start ${
+        collapsed ? 'w-[76px] px-2' : 'w-[240px] px-[18px]'
       }`}
     >
       <div className={`flex items-center ${collapsed ? 'justify-center' : 'justify-between gap-2'}`}>
-        <BrandMark showLabel={!collapsed} />
+        <BrandMark showLabel={!collapsed} to="/months" />
         {collapsed ? null : (
           <button
             type="button"
             onClick={toggleCollapsed}
-            className="rounded-[10px] p-2 text-[var(--muted)]"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[10px] text-[var(--muted)]"
             aria-label={t('home.sidebar.collapse')}
+            aria-expanded="true"
           >
             <CollapseNavIcon />
           </button>
@@ -82,8 +80,9 @@ export function AppSidebar({
         <button
           type="button"
           onClick={toggleCollapsed}
-          className="mt-3 flex items-center justify-center rounded-[10px] p-2 text-[var(--muted)]"
+          className="mt-3 inline-flex min-h-11 min-w-11 items-center justify-center self-center rounded-[10px] text-[var(--muted)]"
           aria-label={t('home.sidebar.expand')}
+          aria-expanded="false"
         >
           <ExpandNavIcon />
         </button>
@@ -94,10 +93,11 @@ export function AppSidebar({
         aria-label={t('home.sidebar.navAria')}
       >
         {items.map((item) => {
-          const label = t(`home.sidebar.${item.key}`)
+          const label =
+            item.key === 'months' ? t('home.nav.home') : t(`home.sidebar.${item.key}`)
           const Icon = NAV_ICONS[item.key]
           const active = item.key === activeKey
-          const className = `flex w-full items-center rounded-[12px] text-left text-[14px] leading-[19px] ${
+          const className = `flex min-h-11 w-full items-center rounded-[12px] text-left text-[14px] leading-[19px] ${
             collapsed ? 'justify-center px-0 py-[11px]' : 'gap-2.5 px-3 py-[11px]'
           } ${
             active
@@ -121,7 +121,13 @@ export function AppSidebar({
           }
 
           return (
-            <Link key={item.key} to={item.to} className={className} title={label}>
+            <Link
+              key={item.key}
+              to={item.to}
+              className={className}
+              title={label}
+              aria-current={active ? 'page' : undefined}
+            >
               {content}
             </Link>
           )
@@ -130,17 +136,18 @@ export function AppSidebar({
 
       <div className={`mt-auto flex flex-col gap-3 ${collapsed ? 'items-center' : ''}`}>
         {collapsed ? null : (
-          <div className="flex flex-col gap-1">
-            <p className="text-[13px] font-medium text-[var(--muted)]">
-              {focusLabel ?? t('home.sidebar.noMonth')}
-            </p>
-            <p className="whitespace-pre-line text-[13px] leading-[18px] text-[var(--muted)]">
-              {note}
-            </p>
-          </div>
+          <p className="text-[13px] font-medium text-[var(--muted)]">
+            {focusLabel ?? t('home.sidebar.noMonth')}
+          </p>
         )}
         <div className={collapsed ? 'flex justify-center' : 'flex items-center gap-2'}>
-          <UserButton />
+          <span className="inline-flex size-11 items-center justify-center">
+            <UserButton
+              appearance={{
+                elements: { avatarBox: { width: 44, height: 44 } },
+              }}
+            />
+          </span>
           {collapsed ? null : (
             <p className="text-[13px] font-medium text-[var(--ink)]">
               {t('home.sidebar.account')}

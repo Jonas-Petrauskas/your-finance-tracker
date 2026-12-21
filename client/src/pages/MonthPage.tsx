@@ -69,10 +69,10 @@ export function MonthPage() {
   return (
     <SignedInShell
       activeKey={activeKey}
-      focusLabel={monthRecord?.label ?? (valid ? label : null)}
+      focusLabel={monthRecord?.label ?? null}
       focusYear={valid ? year : null}
       focusMonth={valid ? month : null}
-      footerNote={t('month.sidebar.tagline')}
+      focusReady={hasData || Boolean(error) || !valid}
       onAdd={monthRecord ? openAddTransaction : undefined}
     >
         <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-[18px] px-5 py-5 lg:max-w-none lg:gap-[22px] lg:px-9 lg:py-7">

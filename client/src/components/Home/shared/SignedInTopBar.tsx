@@ -9,16 +9,16 @@ export function SignedInTopBar({ onAdd }: Props) {
   const { t } = useTranslation()
 
   return (
-    <header className="flex items-center gap-2.5 border-b border-[var(--line)] bg-[var(--panel)] px-5 py-[15px] lg:border-0 lg:bg-transparent lg:px-9 lg:pt-7 lg:pb-0">
-      <div className="min-w-0 flex-1 lg:hidden">
-        <BrandMark showLabel={false} />
+    <header className="flex items-center gap-2.5 border-b border-[var(--line)] bg-[var(--panel)] px-5 py-[15px] md:border-0 md:bg-transparent md:px-9 md:pt-7 md:pb-0">
+      <div className="min-w-0 flex-1 md:hidden">
+        <BrandMark showLabel={false} to="/months" />
       </div>
-      <div className="hidden min-w-0 flex-1 lg:block" />
+      <div className="hidden min-w-0 flex-1 md:block" />
       {onAdd ? (
         <button
           type="button"
           onClick={onAdd}
-          className="rounded-[12px] bg-[var(--brand)] px-3 py-2 text-[12px] font-bold text-[var(--on-accent)] lg:px-[13px] lg:py-[11px] lg:text-[13px]"
+          className="inline-flex min-h-11 items-center rounded-[12px] bg-[var(--brand)] px-3 py-2 text-[12px] font-bold text-[var(--on-accent)] md:px-[13px] md:py-[11px] md:text-[13px]"
         >
           {t('home.add')}
         </button>

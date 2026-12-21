@@ -1,5 +1,10 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
+import {
+  clearNavFocus,
+  readNavFocus,
+  writeNavFocus,
+} from '../../../lib/navFocus'
 import { AppBottomNav } from './AppBottomNav'
 import { AppMoreScreen } from './AppMoreScreen'
 import { AppSidebar, type SidebarNavKey } from './AppSidebar'
@@ -10,7 +15,7 @@ type Props = {
   focusLabel: string | null
   focusYear: number | null
   focusMonth: number | null
-  footerNote?: string
+  focusReady?: boolean
   onAdd?: () => void
   children: ReactNode
 }
@@ -20,7 +25,7 @@ export function SignedInShell({
   focusLabel,
   focusYear,
   focusMonth,
-  footerNote,
+  focusReady = true,
   onAdd,
   children,
 }: Props) {
@@ -28,32 +33,50 @@ export function SignedInShell({
   const locationKey = `${location.pathname}${location.search}`
   const [more, setMore] = useState({ open: false, key: locationKey })
   const moreOpen = more.open && more.key === locationKey
+  const remembered = !focusReady ? readNavFocus() : null
+  const navYear = focusYear ?? remembered?.year ?? null
+  const navMonth = focusMonth ?? remembered?.month ?? null
+  const navLabel = focusLabel ?? remembered?.label ?? null
+
+  useEffect(() => {
+    if (!focusReady) return
+    if (focusYear != null && focusMonth != null) {
+      writeNavFocus({
+        year: focusYear,
+        month: focusMonth,
+        label: focusLabel,
+      })
+      return
+    }
+    clearNavFocus()
+  }, [focusReady, focusYear, focusMonth, focusLabel])
 
   return (
     <div className="app-signed-in flex min-h-svh w-full">
-      <AppSidebar
-        activeKey={activeKey}
-        focusLabel={focusLabel}
-        focusYear={focusYear}
-        focusMonth={focusMonth}
-        footerNote={footerNote}
-      />
-      <div className="flex min-w-0 flex-1 flex-col pb-[calc(72px+env(safe-area-inset-bottom,0px))] lg:pb-0">
-        <SignedInTopBar onAdd={onAdd} />
-        {children}
+      <div className="flex min-h-svh w-full" inert={moreOpen}>
+        <AppSidebar
+          activeKey={activeKey}
+          focusLabel={navLabel}
+          focusYear={navYear}
+          focusMonth={navMonth}
+        />
+        <div className="flex min-w-0 flex-1 flex-col pb-[calc(80px+env(safe-area-inset-bottom,0px))] md:pb-0">
+          <SignedInTopBar onAdd={onAdd} />
+          {children}
+        </div>
+        <AppBottomNav
+          activeKey={activeKey}
+          focusYear={navYear}
+          focusMonth={navMonth}
+          moreOpen={moreOpen}
+          onMore={() => setMore({ open: true, key: locationKey })}
+        />
       </div>
-      <AppBottomNav
-        activeKey={activeKey}
-        focusYear={focusYear}
-        focusMonth={focusMonth}
-        moreOpen={moreOpen}
-        onMore={() => setMore({ open: true, key: locationKey })}
-      />
       <AppMoreScreen
         open={moreOpen}
         activeKey={activeKey}
-        focusYear={focusYear}
-        focusMonth={focusMonth}
+        focusYear={navYear}
+        focusMonth={navMonth}
         onClose={() => setMore({ open: false, key: locationKey })}
       />
     </div>

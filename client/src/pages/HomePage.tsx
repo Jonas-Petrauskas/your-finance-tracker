@@ -96,6 +96,7 @@ export function HomePage() {
       focusLabel={focus?.label ?? null}
       focusYear={focus?.year ?? null}
       focusMonth={focus?.month ?? null}
+      focusReady={hasData}
       onAdd={focus ? () => setAddOpen(true) : undefined}
     >
         <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-[18px] px-5 py-5 lg:max-w-none lg:gap-[22px] lg:px-9 lg:py-7">

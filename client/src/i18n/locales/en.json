@@ -194,7 +194,7 @@
     "sidebar": {
       "workspace": "WORKSPACE",
       "navAria": "Workspace",
-      "months": "Months",
+      "months": "Home",
       "overview": "Overview",
       "scheduled": "Scheduled bills",
       "transactions": "Transactions",
@@ -202,7 +202,6 @@
       "wealth": "Wealth",
       "goals": "Goals",
       "settings": "Settings",
-      "personalBudget": "Your personal budget",
       "noMonth": "No month yet",
       "account": "Account",
       "collapse": "Collapse sidebar",
@@ -285,9 +284,6 @@
   "month": {
     "titleFallback": "Month",
     "notFound": "That month does not exist yet. Go back and add the next month from the home page.",
-    "sidebar": {
-      "tagline": "A little clarity,\nevery payday."
-    },
     "tabs": {
       "ariaLabel": "Month sections",
       "overview": "Overview",

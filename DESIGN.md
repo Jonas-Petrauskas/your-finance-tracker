@@ -36,6 +36,31 @@ typography:
     fontSize: "0.9375rem"
     fontWeight: 500
     lineHeight: 1.4
+  body-lg:
+    fontFamily: "Figtree, Segoe UI, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 500
+    lineHeight: 1.4
+  title:
+    fontFamily: "Plus Jakarta Sans, Figtree, sans-serif"
+    fontSize: "1.375rem"
+    fontWeight: 700
+    lineHeight: 1.25
+  control:
+    fontFamily: "Figtree, Segoe UI, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 500
+    lineHeight: 1.35
+  caption:
+    fontFamily: "Figtree, Segoe UI, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 500
+    lineHeight: 1.4
+  nav:
+    fontFamily: "Figtree, Segoe UI, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 500
+    lineHeight: 1.25
   label:
     fontFamily: "Figtree, Segoe UI, sans-serif"
     fontSize: "0.6875rem"
@@ -89,11 +114,11 @@ Do not use pure white page backgrounds in the dark appearance. Do not use Spende
 
 ## Typography
 
-Display and headlines use Plus Jakarta Sans. Body, labels, and controls use Figtree. The week number is the largest type on Home. Labels stay small, tracked, and secondary.
+Display and headlines use Plus Jakarta Sans. Body, labels, and controls use Figtree. The week number is the largest type on Home. Labels stay small, tracked, and secondary. Signed-in controls use 14px, captions 13px, and phone nav 11–12px. More uses a 22px title and 16px destination labels.
 
 ## Layout
 
-Home first viewport: compact week check, unused cash, then four squares for total wealth, cash flow, scheduled bills, and transactions. Add next month sits below the check. Desktop keeps a labeled sidebar that can collapse to an icon rail. Phone Home uses the same four squares. Phone navigation is a bottom bar: Home, Scheduled bills, Transactions, Budgets, and More.
+Home first viewport: compact week check, unused cash, then four squares for total wealth, cash flow, scheduled bills, and transactions. Add next month sits below the check. Desktop and tablet keep a labeled sidebar that can collapse to an icon rail. Phone Home uses the same four squares. Phone navigation is a bottom bar: Home, Scheduled bills, Transactions, Budgets, and More.
 
 The always-visible Add action lives at the top of every signed-in page. Currency lives in Settings. The account button sits at the bottom of the desktop sidebar and in the phone More screen.
 
@@ -113,7 +138,7 @@ Controls use `md` radius. Cards use `lg`. Calendar day cells stay compact. Statu
 - Scheduled calendar: Monday-start month. Today can still show unpaid or paid. A day click shows that day's items.
 - Transaction list: grouped by day, with month totals and a category summary.
 - Budget rows: category name, spent, cap, remaining. Quiet bars, not a dashboard of rings.
-- Nav: labeled destinations on desktop. Phone uses bottom navigation. More opens every remaining page, account, and Settings.
+- Nav: labeled destinations on desktop and tablet, with Home as the `/months` name. Phone uses bottom navigation. More opens every remaining page, account, and Settings. Current page is announced. More is a dialog.
 
 ## Do's and Don'ts
 
