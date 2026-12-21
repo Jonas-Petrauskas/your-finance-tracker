@@ -93,9 +93,9 @@ Display and headlines use Plus Jakarta Sans. Body, labels, and controls use Figt
 
 ## Layout
 
-Home first viewport: compact week check, unused cash, then four squares for total wealth, cash flow, scheduled bills, and transactions. Add next month sits below the check. Desktop keeps a labeled sidebar. Phone Home uses the same four squares. Month tabs stay few and readable, above 11px.
+Home first viewport: compact week check, unused cash, then four squares for total wealth, cash flow, scheduled bills, and transactions. Add next month sits below the check. Desktop keeps a labeled sidebar that can collapse to an icon rail. Phone Home uses the same four squares. Phone navigation is a bottom bar: Home, Scheduled bills, Transactions, Budgets, and More.
 
-The always-visible Add action lives in the header on desktop and as a reachable control on phone.
+The always-visible Add action lives at the top of every signed-in page. Currency lives in Settings. The account button sits at the bottom of the desktop sidebar and in the phone More screen.
 
 ## Elevation & Depth
 
@@ -113,7 +113,7 @@ Controls use `md` radius. Cards use `lg`. Calendar day cells stay compact. Statu
 - Scheduled calendar: Monday-start month. Today can still show unpaid or paid. A day click shows that day's items.
 - Transaction list: grouped by day, with month totals and a category summary.
 - Budget rows: category name, spent, cap, remaining. Quiet bars, not a dashboard of rings.
-- Nav: labeled destinations. Phone Home is not a dead end.
+- Nav: labeled destinations on desktop. Phone uses bottom navigation. More opens every remaining page, account, and Settings.
 
 ## Do's and Don'ts
 

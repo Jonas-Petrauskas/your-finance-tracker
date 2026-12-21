@@ -1,9 +1,7 @@
 import { useMutation, useQuery } from '@apollo/client'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { AppSidebar } from '../components/Home/shared/AppSidebar'
-import { HomeDesktopToolbar } from '../components/Home/shared/HomeDesktopToolbar'
-import { HomeMobileHeader } from '../components/Home/shared/HomeMobileHeader'
+import { SignedInShell } from '../components/Home/shared/SignedInShell'
 import { CurrencySetting } from '../components/Settings/CurrencySetting'
 import { Modal } from '../components/ui/Modal'
 import { QueryStatus } from '../components/ui/QueryStatus'
@@ -58,23 +56,14 @@ export function SettingsPage() {
   }
 
   return (
-    <div className="app-signed-in flex min-h-svh w-full">
-      <AppSidebar
-        activeKey="settings"
-        focusLabel={focus?.label ?? null}
-        focusYear={focus?.year ?? null}
-        focusMonth={focus?.month ?? null}
-      />
-      <div className="flex min-w-0 flex-1 flex-col">
-        <HomeMobileHeader
-          currency={currency}
-          onAdd={focus ? () => setAddOpen(true) : undefined}
-        />
+    <SignedInShell
+      activeKey="settings"
+      focusLabel={focus?.label ?? null}
+      focusYear={focus?.year ?? null}
+      focusMonth={focus?.month ?? null}
+      onAdd={focus ? () => setAddOpen(true) : undefined}
+    >
         <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-[18px] px-5 py-5 lg:max-w-none lg:gap-[22px] lg:px-9 lg:py-7">
-          <HomeDesktopToolbar
-            currency={currency}
-            onAdd={focus ? () => setAddOpen(true) : undefined}
-          />
           <h1 className="display text-[28px] font-bold leading-8 text-[var(--ink)]">
             {t('settings.title')}
           </h1>
@@ -94,7 +83,6 @@ export function SettingsPage() {
             </p>
           </section>
         </main>
-      </div>
 
       {focus ? (
         <Modal open={addOpen} onClose={() => addCloseRef.current()}>
@@ -112,6 +100,6 @@ export function SettingsPage() {
           />
         </Modal>
       ) : null}
-    </div>
+    </SignedInShell>
   )
 }

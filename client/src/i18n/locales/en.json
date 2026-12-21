@@ -203,7 +203,19 @@
       "goals": "Goals",
       "settings": "Settings",
       "personalBudget": "Your personal budget",
-      "noMonth": "No month yet"
+      "noMonth": "No month yet",
+      "account": "Account",
+      "collapse": "Collapse sidebar",
+      "expand": "Expand sidebar"
+    },
+    "nav": {
+      "aria": "Primary",
+      "home": "Home",
+      "more": "More"
+    },
+    "more": {
+      "title": "More",
+      "close": "Close"
     },
     "attention": {
       "badge": "NEEDS YOUR ATTENTION",

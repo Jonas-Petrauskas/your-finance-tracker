@@ -1,18 +1,15 @@
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import iconPlus from '../assets/home/icon-plus.svg'
-import { AppSidebar } from '../components/Home/shared/AppSidebar'
 import type { SidebarNavKey } from '../components/Home/shared/AppSidebar'
+import { SignedInShell } from '../components/Home/shared/SignedInShell'
 import { BudgetsTab } from '../components/Month/sections/BudgetsTab'
 import { GoalsTab } from '../components/Month/sections/GoalsTab'
 import { OverviewTab } from '../components/Month/sections/OverviewTab'
 import { ScheduledTab } from '../components/Month/sections/ScheduledTab'
 import { TransactionsTab } from '../components/Month/sections/TransactionsTab'
 import { WealthTab } from '../components/Month/sections/WealthTab'
-import { MonthDesktopToolbar } from '../components/Month/shared/MonthDesktopToolbar'
-import { MonthMobileHeader } from '../components/Month/shared/MonthMobileHeader'
 import { MonthPageHeading } from '../components/Month/shared/MonthPageHeading'
-import { MonthTabNav } from '../components/Month/shared/MonthTabNav'
 import { ConfirmDialog } from '../components/ui/ConfirmDialog'
 import { ItemForm } from '../components/ui/ItemForm'
 import { Modal } from '../components/ui/Modal'
@@ -70,38 +67,15 @@ export function MonthPage() {
     (tab === 'scheduled' || tab === 'transactions' || tab === 'goals')
 
   return (
-    <div className="app-signed-in flex min-h-svh w-full">
-      <AppSidebar
-        activeKey={activeKey}
-        focusLabel={monthRecord?.label ?? null}
-        focusYear={valid ? year : null}
-        focusMonth={valid ? month : null}
-        footerNote={t('month.sidebar.tagline')}
-      />
-
-      <div className="flex min-w-0 flex-1 flex-col">
-        <MonthMobileHeader
-          currency={currency}
-          year={valid ? year : undefined}
-          month={valid ? month : undefined}
-          onAdd={monthRecord ? openAddTransaction : undefined}
-        />
-
+    <SignedInShell
+      activeKey={activeKey}
+      focusLabel={monthRecord?.label ?? (valid ? label : null)}
+      focusYear={valid ? year : null}
+      focusMonth={valid ? month : null}
+      footerNote={t('month.sidebar.tagline')}
+      onAdd={monthRecord ? openAddTransaction : undefined}
+    >
         <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-[18px] px-5 py-5 lg:max-w-none lg:gap-[22px] lg:px-9 lg:py-7">
-          {monthRecord ? (
-            <MonthDesktopToolbar
-              currency={currency}
-              year={year}
-              month={month}
-              label={label}
-              onAdd={openAddTransaction}
-            />
-          ) : null}
-
-          {monthRecord ? (
-            <MonthTabNav tab={tab} onChange={setTab} />
-          ) : null}
-
           <MonthPageHeading
             title={
               tab === 'scheduled'
@@ -164,11 +138,7 @@ export function MonthPage() {
           />
 
           {monthRecord ? (
-            <div
-              role="tabpanel"
-              aria-labelledby={`month-tab-${tab}`}
-              className="flex flex-col gap-8"
-            >
+            <div className="flex flex-col gap-8">
               {tab === 'overview' ? (
                 <OverviewTab
                   year={year}
@@ -252,7 +222,6 @@ export function MonthPage() {
             </div>
           ) : null}
         </main>
-      </div>
 
       {monthRecord ? (
         <Modal open={form.formOpen} onClose={form.closeForm}>
@@ -295,6 +264,6 @@ export function MonthPage() {
       ) : null}
 
       <ConfirmDialog {...confirmProps} />
-    </div>
+    </SignedInShell>
   )
 }

@@ -6,10 +6,8 @@ import { HomeSquares } from '../components/Home/sections/HomeSquares'
 import { HomeWeekCheck } from '../components/Home/sections/HomeWeekCheck'
 import { WeekPulseSkeleton } from '../components/Home/sections/WeekPulseSkeleton'
 import { AddNextMonthButton } from '../components/Home/shared/AddNextMonthButton'
-import { AppSidebar } from '../components/Home/shared/AppSidebar'
 import { DeleteMonthConfirm } from '../components/Home/shared/DeleteMonthConfirm'
-import { HomeDesktopToolbar } from '../components/Home/shared/HomeDesktopToolbar'
-import { HomeMobileHeader } from '../components/Home/shared/HomeMobileHeader'
+import { SignedInShell } from '../components/Home/shared/SignedInShell'
 import { Modal } from '../components/ui/Modal'
 import { QueryStatus } from '../components/ui/QueryStatus'
 import { TransactionForm } from '../components/ui/TransactionForm'
@@ -93,26 +91,14 @@ export function HomePage() {
   }
 
   return (
-    <div className="app-signed-in flex min-h-svh w-full">
-      <AppSidebar
-        activeKey="months"
-        focusLabel={focus?.label ?? null}
-        focusYear={focus?.year ?? null}
-        focusMonth={focus?.month ?? null}
-      />
-
-      <div className="flex min-w-0 flex-1 flex-col">
-        <HomeMobileHeader
-          currency={currency}
-          onAdd={focus ? () => setAddOpen(true) : undefined}
-        />
-
+    <SignedInShell
+      activeKey="months"
+      focusLabel={focus?.label ?? null}
+      focusYear={focus?.year ?? null}
+      focusMonth={focus?.month ?? null}
+      onAdd={focus ? () => setAddOpen(true) : undefined}
+    >
         <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-[18px] px-5 py-5 lg:max-w-none lg:gap-[22px] lg:px-9 lg:py-7">
-          <HomeDesktopToolbar
-            currency={currency}
-            onAdd={focus ? () => setAddOpen(true) : undefined}
-          />
-
           <QueryStatus
             loading={loading}
             hasData={hasData}
@@ -155,7 +141,6 @@ export function HomePage() {
             onDelete={setPendingDelete}
           />
         </main>
-      </div>
 
       <DeleteMonthConfirm
         open={pendingDelete != null}
@@ -185,6 +170,6 @@ export function HomePage() {
           />
         </Modal>
       ) : null}
-    </div>
+    </SignedInShell>
   )
 }

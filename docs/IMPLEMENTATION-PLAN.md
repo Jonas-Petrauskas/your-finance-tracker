@@ -43,7 +43,7 @@ Done when Home copy matches the formula on a complete month, and an incomplete m
 - Put the week check first. Then four squares: total wealth, cash flow, scheduled bills, and transactions. Move Add next month below the check.
 - Incomplete months hide the daily amount and make Add your first bill the first action.
 - Phone Home can open Scheduled bills and Transactions without opening a month first.
-- Month tabs become fewer and readable: Overview, Scheduled, Transactions, Budgets, with Wealth and Goals under More.
+- Phone uses bottom navigation: Home, Scheduled bills, Transactions, Budgets, and More.
 
 Done when a phone user can go from Home to Transactions in one tap, and the first Home screen is the week check plus the four squares.
 

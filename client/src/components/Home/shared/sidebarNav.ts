@@ -1,0 +1,58 @@
+import { monthTabPath } from '../../../lib/homePulse'
+import type { SidebarNavKey } from './AppSidebar'
+
+export function sidebarItems(
+  focusYear: number | null,
+  focusMonth: number | null,
+): Array<{ key: SidebarNavKey; to: string | null }> {
+  const hasFocus = focusYear != null && focusMonth != null
+  return [
+    { key: 'months', to: '/months' },
+    {
+      key: 'overview',
+      to: hasFocus ? monthTabPath(focusYear, focusMonth, 'overview') : null,
+    },
+    {
+      key: 'scheduled',
+      to: hasFocus ? monthTabPath(focusYear, focusMonth, 'scheduled') : null,
+    },
+    {
+      key: 'transactions',
+      to: hasFocus ? monthTabPath(focusYear, focusMonth, 'transactions') : null,
+    },
+    {
+      key: 'budgets',
+      to: hasFocus ? monthTabPath(focusYear, focusMonth, 'budgets') : null,
+    },
+    {
+      key: 'wealth',
+      to: hasFocus ? monthTabPath(focusYear, focusMonth, 'wealth') : null,
+    },
+    {
+      key: 'goals',
+      to: hasFocus ? monthTabPath(focusYear, focusMonth, 'goals') : null,
+    },
+    { key: 'settings', to: '/settings' },
+  ]
+}
+
+export const PHONE_NAV_KEYS = [
+  'months',
+  'scheduled',
+  'transactions',
+  'budgets',
+] as const
+
+export function phoneNavActive(
+  activeKey: SidebarNavKey,
+): (typeof PHONE_NAV_KEYS)[number] | 'more' {
+  if (
+    activeKey === 'months' ||
+    activeKey === 'scheduled' ||
+    activeKey === 'transactions' ||
+    activeKey === 'budgets'
+  ) {
+    return activeKey
+  }
+  return 'more'
+}

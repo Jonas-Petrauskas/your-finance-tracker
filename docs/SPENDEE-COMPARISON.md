@@ -79,7 +79,7 @@ Week number today: daily amount = month leftover / days left in the month. Home 
 | Budgets | Total and category spend caps | None | Add total and category budgets. Do not replace the week check. |
 | Bank sync / import | Bank connect, CSV/XLSX import | Manual only | Stay without bank sync. Add CSV/XLSX import and CSV export. |
 | Search and filters | Command palette, transaction search, period filters | None | Later, after the week number is honest. |
-| Phone nav | App sections always reachable | Home has no section nav. Month uses 5 cramped tabs | Phone Home can reach Scheduled bills and Transactions. Clearer month tabs. |
+| Phone nav | App sections always reachable | Phone uses bottom navigation | Home, Scheduled bills, Transactions, Budgets, and More. |
 | Categories | Full Spendee lists, custom, colors, icons | Short fixed lists | Expand a bit. No custom categories. |
 | Labels | Second tag on transactions | None | Add labels. |
 | Merchant ranking | Premium counterparties | None | Out of scope. |

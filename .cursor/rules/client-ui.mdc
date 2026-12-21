@@ -10,3 +10,4 @@ alwaysApply: false
 - Forms own field state and validation messages. Pages open and close them.
 - After create, update, or delete, refetch Home and the open month.
 - Phone and desktop both need a path to Scheduled bills and Transactions.
+- Desktop sidebar collapses to an icon rail. Phone uses bottom navigation and a More screen. Add stays at the top of the page. Currency lives in Settings.
