@@ -2,6 +2,7 @@ import { useMutation, useQuery } from '@apollo/client'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { SignedInShell } from '../components/Home/shared/SignedInShell'
+import { AccountFilesSetting } from '../components/Settings/AccountFilesSetting'
 import { CurrencySetting } from '../components/Settings/CurrencySetting'
 import { Modal } from '../components/ui/Modal'
 import { QueryStatus } from '../components/ui/QueryStatus'
@@ -83,6 +84,11 @@ export function SettingsPage() {
               {t('settings.later')}
             </p>
           </section>
+          <AccountFilesSetting
+            months={data?.months ?? []}
+            year={focus?.year}
+            month={focus?.month}
+          />
         </main>
 
       {focus ? (

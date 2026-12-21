@@ -252,3 +252,17 @@ export const DELETE_GOAL = gql`
     deleteGoal(id: $id)
   }
 `
+
+export const EXPORT_ACCOUNT_CSV = gql`
+  query ExportAccountCsv {
+    exportAccountCsv
+  }
+`
+
+export const IMPORT_TRANSACTIONS = gql`
+  mutation ImportTransactions($rows: [ImportTransactionRow!]!) {
+    importTransactions(rows: $rows) {
+      importedCount
+    }
+  }
+`

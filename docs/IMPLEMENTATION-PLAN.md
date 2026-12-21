@@ -106,6 +106,8 @@ Done when a category cap can be set and the Transactions or Budgets surface show
 
 ## Step 9. Import and export
 
+Status: done in this pass.
+
 - CSV/XLSX import with preview before save.
 - CSV export of the signed-in account's data.
 - Copy must not imply a bank connection.

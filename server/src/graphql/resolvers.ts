@@ -6,6 +6,7 @@ import { goalsResolvers } from '../modules/goals/resolvers.js'
 import { budgetsResolvers } from '../modules/budgets/resolvers.js'
 import { labelsResolvers } from '../modules/labels/resolvers.js'
 import { settingsResolvers } from '../modules/settings/resolvers.js'
+import { accountResolvers } from '../modules/account/resolvers.js'
 
 type ResolverMap = Record<string, Record<string, unknown>>
 
@@ -28,4 +29,5 @@ export const resolvers = mergeResolvers(
   budgetsResolvers,
   labelsResolvers,
   settingsResolvers,
+  accountResolvers,
 )

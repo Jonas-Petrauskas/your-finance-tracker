@@ -8,6 +8,7 @@ import { goalsTypeDefs } from '../modules/goals/typeDefs.js'
 import { budgetsTypeDefs } from '../modules/budgets/typeDefs.js'
 import { labelsTypeDefs } from '../modules/labels/typeDefs.js'
 import { settingsTypeDefs } from '../modules/settings/typeDefs.js'
+import { accountTypeDefs } from '../modules/account/typeDefs.js'
 
 export const typeDefs = [
   sharedTypeDefs,
@@ -19,5 +20,6 @@ export const typeDefs = [
   budgetsTypeDefs,
   labelsTypeDefs,
   settingsTypeDefs,
+  accountTypeDefs,
   operationsTypeDefs,
 ].join('\n')

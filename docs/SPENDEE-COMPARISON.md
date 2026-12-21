@@ -77,7 +77,7 @@ Week number today: daily amount = month leftover / days left in the month. Home 
 | Transfers | Real account-to-account movement | Log only. Cash and leftover stay the same | Keep log-only. Say so on the form and the list. |
 | Balances | Wallet balances update from transactions | Cash is typed in and ignored by leftover | Show cash on Home as unused in the daily number. |
 | Budgets | Total and category spend caps | Month cap and category caps with spent versus cap | Keep caps beside the week check. They do not change leftover or the daily amount. |
-| Bank sync / import | Bank connect, CSV/XLSX import | Manual only | Stay without bank sync. Add CSV/XLSX import and CSV export. |
+| Bank sync / import | Bank connect, CSV/XLSX import | CSV/XLSX import with preview, CSV export | Stay without bank sync. File import is not a bank connection. |
 | Search and filters | Command palette, transaction search, period filters | None | Later, after the week number is honest. |
 | Phone nav | App sections always reachable | Phone uses bottom navigation | Home, Scheduled bills, Transactions, Budgets, and More. |
 | Categories | Full Spendee lists, custom, colors, icons | Short fixed lists | Expand a bit. No custom categories. |
@@ -96,7 +96,7 @@ Week number today: daily amount = month leftover / days left in the month. Home 
 5. Transactions: search, This month, category filter, income-and-spend graph, spend by category. Done, including label search.
 6. Expand categories a bit. Add labels. Done: starter labels, custom labels, date control on the add form.
 7. Category and total budgets. Done: month cap and category caps with spent versus cap.
-8. CSV/XLSX import and CSV export, with no bank-connect language.
+8. CSV/XLSX import and CSV export, with no bank-connect language. Done: Settings preview, skippable failed rows, account CSV download.
 9. Quiet dark appearance, plus light, system, and language settings.
 10. Wealth and goals copy.
 

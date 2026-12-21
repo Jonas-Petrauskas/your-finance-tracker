@@ -38,7 +38,7 @@ Local development runs the Vite client at `http://localhost:5173` and the GraphQ
 
 Confirmed now:
 - Week pulse, scheduled bills ritual, one-off transactions, month and category spend caps, wealth buffer, and savings goals.
-- Manual entry only. No bank sync.
+- Manual entry and file import only. No bank sync.
 - Clerk Google sign-in. Each account sees only its own data.
 - Platform is web, used on phone and desktop.
 - EUR-first, with a currency setting for EUR, USD, GBP, and BRL.
@@ -46,6 +46,7 @@ Confirmed now:
 - Transactions support income, expense, and log-only transfer.
 - Transactions can carry one optional label. Starter labels are Coffee, Lunch, Must Haves, and Wants. The person can add their own labels.
 - The add form uses a date control limited to the open month.
+- Settings can import transactions from a CSV or XLSX file after preview, and export a CSV of the signed-in account.
 - Scheduled items are monthly. Paid or received is a ritual and does not change leftover.
 
 Confirmed from the 21 Dec 2026 Spendee review:

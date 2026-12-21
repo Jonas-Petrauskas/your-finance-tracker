@@ -525,7 +525,33 @@
   },
   "settings": {
     "title": "Settings",
-    "later": "Appearance and language will sit here next. Currency is available now."
+    "later": "Appearance and language will sit here next. Currency is available now.",
+    "import": {
+      "title": "Import transactions",
+      "hint": "Choose a CSV or XLSX file. This is a file import, not a bank connection.",
+      "columns": "Required columns: {{required}}. Optional: label, notes.",
+      "example": "Example row: {{row}}",
+      "choose": "Choose file",
+      "fileKept": "File on this page: {{name}}",
+      "missingColumns": "This file is missing {{columns}}.",
+      "skipHint": "Failed rows name the problem. Skip them and import the rest.",
+      "include": "Import",
+      "includeRow": "Import row {{row}}",
+      "row": "Row",
+      "problem": "Problem",
+      "ready": "Ready",
+      "action": "Import selected rows",
+      "done": "{{count}} transactions imported",
+      "doneHint": "Leftover uses the imported income and spend. Transfers stay log-only.",
+      "readError": "Could not read that file",
+      "saveError": "Could not import those rows"
+    },
+    "export": {
+      "title": "Export",
+      "hint": "Download a CSV of this account. The file stays on this device.",
+      "action": "Download CSV",
+      "saveError": "Could not export this account"
+    }
   },
   "errors": {
     "graphqlUnreachable": "Could not reach the API. Check that you are signed in and the server is running.",

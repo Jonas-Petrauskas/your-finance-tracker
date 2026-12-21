@@ -7,6 +7,7 @@ export const operationsTypeDefs = /* GraphQL */ `
     settings: Settings!
     goals: [Goal!]!
     labels: [Label!]!
+    exportAccountCsv: String!
   }
 
   type Mutation {
@@ -27,5 +28,6 @@ export const operationsTypeDefs = /* GraphQL */ `
     createGoal(input: GoalInput!): Goal!
     updateGoal(id: ID!, input: GoalInput!): Goal!
     deleteGoal(id: ID!): Boolean!
+    importTransactions(rows: [ImportTransactionRow!]!): ImportTransactionsResult!
   }
 `
