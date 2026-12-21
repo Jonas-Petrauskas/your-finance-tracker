@@ -5,6 +5,7 @@ import { HomePage } from './pages/HomePage'
 import { LandingPage } from './pages/LandingPage'
 import { PrivacyPage, TermsPage } from './pages/LegalPage'
 import { MonthPage } from './pages/MonthPage'
+import { SettingsPage } from './pages/SettingsPage'
 
 export default function App() {
   return (
@@ -23,6 +24,14 @@ export default function App() {
         />
         <Route path="/setup" element={<Navigate to="/months" replace />} />
         <Route
+          path="/settings"
+          element={
+            <RequireAuth>
+              <SettingsPage />
+            </RequireAuth>
+          }
+        />
+        <Route
           path="/months/:year/:month"
           element={
             <RequireAuth>
@@ -34,7 +43,7 @@ export default function App() {
       </Routes>
       <ToastContainer
         position="top-right"
-        theme="light"
+        theme="dark"
         hideProgressBar
         autoClose={2500}
         className="app-toast-container"

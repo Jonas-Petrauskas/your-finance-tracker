@@ -71,12 +71,12 @@ export function GoalsTab({
       />
 
       {goals.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#dbdfd3] bg-white px-4 py-8 text-center text-[#526054]">
+        <div className="rounded-2xl border border-dashed border-[var(--line)] bg-[var(--panel)] px-4 py-8 text-center text-[var(--muted)]">
           {t('month.goals.empty')}{' '}
           <button
             type="button"
             onClick={openAdd}
-            className="font-semibold text-[#233b2b] underline-offset-2 hover:underline"
+            className="font-semibold text-[var(--brand)] underline-offset-2 hover:underline"
           >
             {t('month.goals.emptyCta')}
           </button>

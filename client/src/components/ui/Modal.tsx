@@ -57,7 +57,7 @@ export function Modal({
         aria-modal="true"
         aria-labelledby={labelledBy ?? fallbackTitleId}
         tabIndex={-1}
-        className={`fixed inset-0 z-50 overflow-y-auto bg-[#f7f6ef] outline-none ${className}`}
+        className={`fixed inset-0 z-50 overflow-y-auto bg-[var(--panel-raised)] outline-none ${className}`}
       >
         {children}
       </div>,
@@ -69,7 +69,7 @@ export function Modal({
     <div className="fixed inset-0 z-50 flex items-end justify-center p-4 sm:items-center">
       <button
         type="button"
-        className="absolute inset-0 bg-[#202a20]/40 backdrop-blur-[2px]"
+        className="absolute inset-0 bg-[#0b0c0b]/70"
         aria-label={t('common.cancel')}
         onClick={onClose}
       />
@@ -79,7 +79,7 @@ export function Modal({
         aria-modal="true"
         aria-labelledby={labelledBy ?? fallbackTitleId}
         tabIndex={-1}
-        className={`relative z-10 max-h-[min(90svh,44rem)] w-full max-w-[510px] overflow-y-auto rounded-2xl border border-[#dbdfd3] bg-white shadow-xl outline-none ${className}`}
+        className={`relative z-10 max-h-[min(90svh,44rem)] w-full max-w-[510px] overflow-y-auto rounded-2xl border border-[var(--line)] bg-[var(--panel)] outline-none ${className}`}
       >
         {children}
       </div>

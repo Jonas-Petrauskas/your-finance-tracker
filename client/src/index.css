@@ -1,7 +1,50 @@
 @import 'tailwindcss';
 
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./assets/fonts/figtree-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./assets/fonts/figtree-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./assets/fonts/plus-jakarta-sans-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./assets/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
-  /* Sage paper system — matched to app surfaces */
   --ink: #202a20;
   --muted: #526054;
   --paper: #f7f6ef;
@@ -11,23 +54,54 @@
   --brand-soft: #e9f1db;
   --brand-accent: #ddf29b;
   --income: #3a9b6e;
-  --income-soft: #e9f1db;
-  --income-border: #dbdfd3;
   --expense: #923b33;
+  --on-accent: #121412;
+  --panel-raised: #ffffff;
+  --paid: #3a9b6e;
+  --unpaid: #64461b;
   --expense-soft: #fdf5f3;
   --expense-border: #e9d5d0;
-  --left: #233b2b;
-  --left-soft: #e9f1db;
-  --left-border: #dbdfd3;
-  --left-neg: #923b33;
-  --accent: #233b2b;
-  --accent-soft: #e9f1db;
-  --accent-strong: #1a2e21;
-  --bank-soft: #f0f2e9;
-  --bank-border: #dbdfd3;
-  --wealth-soft: #e9f1db;
-  --wealth-border: #dbdfd3;
-  --warn-soft: #f8e8c8;
+}
+
+html:has(.app-signed-in),
+.app-signed-in {
+  --ink: #f4f1ea;
+  --muted: #c8cec4;
+  --paper: #121412;
+  --panel: #1b1e1b;
+  --panel-raised: #242824;
+  --line: #343a34;
+  --brand: #c7bba6;
+  --brand-soft: #242824;
+  --brand-accent: #c7bba6;
+  --income: #8fbf9a;
+  --expense: #d0897c;
+  --paid: #7d9a78;
+  --unpaid: #c4a574;
+  --on-accent: #121412;
+  --expense-soft: #2a2220;
+  --expense-border: #5a403c;
+  color-scheme: dark;
+}
+
+.app-signed-in {
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.app-signed-in ::selection {
+  background: #c7bba6;
+  color: #121412;
+}
+
+.app-signed-in :focus-visible {
+  outline: 2px solid #c7bba6;
+  outline-offset: 2px;
+}
+
+.app-signed-in {
+  scrollbar-color: #343a34 #121412;
+  caret-color: #f4f1ea;
 }
 
 html,
@@ -36,6 +110,22 @@ body {
   min-height: 100%;
   color: var(--ink);
   background: var(--paper);
+}
+
+html:has(.app-signed-in),
+html:has(.app-signed-in) body {
+  background: #121412;
+  color: #f4f1ea;
+}
+
+html:has(.app-signed-in) ::selection {
+  background: #c7bba6;
+  color: #121412;
+}
+
+html:has(.app-signed-in) {
+  scrollbar-color: #343a34 #121412;
+  caret-color: #f4f1ea;
 }
 
 body {
@@ -101,6 +191,25 @@ button:disabled {
   opacity: 0.55;
 }
 
+html:has(.app-signed-in) {
+  --toastify-color-success: #242824;
+  --toastify-text-color-success: #f4f1ea;
+  --toastify-icon-color-success: #c7bba6;
+}
+
+html:has(.app-signed-in) .Toastify__toast--success {
+  background: #242824;
+  color: #f4f1ea;
+  border: 1px solid #343a34;
+  box-shadow: none;
+}
+
+html:has(.app-signed-in) .Toastify__close-button--dark,
+html:has(.app-signed-in) .Toastify__close-button--light {
+  color: #c8cec4;
+  opacity: 0.7;
+}
+
 /* Page loading — subtle pulse + shimmer (awesome-design-md motion register) */
 .page-loader-ring {
   border: 1.5px solid rgb(221 242 155 / 0.85);
@@ -126,6 +235,22 @@ button:disabled {
   );
   background-size: 200% 100%;
   animation: page-loader-shimmer 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.app-signed-in .page-loader-bar {
+  background: linear-gradient(
+    90deg,
+    #242824 0%,
+    #2c312c 40%,
+    #343a34 60%,
+    #242824 100%
+  );
+  background-size: 200% 100%;
+}
+
+.app-signed-in .page-loader-ring {
+  border-color: rgb(199 187 166 / 0.85);
+  box-shadow: none;
 }
 
 .page-loader-bar-on-dark {

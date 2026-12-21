@@ -15,6 +15,10 @@
     "enable": "Enable",
     "disable": "Disable",
     "backToHome": "← All months",
+    "stay": "Stay",
+    "discard": "Discard",
+    "unsavedTitle": "Leave this form?",
+    "unsavedBody": "This entry is not saved yet.",
     "fields": {
       "name": "Name",
       "amount": "Amount",
@@ -169,6 +173,7 @@
     "title": "Your money, at a glance",
     "subtitle": "See what’s left to spend and what needs your attention.",
     "personalWorkspace": "Personal workspace",
+    "add": "Add",
     "monthsHeading": "Your months",
     "monthsSubtitle": "Select any month to open it. Delete is a separate action.",
     "addNextMonth": "Add next month",
@@ -193,8 +198,10 @@
       "overview": "Overview",
       "scheduled": "Scheduled bills",
       "transactions": "Transactions",
+      "budgets": "Budgets",
       "wealth": "Wealth",
       "goals": "Goals",
+      "settings": "Settings",
       "personalBudget": "Your personal budget",
       "noMonth": "No month yet"
     },
@@ -210,7 +217,12 @@
       "badge": "WEEK PULSE",
       "loading": "Loading week pulse",
       "perDay": "per day left to spend",
-      "leftLine": "{{amount}} for the next {{days}} days, after upcoming bills.",
+      "leftLine": "{{amount}} leftover across {{days}} days left.",
+      "honestLine": "{{leftover}} leftover · {{days}} days left in {{month}}. Cash {{cash}} is unused in this daily number.",
+      "cashUnused": "Cash {{cash}} is unused in this daily number.",
+      "incompleteTitle": "This month is incomplete",
+      "incompleteBody": "Payday is in, and no bills are listed yet. {{days}} days remain in {{month}}. Add your first bill before a daily amount is shown.",
+      "actionFirstBill": "Add your first bill",
       "billsNone": "No bills due soon",
       "billsSoon_one": "{{count}} bill due soon · {{amount}}",
       "billsSoon_other": "{{count}} bills due soon · {{amount}}",
@@ -241,6 +253,21 @@
         "left": "LEFT",
         "cash": "CASH"
       }
+    },
+    "squares": {
+      "aria": "Month squares",
+      "wealth": "Total wealth",
+      "wealthHint": "Cash plus savings. This is money on hand, not leftover.",
+      "cashFlow": "Cash flow",
+      "cashFlowHint": "Leftover after income and spend. Transfers stay out of this number.",
+      "scheduled": "Scheduled bills",
+      "scheduledCount_one": "{{count}} scheduled item",
+      "scheduledCount_other": "{{count}} scheduled items",
+      "scheduledDue": "{{amount}} still due",
+      "scheduledClear": "Nothing due soon",
+      "transactions": "Transactions",
+      "transactionsEmpty": "No spends yet",
+      "transactionsHint": "Log income, spend, or a transfer."
     }
   },
   "month": {
@@ -254,8 +281,15 @@
       "overview": "Overview",
       "scheduled": "Bills",
       "transactions": "Spend",
+      "budgets": "Budgets",
       "wealth": "Wealth",
-      "goals": "Goals"
+      "goals": "Goals",
+      "more": "More"
+    },
+    "budgets": {
+      "heading": "Budgets",
+      "subtitle": "Caps sit beside the week check. They do not change leftover or the daily amount.",
+      "empty": "No month or category caps yet. Budgets sit beside the week check and do not change leftover or the daily amount."
     },
     "scheduled": {
       "subtitle": "See what’s due this month and tick items off when you’ve paid or received.",
@@ -433,6 +467,10 @@
     },
     "confirmDeleteItem": "Delete “{{name}}”?"
   },
+  "settings": {
+    "title": "Settings",
+    "later": "Appearance and language will sit here next. Currency is available now."
+  },
   "errors": {
     "graphqlUnreachable": "Could not reach the API. Check that you are signed in and the server is running.",
     "createNextMonth": "Could not create next month",
@@ -446,6 +484,7 @@
     "deleteTransaction": "Could not delete transaction",
     "validation": {
       "nameRequired": "Name is required",
+      "categoryRequired": "Choose a category",
       "positiveAmount": "Enter a positive amount",
       "positiveTarget": "Enter a positive target amount",
       "billingDayRange": "Billing day must be between 1 and 31",

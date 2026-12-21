@@ -48,12 +48,12 @@ export function BillsMonthCalendar({
   }, [cells])
 
   return (
-    <section className="flex min-w-0 flex-1 flex-col gap-2 rounded-2xl border border-[#dbdfd3] bg-white p-[15px]">
+    <section className="flex min-w-0 flex-1 flex-col gap-2 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-[15px]">
       <div className="flex flex-col gap-[5px]">
-        <h2 className="text-[22px] font-bold leading-[30px] text-[#202a20]">
+        <h2 className="text-[22px] font-bold leading-[30px] text-[var(--ink)]">
           {label}
         </h2>
-        <p className="text-[13px] leading-[18px] text-[#526054]">
+        <p className="text-[13px] leading-[18px] text-[var(--muted)]">
           {t('month.bills.calendarHint')}
         </p>
       </div>
@@ -64,7 +64,7 @@ export function BillsMonthCalendar({
             key={`${weekday}-${index}`}
             className="flex min-w-0 flex-1 flex-col items-center py-[5px]"
           >
-            <span className="text-xs font-semibold leading-[17px] text-[#202a20]">
+            <span className="text-xs font-semibold leading-[17px] text-[var(--ink)]">
               {weekday}
             </span>
           </div>
@@ -91,15 +91,20 @@ export function BillsMonthCalendar({
             let cellClass =
               'flex min-w-0 flex-1 flex-col items-center rounded-[6px] py-[5px]'
             let textClass =
-              'text-xs font-medium leading-[17px] text-[#202a20]'
+              'text-xs font-medium leading-[17px] text-[var(--ink)]'
 
-            if (isToday) {
-              cellClass += ' bg-[#233b2b]'
-              textClass = 'text-xs font-medium leading-[17px] text-white'
-            } else if (isUnpaid) {
-              cellClass += ' bg-[#f8e8c8]'
+            if (isUnpaid) {
+              cellClass += ' bg-[#3a3428]'
+              if (isToday) {
+                cellClass += ' ring-1 ring-[var(--brand)]'
+              }
             } else if (isPaid) {
-              cellClass += ' bg-[#e9f1db]'
+              cellClass += ' bg-[#243028]'
+              if (isToday) {
+                cellClass += ' ring-1 ring-[var(--brand)]'
+              }
+            } else if (isToday) {
+              cellClass += ' bg-[var(--panel-raised)] ring-1 ring-[var(--brand)]'
             }
 
             return (

@@ -12,7 +12,7 @@ export function WeekDayStrip({ days }: Props) {
           key={`${day.weekday}-${day.date}`}
           className={`flex min-w-0 flex-1 flex-col items-center gap-[3px] rounded-[7px] py-1.5 ${
             day.isToday
-              ? 'bg-[#ddf29b] text-[#233b2b]'
+              ? 'bg-[var(--brand)] text-[var(--brand)]'
               : day.isPast
                 ? 'bg-[#31493a] text-white'
                 : 'bg-[#3b5542] text-white'

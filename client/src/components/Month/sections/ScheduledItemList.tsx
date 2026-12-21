@@ -34,13 +34,13 @@ export function ScheduledItemList({
   const { t, i18n } = useTranslation()
 
   return (
-    <section className="flex min-w-0 flex-1 flex-col gap-2.5 rounded-2xl border border-[#dbdfd3] bg-white p-[15px]">
-      <h2 className="text-[22px] font-bold leading-[30px] text-[#202a20]">
+    <section className="flex min-w-0 flex-1 flex-col gap-2.5 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-[15px]">
+      <h2 className="text-[22px] font-bold leading-[30px] text-[var(--ink)]">
         {title}
       </h2>
 
       {items.length === 0 ? (
-        <p className="text-[13px] leading-[18px] text-[#526054]">{empty}</p>
+        <p className="text-[13px] leading-[18px] text-[var(--muted)]">{empty}</p>
       ) : (
         items.map((item) => {
           const isIncome = item.direction === 'INCOME'
@@ -50,23 +50,23 @@ export function ScheduledItemList({
               : t('month.bills.undatedHint')
           return (
             <div key={item.id} className="flex flex-col gap-2.5">
-              <div className="h-px w-full bg-[#dbdfd3]" />
+              <div className="h-px w-full bg-[var(--line)]" />
               <div className="flex items-center gap-2.5">
                 <div className="flex min-w-0 flex-1 flex-col gap-[3px]">
                   <p
                     className={`truncate text-sm font-semibold leading-[19px] ${
-                      item.active ? 'text-[#202a20]' : 'text-[#526054]'
+                      item.active ? 'text-[var(--ink)]' : 'text-[var(--muted)]'
                     }`}
                   >
                     {item.name}
                     {!item.active ? ` · ${t('month.scheduled.statusOff')}` : ''}
                   </p>
-                  <p className="text-xs leading-[17px] text-[#526054]">
+                  <p className="text-xs leading-[17px] text-[var(--muted)]">
                     {showDueDay ? day : t('month.bills.undatedHint')}
                     {isIncome ? ` · ${t('common.direction.income')}` : ''}
                   </p>
                 </div>
-                <p className="shrink-0 text-sm font-bold leading-[19px] tabular-nums text-[#202a20]">
+                <p className="shrink-0 text-sm font-bold leading-[19px] tabular-nums text-[var(--ink)]">
                   {isIncome ? '+' : ''}
                   {formatMoney(item.amountCents, currency)}
                 </p>
@@ -101,8 +101,8 @@ export function ScheduledItemList({
                   onClick={() => onTogglePaid(item)}
                   className={
                     item.paid
-                      ? 'inline-flex w-fit items-center rounded-[7px] bg-[#e9f1db] px-2 py-1 text-[11px] font-semibold leading-[15px] text-[#233b2b]'
-                      : 'inline-flex w-fit items-center rounded-[7px] bg-[#f8e8c8] px-2 py-1 text-[11px] font-semibold leading-[15px] text-[#64461b]'
+                      ? 'inline-flex w-fit items-center rounded-[7px] bg-[#243028] px-2 py-1 text-[11px] font-semibold leading-[15px] text-[var(--paid)]'
+                      : 'inline-flex w-fit items-center rounded-[7px] bg-[#3a3428] px-2 py-1 text-[11px] font-semibold leading-[15px] text-[var(--unpaid)]'
                   }
                 >
                   {item.paid

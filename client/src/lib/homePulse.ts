@@ -21,7 +21,7 @@ export function monthPath(year: number, month: number) {
 export function monthTabPath(
   year: number,
   month: number,
-  tab?: 'overview' | 'scheduled' | 'transactions' | 'wealth' | 'goals',
+  tab?: 'overview' | 'scheduled' | 'transactions' | 'budgets' | 'wealth' | 'goals',
 ) {
   const base = monthPath(year, month)
   return tab && tab !== 'overview' ? `${base}?tab=${tab}` : base
@@ -37,7 +37,20 @@ export type HomePulseSnapshot = {
   unpaidSoon: PulseDueItem[]
   unpaidSoonCount: number
   unpaidExpenseCents: number
+  incomplete: boolean
+  cashCents: number
+  wealthCents: number
   action: HomePulseAction
+}
+
+export function isMonthIncomplete(items: RecurringItem[]) {
+  const paydayIn = items.some(
+    (item) => item.active && item.direction === 'INCOME',
+  )
+  const hasBill = items.some(
+    (item) => item.active && item.direction === 'EXPENSE',
+  )
+  return paydayIn && !hasBill
 }
 
 const SOON_WINDOW_DAYS = 7
@@ -101,26 +114,27 @@ export function buildHomePulse(params: {
   )
   const unpaidSoon = listUnpaidSoon(focus.year, focus.month, items, today)
   const billsPath = monthTabPath(focus.year, focus.month, 'scheduled')
+  const incomplete = isMonthIncomplete(items)
   const hasAnyActiveExpense = items.some(
     (item) => item.active && item.direction === 'EXPENSE',
   )
 
   let action: HomePulseAction
-  if (unpaidSoon.length > 0) {
+  if (incomplete || !hasAnyActiveExpense) {
+    action = {
+      kind: 'add_bill',
+      href: billsPath,
+    }
+  } else if (unpaidSoon.length > 0) {
     action = {
       kind: 'open_bills',
       href: billsPath,
       nextName: unpaidSoon[0]!.name,
     }
-  } else if (!hasAnyActiveExpense) {
-    action = {
-      kind: 'add_bill',
-      href: billsPath,
-    }
   } else {
     action = {
       kind: 'review_month',
-      href: monthPath(focus.year, focus.month),
+      href: monthTabPath(focus.year, focus.month, 'transactions'),
     }
   }
 
@@ -134,6 +148,9 @@ export function buildHomePulse(params: {
     unpaidSoon,
     unpaidSoonCount: unpaidSoon.length,
     unpaidExpenseCents: runway.unpaidExpenseCents,
+    incomplete,
+    cashCents: focus.bankBalanceCents,
+    wealthCents: focus.bankBalanceCents + focus.savingsCents,
     action,
   }
 }

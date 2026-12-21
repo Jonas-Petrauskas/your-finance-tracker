@@ -34,7 +34,7 @@ export function MonthList({
           {COLUMN_KEYS.map((key) => (
             <p
               key={key}
-              className="min-w-0 flex-1 text-[10px] font-bold leading-[14px] text-[#526054]"
+              className="min-w-0 flex-1 text-[10px] font-bold leading-[14px] text-[var(--muted)]"
             >
               {t(`home.monthRow.columns.${key}`)}
             </p>

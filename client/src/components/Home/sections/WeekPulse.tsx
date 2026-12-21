@@ -39,12 +39,12 @@ export function WeekPulse({
 
   return (
     <section
-      className={`flex w-full flex-col gap-[13px] rounded-[18px] bg-[#233b2b] text-left ${
+      className={`flex w-full flex-col gap-[13px] rounded-[18px] bg-[var(--brand)] text-left ${
         showActions ? 'p-4' : 'min-h-[297px] p-6'
       }`}
     >
       <div className="flex items-center gap-2">
-        <p className="min-w-0 flex-1 text-[10px] font-bold tracking-[1.2px] text-[#ddf29b]">
+        <p className="min-w-0 flex-1 text-[10px] font-bold tracking-[1.2px] text-[var(--brand)]">
           {t('home.pulse.badge')}
         </p>
         <p className="shrink-0 text-[11px] font-semibold leading-[15px] text-[#c9dcbf]">
@@ -59,7 +59,7 @@ export function WeekPulse({
               ? 'text-[51px] leading-[57px] tracking-[-1.9px]'
               : 'text-[62px] leading-[69px] tracking-[-2.3px]'
           } ${
-            pulse.dailyBudgetCents < 0 ? 'text-[#ffb4a8]' : 'text-[#ddf29b]'
+            pulse.dailyBudgetCents < 0 ? 'text-[#ffb4a8]' : 'text-[var(--brand)]'
           }`}
         >
           {formatMoney(pulse.dailyBudgetCents, currency)}
@@ -82,7 +82,7 @@ export function WeekPulse({
         <button
           type="button"
           onClick={onLogSpend}
-          className="flex w-full items-center justify-center gap-[7px] rounded-[10px] bg-[#ddf29b] px-[13px] py-[11px] text-[13px] font-semibold leading-[18px] text-[#202a20]"
+          className="flex w-full items-center justify-center gap-[7px] rounded-[10px] bg-[var(--brand)] px-[13px] py-[11px] text-[13px] font-semibold leading-[18px] text-[var(--ink)]"
         >
           <span
             className="flex size-[15px] items-center justify-center text-[18px] font-medium leading-none"
@@ -109,7 +109,7 @@ export function WeekPulse({
 
           <Link
             to={pulse.action.href}
-            className="flex w-full items-center justify-center rounded-[10px] border border-[#526853] bg-transparent px-[13px] py-[11px] text-[13px] font-semibold leading-[18px] text-[#ddf29b]"
+            className="flex w-full items-center justify-center rounded-[10px] border border-[#526853] bg-transparent px-[13px] py-[11px] text-[13px] font-semibold leading-[18px] text-[var(--brand)]"
           >
             {actionLabel}
           </Link>

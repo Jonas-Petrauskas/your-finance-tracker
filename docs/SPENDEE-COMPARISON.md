@@ -57,15 +57,15 @@ Home answers the week check. The month holds overview, scheduled bills, transact
 
 | Surface | Current behavior |
 | --- | --- |
-| Home `/months` | Week pulse, Spent today, attention / next action, month list with in, out, left, cash |
-| Overview | Money in, money out, leftover, week pulse again, last-month compare, cash + savings |
+| Home `/months` | Week check, unused cash, four squares, month list with in, out, left, cash |
+| Overview | Money in, money out, leftover, last-month compare, cash + savings |
 | Scheduled bills | Month calendar, paid / received toggle, add recurring income or bill |
 | Transactions | One-off income, expense, or log-only transfer, grouped by day |
 | Wealth | Manual cash and savings, projected buffer = cash + leftover |
 | Goals | Targets compared with cash + savings |
 | Landing | Still talks about a monthly plan. Example pulse uses $42 while the app is EUR |
 
-Week number today: daily amount = month leftover / days left in the month. The subtitle talks about the next 7 days and upcoming bills. Paid status does not change leftover. Cash is unused in the number.
+Week number today: daily amount = month leftover / days left in the month. Home copy names leftover, days left, and unused cash. Incomplete months hide the daily amount. Paid status does not change leftover.
 
 ## Feature comparison
 

@@ -5,14 +5,14 @@ A calm cashflow companion: sign in and answer **“am I fine this week?”** in 
 Built as a full-stack product demo (auth, hosted API, Neon DB)—not a UI mock. Manual entry by design (no bank sync).
 
 **Live demo:** [your-finance-tracker.pages.dev](https://your-finance-tracker.pages.dev/)  
-Sign in with Google → week pulse + bills checklist.  
+Sign in with Google → week check, then wealth, cash flow, scheduled bills, and transactions.  
 (App routes like `/months` require auth.)
 
 ---
 
 ## What it does
 
-- **Week pulse** — money left per day, unpaid bills, one clear next action
+- **Week check** — leftover, days left in the month, daily amount, unused cash, then wealth, cash flow, scheduled bills, and transactions
 - **Scheduled bills** — recurring income and bills on a month calendar; mark paid; add / edit / turn off
 - **Transactions** — one-off income, everyday spend, and log-only transfers. Scheduled items carry forward; transactions stay on their month
 - **Per-user data** — Clerk Google sign-in; everything scoped to the signed-in account

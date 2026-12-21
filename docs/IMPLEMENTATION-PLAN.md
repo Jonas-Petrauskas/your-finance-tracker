@@ -40,12 +40,12 @@ Done when Home copy matches the formula on a complete month, and an incomplete m
 
 ## Step 3. Home hierarchy and phone reach
 
-- Put the week pulse first. Move Add next month below the check.
-- If nothing is due, the next action is not “Review bills.”
+- Put the week check first. Then four squares: total wealth, cash flow, scheduled bills, and transactions. Move Add next month below the check.
+- Incomplete months hide the daily amount and make Add your first bill the first action.
 - Phone Home can open Scheduled bills and Transactions without opening a month first.
-- Month tabs become fewer and readable.
+- Month tabs become fewer and readable: Overview, Scheduled, Transactions, Budgets, with Wealth and Goals under More.
 
-Done when a phone user can go from Home to Transactions in one tap, and the first Home screen is the week check.
+Done when a phone user can go from Home to Transactions in one tap, and the first Home screen is the week check plus the four squares.
 
 ## Step 4. One add path
 

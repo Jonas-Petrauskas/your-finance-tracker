@@ -1,16 +1,18 @@
 import { useMutation } from '@apollo/client'
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { HomeMonthsSection } from '../components/Home/sections/HomeMonthsSection'
-import { HomePulseSection } from '../components/Home/sections/HomePulseSection'
+import { HomeSquares } from '../components/Home/sections/HomeSquares'
+import { HomeWeekCheck } from '../components/Home/sections/HomeWeekCheck'
+import { WeekPulseSkeleton } from '../components/Home/sections/WeekPulseSkeleton'
+import { AddNextMonthButton } from '../components/Home/shared/AddNextMonthButton'
 import { AppSidebar } from '../components/Home/shared/AppSidebar'
 import { DeleteMonthConfirm } from '../components/Home/shared/DeleteMonthConfirm'
 import { HomeDesktopToolbar } from '../components/Home/shared/HomeDesktopToolbar'
 import { HomeMobileHeader } from '../components/Home/shared/HomeMobileHeader'
-import { HomePageHeading } from '../components/Home/shared/HomePageHeading'
-import { LogSpendForm } from '../components/ui/LogSpendForm'
 import { Modal } from '../components/ui/Modal'
 import { QueryStatus } from '../components/ui/QueryStatus'
+import { TransactionForm } from '../components/ui/TransactionForm'
 import { CREATE_TRANSACTION, GET_HOME } from '../graphql/operations'
 import { useHomeMonths } from '../hooks/useHomeMonths'
 import { useHomePulse } from '../hooks/useHomePulse'
@@ -40,10 +42,11 @@ export function HomePage() {
   const pulseState = useHomePulse()
   const focus = pulseState.focus
   const [pendingDelete, setPendingDelete] = useState<MonthListItem | null>(null)
-  const [logSpendOpen, setLogSpendOpen] = useState(false)
-  const [logSpendError, setLogSpendError] = useState<string | null>(null)
+  const [addOpen, setAddOpen] = useState(false)
+  const [addError, setAddError] = useState<string | null>(null)
+  const addCloseRef = useRef<() => void>(() => setAddOpen(false))
 
-  const [createTransaction, { loading: loggingSpend }] = useMutation(
+  const [createTransaction, { loading: saving }] = useMutation(
     CREATE_TRANSACTION,
     {
       refetchQueries: focus
@@ -62,10 +65,10 @@ export function HomePage() {
     )
   }, [months, pendingDelete])
 
-  async function submitLogSpend(input: TransactionInput) {
-    if (!focus) return false
+  async function submitAdd(input: TransactionInput) {
+    if (!focus) return
     try {
-      setLogSpendError(null)
+      setAddError(null)
       await createTransaction({
         variables: { monthId: focus.id, input },
       })
@@ -73,22 +76,24 @@ export function HomePage() {
         month: 'long',
       }).format(new Date(focus.year, focus.month - 1, 1))
       notifySuccess({
-        title: t('month.itemForm.logSpendBannerTitle'),
-        hint: t('month.itemForm.logSpendBannerHint', {
-          name: input.name,
-          month: monthName,
+        title: t('month.transactions.savedBannerTitle', {
+          defaultValue: t('month.itemForm.logSpendBannerTitle'),
         }),
+        hint:
+          input.kind === 'TRANSFER'
+            ? t('month.transactions.transferHint')
+            : t('month.itemForm.logSpendBannerHint', {
+                name: input.name,
+                month: monthName,
+              }),
       })
-      setLogSpendOpen(false)
-      return true
     } catch (err) {
-      setLogSpendError(graphqlErrorMessage(err, t('errors.createTransaction')))
-      return false
+      setAddError(graphqlErrorMessage(err, t('errors.createTransaction')))
     }
   }
 
   return (
-    <div className="flex min-h-svh w-full bg-[#f7f6ef] text-[#202a20]">
+    <div className="app-signed-in flex min-h-svh w-full">
       <AppSidebar
         activeKey="months"
         focusLabel={focus?.label ?? null}
@@ -97,31 +102,49 @@ export function HomePage() {
       />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <HomeMobileHeader currency={currency} />
+        <HomeMobileHeader
+          currency={currency}
+          onAdd={focus ? () => setAddOpen(true) : undefined}
+        />
 
         <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-[18px] px-5 py-5 lg:max-w-none lg:gap-[22px] lg:px-9 lg:py-7">
-          <HomeDesktopToolbar currency={currency} />
-
-          <HomePageHeading
-            creating={creating}
-            onAddNextMonth={() => void addNextMonth()}
+          <HomeDesktopToolbar
+            currency={currency}
+            onAdd={focus ? () => setAddOpen(true) : undefined}
           />
 
           <QueryStatus
             loading={loading}
             hasData={hasData}
             error={error}
-            actionError={actionError ?? logSpendError}
+            actionError={actionError ?? addError}
           />
 
           {pulseState.pulse || (hasData && pulseState.loading) ? (
-            <HomePulseSection
-              pulse={pulseState.pulse}
-              currency={pulseState.currency}
-              loading={!pulseState.pulse}
-              onLogSpend={focus ? () => setLogSpendOpen(true) : undefined}
-            />
+            pulseState.pulse ? (
+              <>
+                <HomeWeekCheck
+                  pulse={pulseState.pulse}
+                  currency={pulseState.currency}
+                />
+                <HomeSquares
+                  pulse={pulseState.pulse}
+                  currency={pulseState.currency}
+                  items={pulseState.items}
+                  transactions={pulseState.transactions}
+                />
+              </>
+            ) : (
+              <WeekPulseSkeleton />
+            )
           ) : null}
+
+          <div className="flex justify-start">
+            <AddNextMonthButton
+              creating={creating}
+              onClick={() => void addNextMonth()}
+            />
+          </div>
 
           <HomeMonthsSection
             months={months}
@@ -147,14 +170,18 @@ export function HomePage() {
       />
 
       {focus ? (
-        <Modal open={logSpendOpen} onClose={() => setLogSpendOpen(false)}>
-          <LogSpendForm
-            currency={pulseState.currency}
+        <Modal open={addOpen} onClose={() => addCloseRef.current()}>
+          <TransactionForm
             year={focus.year}
             month={focus.month}
-            submitting={loggingSpend}
-            onCancel={() => setLogSpendOpen(false)}
-            onSubmit={submitLogSpend}
+            monthLabel={focus.label}
+            currency={pulseState.currency}
+            submitting={saving}
+            onCancel={() => setAddOpen(false)}
+            onBindClose={(requestClose) => {
+              addCloseRef.current = requestClose
+            }}
+            onSubmit={submitAdd}
           />
         </Modal>
       ) : null}

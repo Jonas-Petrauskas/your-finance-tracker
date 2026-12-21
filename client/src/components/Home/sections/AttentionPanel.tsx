@@ -19,11 +19,11 @@ export function AttentionPanel({ pulse, currency }: Props) {
       : t('home.pulse.actionReview')
 
   return (
-    <section className="flex min-h-[297px] w-full flex-col gap-[17px] rounded-2xl border border-[#dbdfd3] bg-white p-[21px] text-left">
-      <p className="text-[10px] font-bold tracking-[1.2px] text-[#526054]">
+    <section className="flex min-h-[297px] w-full flex-col gap-[17px] rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-[21px] text-left">
+      <p className="text-[10px] font-bold tracking-[1.2px] text-[var(--muted)]">
         {t('home.attention.badge')}
       </p>
-      <p className="text-[25px] font-bold leading-[35px] text-[#202a20]">
+      <p className="text-[25px] font-bold leading-[35px] text-[var(--ink)]">
         {pulse.unpaidSoonCount === 0
           ? t('home.attention.none')
           : t('home.attention.billsDue', { count: pulse.unpaidSoonCount })}
@@ -34,14 +34,14 @@ export function AttentionPanel({ pulse, currency }: Props) {
           {bills.map((bill, index) => (
             <li
               key={bill.id}
-              className={index > 0 ? 'border-t border-[#dbdfd3] pt-[17px] mt-[17px]' : ''}
+              className={index > 0 ? 'border-t border-[var(--line)] pt-[17px] mt-[17px]' : ''}
             >
               <div className="flex items-center gap-2.5">
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[14px] font-semibold leading-[19px] text-[#202a20]">
+                  <p className="truncate text-[14px] font-semibold leading-[19px] text-[var(--ink)]">
                     {bill.name}
                   </p>
-                  <p className="text-[12px] leading-[17px] text-[#526054]">
+                  <p className="text-[12px] leading-[17px] text-[var(--muted)]">
                     {billDayLabel(
                       pulse.year,
                       pulse.month,
@@ -50,7 +50,7 @@ export function AttentionPanel({ pulse, currency }: Props) {
                     )}
                   </p>
                 </div>
-                <p className="shrink-0 text-[14px] font-bold leading-[19px] text-[#202a20]">
+                <p className="shrink-0 text-[14px] font-bold leading-[19px] text-[var(--ink)]">
                   {formatMoney(bill.amountCents, currency)}
                 </p>
               </div>
@@ -58,14 +58,14 @@ export function AttentionPanel({ pulse, currency }: Props) {
           ))}
         </ul>
       ) : (
-        <p className="text-[13px] leading-[18px] text-[#526054]">
+        <p className="text-[13px] leading-[18px] text-[var(--muted)]">
           {t('home.attention.emptyHint')}
         </p>
       )}
 
       <Link
         to={pulse.action.href}
-        className="mt-auto inline-flex w-fit items-center justify-center gap-[7px] rounded-[10px] bg-[#ddf29b] px-[13px] py-[11px] text-[13px] font-semibold leading-[18px] text-[#202a20]"
+        className="mt-auto inline-flex w-fit items-center justify-center gap-[7px] rounded-[10px] bg-[var(--brand)] px-[13px] py-[11px] text-[13px] font-semibold leading-[18px] text-[var(--ink)]"
       >
         <img
           src={iconArrowDark}

@@ -42,7 +42,7 @@ Confirmed now:
 - Clerk Google sign-in. Each account sees only its own data.
 - Platform is web, used on phone and desktop.
 - EUR-first, with a currency setting for EUR, USD, GBP, and BRL.
-- Current routes: `/`, `/privacy`, `/terms`, `/months`, `/months/:year/:month`. `/setup` currently redirects to `/months`.
+- Current routes: `/`, `/privacy`, `/terms`, `/months`, `/months/:year/:month`, `/settings`. `/setup` currently redirects to `/months`.
 - Transactions support income, expense, and log-only transfer.
 - Scheduled items are monthly. Paid or received is a ritual and does not change leftover.
 
@@ -50,7 +50,7 @@ Confirmed from the 21 Dec 2026 Spendee review:
 - Keep the week-check formula: daily amount = month leftover / days left in the month. Change the copy so it names leftover, days left, and that cash is unused.
 - If payday is in and no bills exist, do not show a spendable daily amount. Say the day is incomplete and make Add your first bill the first action.
 - Show cash on Home beside the pulse, labeled as not used in the daily number.
-- Home hierarchy: week pulse first. Move Add next month below the check. Fix the Review bills action when nothing is due.
+- Home hierarchy: week pulse first. Then four squares: total wealth, cash flow, scheduled bills, and transactions. Move Add next month below the check. Incomplete months hide the daily amount and make Add your first bill the first action.
 - One add path: amount first, category required, keep the form open for the next spend, always-visible Add action.
 - Keep log-only transfers. Say on the form and the list that cash and leftover stay the same.
 - Add Spendee-style total and category budgets. Budgets do not replace the week check.
@@ -87,7 +87,7 @@ Open:
 
 ## Brand Commitments
 
-Visual direction from the 21 Dec 2026 review: a quieter dark theme, without Spendee's flashy premium styling. Appearance may also be light or system. Soft Ledger remains the current shipped look until the redesign lands. Do not treat leftover redesign artifacts as a locked brand.
+Visual direction from the 21 Dec 2026 review: a quieter dark theme, without Spendee's flashy premium styling. Signed-in screens follow that quiet dark system. Landing and legal pages can keep Soft Ledger until a later pass. Appearance may also be light or system later. Do not treat leftover redesign artifacts as a locked brand.
 
 ## Evidence on Hand
 

@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import iconPlus from '../assets/home/icon-plus.svg'
 import { AppSidebar } from '../components/Home/shared/AppSidebar'
 import type { SidebarNavKey } from '../components/Home/shared/AppSidebar'
+import { BudgetsTab } from '../components/Month/sections/BudgetsTab'
 import { GoalsTab } from '../components/Month/sections/GoalsTab'
 import { OverviewTab } from '../components/Month/sections/OverviewTab'
 import { ScheduledTab } from '../components/Month/sections/ScheduledTab'
@@ -14,20 +15,16 @@ import { MonthPageHeading } from '../components/Month/shared/MonthPageHeading'
 import { MonthTabNav } from '../components/Month/shared/MonthTabNav'
 import { ConfirmDialog } from '../components/ui/ConfirmDialog'
 import { ItemForm } from '../components/ui/ItemForm'
-import { LogSpendForm } from '../components/ui/LogSpendForm'
 import { Modal } from '../components/ui/Modal'
 import { QueryStatus } from '../components/ui/QueryStatus'
 import { TransactionForm } from '../components/ui/TransactionForm'
 import { useConfirmDialog } from '../hooks/useConfirmDialog'
 import { useMonthWorkspace } from '../hooks/useMonthWorkspace'
-import { notifySuccess } from '../lib/notify'
-import type { TransactionInput } from '../lib/types'
 
 export function MonthPage() {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const { requestConfirm, confirmProps } = useConfirmDialog()
   const [goalsAddSignal, setGoalsAddSignal] = useState(0)
-  const [logSpendOpen, setLogSpendOpen] = useState(false)
   const {
     year,
     month,
@@ -54,6 +51,7 @@ export function MonthPage() {
     openEditTransaction,
     closeTransactionForm,
   } = useMonthWorkspace()
+  const transactionCloseRef = useRef(closeTransactionForm)
 
   const label =
     monthRecord?.label ??
@@ -61,6 +59,7 @@ export function MonthPage() {
   const activeKey = (tab === 'overview' ||
   tab === 'scheduled' ||
   tab === 'transactions' ||
+  tab === 'budgets' ||
   tab === 'wealth' ||
   tab === 'goals'
     ? tab
@@ -71,7 +70,7 @@ export function MonthPage() {
     (tab === 'scheduled' || tab === 'transactions' || tab === 'goals')
 
   return (
-    <div className="flex min-h-svh w-full bg-[#f7f6ef] text-[#202a20]">
+    <div className="app-signed-in flex min-h-svh w-full">
       <AppSidebar
         activeKey={activeKey}
         focusLabel={monthRecord?.label ?? null}
@@ -85,6 +84,7 @@ export function MonthPage() {
           currency={currency}
           year={valid ? year : undefined}
           month={valid ? month : undefined}
+          onAdd={monthRecord ? openAddTransaction : undefined}
         />
 
         <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-[18px] px-5 py-5 lg:max-w-none lg:gap-[22px] lg:px-9 lg:py-7">
@@ -94,6 +94,7 @@ export function MonthPage() {
               year={year}
               month={month}
               label={label}
+              onAdd={openAddTransaction}
             />
           ) : null}
 
@@ -102,13 +103,14 @@ export function MonthPage() {
           ) : null}
 
           <MonthPageHeading
-            eyebrow={label.toUpperCase()}
             title={
               tab === 'scheduled'
                 ? t('home.sidebar.scheduled')
                 : tab === 'transactions'
                   ? t('home.sidebar.transactions')
-                  : t(`month.tabs.${tab}`)
+                  : tab === 'budgets'
+                    ? t('home.sidebar.budgets')
+                    : t(`month.tabs.${tab}`)
             }
             subtitle={
               tab === 'goals'
@@ -132,14 +134,14 @@ export function MonthPage() {
                     }
                     form.openAdd({ tab: 'scheduled' })
                   }}
-                  className="inline-flex shrink-0 items-center justify-center gap-[7px] rounded-[10px] bg-[#233b2b] px-[13px] py-[11px] text-[13px] font-semibold leading-[18px] text-white"
+                  className="inline-flex shrink-0 items-center justify-center gap-[7px] rounded-[12px] bg-[var(--brand)] px-[13px] py-[11px] text-[13px] font-semibold leading-[18px] text-[var(--on-accent)]"
                 >
                   <img
                     src={iconPlus}
                     alt=""
                     width={15}
                     height={15}
-                    className="size-[15px]"
+                    className="size-[15px] brightness-0"
                   />
                   {tab === 'transactions'
                     ? t('month.transactions.addButton')
@@ -173,11 +175,9 @@ export function MonthPage() {
                   month={month}
                   label={label}
                   summary={monthRecord.summary}
-                  items={items}
                   currency={currency}
                   netWorthCents={netWorthCents}
                   onOpenWealth={() => setTab('wealth')}
-                  onLogSpend={() => setLogSpendOpen(true)}
                 />
               ) : null}
 
@@ -224,6 +224,8 @@ export function MonthPage() {
                 />
               ) : null}
 
+              {tab === 'budgets' ? <BudgetsTab /> : null}
+
               {tab === 'wealth' ? (
                 <WealthTab
                   summary={monthRecord.summary}
@@ -269,7 +271,10 @@ export function MonthPage() {
       ) : null}
 
       {monthRecord ? (
-        <Modal open={transactionFormOpen} onClose={closeTransactionForm}>
+        <Modal
+          open={transactionFormOpen}
+          onClose={() => transactionCloseRef.current()}
+        >
           <TransactionForm
             key={editingTransaction?.id ?? 'create-transaction'}
             initial={editingTransaction}
@@ -281,35 +286,10 @@ export function MonthPage() {
               transactionActions.creating || transactionActions.updating
             }
             onCancel={closeTransactionForm}
-            onSubmit={submitTransaction}
-          />
-        </Modal>
-      ) : null}
-
-      {monthRecord ? (
-        <Modal open={logSpendOpen} onClose={() => setLogSpendOpen(false)}>
-          <LogSpendForm
-            currency={currency}
-            year={year}
-            month={month}
-            submitting={transactionActions.creating}
-            onCancel={() => setLogSpendOpen(false)}
-            onSubmit={async (input: TransactionInput) => {
-              const ok = await transactionActions.create(input)
-              if (!ok) return false
-              const monthName = new Intl.DateTimeFormat(i18n.language, {
-                month: 'long',
-              }).format(new Date(year, month - 1, 1))
-              notifySuccess({
-                title: t('month.itemForm.logSpendBannerTitle'),
-                hint: t('month.itemForm.logSpendBannerHint', {
-                  name: input.name,
-                  month: monthName,
-                }),
-              })
-              setLogSpendOpen(false)
-              return true
+            onBindClose={(requestClose) => {
+              transactionCloseRef.current = requestClose
             }}
+            onSubmit={submitTransaction}
           />
         </Modal>
       ) : null}

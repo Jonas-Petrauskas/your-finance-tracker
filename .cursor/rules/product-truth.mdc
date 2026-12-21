@@ -12,4 +12,4 @@ Follow `PRODUCT.md` and `DESIGN.md`.
 - Transfers are log-only. Say that cash and leftover stay the same.
 - Manual entry and file import only. Never imply a bank connection.
 - Out of scope: wallets, bank accounts, merchant ranking, bank sync.
-- New UI follows the quiet dark direction in `DESIGN.md`. Soft Ledger is the current shipped look until that redesign lands.
+- Signed-in UI follows the quiet dark direction in `DESIGN.md`. Landing can keep Soft Ledger until a later pass.

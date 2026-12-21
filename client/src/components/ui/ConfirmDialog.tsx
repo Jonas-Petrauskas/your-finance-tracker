@@ -52,7 +52,7 @@ export function ConfirmDialog({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <button
         type="button"
-        className="absolute inset-0 bg-(--ink)/40 backdrop-blur-[2px]"
+        className="absolute inset-0 bg-[#0b0c0b]/70"
         aria-label={cancelLabel ?? t('common.cancel')}
         onClick={onCancel}
       />
@@ -61,7 +61,7 @@ export function ConfirmDialog({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={messageId}
-        className="relative z-10 w-full max-w-sm rounded-2xl border border-(--line) bg-white p-5 shadow-xl"
+        className="relative z-10 w-full max-w-sm rounded-2xl border border-(--line) bg-[var(--panel)] p-5"
       >
         <h2
           id={titleId}
@@ -76,7 +76,7 @@ export function ConfirmDialog({
           <button
             ref={cancelRef}
             type="button"
-            className="rounded-md border border-(--line) bg-white px-3 py-2 text-sm font-medium text-(--ink)"
+            className="rounded-md border border-(--line) bg-[var(--panel)] px-3 py-2 text-sm font-medium text-(--ink)"
             onClick={onCancel}
           >
             {cancelLabel ?? t('common.cancel')}

@@ -10,6 +10,7 @@ describe('resolveMonthTab', () => {
   it('keeps current tabs and falls back to overview', () => {
     expect(resolveMonthTab('transactions')).toBe('transactions')
     expect(resolveMonthTab('scheduled')).toBe('scheduled')
+    expect(resolveMonthTab('budgets')).toBe('budgets')
     expect(resolveMonthTab(null)).toBe('overview')
     expect(resolveMonthTab('unknown')).toBe('overview')
   })

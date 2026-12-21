@@ -87,4 +87,44 @@ describe('buildHomePulse', () => {
     expect(pulse.action.kind).toBe('add_bill')
     expect(pulse.action.href).toContain('tab=scheduled')
   })
+
+  it('sends review to transactions when bills exist and nothing is due soon', () => {
+    const today = new Date(2026, 2, 20)
+    const pulse = buildHomePulse({
+      focus: month({ id: 'mar', year: 2026, month: 3 }),
+      items: [bill({ id: 'b1', name: 'Internet', billingDay: 4, paid: true })],
+      today,
+    })
+
+    expect(pulse.action.kind).toBe('review_month')
+    expect(pulse.action.href).toContain('tab=transactions')
+  })
+
+  it('marks a month incomplete when payday is in and no bills exist', () => {
+    const today = new Date(2026, 2, 7)
+    const pulse = buildHomePulse({
+      focus: month({
+        id: 'mar',
+        year: 2026,
+        month: 3,
+        bankBalanceCents: 80_000,
+        savingsCents: 20_000,
+      }),
+      items: [
+        bill({
+          id: 'pay',
+          name: 'Payday',
+          billingDay: 1,
+          direction: 'INCOME',
+          category: 'SALARY',
+        }),
+      ],
+      today,
+    })
+
+    expect(pulse.incomplete).toBe(true)
+    expect(pulse.action.kind).toBe('add_bill')
+    expect(pulse.cashCents).toBe(80_000)
+    expect(pulse.wealthCents).toBe(100_000)
+  })
 })

@@ -6,8 +6,8 @@ colors:
   panel: "#1b1e1b"
   panel-raised: "#242824"
   line: "#343a34"
-  ink: "#eceae3"
-  muted: "#a3aa9f"
+  ink: "#f4f1ea"
+  muted: "#c8cec4"
   sand: "#c7bba6"
   sage: "#8fa387"
   paid: "#7d9a78"
@@ -71,7 +71,7 @@ components:
 
 # Design
 
-This file locks the intended visual system after the 21 Dec 2026 Spendee review. The shipped app is still Soft Ledger: paper `#f7f6ef`, brand `#233b2b`, accent `#ddf29b`. The redesign has not landed. New UI work follows this document. Soft Ledger values stay in `light-paper`, `light-ink`, and `light-brand` for the light appearance.
+This file locks the quiet dark signed-in system after the 21 Dec 2026 Spendee review. Signed-in screens use void `#121412`, sand `#c7bba6`, and lighter ink. Landing and legal pages can keep Soft Ledger paper `#f7f6ef` until a later pass. Soft Ledger values stay in `light-paper`, `light-ink`, and `light-brand`.
 
 ## Overview
 
@@ -93,7 +93,7 @@ Display and headlines use Plus Jakarta Sans. Body, labels, and controls use Figt
 
 ## Layout
 
-Home first viewport: week pulse, unused cash, one next action. Add next month sits below the check. Desktop keeps a labeled sidebar. Phone Home can reach Scheduled bills and Transactions without opening a month first. Month tabs stay few and readable, above 11px.
+Home first viewport: compact week check, unused cash, then four squares for total wealth, cash flow, scheduled bills, and transactions. Add next month sits below the check. Desktop keeps a labeled sidebar. Phone Home uses the same four squares. Month tabs stay few and readable, above 11px.
 
 The always-visible Add action lives in the header on desktop and as a reachable control on phone.
 
@@ -107,7 +107,8 @@ Controls use `md` radius. Cards use `lg`. Calendar day cells stay compact. Statu
 
 ## Components
 
-- Week pulse: leftover, days left in the month, daily amount, unused cash, one next action. Incomplete months show no spendable daily amount.
+- Week pulse: leftover, days left in the month, daily amount, unused cash. Incomplete months show no spendable daily amount.
+- Home squares: total wealth, cash flow leftover, scheduled bills, transactions.
 - Add form: amount focused first, category required, keep open, Stay or Discard on a dirty close.
 - Scheduled calendar: Monday-start month. Today can still show unpaid or paid. A day click shows that day's items.
 - Transaction list: grouped by day, with month totals and a category summary.

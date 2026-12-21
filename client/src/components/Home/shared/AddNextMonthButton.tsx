@@ -14,7 +14,7 @@ export function AddNextMonthButton({ creating, onClick }: Props) {
       type="button"
       disabled={creating}
       onClick={onClick}
-      className="inline-flex w-fit shrink-0 items-center justify-center gap-[7px] rounded-[10px] bg-[#233b2b] px-[13px] py-[11px] text-[13px] font-semibold leading-[18px] text-white disabled:opacity-50"
+      className="inline-flex w-fit shrink-0 items-center justify-center gap-[7px] rounded-[12px] border border-[var(--line)] bg-[var(--panel-raised)] px-[13px] py-[11px] text-[13px] font-semibold leading-[18px] text-[var(--ink)] disabled:opacity-50"
     >
       <img
         src={iconPlus}

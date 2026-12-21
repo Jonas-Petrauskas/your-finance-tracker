@@ -23,15 +23,15 @@ export function HomeMonthsSection({
 
   return (
     <section className="flex flex-col gap-[5px]">
-      <h2 className="text-[22px] font-bold leading-[30px] text-[#202a20]">
+      <h2 className="text-[22px] font-bold leading-[30px] text-[var(--ink)]">
         {t('home.monthsHeading')}
       </h2>
-      <p className="text-[13px] leading-[18px] text-[#526054]">
+      <p className="text-[13px] leading-[18px] text-[var(--muted)]">
         {t('home.monthsSubtitle')}
       </p>
 
       {hasData && months.length === 0 ? (
-        <div className="mt-2 rounded-2xl border border-dashed border-[#dbdfd3] bg-white px-4 py-8 text-center text-[13px] text-[#526054]">
+        <div className="mt-2 rounded-2xl border border-dashed border-[var(--line)] bg-[var(--panel)] px-4 py-8 text-center text-[13px] text-[var(--muted)]">
           {t('home.emptyMonths')}
         </div>
       ) : null}

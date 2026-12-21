@@ -93,7 +93,7 @@ export function useMonthWorkspace() {
     year,
     month,
     editing: editingTransaction,
-    onCreated: closeTransactionForm,
+    onCreated: () => undefined,
     onUpdated: closeTransactionForm,
     onDeletedEditing: closeTransactionForm,
   })
