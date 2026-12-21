@@ -1,22 +1,19 @@
 import { prisma } from '../../db.js'
 import { monthLabel, nextYearMonth } from '../../lib/dates.js'
+import { computeMonthSummary } from './summary.js'
 
 export async function summarizeMonth(monthId: string) {
-  const active = await prisma.recurringItem.findMany({
-    where: { monthId, active: true },
-    select: { amountCents: true, direction: true },
-  })
-  let incomeCents = 0
-  let expenseCents = 0
-  for (const item of active) {
-    if (item.direction === 'INCOME') incomeCents += item.amountCents
-    else expenseCents += item.amountCents
-  }
-  return {
-    incomeCents,
-    expenseCents,
-    leftCents: incomeCents - expenseCents,
-  }
+  const [items, transactions] = await Promise.all([
+    prisma.recurringItem.findMany({
+      where: { monthId },
+      select: { amountCents: true, direction: true, active: true },
+    }),
+    prisma.transaction.findMany({
+      where: { monthId },
+      select: { amountCents: true, kind: true },
+    }),
+  ])
+  return computeMonthSummary(items, transactions)
 }
 
 export async function createNextMonthForUser(userId: string) {
@@ -53,19 +50,16 @@ export async function createNextMonthForUser(userId: string) {
     throw new Error(`${monthLabel(next.year, next.month)} already exists`)
   }
 
-  const sourceItems = latest.items
-    .filter((item) => !item.oneOff)
-    .map((item) => ({
-      name: item.name,
-      amountCents: item.amountCents,
-      direction: item.direction,
-      category: item.category,
-      billingDay: item.billingDay,
-      notes: item.notes,
-      active: item.active,
-      paid: false,
-      oneOff: false,
-    }))
+  const sourceItems = latest.items.map((item) => ({
+    name: item.name,
+    amountCents: item.amountCents,
+    direction: item.direction,
+    category: item.category,
+    billingDay: item.billingDay,
+    notes: item.notes,
+    active: item.active,
+    paid: false,
+  }))
 
   return prisma.month.create({
     data: {

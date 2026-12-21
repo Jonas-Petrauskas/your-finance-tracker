@@ -1,0 +1,127 @@
+import { useTranslation } from 'react-i18next'
+import { formatMoney } from '../../../lib/format'
+import { billDayLabel } from '../../../lib/homePulse'
+import type { RecurringItem } from '../../../lib/types'
+import { ActionsMenu } from '../../ui/ActionsMenu'
+
+type Props = {
+  year: number
+  month: number
+  title: string
+  empty: string
+  items: RecurringItem[]
+  currency: string
+  showDueDay?: boolean
+  onTogglePaid: (item: RecurringItem) => void
+  onEdit: (item: RecurringItem) => void
+  onDelete: (item: RecurringItem) => void
+  onToggleActive: (item: RecurringItem) => void
+}
+
+export function ScheduledItemList({
+  year,
+  month,
+  title,
+  empty,
+  items,
+  currency,
+  showDueDay = false,
+  onTogglePaid,
+  onEdit,
+  onDelete,
+  onToggleActive,
+}: Props) {
+  const { t, i18n } = useTranslation()
+
+  return (
+    <section className="flex min-w-0 flex-1 flex-col gap-2.5 rounded-2xl border border-[#dbdfd3] bg-white p-[15px]">
+      <h2 className="text-[22px] font-bold leading-[30px] text-[#202a20]">
+        {title}
+      </h2>
+
+      {items.length === 0 ? (
+        <p className="text-[13px] leading-[18px] text-[#526054]">{empty}</p>
+      ) : (
+        items.map((item) => {
+          const isIncome = item.direction === 'INCOME'
+          const day =
+            item.billingDay != null
+              ? billDayLabel(year, month, item.billingDay, i18n.language)
+              : t('month.bills.undatedHint')
+          return (
+            <div key={item.id} className="flex flex-col gap-2.5">
+              <div className="h-px w-full bg-[#dbdfd3]" />
+              <div className="flex items-center gap-2.5">
+                <div className="flex min-w-0 flex-1 flex-col gap-[3px]">
+                  <p
+                    className={`truncate text-sm font-semibold leading-[19px] ${
+                      item.active ? 'text-[#202a20]' : 'text-[#526054]'
+                    }`}
+                  >
+                    {item.name}
+                    {!item.active ? ` · ${t('month.scheduled.statusOff')}` : ''}
+                  </p>
+                  <p className="text-xs leading-[17px] text-[#526054]">
+                    {showDueDay ? day : t('month.bills.undatedHint')}
+                    {isIncome ? ` · ${t('common.direction.income')}` : ''}
+                  </p>
+                </div>
+                <p className="shrink-0 text-sm font-bold leading-[19px] tabular-nums text-[#202a20]">
+                  {isIncome ? '+' : ''}
+                  {formatMoney(item.amountCents, currency)}
+                </p>
+                <ActionsMenu
+                  label={t('month.scheduled.itemActions')}
+                  items={[
+                    {
+                      id: 'edit',
+                      label: t('common.edit'),
+                      onSelect: () => onEdit(item),
+                    },
+                    {
+                      id: 'toggle',
+                      label: item.active
+                        ? t('common.disable')
+                        : t('common.enable'),
+                      onSelect: () => onToggleActive(item),
+                    },
+                    {
+                      id: 'delete',
+                      label: t('common.delete'),
+                      onSelect: () => onDelete(item),
+                      tone: 'danger',
+                    },
+                  ]}
+                />
+              </div>
+
+              {item.active ? (
+                <button
+                  type="button"
+                  onClick={() => onTogglePaid(item)}
+                  className={
+                    item.paid
+                      ? 'inline-flex w-fit items-center rounded-[7px] bg-[#e9f1db] px-2 py-1 text-[11px] font-semibold leading-[15px] text-[#233b2b]'
+                      : 'inline-flex w-fit items-center rounded-[7px] bg-[#f8e8c8] px-2 py-1 text-[11px] font-semibold leading-[15px] text-[#64461b]'
+                  }
+                >
+                  {item.paid
+                    ? t(
+                        isIncome
+                          ? 'month.bills.receivedBadge'
+                          : 'month.bills.paidBadge',
+                      )
+                    : t(
+                        isIncome
+                          ? 'month.bills.expectedBadge'
+                          : 'month.bills.unpaidBadge',
+                      )}
+                </button>
+              ) : null}
+            </div>
+          )
+        })
+      )}
+    </section>
+  )
+}

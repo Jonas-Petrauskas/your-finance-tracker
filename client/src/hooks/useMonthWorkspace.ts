@@ -1,34 +1,22 @@
 import { useQuery } from '@apollo/client'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams, useSearchParams } from 'react-router-dom'
 import { GET_MONTH } from '../graphql/operations'
 import { billDayLabel } from '../lib/homePulse'
+import { resolveMonthTab, type MonthTab } from '../lib/monthTab'
 import { notifySuccess } from '../lib/notify'
 import { clampBillingDay } from '../lib/runway'
-import type { Goal, ItemInput, Month } from '../lib/types'
+import type { Goal, ItemInput, Month, Transaction, TransactionInput } from '../lib/types'
 import { computeNetWorthCents } from '../lib/wealth'
-import { useItemFormState, type MonthTab } from './useItemFormState'
+import { useItemFormState } from './useItemFormState'
 import { useMonthItemActions } from './useMonthItemActions'
+import { useMonthTransactionActions } from './useMonthTransactionActions'
 
 type MonthData = {
   monthByDate: Month | null
   settings: { currency: string }
   goals: Goal[]
-}
-
-const MONTH_TABS: readonly MonthTab[] = [
-  'overview',
-  'plan',
-  'bills',
-  'wealth',
-  'goals',
-]
-
-function tabFromSearch(value: string | null): MonthTab | null {
-  if (value && (MONTH_TABS as readonly string[]).includes(value)) {
-    return value as MonthTab
-  }
-  return null
 }
 
 export function useMonthWorkspace() {
@@ -44,22 +32,28 @@ export function useMonthWorkspace() {
     skip: !valid,
   })
 
-  const tab = tabFromSearch(searchParams.get('tab')) ?? 'overview'
+  const rawTab = searchParams.get('tab')
+  const tab = resolveMonthTab(rawTab)
+
+  useEffect(() => {
+    if (rawTab !== 'plan' && rawTab !== 'bills') return
+    setSearchParams({ tab: 'scheduled' }, { replace: true })
+  }, [rawTab, setSearchParams])
 
   function setTab(next: MonthTab) {
-    setSearchParams(
-      next === 'overview' ? {} : { tab: next },
-      { replace: true },
-    )
+    setSearchParams(next === 'overview' ? {} : { tab: next }, { replace: true })
   }
 
   const form = useItemFormState(setTab)
+  const [editingTransaction, setEditingTransaction] = useState<Transaction | null>(
+    null,
+  )
+  const [transactionFormOpen, setTransactionFormOpen] = useState(false)
 
   const monthRecord = data?.monthByDate ?? null
   const currency = data?.settings.currency ?? 'EUR'
   const items = monthRecord?.items ?? []
-  const expenses = items.filter((item) => item.direction === 'EXPENSE')
-  const incomes = items.filter((item) => item.direction === 'INCOME')
+  const transactions = monthRecord?.transactions ?? []
   const goals = data?.goals ?? []
 
   const actions = useMonthItemActions({
@@ -77,47 +71,75 @@ export function useMonthWorkspace() {
     monthRecord?.savingsCents ?? 0,
   )
 
+  function openAddTransaction() {
+    setEditingTransaction(null)
+    setTransactionFormOpen(true)
+    setTab('transactions')
+  }
+
+  function openEditTransaction(transaction: Transaction) {
+    setEditingTransaction(transaction)
+    setTransactionFormOpen(true)
+    setTab('transactions')
+  }
+
+  function closeTransactionForm() {
+    setEditingTransaction(null)
+    setTransactionFormOpen(false)
+  }
+
+  const transactionActions = useMonthTransactionActions({
+    monthId: monthRecord?.id,
+    year,
+    month,
+    editing: editingTransaction,
+    onCreated: closeTransactionForm,
+    onUpdated: closeTransactionForm,
+    onDeletedEditing: closeTransactionForm,
+  })
+
   async function submitItem(input: ItemInput) {
     if (form.editing) {
       await actions.update(input)
       return
     }
 
-    const intent = form.intent
     const created = await actions.create(input)
     if (!created) return
 
-    if (intent === 'bill') {
-      const hint =
-        input.billingDay != null
-          ? t('month.bills.savedBannerHintDated', {
-              date: billDayLabel(
-                year,
-                month,
-                clampBillingDay(input.billingDay, year, month),
-                i18n.language,
-              ),
-            })
-          : t('month.bills.savedBannerHintUndated')
-      notifySuccess({
-        title: t('month.bills.savedBannerTitle', { name: input.name }),
-        hint,
-      })
+    const hint =
+      input.billingDay != null
+        ? t('month.bills.savedBannerHintDated', {
+            date: billDayLabel(
+              year,
+              month,
+              clampBillingDay(input.billingDay, year, month),
+              i18n.language,
+            ),
+          })
+        : t('month.bills.savedBannerHintUndated')
+    notifySuccess({
+      title: t('month.scheduled.savedBannerTitle', { name: input.name }),
+      hint,
+    })
+  }
+
+  async function submitTransaction(input: TransactionInput) {
+    if (editingTransaction) {
+      await transactionActions.update(input)
       return
     }
 
-    if (intent === 'plan') {
-      const monthName = new Intl.DateTimeFormat(i18n.language, {
-        month: 'long',
-      }).format(new Date(year, month - 1, 1))
-      notifySuccess({
-        title: t('month.plan.savedBannerTitle'),
-        hint: t('month.plan.savedBannerHint', {
-          name: input.name,
-          month: monthName,
-        }),
-      })
-    }
+    const created = await transactionActions.create(input)
+    if (!created) return
+
+    notifySuccess({
+      title: t('month.transactions.savedBannerTitle', { name: input.name }),
+      hint:
+        input.kind === 'TRANSFER'
+          ? t('month.transactions.transferHint')
+          : t('month.transactions.savedBannerHint'),
+    })
   }
 
   return {
@@ -130,14 +152,20 @@ export function useMonthWorkspace() {
     monthRecord,
     currency,
     items,
-    expenses,
-    incomes,
+    transactions,
     goals,
     tab,
     setTab,
     form,
     actions,
+    transactionFormOpen: transactionFormOpen || editingTransaction != null,
+    editingTransaction,
+    transactionActions,
     netWorthCents,
     submitItem,
+    submitTransaction,
+    openAddTransaction,
+    openEditTransaction,
+    closeTransactionForm,
   }
 }

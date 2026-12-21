@@ -26,16 +26,16 @@ Manual cashflow clarity without bank login. Neighboring products that require Op
 
 ## Operating Context
 
-People use the product after Google sign-in. The weekly ritual is: open Home, read the week pulse, check bills if needed, and leave.
+People use the product after Google sign-in. The weekly ritual is: open Home, read the week pulse, check scheduled bills if needed, and leave.
 
-Supporting work lives in the month workspace: overview, plan, bills, wealth, and goals. Adding the next month carries recurring plan items and bank balance forward.
+Supporting work lives in the month workspace: overview, scheduled bills, transactions, wealth, and goals. Adding the next month carries scheduled items and bank balance forward. Transactions stay on the month they happened.
 
 Local development runs the Vite client at `http://localhost:5173` and the GraphQL API at `http://localhost:4000/graphql`.
 
 ## Capabilities and Constraints
 
 Confirmed:
-- Week pulse, bills ritual, month plan, wealth buffer, and savings goals.
+- Week pulse, scheduled bills ritual, one-off transactions, wealth buffer, and savings goals.
 - Manual entry only. No bank sync.
 - Clerk Google sign-in. Each account sees only its own data.
 - Platform is web, used on phone and desktop.
@@ -44,7 +44,7 @@ Confirmed:
 
 Preserve for future design work:
 - The week-check promise.
-- The current flows: week pulse, bills, month plan, wealth, and goals.
+- The current flows: week pulse, scheduled bills, transactions, wealth, and goals.
 
 Open:
 - Binding product name. The UI currently says Finance Tracker; the document title says Personal money; the README title says Personal money.
@@ -65,7 +65,7 @@ No binding visual identity was confirmed in init. Current UI copy uses Finance T
 ## Product Principles
 
 1. Answer the week check in under a minute, then let the person leave.
-2. Keep supporting work one step away from the week check: bills, plan, wealth, and goals.
+2. Keep supporting work one step away from the week check: scheduled bills, transactions, wealth, and goals.
 3. Stay manual. Never imply a bank connection.
 4. Keep each signed-in account's data private.
 5. Prefer plain money facts over dense finance methodology.

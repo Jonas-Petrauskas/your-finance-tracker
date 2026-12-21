@@ -11,13 +11,13 @@ import { HomePageHeading } from '../components/Home/shared/HomePageHeading'
 import { LogSpendForm } from '../components/ui/LogSpendForm'
 import { Modal } from '../components/ui/Modal'
 import { QueryStatus } from '../components/ui/QueryStatus'
-import { CREATE_ITEM, GET_HOME } from '../graphql/operations'
+import { CREATE_TRANSACTION, GET_HOME } from '../graphql/operations'
 import { useHomeMonths } from '../hooks/useHomeMonths'
 import { useHomePulse } from '../hooks/useHomePulse'
 import { homeAndMonthRefetch } from '../lib/apolloRefetch'
 import { graphqlErrorMessage } from '../lib/format'
 import { notifySuccess } from '../lib/notify'
-import type { ItemInput, MonthListItem } from '../lib/types'
+import type { MonthListItem, TransactionInput } from '../lib/types'
 
 function monthKey(month: MonthListItem) {
   return month.year * 12 + month.month
@@ -43,11 +43,14 @@ export function HomePage() {
   const [logSpendOpen, setLogSpendOpen] = useState(false)
   const [logSpendError, setLogSpendError] = useState<string | null>(null)
 
-  const [createItem, { loading: loggingSpend }] = useMutation(CREATE_ITEM, {
-    refetchQueries: focus
-      ? homeAndMonthRefetch(focus.year, focus.month)
-      : [{ query: GET_HOME }],
-  })
+  const [createTransaction, { loading: loggingSpend }] = useMutation(
+    CREATE_TRANSACTION,
+    {
+      refetchQueries: focus
+        ? homeAndMonthRefetch(focus.year, focus.month)
+        : [{ query: GET_HOME }],
+    },
+  )
 
   const nextMonth = useMemo(() => {
     if (!pendingDelete) return null
@@ -59,11 +62,11 @@ export function HomePage() {
     )
   }, [months, pendingDelete])
 
-  async function submitLogSpend(input: ItemInput) {
+  async function submitLogSpend(input: TransactionInput) {
     if (!focus) return false
     try {
       setLogSpendError(null)
-      await createItem({
+      await createTransaction({
         variables: { monthId: focus.id, input },
       })
       const monthName = new Intl.DateTimeFormat(i18n.language, {
@@ -79,7 +82,7 @@ export function HomePage() {
       setLogSpendOpen(false)
       return true
     } catch (err) {
-      setLogSpendError(graphqlErrorMessage(err, t('errors.createItem')))
+      setLogSpendError(graphqlErrorMessage(err, t('errors.createTransaction')))
       return false
     }
   }
@@ -116,9 +119,7 @@ export function HomePage() {
               pulse={pulseState.pulse}
               currency={pulseState.currency}
               loading={!pulseState.pulse}
-              onLogSpend={
-                focus ? () => setLogSpendOpen(true) : undefined
-              }
+              onLogSpend={focus ? () => setLogSpendOpen(true) : undefined}
             />
           ) : null}
 

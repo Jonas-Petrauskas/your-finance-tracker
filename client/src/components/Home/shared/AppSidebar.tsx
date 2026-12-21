@@ -12,8 +12,8 @@ import { BrandMark } from './BrandMark'
 export type SidebarNavKey =
   | 'months'
   | 'overview'
-  | 'plan'
-  | 'bills'
+  | 'scheduled'
+  | 'transactions'
   | 'wealth'
   | 'goals'
 
@@ -38,14 +38,14 @@ function sidebarItems(
       to: hasFocus ? monthTabPath(focusYear, focusMonth, 'overview') : null,
     },
     {
-      key: 'plan',
-      icon: navPlan,
-      to: hasFocus ? monthTabPath(focusYear, focusMonth, 'plan') : null,
+      key: 'scheduled',
+      icon: navBills,
+      to: hasFocus ? monthTabPath(focusYear, focusMonth, 'scheduled') : null,
     },
     {
-      key: 'bills',
-      icon: navBills,
-      to: hasFocus ? monthTabPath(focusYear, focusMonth, 'bills') : null,
+      key: 'transactions',
+      icon: navPlan,
+      to: hasFocus ? monthTabPath(focusYear, focusMonth, 'transactions') : null,
     },
     {
       key: 'wealth',

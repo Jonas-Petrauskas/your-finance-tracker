@@ -12,7 +12,6 @@ function item(partial: Partial<RecurringItem> & Pick<RecurringItem, 'id' | 'name
     notes: null,
     active: true,
     paid: false,
-    oneOff: false,
     ...partial,
   }
 }

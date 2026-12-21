@@ -21,6 +21,11 @@ export const monthsResolvers = {
         where: { monthId: parent.id },
         orderBy: [{ direction: 'asc' }, { category: 'asc' }, { name: 'asc' }],
       }),
+    transactions: (parent: MonthRow) =>
+      prisma.transaction.findMany({
+        where: { monthId: parent.id },
+        orderBy: [{ occurredOn: 'desc' }, { name: 'asc' }],
+      }),
     summary: (parent: MonthRow) => summarizeMonth(parent.id),
   },
   Query: {

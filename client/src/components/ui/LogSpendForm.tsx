@@ -1,13 +1,13 @@
 import { useId, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { amountToCents } from '../../lib/format'
-import type { ItemInput } from '../../lib/types'
+import type { TransactionInput } from '../../lib/types'
 
 type Props = {
   currency: string
   year: number
   month: number
-  onSubmit: (input: ItemInput) => Promise<boolean | void>
+  onSubmit: (input: TransactionInput) => Promise<boolean | void>
   onCancel?: () => void
   submitting?: boolean
 }
@@ -42,10 +42,10 @@ export function LogSpendForm({
   }, [currency, i18n.language])
 
   const today = new Date()
-  const billingDay =
+  const occurredOn =
     today.getFullYear() === year && today.getMonth() + 1 === month
       ? today.getDate()
-      : null
+      : 1
 
   return (
     <form
@@ -61,15 +61,12 @@ export function LogSpendForm({
         setError(null)
         const trimmed = name.trim()
         void onSubmit({
+          kind: 'EXPENSE',
           name: trimmed || t('month.itemForm.logSpendDefaultName'),
           amountCents,
-          direction: 'EXPENSE',
           category: 'OTHER',
-          billingDay,
+          occurredOn,
           notes: null,
-          active: true,
-          paid: true,
-          oneOff: true,
         }).then((ok) => {
           if (ok === false) return
           setName('')

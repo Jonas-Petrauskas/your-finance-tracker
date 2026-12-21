@@ -15,6 +15,9 @@ export const operationsTypeDefs = /* GraphQL */ `
     updateItem(id: ID!, input: ItemInput!): RecurringItem!
     deleteItem(id: ID!): Boolean!
     setItemPaid(id: ID!, paid: Boolean!): RecurringItem!
+    createTransaction(monthId: ID!, input: TransactionInput!): Transaction!
+    updateTransaction(id: ID!, input: TransactionInput!): Transaction!
+    deleteTransaction(id: ID!): Boolean!
     setCurrency(currency: String!): Settings!
     setMonthBalances(monthId: ID!, bankBalanceCents: Int!, savingsCents: Int!): Month!
     createGoal(input: GoalInput!): Goal!

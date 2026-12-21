@@ -10,7 +10,6 @@ export const itemsTypeDefs = /* GraphQL */ `
     notes: String
     active: Boolean!
     paid: Boolean!
-    oneOff: Boolean!
   }
 
   input ItemInput {
@@ -22,6 +21,5 @@ export const itemsTypeDefs = /* GraphQL */ `
     notes: String
     active: Boolean
     paid: Boolean
-    oneOff: Boolean
   }
 `

@@ -1,7 +1,13 @@
 import { useTranslation } from 'react-i18next'
-import type { MonthTab } from '../../../hooks/useItemFormState'
+import type { MonthTab } from '../../../lib/monthTab'
 
-const TAB_IDS: MonthTab[] = ['overview', 'plan', 'bills', 'wealth', 'goals']
+const TAB_IDS: MonthTab[] = [
+  'overview',
+  'scheduled',
+  'transactions',
+  'wealth',
+  'goals',
+]
 
 type Props = {
   tab: MonthTab

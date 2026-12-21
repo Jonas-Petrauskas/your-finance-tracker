@@ -3,6 +3,7 @@ import { sharedTypeDefs } from '../modules/shared/typeDefs.js'
 import { meTypeDefs } from '../modules/me/typeDefs.js'
 import { monthsTypeDefs } from '../modules/months/typeDefs.js'
 import { itemsTypeDefs } from '../modules/items/typeDefs.js'
+import { transactionsTypeDefs } from '../modules/transactions/typeDefs.js'
 import { goalsTypeDefs } from '../modules/goals/typeDefs.js'
 import { settingsTypeDefs } from '../modules/settings/typeDefs.js'
 
@@ -11,6 +12,7 @@ export const typeDefs = [
   meTypeDefs,
   monthsTypeDefs,
   itemsTypeDefs,
+  transactionsTypeDefs,
   goalsTypeDefs,
   settingsTypeDefs,
   operationsTypeDefs,

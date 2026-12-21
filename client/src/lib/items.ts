@@ -13,7 +13,6 @@ export function itemToInput(
     notes: item.notes,
     active: item.active,
     paid: item.paid,
-    oneOff: item.oneOff,
     ...patch,
   }
 }

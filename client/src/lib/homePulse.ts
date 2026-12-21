@@ -21,7 +21,7 @@ export function monthPath(year: number, month: number) {
 export function monthTabPath(
   year: number,
   month: number,
-  tab?: 'overview' | 'plan' | 'bills' | 'wealth' | 'goals',
+  tab?: 'overview' | 'scheduled' | 'transactions' | 'wealth' | 'goals',
 ) {
   const base = monthPath(year, month)
   return tab && tab !== 'overview' ? `${base}?tab=${tab}` : base
@@ -100,7 +100,7 @@ export function buildHomePulse(params: {
     today,
   )
   const unpaidSoon = listUnpaidSoon(focus.year, focus.month, items, today)
-  const billsPath = monthTabPath(focus.year, focus.month, 'bills')
+  const billsPath = monthTabPath(focus.year, focus.month, 'scheduled')
   const hasAnyActiveExpense = items.some(
     (item) => item.active && item.direction === 'EXPENSE',
   )

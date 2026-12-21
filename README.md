@@ -13,8 +13,8 @@ Sign in with Google → week pulse + bills checklist.
 ## What it does
 
 - **Week pulse** — money left per day, unpaid bills, one clear next action
-- **Bills ritual** — checklist by due day; mark paid; simple add (name / amount / due)
-- **Month plan** — income & expenses carry forward; overview, wealth buffer, goals
+- **Scheduled bills** — recurring income and bills on a month calendar; mark paid; add / edit / turn off
+- **Transactions** — one-off income, everyday spend, and log-only transfers. Scheduled items carry forward; transactions stay on their month
 - **Per-user data** — Clerk Google sign-in; everything scoped to the signed-in account
 
 Product direction: cashflow companion for people who bounce off dense finance apps—not a bank ledger or YNAB clone.
@@ -67,7 +67,7 @@ pnpm dev
 pnpm check   # typecheck, lint, test, client build
 ```
 
-**Add next month** copies non-one-off items and bank balance from the latest month.
+**Add next month** copies scheduled bills and bank balance from the latest month. Transactions are not copied.
 
 ---
 

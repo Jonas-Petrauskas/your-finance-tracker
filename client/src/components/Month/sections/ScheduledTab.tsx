@@ -3,9 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { notifySuccess } from '../../../lib/notify'
 import { clampBillingDay } from '../../../lib/runway'
 import type { RecurringItem } from '../../../lib/types'
-import { BillsDueSoon } from './BillsDueSoon'
 import { BillsMonthCalendar } from './BillsMonthCalendar'
-import { BillsUndated } from './BillsUndated'
+import { ScheduledItemList } from './ScheduledItemList'
 
 type Props = {
   year: number
@@ -14,33 +13,32 @@ type Props = {
   items: RecurringItem[]
   currency: string
   onTogglePaid: (item: RecurringItem) => void
+  onEdit: (item: RecurringItem) => void
+  onDelete: (item: RecurringItem) => void
+  onToggleActive: (item: RecurringItem) => void
   onOpenAdd: () => void
 }
 
-/** Bills tracks due money-in and money-out. */
-function isDueItem(item: RecurringItem): boolean {
-  return (
-    item.active &&
-    (item.direction === 'EXPENSE' || item.direction === 'INCOME')
-  )
-}
-
-export function BillsTab({
+export function ScheduledTab({
   year,
   month,
   label,
   items,
   currency,
   onTogglePaid,
+  onEdit,
+  onDelete,
+  onToggleActive,
   onOpenAdd,
 }: Props) {
   const { t } = useTranslation()
 
-  const datedBills = useMemo(
+  const datedItems = useMemo(
     () =>
       items
-        .filter((item) => isDueItem(item) && item.billingDay != null)
+        .filter((item) => item.billingDay != null)
         .sort((a, b) => {
+          if (a.active !== b.active) return a.active ? -1 : 1
           const dayA = clampBillingDay(a.billingDay ?? 1, year, month)
           const dayB = clampBillingDay(b.billingDay ?? 1, year, month)
           if (dayA !== dayB) return dayA - dayB
@@ -52,31 +50,32 @@ export function BillsTab({
   const undated = useMemo(
     () =>
       items
-        .filter((item) => isDueItem(item) && item.billingDay == null)
-        .sort((a, b) => a.name.localeCompare(b.name)),
+        .filter((item) => item.billingDay == null)
+        .sort((a, b) => {
+          if (a.active !== b.active) return a.active ? -1 : 1
+          return a.name.localeCompare(b.name)
+        }),
     [items],
   )
 
   const unpaidDays = useMemo(() => {
     const days = new Set<number>()
-    for (const item of datedBills) {
-      if (!item.paid && item.billingDay != null) {
-        days.add(clampBillingDay(item.billingDay, year, month))
-      }
+    for (const item of datedItems) {
+      if (!item.active || item.paid || item.billingDay == null) continue
+      days.add(clampBillingDay(item.billingDay, year, month))
     }
     return days
-  }, [datedBills, year, month])
+  }, [datedItems, year, month])
 
   const paidDays = useMemo(() => {
     const days = new Set<number>()
-    for (const item of datedBills) {
-      if (item.paid && item.billingDay != null) {
-        const day = clampBillingDay(item.billingDay, year, month)
-        if (!unpaidDays.has(day)) days.add(day)
-      }
+    for (const item of datedItems) {
+      if (!item.active || !item.paid || item.billingDay == null) continue
+      const day = clampBillingDay(item.billingDay, year, month)
+      if (!unpaidDays.has(day)) days.add(day)
     }
     return days
-  }, [datedBills, unpaidDays, year, month])
+  }, [datedItems, unpaidDays, year, month])
 
   const today = new Date()
   const todayDay =
@@ -104,16 +103,16 @@ export function BillsTab({
     onTogglePaid(item)
   }
 
-  if (datedBills.length === 0 && undated.length === 0) {
+  if (items.length === 0) {
     return (
       <div className="rounded-2xl border border-dashed border-[#dbdfd3] bg-white px-4 py-8 text-center text-[#526054]">
-        {t('month.bills.empty')}{' '}
+        {t('month.scheduled.empty')}{' '}
         <button
           type="button"
           onClick={onOpenAdd}
           className="font-semibold text-[#233b2b] underline-offset-2 hover:underline"
         >
-          {t('month.bills.emptyCta')}
+          {t('month.scheduled.emptyCta')}
         </button>
         .
       </div>
@@ -131,19 +130,34 @@ export function BillsTab({
           paidDays={paidDays}
           todayDay={todayDay}
         />
-        <BillsDueSoon
+        <ScheduledItemList
           year={year}
           month={month}
-          bills={datedBills}
+          title={t('month.scheduled.datedHeading')}
+          empty={t('month.scheduled.datedEmpty')}
+          items={datedItems}
           currency={currency}
+          showDueDay
           onTogglePaid={handleTogglePaid}
+          onEdit={onEdit}
+          onDelete={onDelete}
+          onToggleActive={onToggleActive}
         />
       </div>
-      <BillsUndated
-        items={undated}
-        currency={currency}
-        onTogglePaid={handleTogglePaid}
-      />
+      {undated.length > 0 ? (
+        <ScheduledItemList
+          year={year}
+          month={month}
+          title={t('month.bills.undatedHeading')}
+          empty={t('month.scheduled.datedEmpty')}
+          items={undated}
+          currency={currency}
+          onTogglePaid={handleTogglePaid}
+          onEdit={onEdit}
+          onDelete={onDelete}
+          onToggleActive={onToggleActive}
+        />
+      ) : null}
     </div>
   )
 }

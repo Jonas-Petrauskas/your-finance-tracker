@@ -11,7 +11,17 @@ const ITEM_FIELDS = `
   notes
   active
   paid
-  oneOff
+`
+
+const TRANSACTION_FIELDS = `
+  id
+  monthId
+  kind
+  name
+  amountCents
+  category
+  occurredOn
+  notes
 `
 
 const MONTH_SUMMARY_FIELDS = `
@@ -54,6 +64,9 @@ export const GET_MONTH = gql`
       savingsCents
       items {
         ${ITEM_FIELDS}
+      }
+      transactions {
+        ${TRANSACTION_FIELDS}
       }
       summary {
         ${MONTH_SUMMARY_FIELDS}
@@ -111,6 +124,28 @@ export const SET_ITEM_PAID = gql`
     setItemPaid(id: $id, paid: $paid) {
       ${ITEM_FIELDS}
     }
+  }
+`
+
+export const CREATE_TRANSACTION = gql`
+  mutation CreateTransaction($monthId: ID!, $input: TransactionInput!) {
+    createTransaction(monthId: $monthId, input: $input) {
+      ${TRANSACTION_FIELDS}
+    }
+  }
+`
+
+export const UPDATE_TRANSACTION = gql`
+  mutation UpdateTransaction($id: ID!, $input: TransactionInput!) {
+    updateTransaction(id: $id, input: $input) {
+      ${TRANSACTION_FIELDS}
+    }
+  }
+`
+
+export const DELETE_TRANSACTION = gql`
+  mutation DeleteTransaction($id: ID!) {
+    deleteTransaction(id: $id)
   }
 `
 

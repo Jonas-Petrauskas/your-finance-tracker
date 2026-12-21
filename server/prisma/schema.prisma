@@ -12,6 +12,12 @@ enum Direction {
   EXPENSE
 }
 
+enum TransactionKind {
+  INCOME
+  EXPENSE
+  TRANSFER
+}
+
 enum Category {
   SUBSCRIPTION
   RENT
@@ -21,6 +27,12 @@ enum Category {
   OTHER
   INCOME
   SALARY
+  FOOD
+  DRINKS
+  TRANSPORT
+  SHOPPING
+  HEALTH
+  ENTERTAINMENT
 }
 
 enum OnboardingStep {
@@ -54,6 +66,7 @@ model Month {
   createdAt        DateTime        @default(now())
   updatedAt        DateTime        @updatedAt
   items            RecurringItem[]
+  transactions     Transaction[]
 
   @@unique([userId, year, month])
   @@index([userId])
@@ -71,9 +84,24 @@ model RecurringItem {
   notes       String?
   active      Boolean   @default(true)
   paid        Boolean   @default(false)
-  oneOff      Boolean   @default(false)
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
+
+  @@index([monthId])
+}
+
+model Transaction {
+  id          String          @id @default(cuid())
+  monthId     String
+  month       Month           @relation(fields: [monthId], references: [id], onDelete: Cascade)
+  kind        TransactionKind
+  name        String
+  amountCents Int
+  category    Category
+  occurredOn  Int
+  notes       String?
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
 
   @@index([monthId])
 }

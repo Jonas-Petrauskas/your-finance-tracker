@@ -13,6 +13,7 @@ export const monthsTypeDefs = /* GraphQL */ `
     bankBalanceCents: Int!
     savingsCents: Int!
     items: [RecurringItem!]!
+    transactions: [Transaction!]!
     summary: MonthlySummary!
   }
 `

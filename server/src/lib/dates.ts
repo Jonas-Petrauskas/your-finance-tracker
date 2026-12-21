@@ -22,6 +22,10 @@ export function nextYearMonth(year: number, month: number) {
   return { year, month: month + 1 }
 }
 
+export function daysInMonth(year: number, month: number) {
+  return new Date(year, month, 0).getDate()
+}
+
 export function validateYearMonth(year: number, month: number) {
   if (!Number.isInteger(year) || year < 2000 || year > 2100) {
     throw new Error('Year must be between 2000 and 2100')

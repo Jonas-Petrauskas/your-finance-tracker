@@ -1,4 +1,5 @@
 export type Direction = 'INCOME' | 'EXPENSE'
+export type TransactionKind = 'INCOME' | 'EXPENSE' | 'TRANSFER'
 export type Category =
   | 'SUBSCRIPTION'
   | 'RENT'
@@ -8,6 +9,12 @@ export type Category =
   | 'OTHER'
   | 'INCOME'
   | 'SALARY'
+  | 'FOOD'
+  | 'DRINKS'
+  | 'TRANSPORT'
+  | 'SHOPPING'
+  | 'HEALTH'
+  | 'ENTERTAINMENT'
 
 export type RecurringItem = {
   id: string
@@ -20,7 +27,17 @@ export type RecurringItem = {
   notes: string | null
   active: boolean
   paid: boolean
-  oneOff: boolean
+}
+
+export type Transaction = {
+  id: string
+  monthId: string
+  kind: TransactionKind
+  name: string
+  amountCents: number
+  category: Category
+  occurredOn: number
+  notes: string | null
 }
 
 export type Goal = {
@@ -43,6 +60,7 @@ export type Month = {
   bankBalanceCents: number
   savingsCents: number
   items: RecurringItem[]
+  transactions: Transaction[]
   summary: MonthlySummary
 }
 
@@ -69,7 +87,15 @@ export type ItemInput = {
   notes?: string | null
   active?: boolean
   paid?: boolean
-  oneOff?: boolean
+}
+
+export type TransactionInput = {
+  kind: TransactionKind
+  name: string
+  amountCents: number
+  category?: Category | null
+  occurredOn: number
+  notes?: string | null
 }
 
 export type GoalInput = {
@@ -83,7 +109,7 @@ export function categoryLabel(category: Category): string {
   return i18n.t(`common.category.${category}`)
 }
 
-const EXPENSE_CATEGORIES: Category[] = [
+const SCHEDULED_EXPENSE_CATEGORIES: Category[] = [
   'SUBSCRIPTION',
   'RENT',
   'BILL',
@@ -93,8 +119,36 @@ const EXPENSE_CATEGORIES: Category[] = [
 
 const INCOME_CATEGORIES: Category[] = ['INCOME', 'SALARY', 'GOVERNMENT', 'OTHER']
 
+const TRANSACTION_EXPENSE_CATEGORIES: Category[] = [
+  'FOOD',
+  'DRINKS',
+  'TRANSPORT',
+  'SHOPPING',
+  'HEALTH',
+  'ENTERTAINMENT',
+  'OTHER',
+]
+
 export function categoriesForDirection(direction: Direction): Category[] {
-  return direction === 'INCOME' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES
+  return direction === 'INCOME'
+    ? INCOME_CATEGORIES
+    : SCHEDULED_EXPENSE_CATEGORIES
+}
+
+export function categoriesForTransactionKind(
+  kind: TransactionKind,
+): Category[] {
+  if (kind === 'INCOME') return INCOME_CATEGORIES
+  if (kind === 'EXPENSE') return TRANSACTION_EXPENSE_CATEGORIES
+  return ['OTHER']
+}
+
+export function defaultCategoryForTransactionKind(
+  kind: TransactionKind,
+): Category {
+  if (kind === 'INCOME') return 'INCOME'
+  if (kind === 'EXPENSE') return 'FOOD'
+  return 'OTHER'
 }
 
 export function defaultDirectionForCategory(category: Category): Direction {

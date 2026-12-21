@@ -28,7 +28,6 @@ function bill(
     notes: null,
     active: true,
     paid: false,
-    oneOff: false,
     ...partial,
   }
 }
@@ -36,7 +35,9 @@ function bill(
 describe('month paths', () => {
   it('builds month and tab URLs', () => {
     expect(monthPath(2026, 3)).toBe('/months/2026/3')
-    expect(monthTabPath(2026, 3, 'bills')).toBe('/months/2026/3?tab=bills')
+    expect(monthTabPath(2026, 3, 'scheduled')).toBe(
+      '/months/2026/3?tab=scheduled',
+    )
     expect(monthTabPath(2026, 3, 'overview')).toBe('/months/2026/3')
   })
 })
@@ -84,6 +85,6 @@ describe('buildHomePulse', () => {
     })
 
     expect(pulse.action.kind).toBe('add_bill')
-    expect(pulse.action.href).toContain('tab=bills')
+    expect(pulse.action.href).toContain('tab=scheduled')
   })
 })
