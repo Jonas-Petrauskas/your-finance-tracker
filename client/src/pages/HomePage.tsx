@@ -24,7 +24,7 @@ function monthKey(month: MonthListItem) {
 }
 
 export function HomePage() {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const {
     months,
     currency,
@@ -36,6 +36,7 @@ export function HomePage() {
     addNextMonth,
     removeMonth,
     highlightedMonth,
+    refetch: refetchHome,
   } = useHomeMonths()
   const pulseState = useHomePulse()
   const focus = pulseState.focus
@@ -70,23 +71,16 @@ export function HomePage() {
       await createTransaction({
         variables: { monthId: focus.id, input },
       })
-      const monthName = new Intl.DateTimeFormat(i18n.language, {
-        month: 'long',
-      }).format(new Date(focus.year, focus.month - 1, 1))
       notifySuccess({
-        title: t('month.transactions.savedBannerTitle', {
-          defaultValue: t('month.itemForm.logSpendBannerTitle'),
-        }),
+        title: t('month.transactions.savedBannerTitle', { name: input.name }),
         hint:
           input.kind === 'TRANSFER'
             ? t('month.transactions.transferHint')
-            : t('month.itemForm.logSpendBannerHint', {
-                name: input.name,
-                month: monthName,
-              }),
+            : t('month.transactions.savedBannerHint'),
       })
     } catch (err) {
       setAddError(graphqlErrorMessage(err, t('errors.createTransaction')))
+      throw err
     }
   }
 
@@ -103,8 +97,11 @@ export function HomePage() {
           <QueryStatus
             loading={loading}
             hasData={hasData}
-            error={error}
-            actionError={actionError ?? addError}
+            error={error || pulseState.error}
+            actionError={actionError}
+            onRetry={() => {
+              void Promise.all([refetchHome(), pulseState.refetch()])
+            }}
           />
 
           {pulseState.pulse || (hasData && pulseState.loading) ? (
@@ -163,6 +160,7 @@ export function HomePage() {
             monthLabel={focus.label}
             currency={pulseState.currency}
             submitting={saving}
+            submitError={addError}
             onCancel={() => setAddOpen(false)}
             onBindClose={(requestClose) => {
               addCloseRef.current = requestClose

@@ -30,6 +30,7 @@ type Props = {
   onCancel?: () => void
   onBindClose?: (requestClose: () => void) => void
   submitting?: boolean
+  submitError?: string | null
 }
 
 type LabelsData = {
@@ -49,6 +50,7 @@ export function TransactionForm({
   onCancel,
   onBindClose,
   submitting,
+  submitError,
 }: Props) {
   const { t, i18n } = useTranslation()
   const titleId = useId()
@@ -164,23 +166,28 @@ export function TransactionForm({
             return
           }
           setError(null)
-          void onSubmit({
-            kind,
-            name: name.trim(),
-            amountCents,
-            category: kind === 'TRANSFER' ? 'OTHER' : category,
-            occurredOn,
-            notes: initial?.notes ?? null,
-            labelName: labelName.trim() ? labelName.trim() : null,
-          }).then(() => {
-            if (!initial) {
-              setName('')
-              setAmount('')
-              setKind('EXPENSE')
-              setCategory('FOOD')
-              setLabelName('')
+          void (async () => {
+            try {
+              await onSubmit({
+                kind,
+                name: name.trim(),
+                amountCents,
+                category: kind === 'TRANSFER' ? 'OTHER' : category,
+                occurredOn,
+                notes: initial?.notes ?? null,
+                labelName: labelName.trim() ? labelName.trim() : null,
+              })
+              if (!initial) {
+                setName('')
+                setAmount('')
+                setKind('EXPENSE')
+                setCategory('FOOD')
+                setLabelName('')
+              }
+            } catch {
+              // Parent submitError stays visible in the form.
             }
-          })
+          })()
         }}
       >
         <div className="flex flex-col gap-1.5">
@@ -295,8 +302,8 @@ export function TransactionForm({
           className={fieldClass}
         />
 
-        {error ? (
-          <p className="text-sm text-[var(--expense)]">{error}</p>
+        {error || submitError ? (
+          <p className="text-sm text-[var(--expense)]">{error ?? submitError}</p>
         ) : null}
 
         <button

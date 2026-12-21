@@ -19,6 +19,7 @@
     "discard": "Discard",
     "unsavedTitle": "Leave this form?",
     "unsavedBody": "This entry is not saved yet.",
+    "retry": "Try again",
     "fields": {
       "name": "Name",
       "amount": "Amount",

@@ -100,12 +100,13 @@ export function useMonthWorkspace() {
 
   async function submitItem(input: ItemInput) {
     if (form.editing) {
-      await actions.update(input)
+      const updated = await actions.update(input)
+      if (!updated) throw new Error('save-failed')
       return
     }
 
     const created = await actions.create(input)
-    if (!created) return
+    if (!created) throw new Error('save-failed')
 
     const hint =
       input.billingDay != null
@@ -126,12 +127,13 @@ export function useMonthWorkspace() {
 
   async function submitTransaction(input: TransactionInput) {
     if (editingTransaction) {
-      await transactionActions.update(input)
+      const updated = await transactionActions.update(input)
+      if (!updated) throw new Error('save-failed')
       return
     }
 
     const created = await transactionActions.create(input)
-    if (!created) return
+    if (!created) throw new Error('save-failed')
 
     notifySuccess({
       title: t('month.transactions.savedBannerTitle', { name: input.name }),

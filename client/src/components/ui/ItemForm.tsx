@@ -22,6 +22,7 @@ type Props = {
   onSubmit: (input: ItemInput) => Promise<void>
   onCancel?: () => void
   submitting?: boolean
+  submitError?: string | null
 }
 
 function formatDueDateDisplay(
@@ -62,6 +63,7 @@ export function ItemForm({
   onSubmit,
   onCancel,
   submitting,
+  submitError,
 }: Props) {
   const { t, i18n } = useTranslation()
   const titleId = useId()
@@ -188,25 +190,30 @@ export function ItemForm({
           }
         }
         setError(null)
-        void onSubmit({
-          name: name.trim(),
-          amountCents,
-          category,
-          direction,
-          billingDay: parsedBillingDay,
-          notes: initial?.notes ?? null,
-          active,
-          paid: initial?.paid ?? false,
-        }).then(() => {
-          if (!initial) {
-            setName('')
-            setAmount('')
-            setBillingDay(todayBillingDay(year, month))
-            setCategory('BILL')
-            setDirection('EXPENSE')
-            setActive(true)
+        void (async () => {
+          try {
+            await onSubmit({
+              name: name.trim(),
+              amountCents,
+              category,
+              direction,
+              billingDay: parsedBillingDay,
+              notes: initial?.notes ?? null,
+              active,
+              paid: initial?.paid ?? false,
+            })
+            if (!initial) {
+              setName('')
+              setAmount('')
+              setBillingDay(todayBillingDay(year, month))
+              setCategory('BILL')
+              setDirection('EXPENSE')
+              setActive(true)
+            }
+          } catch {
+            // Parent submitError stays visible in the form.
           }
-        })
+        })()
       }}
     >
       <div className="flex flex-col gap-1.5">
@@ -358,7 +365,9 @@ export function ItemForm({
         />
       ) : null}
 
-      {error ? <p className="text-sm text-[var(--expense)]">{error}</p> : null}
+      {error || submitError ? (
+        <p className="text-sm text-[var(--expense)]">{error ?? submitError}</p>
+      ) : null}
 
       <button
         type="submit"

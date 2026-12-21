@@ -41,7 +41,7 @@ export function HomeWeekCheck({ pulse, currency }: Props) {
 
   return (
     <section className="flex flex-col gap-3 rounded-[18px] border border-[var(--line)] bg-[var(--panel)] p-5 lg:p-6">
-      <p
+      <h1
         className={`display text-[42px] font-bold leading-none tracking-[-0.03em] lg:text-[56px] ${
           pulse.dailyBudgetCents < 0
             ? 'text-[var(--expense)]'
@@ -49,7 +49,7 @@ export function HomeWeekCheck({ pulse, currency }: Props) {
         }`}
       >
         {formatMoney(pulse.dailyBudgetCents, currency)}
-      </p>
+      </h1>
       <p className="text-[15px] font-medium text-[var(--ink)]">
         {t('home.pulse.perDay')}
       </p>

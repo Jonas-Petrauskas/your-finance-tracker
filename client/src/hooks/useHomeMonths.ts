@@ -22,7 +22,7 @@ type HighlightedMonth = {
 
 export function useHomeMonths() {
   const { t, i18n } = useTranslation()
-  const { data, loading, error } = useQuery<HomeData>(GET_HOME)
+  const { data, loading, error, refetch } = useQuery<HomeData>(GET_HOME)
   const [actionError, setActionError] = useState<string | null>(null)
   const [highlightedMonth, setHighlightedMonth] =
     useState<HighlightedMonth | null>(null)
@@ -92,5 +92,6 @@ export function useHomeMonths() {
     addNextMonth,
     removeMonth,
     highlightedMonth,
+    refetch,
   }
 }

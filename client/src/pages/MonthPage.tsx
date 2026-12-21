@@ -121,7 +121,11 @@ export function MonthPage() {
             loading={loading}
             hasData={hasData}
             error={error}
-            actionError={actions.formError ?? transactionActions.formError}
+            actionError={
+              form.formOpen || transactionFormOpen
+                ? null
+                : (actions.formError ?? transactionActions.formError)
+            }
             emptyMessage={
               !loading && hasData && !monthRecord ? t('month.notFound') : null
             }
@@ -236,6 +240,7 @@ export function MonthPage() {
             monthLabel={label}
             currency={currency}
             submitting={actions.creating || actions.updating}
+            submitError={actions.formError}
             onCancel={form.closeForm}
             onSubmit={submitItem}
           />
@@ -257,6 +262,7 @@ export function MonthPage() {
             submitting={
               transactionActions.creating || transactionActions.updating
             }
+            submitError={transactionActions.formError}
             onCancel={closeTransactionForm}
             onBindClose={(requestClose) => {
               transactionCloseRef.current = requestClose

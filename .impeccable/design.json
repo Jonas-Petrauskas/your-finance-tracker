@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T19:05:00.000Z",
+  "title": "Design System: Finance Tracker",
+  "extensions": {
+    "colorMeta": {
+      "void": { "role": "neutral", "displayName": "Void", "canonical": "#121412", "tonalRamp": ["#121412", "#1b1e1b", "#242824", "#343a34", "#6d746c", "#c8cec4", "#f4f1ea", "#f7f6ef"] },
+      "panel": { "role": "neutral", "displayName": "Panel", "canonical": "#1b1e1b", "tonalRamp": ["#121412", "#1b1e1b", "#242824", "#343a34", "#6d746c", "#c8cec4", "#f4f1ea", "#f7f6ef"] },
+      "panel-raised": { "role": "neutral", "displayName": "Panel raised", "canonical": "#242824", "tonalRamp": ["#121412", "#1b1e1b", "#242824", "#343a34", "#6d746c", "#c8cec4", "#f4f1ea", "#f7f6ef"] },
+      "line": { "role": "neutral", "displayName": "Line", "canonical": "#343a34", "tonalRamp": ["#121412", "#1b1e1b", "#242824", "#343a34", "#6d746c", "#c8cec4", "#f4f1ea", "#f7f6ef"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#f4f1ea", "tonalRamp": ["#121412", "#1b1e1b", "#242824", "#343a34", "#6d746c", "#c8cec4", "#f4f1ea", "#f7f6ef"] },
+      "muted": { "role": "neutral", "displayName": "Muted", "canonical": "#c8cec4", "tonalRamp": ["#121412", "#1b1e1b", "#242824", "#343a34", "#6d746c", "#c8cec4", "#f4f1ea", "#f7f6ef"] },
+      "sand": { "role": "primary", "displayName": "Sand", "canonical": "#c7bba6", "tonalRamp": ["#2a261f", "#4a4338", "#7a7060", "#c7bba6", "#d8d0c2", "#e8e2d8", "#f4f1ea", "#f7f6ef"] },
+      "paid": { "role": "status", "displayName": "Paid", "canonical": "#7d9a78", "tonalRamp": ["#1a2419", "#243028", "#3d5340", "#7d9a78", "#a3b89e", "#c5d4c1", "#e9f1db", "#f7f6ef"] },
+      "unpaid": { "role": "status", "displayName": "Unpaid", "canonical": "#c4a574", "tonalRamp": ["#2a2216", "#3a3428", "#6a5434", "#c4a574", "#d4bc96", "#e4d4b8", "#f4ead8", "#f7f6ef"] },
+      "income": { "role": "status", "displayName": "Income", "canonical": "#8fbf9a", "tonalRamp": ["#163024", "#24543c", "#3a9b6e", "#8fbf9a", "#b4d4bc", "#d4eadb", "#e9f1db", "#f7f6ef"] },
+      "expense": { "role": "status", "displayName": "Expense", "canonical": "#d0897c", "tonalRamp": ["#2a1614", "#5a2e28", "#923b33", "#d0897c", "#e0b0a8", "#f0d4d0", "#fdf5f3", "#f7f6ef"] },
+      "danger": { "role": "status", "displayName": "Danger", "canonical": "#d0897c", "tonalRamp": ["#2a1614", "#5a2e28", "#923b33", "#d0897c", "#e0b0a8", "#f0d4d0", "#fdf5f3", "#f7f6ef"] },
+      "paid-soft": { "role": "status", "displayName": "Paid soft", "canonical": "#243028", "tonalRamp": ["#121412", "#1b1e1b", "#243028", "#3d5340", "#7d9a78", "#a3b89e", "#e9f1db", "#f7f6ef"] },
+      "unpaid-soft": { "role": "status", "displayName": "Unpaid soft", "canonical": "#3a3428", "tonalRamp": ["#121412", "#1b1e1b", "#3a3428", "#6a5434", "#c4a574", "#d4bc96", "#f4ead8", "#f7f6ef"] },
+      "on-accent": { "role": "primary", "displayName": "On accent", "canonical": "#121412", "tonalRamp": ["#121412", "#1b1e1b", "#242824", "#343a34", "#6d746c", "#c8cec4", "#f4f1ea", "#f7f6ef"] },
+      "light-paper": { "role": "neutral", "displayName": "Light paper", "canonical": "#f7f6ef", "tonalRamp": ["#202a20", "#526054", "#8a9488", "#dbdfd3", "#e9f1db", "#f0f2e9", "#f7f6ef", "#ffffff"] },
+      "light-ink": { "role": "neutral", "displayName": "Light ink", "canonical": "#202a20", "tonalRamp": ["#121412", "#202a20", "#526054", "#8a9488", "#dbdfd3", "#e9f1db", "#f7f6ef", "#ffffff"] },
+      "light-muted": { "role": "neutral", "displayName": "Light muted", "canonical": "#526054", "tonalRamp": ["#202a20", "#526054", "#8a9488", "#dbdfd3", "#e9f1db", "#f0f2e9", "#f7f6ef", "#ffffff"] },
+      "light-panel": { "role": "neutral", "displayName": "Light panel", "canonical": "#ffffff", "tonalRamp": ["#202a20", "#526054", "#8a9488", "#dbdfd3", "#e9f1db", "#f0f2e9", "#f7f6ef", "#ffffff"] },
+      "light-line": { "role": "neutral", "displayName": "Light line", "canonical": "#dbdfd3", "tonalRamp": ["#202a20", "#526054", "#8a9488", "#dbdfd3", "#e9f1db", "#f0f2e9", "#f7f6ef", "#ffffff"] },
+      "light-brand": { "role": "primary", "displayName": "Light brand", "canonical": "#233b2b", "tonalRamp": ["#121412", "#233b2b", "#3a9b6e", "#7ea36b", "#c8de84", "#ddf29b", "#e9f1db", "#f7f6ef"] },
+      "light-paid": { "role": "status", "displayName": "Light paid", "canonical": "#3a9b6e", "tonalRamp": ["#163024", "#24543c", "#3a9b6e", "#7ea36b", "#b4d4bc", "#d4eadb", "#e9f1db", "#f7f6ef"] },
+      "light-unpaid": { "role": "status", "displayName": "Light unpaid", "canonical": "#64461b", "tonalRamp": ["#2a2216", "#3a3428", "#64461b", "#c4a574", "#d4bc96", "#e4d4b8", "#f4ead8", "#f7f6ef"] },
+      "light-paid-soft": { "role": "status", "displayName": "Light paid soft", "canonical": "#e9f1db", "tonalRamp": ["#233b2b", "#3a9b6e", "#7ea36b", "#c8de84", "#ddf29b", "#e9f1db", "#f7f6ef", "#ffffff"] },
+      "light-unpaid-soft": { "role": "status", "displayName": "Light unpaid soft", "canonical": "#f4ead8", "tonalRamp": ["#64461b", "#c4a574", "#d4bc96", "#e4d4b8", "#f4ead8", "#f7f6ef", "#ffffff", "#ffffff"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Home daily amount only." },
+      "headline": { "displayName": "Headline", "purpose": "Page titles." },
+      "title": { "displayName": "Title", "purpose": "Square values and More." },
+      "body": { "displayName": "Body", "purpose": "Supporting week-check copy." },
+      "body-lg": { "displayName": "Body large", "purpose": "Larger body lines." },
+      "control": { "displayName": "Control", "purpose": "Signed-in controls." },
+      "caption": { "displayName": "Caption", "purpose": "Hints and square labels." },
+      "nav": { "displayName": "Nav", "purpose": "Phone bottom navigation." },
+      "label": { "displayName": "Label", "purpose": "Small tracked labels." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "page-loader", "value": "2.4s cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Page loading pulse and shimmer." }
+    ],
+    "breakpoints": [
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Sand action on void, used for Add and surface actions.",
+      "html": "<button class=\"ds-btn-primary\">Add</button>",
+      "css": ".ds-btn-primary { background: #c7bba6; color: #121412; border: 0; border-radius: 12px; padding: 11px 13px; font: 700 13px Figtree, sans-serif; } .ds-btn-primary:hover { filter: brightness(1.05); } .ds-btn-primary:focus-visible { outline: 2px solid #c7bba6; outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.5; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Raised panel control for secondary actions.",
+      "html": "<button class=\"ds-btn-secondary\">Download CSV</button>",
+      "css": ".ds-btn-secondary { background: #242824; color: #f4f1ea; border: 1px solid #343a34; border-radius: 12px; padding: 11px 13px; font: 700 15px Figtree, sans-serif; } .ds-btn-secondary:focus-visible { outline: 2px solid #c7bba6; outline-offset: 2px; }"
+    },
+    {
+      "name": "Week pulse",
+      "kind": "card",
+      "refersTo": "pulse-card",
+      "description": "Home week check with the daily amount as the largest type.",
+      "html": "<section class=\"ds-pulse\"><p class=\"ds-pulse-amount\">€225.63</p><p>per day left to spend</p><p class=\"ds-pulse-hint\">€2,482.00 leftover · 11 days left in December. Cash €800.00 is unused in this daily number.</p></section>",
+      "css": ".ds-pulse { background: #1b1e1b; color: #f4f1ea; border: 1px solid #343a34; border-radius: 18px; padding: 24px; } .ds-pulse-amount { font: 700 56px/1 'Plus Jakarta Sans', Figtree, sans-serif; letter-spacing: -0.03em; margin: 0 0 12px; } .ds-pulse-hint { color: #c8cec4; font: 500 15px/1.4 Figtree, sans-serif; }"
+    },
+    {
+      "name": "Home square",
+      "kind": "card",
+      "refersTo": "home-square",
+      "description": "One of four Home destinations under the week check.",
+      "html": "<a class=\"ds-square\" href=\"#\"><span>Cash flow</span><strong>€2,482.00</strong><em>Leftover after income and spend.</em></a>",
+      "css": ".ds-square { display: flex; flex-direction: column; gap: 8px; min-height: 132px; background: #242824; color: #f4f1ea; border: 1px solid #343a34; border-radius: 18px; padding: 16px; text-decoration: none; } .ds-square span, .ds-square em { color: #c8cec4; font: 500 13px/1.4 Figtree, sans-serif; font-style: normal; } .ds-square strong { font: 700 22px/1.2 'Plus Jakarta Sans', Figtree, sans-serif; }"
+    },
+    {
+      "name": "Phone nav",
+      "kind": "nav",
+      "description": "Bottom bar with Home, Scheduled bills, Transactions, Budgets, and More.",
+      "html": "<nav class=\"ds-nav\"><a class=\"is-current\" href=\"#\">Home</a><a href=\"#\">Scheduled bills</a><a href=\"#\">Transactions</a><a href=\"#\">Budgets</a><button>More</button></nav>",
+      "css": ".ds-nav { display: flex; background: #1b1e1b; border-top: 1px solid #343a34; } .ds-nav a, .ds-nav button { flex: 1; min-height: 44px; border: 0; background: transparent; color: #c8cec4; font: 500 11px/1.2 Figtree, sans-serif; text-align: center; text-decoration: none; } .ds-nav .is-current { color: #c7bba6; font-weight: 700; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Quiet dark ledger",
+    "overview": "The first screen is the week check, not a widget board. Surfaces are low-contrast charcoal. Type stays Figtree and Plus Jakarta Sans. Accent is sand, used sparingly. Paid and received use a muted sage-green. Unpaid uses a muted amber, never a neon warning.\n\nSigned-in screens default to void `#121412`, sand `#c7bba6`, and lighter ink. Settings can switch appearance to light or system. Light keeps Soft Ledger paper and ink until a later light pass. Landing and legal pages can keep Soft Ledger.\n\nAnti-references: Spendee premium rainbow, flashy orange, white page chrome in the dark appearance, wallet-first dashboards, category-budget rings as the home hero.",
+    "keyCharacteristics": [
+      "Week number is the largest type on Home.",
+      "Flat tonal layers, 1px lines, no drop shadows.",
+      "Dark is the designed signed-in default.",
+      "Light appearance restores Soft Ledger paper and ink."
+    ],
+    "rules": [
+      { "name": "The Quiet Ground Rule", "body": "Dark appearance never uses a pure white page. White panels belong to light Soft Ledger only.", "section": "colors" },
+      { "name": "The Sand Accent Rule", "body": "Sand is the signed-in action color. Spendee's bright green Add button is not the brand.", "section": "colors" },
+      { "name": "The Flat Ledger Rule", "body": "Depth is tone and a 1px line, never a drop shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep the week number honest in copy and layout.",
+      "Do keep Add reachable from every signed-in screen.",
+      "Do keep calendar status visible on today.",
+      "Do keep dark surfaces quiet.",
+      "Do default signed-in appearance to dark, with light and system available in Settings."
+    ],
+    "donts": [
+      "Don't copy Spendee's wallet home, merchant ranking, or premium chrome.",
+      "Don't use white pages in the dark appearance.",
+      "Don't hide unpaid status behind today's highlight.",
+      "Don't put Add next month above the week pulse.",
+      "Don't imply a bank connection in import UI."
+    ]
+  }
+}

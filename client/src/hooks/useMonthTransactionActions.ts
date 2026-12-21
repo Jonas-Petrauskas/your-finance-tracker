@@ -58,14 +58,16 @@ export function useMonthTransactionActions({
     }
   }
 
-  async function update(input: TransactionInput) {
-    if (!editing) return
+  async function update(input: TransactionInput): Promise<boolean> {
+    if (!editing) return false
     try {
       setFormError(null)
       await updateTransaction({ variables: { id: editing.id, input } })
       onUpdated?.()
+      return true
     } catch (err) {
       setFormError(graphqlErrorMessage(err, t('errors.updateTransaction')))
+      return false
     }
   }
 

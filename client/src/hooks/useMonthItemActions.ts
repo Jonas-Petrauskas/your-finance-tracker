@@ -61,14 +61,16 @@ export function useMonthItemActions({
     }
   }
 
-  async function update(input: ItemInput) {
-    if (!editing) return
+  async function update(input: ItemInput): Promise<boolean> {
+    if (!editing) return false
     try {
       setFormError(null)
       await updateItem({ variables: { id: editing.id, input } })
       onUpdated?.()
+      return true
     } catch (err) {
       setFormError(graphqlErrorMessage(err, t('errors.updateItem')))
+      return false
     }
   }
 

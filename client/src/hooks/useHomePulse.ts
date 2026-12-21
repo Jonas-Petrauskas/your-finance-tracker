@@ -18,11 +18,13 @@ type MonthData = {
 
 export type HomePulseState = {
   loading: boolean
+  error: boolean
   currency: string
   focus: MonthListItem | null
   pulse: HomePulseSnapshot | null
   items: Month['items']
   transactions: Month['transactions']
+  refetch: () => Promise<unknown>
 }
 
 export function useHomePulse(): HomePulseState {
@@ -39,14 +41,23 @@ export function useHomePulse(): HomePulseState {
   const loading =
     home.loading || (focus != null && detail.loading && !detail.data)
 
+  async function refetch() {
+    await Promise.all([
+      home.refetch(),
+      focus ? detail.refetch() : Promise.resolve(),
+    ])
+  }
+
   if (!focus) {
     return {
       loading: home.loading,
+      error: Boolean(home.error),
       currency,
       focus: null,
       pulse: null,
       items: [],
       transactions: [],
+      refetch,
     }
   }
 
@@ -55,11 +66,13 @@ export function useHomePulse(): HomePulseState {
   if (items == null && (detail.loading || detail.error)) {
     return {
       loading,
+      error: Boolean(home.error || detail.error),
       currency,
       focus,
       pulse: null,
       items: [],
       transactions: [],
+      refetch,
     }
   }
 
@@ -67,20 +80,24 @@ export function useHomePulse(): HomePulseState {
   if (items == null) {
     return {
       loading: true,
+      error: Boolean(home.error || detail.error),
       currency,
       focus,
       pulse: null,
       items: [],
       transactions: [],
+      refetch,
     }
   }
 
   return {
     loading: false,
+    error: Boolean(home.error || detail.error),
     currency,
     focus,
     pulse: buildHomePulse({ focus, items }),
     items,
     transactions: monthRecord?.transactions ?? [],
+    refetch,
   }
 }

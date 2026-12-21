@@ -57,6 +57,7 @@ export function SettingsPage() {
       })
     } catch (err) {
       setAddError(graphqlErrorMessage(err, t('errors.createTransaction')))
+      throw err
     }
   }
 
@@ -77,7 +78,6 @@ export function SettingsPage() {
             loading={loading}
             hasData={Boolean(data)}
             error={Boolean(error)}
-            actionError={addError}
           />
           <section className="flex flex-col gap-5 rounded-[18px] border border-[var(--line)] bg-[var(--panel)] p-5">
             <div className="flex flex-col gap-3">
@@ -126,6 +126,7 @@ export function SettingsPage() {
             monthLabel={focus.label}
             currency={currency}
             submitting={saving}
+            submitError={addError}
             onCancel={() => setAddOpen(false)}
             onBindClose={(requestClose) => {
               addCloseRef.current = requestClose
