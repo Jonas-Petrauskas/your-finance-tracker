@@ -30,14 +30,14 @@ The month workspace may feel closer to a personal ledger: fast add, calendar, la
 
 People use the product after Google sign-in. The weekly ritual is: open Home, read the week pulse, check scheduled bills if needed, and leave.
 
-Supporting work lives in the month workspace: overview, scheduled bills, transactions, budgets, wealth, and goals. Adding the next month carries scheduled items and bank balance forward. Transactions stay on the month they happened.
+Supporting work lives in the month workspace: overview, scheduled bills, transactions, budgets, wealth, and goals. Adding the next month carries scheduled items, bank balance, and spend caps forward. Transactions stay on the month they happened.
 
 Local development runs the Vite client at `http://localhost:5173` and the GraphQL API at `http://localhost:4000/graphql`.
 
 ## Capabilities and Constraints
 
 Confirmed now:
-- Week pulse, scheduled bills ritual, one-off transactions, wealth buffer, and savings goals.
+- Week pulse, scheduled bills ritual, one-off transactions, month and category spend caps, wealth buffer, and savings goals.
 - Manual entry only. No bank sync.
 - Clerk Google sign-in. Each account sees only its own data.
 - Platform is web, used on phone and desktop.
@@ -53,7 +53,7 @@ Confirmed from the 21 Dec 2026 Spendee review:
 - Home hierarchy: week pulse first. Then four squares: total wealth, cash flow, scheduled bills, and transactions. Move Add next month below the check. Incomplete months hide the daily amount and make Add your first bill the first action.
 - One add path: amount first, category required, keep the form open for the next spend, always-visible Add action.
 - Keep log-only transfers. Say on the form and the list that cash and leftover stay the same.
-- Add Spendee-style total and category budgets. Budgets do not replace the week check.
+- Month and category spend caps sit beside the week check. Progress is spent versus cap. Caps do not change leftover or the daily amount.
 - Keep the monthly paid / received ritual. Show unpaid or paid color even when the day is today. Scheduled bills shows this week first, then the month. Make calendar days clickable.
 - Transactions page: search, This month, category filter, income-and-spend graph, and spend by category. Real date control comes with the add form.
 - Expand categories a bit toward Spendee, still a short list, no custom categories.

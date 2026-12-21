@@ -27,6 +27,14 @@ export async function requireOwnedTransaction(
   return transaction
 }
 
+export async function requireOwnedBudget(userId: string, budgetId: string) {
+  const budget = await prisma.categoryBudget.findFirst({
+    where: { id: budgetId, month: { userId } },
+  })
+  if (!budget) throw new Error('Budget not found')
+  return budget
+}
+
 export async function requireOwnedGoal(userId: string, goalId: string) {
   const goal = await prisma.goal.findFirst({
     where: { id: goalId, userId },

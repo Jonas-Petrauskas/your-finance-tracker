@@ -20,7 +20,7 @@ export async function createNextMonthForUser(userId: string) {
   const latest = await prisma.month.findFirst({
     where: { userId },
     orderBy: [{ year: 'desc' }, { month: 'desc' }],
-    include: { items: true },
+    include: { items: true, budgets: true },
   })
 
   if (!latest) {
@@ -68,7 +68,14 @@ export async function createNextMonthForUser(userId: string) {
       month: next.month,
       bankBalanceCents: latest.bankBalanceCents,
       savingsCents: latest.savingsCents,
+      monthCapCents: latest.monthCapCents,
       items: { create: sourceItems },
+      budgets: {
+        create: latest.budgets.map((budget) => ({
+          category: budget.category,
+          amountCents: budget.amountCents,
+        })),
+      },
     },
   })
 }

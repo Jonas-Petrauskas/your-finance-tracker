@@ -91,9 +91,12 @@ Done when Coffee is not saved as Other unless the person chose Other.
 
 ## Step 8. Budgets
 
+Status: done in this pass.
+
 - Add a monthly total budget and per-category budgets.
 - Progress is spent versus cap for the month.
 - Budgets do not change the week-check formula.
+- Add budget sits at the bottom. Header Add still logs a transaction.
 
 Done when a category cap can be set and the Transactions or Budgets surface shows spent versus cap.
 

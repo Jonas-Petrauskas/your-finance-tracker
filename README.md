@@ -16,6 +16,7 @@ Sign in with Google → week check, then wealth, cash flow, scheduled bills, and
 - **Navigation** — desktop sidebar that collapses to an icon rail; phone bottom bar with Home, Scheduled bills, Transactions, Budgets, and More. Currency lives in Settings. Add stays at the top of every signed-in page
 - **Scheduled bills** — this week first, then a Monday-start month calendar; a day click lists that day’s items; mark paid; add / edit / turn off
 - **Transactions** — search, This month, and category filter; income-and-spend graph beside spend by category; day list; add at the bottom. Scheduled items carry forward; transactions stay on their month
+- **Budgets** — this month’s cap first when set, then category caps with spent and left of cap. Caps do not change leftover or the daily amount
 - **Per-user data** — Clerk Google sign-in; everything scoped to the signed-in account
 
 Product direction: cashflow companion for people who bounce off dense finance apps—not a bank ledger or YNAB clone.
@@ -38,7 +39,7 @@ Monorepo: `client/` + `server/` (pnpm workspaces). CI runs typecheck, lint, test
 
 Worth a look if you’re reviewing the code:
 
-- Modular GraphQL schema (auth → months → items → goals) with ownership checks
+- Modular GraphQL schema (auth → months → items → budgets → goals) with ownership checks
 - Client hooks + GraphQL ops for month workspace and home pulse
 - Unit tests around money/validators and week-pulse helpers (`pnpm test`)
 
@@ -68,7 +69,7 @@ pnpm dev
 pnpm check   # typecheck, lint, test, client build
 ```
 
-**Add next month** copies scheduled bills and bank balance from the latest month. Transactions are not copied.
+**Add next month** copies scheduled bills, bank balance, and spend caps from the latest month. Transactions are not copied.
 
 ---
 

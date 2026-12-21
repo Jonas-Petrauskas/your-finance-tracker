@@ -137,7 +137,7 @@ Controls use `md` radius. Cards use `lg`. Calendar day cells stay compact. Statu
 - Add form: amount focused first, category required, keep open, Stay or Discard on a dirty close.
 - Scheduled calendar: this week first, then a Monday-start month. Today can still show unpaid or paid. A day click shows that day's items. Phone week strip scrolls sideways. Add scheduled bill sits at the bottom of the page.
 - Transactions: search, This month, and category filter. Income-and-spend graph beside spend by category. Day list below. Add transaction sits at the bottom of the page. The chart is never named Cash flow.
-- Budget rows: category name, spent, cap, remaining. Quiet bars, not a dashboard of rings.
+- Budgets: this month’s cap remaining first when a month cap exists, then category cards with spent, cap, and left of cap. Quiet bars, not a dashboard of rings. Later caps stay rows. Add budget sits at the bottom of the page. A cap does not change leftover or the daily amount.
 - Nav: labeled destinations on desktop and tablet, with Home as the `/months` name. Phone uses bottom navigation. More opens every remaining page, account, and Settings. Current page is announced. More is a dialog.
 
 ## Do's and Don'ts

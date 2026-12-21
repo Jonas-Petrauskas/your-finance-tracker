@@ -1,5 +1,6 @@
 generator client {
   provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
 }
 
 datasource db {
@@ -63,10 +64,12 @@ model Month {
   month            Int
   bankBalanceCents Int             @default(0)
   savingsCents     Int             @default(0)
+  monthCapCents    Int?
   createdAt        DateTime        @default(now())
   updatedAt        DateTime        @updatedAt
   items            RecurringItem[]
   transactions     Transaction[]
+  budgets          CategoryBudget[]
 
   @@unique([userId, year, month])
   @@index([userId])
@@ -103,6 +106,19 @@ model Transaction {
   createdAt   DateTime        @default(now())
   updatedAt   DateTime        @updatedAt
 
+  @@index([monthId])
+}
+
+model CategoryBudget {
+  id          String   @id @default(cuid())
+  monthId     String
+  month       Month    @relation(fields: [monthId], references: [id], onDelete: Cascade)
+  category    Category
+  amountCents Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([monthId, category])
   @@index([monthId])
 }
 

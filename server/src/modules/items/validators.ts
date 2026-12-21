@@ -1,4 +1,4 @@
-import type { Category, Direction } from '@prisma/client'
+import type { Category, Direction } from '../../generated/prisma/index.js'
 
 const EXPENSE_ONLY = new Set<Category>(['SUBSCRIPTION', 'RENT', 'BILL', 'BANK'])
 const INCOME_ONLY = new Set<Category>(['INCOME', 'SALARY', 'GOVERNMENT'])

@@ -20,6 +20,9 @@ export const operationsTypeDefs = /* GraphQL */ `
     deleteTransaction(id: ID!): Boolean!
     setCurrency(currency: String!): Settings!
     setMonthBalances(monthId: ID!, bankBalanceCents: Int!, savingsCents: Int!): Month!
+    setMonthCap(monthId: ID!, amountCents: Int): Month!
+    upsertCategoryBudget(monthId: ID!, category: Category!, amountCents: Int!): CategoryBudget!
+    deleteCategoryBudget(id: ID!): Boolean!
     createGoal(input: GoalInput!): Goal!
     updateGoal(id: ID!, input: GoalInput!): Goal!
     deleteGoal(id: ID!): Boolean!

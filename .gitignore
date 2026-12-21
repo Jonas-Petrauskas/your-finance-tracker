@@ -18,6 +18,7 @@ yarn.lock
 server/prisma/*.db
 server/prisma/*.db-journal
 server/prisma/dev.db
+server/src/generated
 
 # Local tracking notes (do not push)
 notes/

@@ -297,7 +297,27 @@
     "budgets": {
       "heading": "Budgets",
       "subtitle": "A cap is a spend limit for this month. It does not change leftover or the daily amount.",
-      "empty": "No month or category caps yet. A cap does not change leftover or the daily amount."
+      "empty": "No month or category caps yet. A cap does not change leftover or the daily amount.",
+      "addButton": "Add budget",
+      "addTitle": "Add budget",
+      "editTitle": "Edit cap",
+      "submitAdd": "Save cap",
+      "formHint": "Amount required. One cap per category. Caps do not change leftover or the daily amount.",
+      "scopeMonth": "This month’s cap",
+      "scopeCategory": "Category cap",
+      "leftMonthCap": "Left of this month’s cap",
+      "overMonthCap": "Over this month’s cap",
+      "spentMonthCap": "Spent {{spent}} of this month’s {{cap}} cap",
+      "leftCap": "{{amount}} left of cap",
+      "overCap": "{{amount}} over cap",
+      "spentCap": "Spent {{spent}} of {{cap}} cap",
+      "rowLeft": "Spent {{spent}} of {{cap}} cap · {{amount}} left of cap",
+      "rowOver": "Spent {{spent}} of {{cap}} cap · {{amount}} over cap",
+      "monthCapActions": "Month cap actions",
+      "itemActions": "Category cap actions",
+      "confirmDeleteMonth": "Remove this month’s cap?",
+      "confirmDelete": "Remove the {{name}} cap?",
+      "allCapsSet": "This month already has a cap for every spend category."
     },
     "scheduled": {
       "subtitle": "See what’s due this month and tick items off when you’ve paid or received.",
@@ -515,6 +535,8 @@
     "createTransaction": "Could not add transaction",
     "updateTransaction": "Could not update transaction",
     "deleteTransaction": "Could not delete transaction",
+    "saveBudget": "Could not save cap",
+    "deleteBudget": "Could not remove cap",
     "validation": {
       "nameRequired": "Name is required",
       "categoryRequired": "Choose a category",

@@ -76,11 +76,9 @@ export function MonthPage() {
         <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-[18px] px-5 py-5 lg:max-w-none lg:gap-[22px] lg:px-9 lg:py-7">
           <MonthPageHeading
             title={
-              tab === 'scheduled' || tab === 'transactions'
+              tab === 'scheduled' || tab === 'transactions' || tab === 'budgets'
                 ? label
-                : tab === 'budgets'
-                  ? t('home.sidebar.budgets')
-                  : t(`month.tabs.${tab}`)
+                : t(`month.tabs.${tab}`)
             }
             subtitle={
               tab === 'transactions'
@@ -89,9 +87,11 @@ export function MonthPage() {
                   ? t('month.goals.pageSubtitle')
                   : tab === 'scheduled'
                     ? t('month.scheduled.weekHint')
-                    : t(`month.${tab}.subtitle`, {
-                        defaultValue: t('month.overview.subtitle'),
-                      })
+                    : tab === 'budgets'
+                      ? t('month.budgets.subtitle')
+                      : t(`month.${tab}.subtitle`, {
+                          defaultValue: t('month.overview.subtitle'),
+                        })
             }
             action={
               headingAction ? (
@@ -185,7 +185,19 @@ export function MonthPage() {
                 />
               ) : null}
 
-              {tab === 'budgets' ? <BudgetsTab /> : null}
+              {tab === 'budgets' ? (
+                <BudgetsTab
+                  monthId={monthRecord.id}
+                  year={year}
+                  month={month}
+                  monthCapCents={monthRecord.monthCapCents}
+                  budgets={monthRecord.budgets}
+                  items={items}
+                  transactions={transactions}
+                  expenseCents={monthRecord.summary.expenseCents}
+                  currency={currency}
+                />
+              ) : null}
 
               {tab === 'wealth' ? (
                 <WealthTab

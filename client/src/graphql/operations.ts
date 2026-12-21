@@ -62,11 +62,17 @@ export const GET_MONTH = gql`
       label
       bankBalanceCents
       savingsCents
+      monthCapCents
       items {
         ${ITEM_FIELDS}
       }
       transactions {
         ${TRANSACTION_FIELDS}
+      }
+      budgets {
+        id
+        category
+        amountCents
       }
       summary {
         ${MONTH_SUMMARY_FIELDS}
@@ -172,6 +178,39 @@ export const SET_MONTH_BALANCES = gql`
       bankBalanceCents
       savingsCents
     }
+  }
+`
+
+export const SET_MONTH_CAP = gql`
+  mutation SetMonthCap($monthId: ID!, $amountCents: Int) {
+    setMonthCap(monthId: $monthId, amountCents: $amountCents) {
+      id
+      monthCapCents
+    }
+  }
+`
+
+export const UPSERT_CATEGORY_BUDGET = gql`
+  mutation UpsertCategoryBudget(
+    $monthId: ID!
+    $category: Category!
+    $amountCents: Int!
+  ) {
+    upsertCategoryBudget(
+      monthId: $monthId
+      category: $category
+      amountCents: $amountCents
+    ) {
+      id
+      category
+      amountCents
+    }
+  }
+`
+
+export const DELETE_CATEGORY_BUDGET = gql`
+  mutation DeleteCategoryBudget($id: ID!) {
+    deleteCategoryBudget(id: $id)
   }
 `
 

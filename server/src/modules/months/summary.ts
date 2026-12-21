@@ -1,4 +1,4 @@
-import type { Direction, TransactionKind } from '@prisma/client'
+import type { Direction, TransactionKind } from '../../generated/prisma/index.js'
 
 export type SummaryItem = {
   amountCents: number

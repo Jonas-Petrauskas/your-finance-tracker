@@ -76,7 +76,7 @@ Week number today: daily amount = month leftover / days left in the month. Home 
 | Scheduled money | Recurring transactions, many cadences | Monthly scheduled bills and payday, paid ritual | Keep monthly paid ritual. Show this week first, then the month. Show status on today. Make days clickable. |
 | Transfers | Real account-to-account movement | Log only. Cash and leftover stay the same | Keep log-only. Say so on the form and the list. |
 | Balances | Wallet balances update from transactions | Cash is typed in and ignored by leftover | Show cash on Home as unused in the daily number. |
-| Budgets | Total and category spend caps | None | Add total and category budgets. Do not replace the week check. |
+| Budgets | Total and category spend caps | Month cap and category caps with spent versus cap | Keep caps beside the week check. They do not change leftover or the daily amount. |
 | Bank sync / import | Bank connect, CSV/XLSX import | Manual only | Stay without bank sync. Add CSV/XLSX import and CSV export. |
 | Search and filters | Command palette, transaction search, period filters | None | Later, after the week number is honest. |
 | Phone nav | App sections always reachable | Phone uses bottom navigation | Home, Scheduled bills, Transactions, Budgets, and More. |
@@ -95,7 +95,7 @@ Week number today: daily amount = month leftover / days left in the month. Home 
 4. Scheduled calendar: today status and clickable days.
 5. Transactions: search, This month, category filter, income-and-spend graph, spend by category. Date control waits with the add form.
 6. Expand categories a bit. Add labels.
-7. Category and total budgets.
+7. Category and total budgets. Done: month cap and category caps with spent versus cap.
 8. CSV/XLSX import and CSV export, with no bank-connect language.
 9. Quiet dark appearance, plus light, system, and language settings.
 10. Wealth and goals copy.

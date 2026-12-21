@@ -5,6 +5,7 @@ import { monthsTypeDefs } from '../modules/months/typeDefs.js'
 import { itemsTypeDefs } from '../modules/items/typeDefs.js'
 import { transactionsTypeDefs } from '../modules/transactions/typeDefs.js'
 import { goalsTypeDefs } from '../modules/goals/typeDefs.js'
+import { budgetsTypeDefs } from '../modules/budgets/typeDefs.js'
 import { settingsTypeDefs } from '../modules/settings/typeDefs.js'
 
 export const typeDefs = [
@@ -14,6 +15,7 @@ export const typeDefs = [
   itemsTypeDefs,
   transactionsTypeDefs,
   goalsTypeDefs,
+  budgetsTypeDefs,
   settingsTypeDefs,
   operationsTypeDefs,
 ].join('\n')

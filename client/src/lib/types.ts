@@ -40,6 +40,12 @@ export type Transaction = {
   notes: string | null
 }
 
+export type CategoryBudget = {
+  id: string
+  category: Category
+  amountCents: number
+}
+
 export type Goal = {
   id: string
   name: string
@@ -59,8 +65,10 @@ export type Month = {
   label: string
   bankBalanceCents: number
   savingsCents: number
+  monthCapCents: number | null
   items: RecurringItem[]
   transactions: Transaction[]
+  budgets: CategoryBudget[]
   summary: MonthlySummary
 }
 
@@ -141,6 +149,24 @@ export function categoriesForTransactionKind(
   if (kind === 'INCOME') return INCOME_CATEGORIES
   if (kind === 'EXPENSE') return TRANSACTION_EXPENSE_CATEGORIES
   return ['OTHER']
+}
+
+const BUDGET_CATEGORIES: Category[] = [
+  'SUBSCRIPTION',
+  'RENT',
+  'BILL',
+  'BANK',
+  'FOOD',
+  'DRINKS',
+  'TRANSPORT',
+  'SHOPPING',
+  'HEALTH',
+  'ENTERTAINMENT',
+  'OTHER',
+]
+
+export function categoriesForBudget(): Category[] {
+  return BUDGET_CATEGORIES
 }
 
 export function defaultCategoryForTransactionKind(

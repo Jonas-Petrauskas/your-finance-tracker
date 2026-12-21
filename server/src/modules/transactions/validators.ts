@@ -1,4 +1,4 @@
-import type { Category, TransactionKind } from '@prisma/client'
+import type { Category, TransactionKind } from '../../generated/prisma/index.js'
 import { daysInMonth } from '../../lib/dates.js'
 
 const INCOME_CATEGORIES = new Set<Category>([
