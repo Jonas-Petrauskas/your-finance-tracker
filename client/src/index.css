@@ -112,6 +112,12 @@ body {
   background: var(--paper);
 }
 
+html:has(.landing-page),
+html:has(.landing-page) body {
+  background: #121412;
+  color: #f4f1ea;
+}
+
 html:has(.app-signed-in),
 html:has(.app-signed-in) body {
   background: #121412;
@@ -365,6 +371,307 @@ html[data-signed-appearance='light'] .app-signed-in .page-loader-ring {
   }
 }
 
+@property --orbit-spin {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+.landing-page {
+  min-height: 100svh;
+  background: #121412;
+  color: #f4f1ea;
+}
+
+.landing-page :focus-visible {
+  outline: 2px solid #c7bba6;
+  outline-offset: 3px;
+}
+
+.landing-page ::selection {
+  background: #c7bba6;
+  color: #121412;
+}
+
+.landing-orbit {
+  position: relative;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.landing-orbit-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+}
+
+.landing-orbit-brand {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.landing-orbit-stage {
+  --orbit-size: min(88vw, calc(100svh - 148px), 520px);
+  --orbit-r: calc(var(--orbit-size) / 2 - 62px);
+  --orbit-spin: 0deg;
+  position: relative;
+  width: var(--orbit-size);
+  aspect-ratio: 1;
+  margin: auto;
+}
+
+.landing-orbit-ring {
+  position: absolute;
+  inset: 0;
+  animation: landing-orbit-spin 28s linear infinite;
+}
+
+.landing-orbit-center {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: min(46vw, 196px);
+  margin: 0;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.landing-orbit-name {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', Figtree, sans-serif;
+  font-size: clamp(1.7rem, 7vw, 3.4rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.landing-orbit-line {
+  margin: 12px 0 0;
+  max-width: 18ch;
+  color: #c8cec4;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.landing-orbit-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform:
+    translate(-50%, -50%)
+    rotate(calc(var(--a) + var(--orbit-spin)))
+    translateY(calc(var(--orbit-r) * -1));
+}
+
+.landing-orbit-chip {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 14px;
+  border: 1px solid currentColor;
+  border-radius: 12px;
+  background: #1b1e1b;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: rotate(calc((var(--a) + var(--orbit-spin)) * -1));
+  animation: landing-chip-drift 4.8s ease-in-out var(--orbit-delay) infinite;
+}
+
+.landing-story {
+  height: 520svh;
+}
+
+.landing-story-pin {
+  position: sticky;
+  top: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 28px;
+  min-height: 100svh;
+  padding: 28px 20px;
+}
+
+.landing-story-rail {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 14px;
+  width: min(100%, 42rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #c8cec4;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.landing-story-rail .is-active {
+  color: #c7bba6;
+}
+
+.landing-story-list {
+  position: relative;
+  width: min(100%, 42rem);
+  min-height: 16rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.landing-story-item {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  gap: 14px;
+  opacity: 0;
+  clip-path: inset(100% 0 0 0);
+  transform: translateY(42px) scale(0.94);
+  transition:
+    opacity 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    clip-path 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.landing-story-item h2 {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', Figtree, sans-serif;
+  font-size: clamp(2.4rem, 8vw, 4.6rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.landing-story-item p {
+  margin: 0;
+  max-width: 28ch;
+  color: #c8cec4;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.landing-story-item.is-active {
+  opacity: 1;
+  clip-path: inset(0);
+  transform: translateY(0) scale(1);
+}
+
+.landing-story-item.is-past {
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(-36px) scale(0.96);
+}
+
+.landing-story.is-reduced {
+  height: auto;
+}
+
+.landing-story.is-reduced .landing-story-pin {
+  position: static;
+  min-height: 0;
+  padding: 48px 20px 72px;
+}
+
+.landing-story.is-reduced .landing-story-list {
+  display: grid;
+  gap: 36px;
+  min-height: 0;
+}
+
+.landing-story.is-reduced .landing-story-item {
+  position: static;
+  opacity: 1;
+  clip-path: none;
+  transform: none;
+}
+
+@keyframes landing-orbit-spin {
+  to {
+    --orbit-spin: 360deg;
+  }
+}
+
+@keyframes landing-chip-drift {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+@media (max-width: 767px) {
+  .landing-orbit-stage {
+    --orbit-size: min(96vw, calc(100svh - 132px), 420px);
+    --orbit-r: calc(var(--orbit-size) / 2 - 58px);
+  }
+
+  .landing-orbit-center {
+    width: min(42vw, 158px);
+  }
+
+  .landing-orbit-name {
+    font-size: 1.45rem;
+  }
+
+  .landing-orbit-line {
+    font-size: 13px;
+  }
+
+  .landing-orbit-chip {
+    min-height: 40px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .landing-story-rail {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+  }
+}
+
+@media (min-width: 768px) {
+  .landing-orbit-bar {
+    padding: 24px 44px;
+  }
+
+  .landing-orbit-center {
+    width: 220px;
+  }
+
+  .landing-story-pin {
+    grid-template-columns: 9.5rem minmax(0, 42rem);
+    justify-content: center;
+    align-items: center;
+    gap: 48px;
+    padding: 40px 44px;
+  }
+
+  .landing-story-rail {
+    display: grid;
+    align-content: center;
+    gap: 14px;
+    width: auto;
+    justify-content: start;
+    font-size: 14px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .page-loader-ring,
   .page-loader-mark,
@@ -374,5 +681,14 @@ html[data-signed-appearance='light'] .app-signed-in .page-loader-ring {
 
   .page-loader-bar {
     background: #eef1e6;
+  }
+
+  .landing-orbit-ring,
+  .landing-orbit-chip {
+    animation: none;
+  }
+
+  .landing-story-item {
+    transition: none;
   }
 }

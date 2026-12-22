@@ -1,5 +1,5 @@
 ---
-name: Finance Tracker
+name: Pocket friend
 description: Quiet dark cashflow companion with a personal month ledger
 colors:
   void: "#121412"
@@ -108,7 +108,7 @@ components:
     padding: "16px"
 ---
 
-# Design System: Finance Tracker
+# Design System: Pocket friend
 
 ## Overview
 
@@ -116,7 +116,7 @@ components:
 
 The first screen is the week check, not a widget board. Surfaces are low-contrast charcoal. Type stays Figtree and Plus Jakarta Sans. Accent is sand, used sparingly. Paid and received use a muted sage-green. Unpaid uses a muted amber, never a neon warning.
 
-Signed-in screens default to void `#121412`, sand `#c7bba6`, and lighter ink. Settings can switch appearance to light or system. Light keeps Soft Ledger paper and ink until a later light pass. Landing and legal pages can keep Soft Ledger.
+Signed-in screens default to void `#121412`, sand `#c7bba6`, and lighter ink. Settings can switch appearance to light or system. Light keeps Soft Ledger paper and ink until a later light pass. `/` is the Pocket friend landing: a moving feature orbit, then a pinned scroll story. Legal pages can keep Soft Ledger.
 
 Anti-references: Spendee premium rainbow, flashy orange, white page chrome in the dark appearance, wallet-first dashboards, category-budget rings as the home hero.
 
@@ -164,8 +164,11 @@ Display and headlines use Plus Jakarta Sans. Body, labels, and controls use Figt
 
 ### Hierarchy
 - **Display** (700, 42px phone / 56px desktop, line-height 1, tracking -0.03em): Home daily amount.
+- **Landing name** (700, 23px phone / clamp 27–54px desktop, line-height 0.95, tracking -0.03em): Pocket friend on `/`.
+- **Landing story** (700, clamp 38–74px, line-height 0.95, tracking -0.03em): Pinned chapter titles on `/`.
 - **Headline** (700, 28px phone / 36px desktop): Page titles such as Settings and month headings.
 - **Title** (700, 22px): Square values and More title.
+- **Story body** (500, 18px): Landing chapter copy.
 - **Body** (500, 15px): Supporting week-check copy.
 - **Control** (500, 14px): Signed-in controls.
 - **Caption** (500, 13px): Hints and square labels.
@@ -174,7 +177,7 @@ Display and headlines use Plus Jakarta Sans. Body, labels, and controls use Figt
 
 ## Layout
 
-Home first viewport: compact week check, unused cash, then four squares for total wealth, cash flow, scheduled bills, and transactions. Add next month sits below the check. Desktop and tablet from 768px keep a labeled sidebar that can collapse to an icon rail. Phone Home uses the same four squares. Phone navigation is a bottom bar: Home, Scheduled bills, Transactions, Budgets, and More. Phone content pads above the bar, including the safe area.
+Landing `/` opens on a void orbit of week check, easy add, scheduled bills, transactions, and leftover. The next section pins and reveals those five jobs one by one as the person scrolls. Home first viewport: compact week check, unused cash, then four squares for total wealth, cash flow, scheduled bills, and transactions. Add next month sits below the check. Desktop and tablet from 768px keep a labeled sidebar that can collapse to an icon rail. Phone Home uses the same four squares. Phone navigation is a bottom bar: Home, Scheduled bills, Transactions, Budgets, and More. Phone content pads above the bar, including the safe area.
 
 The always-visible Add action lives at the top of every signed-in page. Currency lives in Settings. The account button sits at the bottom of the desktop sidebar and in the phone More screen.
 

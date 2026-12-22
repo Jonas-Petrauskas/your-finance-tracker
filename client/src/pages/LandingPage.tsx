@@ -1,58 +1,11 @@
-import { useTranslation } from 'react-i18next'
-import brandMark from '../assets/brand-mark.svg'
-import { LandingCta } from '../components/Landing/LandingCta'
-import { LandingFeatures } from '../components/Landing/LandingFeatures'
-import { LandingFooter } from '../components/Landing/LandingFooter'
-import { LandingSignIn } from '../components/Landing/LandingSignIn'
-import { LandingWeekPreview } from '../components/Landing/LandingWeekPreview'
+import { LandingOrbitStage } from '../components/Landing/sections/LandingOrbitStage'
+import { LandingScrollStory } from '../components/Landing/sections/LandingScrollStory'
 
 export function LandingPage() {
-  const { t } = useTranslation()
-
   return (
-    <div className="flex min-h-svh w-full flex-col bg-[#f7f6ef] text-[#202a20]">
-      <header className="flex items-center gap-2.5 bg-white px-5 py-[15px] lg:px-11">
-        <div className="flex min-w-0 flex-1 items-center gap-2">
-          <div className="flex shrink-0 items-center rounded-lg bg-[#233b2b] p-1.5">
-            <img
-              src={brandMark}
-              alt=""
-              width={19}
-              height={19}
-              className="size-[19px]"
-            />
-          </div>
-          <p className="truncate text-[15px] font-bold leading-[21px] text-[#202a20]">
-            {t('landing.brand')}
-          </p>
-        </div>
-        <LandingSignIn />
-      </header>
-
-      <main className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-6 px-5 py-[22px] lg:gap-6 lg:px-11 lg:py-[34px]">
-        <section className="flex w-full flex-col items-stretch gap-6 rounded-[21px] bg-[#233b2b] p-[19px] lg:flex-row lg:items-center lg:gap-[42px] lg:p-10">
-          <div className="flex min-w-0 flex-1 flex-col gap-[15px]">
-            <p className="text-[10px] font-bold tracking-[1.2px] text-[#ddf29b]">
-              {t('landing.eyebrow')}
-            </p>
-            <h1 className="display text-[33px] font-bold leading-9 tracking-[-1.4px] text-white lg:text-[56px] lg:leading-[60px]">
-              <span className="block">{t('landing.headlineLine1')}</span>
-              <span className="block">{t('landing.headlineLine2')}</span>
-            </h1>
-            <p className="text-sm leading-5 text-[#c9dcbf] lg:text-[17px] lg:leading-6">
-              {t('landing.blurb')}
-            </p>
-            <LandingCta />
-          </div>
-          <div className="w-full min-w-0 flex-1">
-            <LandingWeekPreview />
-          </div>
-        </section>
-
-        <LandingFeatures />
-      </main>
-
-      <LandingFooter />
-    </div>
+    <main className="landing-page">
+      <LandingOrbitStage />
+      <LandingScrollStory />
+    </main>
   )
 }

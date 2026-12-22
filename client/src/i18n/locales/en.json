@@ -1,6 +1,6 @@
 {
   "app": {
-    "title": "Monthly spending"
+    "title": "Pocket friend"
   },
   "common": {
     "loading": "Loading…",
@@ -46,51 +46,38 @@
     }
   },
   "landing": {
-    "brand": "Finance Tracker",
+    "brand": "Pocket friend",
+    "line": "Money tracking that stays out of your way.",
     "signIn": "Sign in",
     "openApp": "Open app",
-    "eyebrow": "PERSONAL BUDGETING MADE SIMPLE",
-    "headlineLine1": "Know what’s left.",
-    "headlineLine2": "Know what’s next.",
-    "blurb": "Make a monthly plan, keep track of bills, and see how much you can spend this week.",
-    "cta": "Get started",
-    "ctaSignedIn": "Check my week",
-    "pulsePreview": {
-      "eyebrow": "WEEK PULSE  /  EXAMPLE",
-      "amount": "$42",
-      "perDay": "per day left to spend",
-      "dueSoon": "2 bills due soon",
-      "days": {
-        "m": "M",
-        "t": "T",
-        "w": "W",
-        "t2": "T",
-        "f": "F",
-        "s": "S",
-        "s2": "S"
-      }
-    },
-    "featuresEyebrow": "THREE THINGS TO GET DONE",
-    "featuresTitle": "Start with the basics",
     "features": {
-      "pulse": {
-        "title": "See what’s left",
-        "description": "Check how much you can spend this week without forgetting bills."
+      "week": "Week check",
+      "add": "Easy add",
+      "bills": "Scheduled bills",
+      "transactions": "Transactions",
+      "leftover": "Leftover"
+    },
+    "story": {
+      "week": {
+        "title": "Week check",
+        "body": "Know if you are fine this week."
+      },
+      "add": {
+        "title": "Easy add",
+        "body": "Log money quickly."
       },
       "bills": {
-        "title": "Stay ahead of bills",
-        "description": "See upcoming due dates and mark bills paid as you go."
+        "title": "Scheduled bills",
+        "body": "See what is due."
       },
-      "goal": {
-        "title": "Plan for a goal",
-        "description": "Compare a goal with the cash or savings you’ve set aside."
+      "transactions": {
+        "title": "Transactions",
+        "body": "The month’s money in and out."
+      },
+      "leftover": {
+        "title": "Leftover",
+        "body": "What is left. Cash is unused in the daily number."
       }
-    },
-    "footer": {
-      "wordmark": "FINANCE TRACKER  /  PERSONAL BUDGETING",
-      "navLabel": "Legal",
-      "privacy": "Privacy",
-      "terms": "Terms"
     }
   },
   "legal": {
@@ -99,14 +86,14 @@
     "placeholderTitle": "Prototype placeholder",
     "placeholderBody": "Use your existing policy text here before publishing. This preview is not the legal policy.",
     "backToLanding": "Back to landing",
-    "footerNote": "These pages describe how Finance Tracker works today. They are written in plain language for a friends demo and are not a substitute for formal legal counsel.",
+    "footerNote": "These pages describe how Pocket friend works today. They are written in plain language for a friends demo and are not a substitute for formal legal counsel.",
     "privacy": {
       "title": "Privacy",
       "subtitle": "How your information would be handled.",
       "updated": "Last updated: 26 November 2026",
       "s1": {
         "heading": "Who this is for",
-        "body": "Finance Tracker is a personal cashflow companion shared as a private demo. This notice explains what information the app handles when you sign in and use it."
+        "body": "Pocket friend is a personal cashflow companion shared as a private demo. This notice explains what information the app handles when you sign in and use it."
       },
       "s2": {
         "heading": "What we collect",
@@ -135,11 +122,11 @@
     },
     "terms": {
       "title": "Terms",
-      "subtitle": "What to know before using Finance Tracker.",
+      "subtitle": "What to know before using Pocket friend.",
       "updated": "Last updated: 26 November 2026",
       "s1": {
-        "heading": "What Finance Tracker is",
-        "body": "Finance Tracker is a simple tool to check whether your week looks okay—bills, planned spend, and what’s left. It is provided as a personal / friends demo, not as a bank, advisor, or regulated financial service."
+        "heading": "What Pocket friend is",
+        "body": "Pocket friend is a simple tool to check whether your week looks okay—bills, planned spend, and what’s left. It is provided as a personal / friends demo, not as a bank, advisor, or regulated financial service."
       },
       "s2": {
         "heading": "Not financial advice",

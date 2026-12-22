@@ -1,6 +1,6 @@
-# Personal money
+# Pocket friend
 
-A calm cashflow companion: sign in and answer **“am I fine this week?”** in under a minute.
+Money tracking that stays out of your way. Sign in and answer **“am I fine this week?”** in under a minute.
 
 Built as a full-stack product demo (auth, hosted API, Neon DB)—not a UI mock. Manual entry by design (no bank sync).
 

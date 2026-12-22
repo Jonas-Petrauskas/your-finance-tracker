@@ -1,6 +1,6 @@
 # Spendee comparison
 
-Signed-in walkthrough of [app.spendee.com](https://app.spendee.com) on 21 Dec 2026, compared with Finance Tracker on `redesign`. The Spendee account was empty, so money flows were inspected from forms, empty states, and settings. Nothing was saved on Spendee.
+Signed-in walkthrough of [app.spendee.com](https://app.spendee.com) on 21 Dec 2026, compared with Pocket friend on `redesign`. The Spendee account was empty, so money flows were inspected from forms, empty states, and settings. Nothing was saved on Spendee.
 
 Product decisions from that review live in `PRODUCT.md`. Visual direction lives in `DESIGN.md`. Build order lives in `docs/IMPLEMENTATION-PLAN.md`.
 
@@ -8,7 +8,7 @@ Product decisions from that review live in `PRODUCT.md`. Visual direction lives 
 
 | Product | Job |
 | --- | --- |
-| Finance Tracker | Am I fine this week? Then a personal month ledger if needed. |
+| Pocket friend | Am I fine this week? Then a personal month ledger if needed. |
 | Spendee | How are my wallets and budgets doing? |
 
 ## Out of scope from Spendee
@@ -51,7 +51,7 @@ Spendee is a dark wallet app. You keep accounts, log or import money movements, 
 
 Add Transaction is always in the header, shortcut `N`. The form starts on Expenses, amount focused. Keep open stays on. Closing a dirty form asks Stay or Discard. Import accepts CSV or XLSX with a preview. Export emails a CSV.
 
-## How Finance Tracker works now
+## How Pocket friend works now
 
 Home answers the week check. The month holds overview, scheduled bills, transactions, wealth, and goals. Manual entry only.
 
@@ -69,7 +69,7 @@ Week number today: daily amount = month leftover / days left in the month. Home 
 
 ## Feature comparison
 
-| Need | Spendee | Finance Tracker now | Decision |
+| Need | Spendee | Pocket friend now | Decision |
 | --- | --- | --- | --- |
 | Primary question | How are my wallets and budgets doing? | Am I fine this week? | Keep the week check. Let the month feel closer to a personal ledger. |
 | Add spend | Header action, amount first, category, keep open | Spent today on Home, or a 2-step Transactions form | One add path: amount first, category required, keep open, always-visible Add |

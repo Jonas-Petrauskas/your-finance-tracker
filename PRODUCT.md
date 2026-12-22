@@ -14,7 +14,7 @@ They are not looking for a dense accounting practice. Mid-month money questions 
 
 ## Product Purpose
 
-Finance Tracker is a calm cashflow companion with a personal month ledger behind it. Home answers the week check. The month holds the supporting work.
+Pocket friend is a calm cashflow companion with a personal month ledger behind it. Home answers the week check. The month holds the supporting work.
 
 Promise: know if you're fine this week, in under a minute.
 
@@ -42,7 +42,7 @@ Confirmed now:
 - Clerk Google sign-in. Each account sees only its own data.
 - Platform is web, used on phone and desktop.
 - EUR-first, with a currency setting for EUR, USD, GBP, and BRL.
-- Current routes: `/`, `/privacy`, `/terms`, `/months`, `/months/:year/:month`, `/settings`. `/setup` currently redirects to `/months`.
+- Current routes: `/`, `/privacy`, `/terms`, `/months`, `/months/:year/:month`, `/settings`. `/` is the Pocket friend landing: an orbiting feature stage, then a pinned scroll story of five product jobs. `/setup` currently redirects to `/months`.
 - Transactions support income, expense, and log-only transfer.
 - Transactions can carry one optional label. Starter labels are Coffee, Lunch, Must Haves, and Wants. The person can add their own labels.
 - The add form uses a date control limited to the open month.
@@ -84,13 +84,14 @@ Preserve for future design work:
 - Manual entry. Never imply a bank connection.
 
 Open:
-- Binding product name. The UI currently says Finance Tracker; the document title says Personal money; the README title says Personal money.
 - Accessibility standard. None is recorded yet.
 - Exact expanded category names. The list stays short; custom categories stay out.
 
 ## Brand Commitments
 
-Visual direction from the 21 Dec 2026 review: a quieter dark theme, without Spendee's flashy premium styling. Signed-in screens follow that quiet dark system by default. Settings can switch appearance to light or system. Light keeps Soft Ledger paper and ink until a later light pass. Landing and legal pages can keep Soft Ledger. Do not treat leftover redesign artifacts as a locked brand.
+The product name is Pocket friend. The line under it is: Money tracking that stays out of your way.
+
+Visual direction from the 21 Dec 2026 review: a quieter dark theme, without Spendee's flashy premium styling. Signed-in screens follow that quiet dark system by default. Settings can switch appearance to light or system. Light keeps Soft Ledger paper and ink until a later light pass. `/` is the Pocket friend landing: an orbiting feature stage, then a pinned scroll story. Legal pages can keep Soft Ledger. Do not treat leftover redesign artifacts as a locked brand.
 
 ## Evidence on Hand
 

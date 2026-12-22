@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
 const signInClass =
-  'rounded-[10px] border border-[#dbdfd3] bg-white px-3.5 py-[11px] text-[13px] font-bold text-[#202a20]'
+  'inline-flex min-h-11 items-center justify-center rounded-[12px] bg-[#c7bba6] px-4 text-[14px] font-bold text-[#121412]'
 
 export function LandingSignIn() {
   const { t } = useTranslation()
