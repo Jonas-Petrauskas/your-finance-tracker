@@ -13,6 +13,7 @@
       "sand": { "role": "primary", "displayName": "Sand", "canonical": "#c7bba6", "tonalRamp": ["#2a261f", "#4a4338", "#7a7060", "#c7bba6", "#d8d0c2", "#e8e2d8", "#f4f1ea", "#f7f6ef"] },
       "paid": { "role": "status", "displayName": "Paid", "canonical": "#7d9a78", "tonalRamp": ["#1a2419", "#243028", "#3d5340", "#7d9a78", "#a3b89e", "#c5d4c1", "#e9f1db", "#f7f6ef"] },
       "unpaid": { "role": "status", "displayName": "Unpaid", "canonical": "#c4a574", "tonalRamp": ["#2a2216", "#3a3428", "#6a5434", "#c4a574", "#d4bc96", "#e4d4b8", "#f4ead8", "#f7f6ef"] },
+      "steel": { "role": "neutral", "displayName": "Steel", "canonical": "#8aa0b0", "tonalRamp": ["#1a2228", "#2a3842", "#4d6474", "#8aa0b0", "#a8bcc8", "#c5d2da", "#e4eaee", "#f7f6ef"] },
       "income": { "role": "status", "displayName": "Income", "canonical": "#8fbf9a", "tonalRamp": ["#163024", "#24543c", "#3a9b6e", "#8fbf9a", "#b4d4bc", "#d4eadb", "#e9f1db", "#f7f6ef"] },
       "expense": { "role": "status", "displayName": "Expense", "canonical": "#d0897c", "tonalRamp": ["#2a1614", "#5a2e28", "#923b33", "#d0897c", "#e0b0a8", "#f0d4d0", "#fdf5f3", "#f7f6ef"] },
       "danger": { "role": "status", "displayName": "Danger", "canonical": "#d0897c", "tonalRamp": ["#2a1614", "#5a2e28", "#923b33", "#d0897c", "#e0b0a8", "#f0d4d0", "#fdf5f3", "#f7f6ef"] },
@@ -71,9 +72,9 @@
       "name": "Week pulse",
       "kind": "card",
       "refersTo": "pulse-card",
-      "description": "Home week check with the daily amount as the largest type.",
-      "html": "<section class=\"ds-pulse\"><p class=\"ds-pulse-amount\">€225.63</p><p>per day left to spend</p><p class=\"ds-pulse-hint\">€2,482.00 leftover · 11 days left in December. Cash €800.00 is unused in this daily number.</p></section>",
-      "css": ".ds-pulse { background: #1b1e1b; color: #f4f1ea; border: 1px solid #343a34; border-radius: 18px; padding: 24px; } .ds-pulse-amount { font: 700 56px/1 'Plus Jakarta Sans', Figtree, sans-serif; letter-spacing: -0.03em; margin: 0 0 12px; } .ds-pulse-hint { color: #c8cec4; font: 500 15px/1.4 Figtree, sans-serif; }"
+      "description": "Home week check as a month orbit, with the daily amount as the largest type.",
+      "html": "<section class=\"ds-pulse\"><p class=\"ds-pulse-amount\">€248.20</p><p>per day left to spend</p><p class=\"ds-pulse-hint\">€2,482.00 leftover · 10 days left in December. Cash €800.00 unused.</p></section>",
+      "css": ".ds-pulse { background: #1b1e1b; color: #f4f1ea; border: 1px solid #343a34; border-radius: 18px; padding: 24px; } .ds-pulse-amount { font: 700 40px/1 'Plus Jakarta Sans', Figtree, sans-serif; letter-spacing: -0.03em; margin: 0 0 12px; } .ds-pulse-hint { color: #c8cec4; font: 500 15px/1.4 Figtree, sans-serif; }"
     },
     {
       "name": "Home square",

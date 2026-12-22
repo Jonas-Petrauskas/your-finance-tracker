@@ -23,7 +23,7 @@ OWN-WORLD: Charcoal void and panels, lighter warm ink, sand primary actions, sag
 
 STORY: The person reads leftover, days left, and the daily amount, sees cash marked unused, then opens wealth, cash flow, scheduled bills, or transactions.
 
-FIRST VIEWPORT: Labeled sidebar on desktop. Compact week check first, daily amount as the largest type. Then a 2x2 of Total wealth, Cash flow, Scheduled bills, Transactions. Add stays in the header. Add next month sits below the check. Phone uses the same check and four squares.
+FIRST VIEWPORT: Labeled sidebar on desktop. Compact week check first: a month orbit with the daily amount as the largest type, leftover in the circle, and unused cash outside it. Then a 2x2 of Total wealth, Cash flow, Scheduled bills, Transactions. Add stays in the header. Add next month sits below the check. Phone uses the same check and four squares.
 
 FORM: Ledger doors, corrected to four squares, third dealt structure. seed:eac21282163f90d0
 

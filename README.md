@@ -12,7 +12,7 @@ Sign in with Google → week check, then wealth, cash flow, scheduled bills, and
 
 ## What it does
 
-- **Week check** — leftover, days left in the month, daily amount, unused cash, then wealth, cash flow, scheduled bills, and transactions
+- **Week check** — leftover, days left in the month, daily amount, unused cash, with a month orbit for days left and today’s leftover slice, then wealth, cash flow, scheduled bills, and transactions
 - **Navigation** — desktop sidebar that collapses to an icon rail; phone floating capsule with Home, Scheduled, Transactions, Budgets, and More. On phone the capsule hides on scroll down and returns on scroll up. Currency lives in Settings. Add stays at the top of every signed-in page
 - **Scheduled bills** — this week first, then a Monday-start month calendar; a day click lists that day’s items; mark paid; add / edit / turn off
 - **Transactions** — search, This month, and category filter; income-and-spend graph beside spend by category; day list; add at the bottom. Search matches name, amount, category, and label. The add form uses a date in the open month and an optional label. Scheduled items carry forward; transactions stay on their month

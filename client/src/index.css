@@ -57,6 +57,7 @@
   --panel-raised: #ffffff;
   --paid: #3a9b6e;
   --unpaid: #64461b;
+  --orbit-steel: #3d5a6c;
   --expense-soft: #fdf5f3;
   --expense-border: #e9d5d0;
   --paid-soft: #e9f1db;
@@ -76,6 +77,7 @@ html:has(.app-signed-in),
   --expense: #d0897c;
   --paid: #7d9a78;
   --unpaid: #c4a574;
+  --orbit-steel: #8aa0b0;
   --on-accent: #121412;
   --expense-soft: #2a2220;
   --expense-border: #5a403c;
@@ -133,6 +135,304 @@ html:has(.app-signed-in) body {
 html:has(.app-signed-in) ::selection {
   background: #c7bba6;
   color: #121412;
+}
+
+.week-check-amount {
+  clip-path: inset(0);
+  animation: week-amount-in 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.week-orbit {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: 18px 22px;
+  align-items: center;
+}
+
+.week-orbit-stage {
+  position: relative;
+  width: min(100%, 320px);
+  aspect-ratio: 1;
+}
+
+.week-orbit .week-check-amount {
+  font-size: 34px;
+}
+
+@media (max-width: 359px) {
+  .week-orbit .week-check-amount {
+    font-size: 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .week-orbit .week-check-amount {
+    font-size: 40px;
+  }
+}
+
+.week-orbit-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.week-orbit-well {
+  fill: var(--panel-raised);
+  stroke: var(--line);
+  stroke-width: 1;
+  transition: fill 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.week-orbit-arc {
+  fill: none;
+  stroke-width: 14;
+  stroke-linecap: butt;
+  animation: week-orbit-draw 720ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: stroke-width 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.week-orbit-arc.is-passed {
+  stroke: color-mix(in srgb, var(--orbit-steel) 72%, var(--panel));
+}
+
+.week-orbit-arc.is-left {
+  stroke: var(--brand);
+}
+
+.week-orbit-arc.is-today {
+  stroke: var(--unpaid);
+  stroke-width: 18;
+}
+
+.week-orbit.is-negative .week-orbit-arc.is-left,
+.week-orbit.is-negative .week-orbit-arc.is-today {
+  stroke: var(--expense);
+}
+
+.week-orbit.is-incomplete .week-orbit-arc.is-left {
+  stroke: color-mix(in srgb, var(--muted) 78%, var(--panel));
+}
+
+.week-orbit.is-passed .week-orbit-arc:not(.is-passed),
+.week-orbit.is-days .week-orbit-arc:not(.is-left),
+.week-orbit.is-today .week-orbit-arc:not(.is-today),
+.week-orbit.is-leftover .week-orbit-arc,
+.week-orbit.is-cash .week-orbit-arc {
+  stroke-width: 10;
+}
+
+.week-orbit.is-passed .week-orbit-arc.is-passed,
+.week-orbit.is-days .week-orbit-arc.is-left,
+.week-orbit.is-today .week-orbit-arc.is-today {
+  stroke-width: 18;
+}
+
+.week-orbit.is-leftover .week-orbit-well {
+  fill: color-mix(in srgb, var(--ink) 10%, var(--panel-raised));
+}
+
+.week-orbit.is-negative.is-leftover .week-orbit-well {
+  fill: color-mix(in srgb, var(--expense) 22%, var(--panel-raised));
+}
+
+.week-orbit.is-negative .week-orbit-leftover {
+  color: var(--expense);
+}
+
+.week-orbit.is-leftover .week-orbit-leftover {
+  color: var(--ink);
+}
+
+.week-orbit-center {
+  position: absolute;
+  inset: 18%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.week-orbit-caption,
+.week-orbit-leftover {
+  margin: 0;
+  max-width: 10.5rem;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.week-orbit-caption {
+  color: var(--ink);
+}
+
+.week-orbit-leftover {
+  color: var(--muted);
+}
+
+.week-orbit-side {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.week-orbit-cash,
+.week-orbit-fact {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.week-orbit-cash {
+  width: fit-content;
+  min-height: 44px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  color: var(--orbit-steel);
+}
+
+.week-orbit-fact.is-leftover {
+  color: var(--ink);
+}
+
+.week-orbit-fact.is-days {
+  color: var(--brand);
+}
+
+.week-orbit-fact.is-today {
+  color: var(--unpaid);
+}
+
+.week-orbit-fact.is-passed {
+  color: var(--orbit-steel);
+}
+
+.week-orbit-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.week-orbit-fact {
+  min-height: 44px;
+  padding: 11px 12px;
+}
+
+.week-orbit-cash:hover,
+.week-orbit-cash:focus-visible,
+.week-orbit-fact:hover,
+.week-orbit-fact:focus-visible,
+.week-orbit-fact.is-active,
+.week-orbit.is-cash .week-orbit-cash {
+  background: var(--panel-raised);
+  transform: translateY(-1px);
+}
+
+.week-orbit-cash:hover,
+.week-orbit-cash:focus-visible,
+.week-orbit.is-cash .week-orbit-cash,
+.week-orbit-fact.is-passed:hover,
+.week-orbit-fact.is-passed:focus-visible,
+.week-orbit-fact.is-passed.is-active {
+  border-color: var(--orbit-steel);
+  color: var(--orbit-steel);
+}
+
+.week-orbit-fact.is-days:hover,
+.week-orbit-fact.is-days:focus-visible,
+.week-orbit-fact.is-days.is-active {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.week-orbit-fact.is-today:hover,
+.week-orbit-fact.is-today:focus-visible,
+.week-orbit-fact.is-today.is-active {
+  border-color: var(--unpaid);
+  color: var(--unpaid);
+}
+
+.week-orbit-fact.is-leftover:hover,
+.week-orbit-fact.is-leftover:focus-visible,
+.week-orbit-fact.is-leftover.is-active {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.week-orbit.is-negative .week-orbit-fact.is-leftover,
+.week-orbit.is-negative .week-orbit-fact.is-days,
+.week-orbit.is-negative .week-orbit-fact.is-today {
+  color: var(--expense);
+}
+
+.week-orbit.is-negative .week-orbit-fact.is-leftover:hover,
+.week-orbit.is-negative .week-orbit-fact.is-leftover:focus-visible,
+.week-orbit.is-negative .week-orbit-fact.is-leftover.is-active,
+.week-orbit.is-negative .week-orbit-fact.is-days:hover,
+.week-orbit.is-negative .week-orbit-fact.is-days:focus-visible,
+.week-orbit.is-negative .week-orbit-fact.is-days.is-active,
+.week-orbit.is-negative .week-orbit-fact.is-today:hover,
+.week-orbit.is-negative .week-orbit-fact.is-today:focus-visible,
+.week-orbit.is-negative .week-orbit-fact.is-today.is-active {
+  border-color: var(--expense);
+  color: var(--expense);
+}
+
+@keyframes week-amount-in {
+  from {
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(8px);
+  }
+
+  to {
+    clip-path: inset(0);
+    transform: none;
+  }
+}
+
+@keyframes week-orbit-draw {
+  from {
+    opacity: 0.15;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 720px) {
+  .week-orbit {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .week-orbit-side {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .week-orbit-cash {
+    align-self: center;
+  }
 }
 
 .sidebar-nav {
@@ -432,6 +732,7 @@ html[data-signed-appearance='light'] .app-signed-in {
   --on-accent: #121412;
   --paid: #3a9b6e;
   --unpaid: #64461b;
+  --orbit-steel: #3d5a6c;
   --expense-soft: #fdf5f3;
   --expense-border: #e9d5d0;
   --paid-soft: #e9f1db;
@@ -1008,5 +1309,24 @@ html[data-signed-appearance='light'] .app-signed-in .page-loader-ring {
 
   .phone-nav-item {
     transition: none;
+  }
+
+  .week-check-amount,
+  .week-orbit-arc,
+  .week-orbit-well,
+  .week-orbit-cash,
+  .week-orbit-fact {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+
+  .week-orbit-cash:hover,
+  .week-orbit-cash:focus-visible,
+  .week-orbit-fact:hover,
+  .week-orbit-fact:focus-visible,
+  .week-orbit-fact.is-active,
+  .week-orbit.is-cash .week-orbit-cash {
+    transform: none;
   }
 }
