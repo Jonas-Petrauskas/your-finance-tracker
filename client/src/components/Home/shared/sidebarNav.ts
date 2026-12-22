@@ -1,5 +1,19 @@
 import { monthTabPath } from '../../../lib/homePulse'
+import { resolveMonthTab } from '../../../lib/monthTab'
 import type { SidebarNavKey } from './AppSidebar'
+
+export function sidebarKeyFromLocation(
+  pathname: string,
+  search: string,
+): SidebarNavKey {
+  if (pathname === '/settings' || pathname.startsWith('/settings/')) {
+    return 'settings'
+  }
+  if (/^\/months\/\d+\/\d+\/?$/.test(pathname)) {
+    return resolveMonthTab(new URLSearchParams(search).get('tab'))
+  }
+  return 'months'
+}
 
 export function sidebarItems(
   focusYear: number | null,

@@ -1,21 +1,8 @@
 import { UserButton } from '@clerk/react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
 import { useSidebarCollapsed } from '../../../hooks/useSidebarCollapsed'
 import { BrandMark } from './BrandMark'
-import {
-  BudgetsNavIcon,
-  CollapseNavIcon,
-  ExpandNavIcon,
-  GoalsNavIcon,
-  HomeNavIcon,
-  OverviewNavIcon,
-  ScheduledNavIcon,
-  SettingsNavIcon,
-  TransactionsNavIcon,
-  WealthNavIcon,
-} from './navIcons'
-import { sidebarItems } from './sidebarNav'
+import { SidebarNavList } from './SidebarNavList'
 
 export type SidebarNavKey =
   | 'months'
@@ -34,26 +21,13 @@ type Props = {
   activeKey?: SidebarNavKey
 }
 
-const NAV_ICONS = {
-  months: HomeNavIcon,
-  overview: OverviewNavIcon,
-  scheduled: ScheduledNavIcon,
-  transactions: TransactionsNavIcon,
-  budgets: BudgetsNavIcon,
-  wealth: WealthNavIcon,
-  goals: GoalsNavIcon,
-  settings: SettingsNavIcon,
-} as const
-
 export function AppSidebar({
-  focusLabel,
   focusYear,
   focusMonth,
   activeKey = 'months',
 }: Props) {
   const { t } = useTranslation()
   const { collapsed, toggleCollapsed } = useSidebarCollapsed()
-  const items = sidebarItems(focusYear, focusMonth)
 
   return (
     <aside
@@ -67,11 +41,15 @@ export function AppSidebar({
           <button
             type="button"
             onClick={toggleCollapsed}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[10px] text-[var(--muted)]"
+            className="sidebar-collapse"
             aria-label={t('home.sidebar.collapse')}
             aria-expanded="true"
           >
-            <CollapseNavIcon />
+            <svg viewBox="0 0 20 20" fill="none" className="sidebar-collapse-icon" aria-hidden="true">
+              <rect x="3.2" y="3.6" width="13.6" height="12.8" rx="2.2" stroke="currentColor" strokeWidth="1.4" />
+              <path d="M8.2 3.6v12.8" stroke="currentColor" strokeWidth="1.4" />
+              <path d="M12.4 7.4 10.2 10l2.2 2.6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </button>
         )}
       </div>
@@ -80,67 +58,27 @@ export function AppSidebar({
         <button
           type="button"
           onClick={toggleCollapsed}
-          className="mt-3 inline-flex min-h-11 min-w-11 items-center justify-center self-center rounded-[10px] text-[var(--muted)]"
+          className="sidebar-expand"
           aria-label={t('home.sidebar.expand')}
           aria-expanded="false"
         >
-          <ExpandNavIcon />
+          <svg viewBox="0 0 20 20" fill="none" className="sidebar-expand-icon" aria-hidden="true">
+            <rect x="3.2" y="3.6" width="13.6" height="12.8" rx="2.2" stroke="currentColor" strokeWidth="1.4" />
+            <path d="M8.2 3.6v12.8" stroke="currentColor" strokeWidth="1.4" />
+            <path d="M10.4 7.4 12.6 10l-2.2 2.6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
         </button>
       ) : null}
 
-      <nav
-        className="mt-[18px] flex flex-col gap-0.5"
-        aria-label={t('home.sidebar.navAria')}
-      >
-        {items.map((item) => {
-          const label =
-            item.key === 'months' ? t('home.nav.home') : t(`home.sidebar.${item.key}`)
-          const Icon = NAV_ICONS[item.key]
-          const active = item.key === activeKey
-          const className = `flex min-h-11 w-full items-center rounded-[12px] text-left text-[14px] leading-[19px] ${
-            collapsed ? 'justify-center px-0 py-[11px]' : 'gap-2.5 px-3 py-[11px]'
-          } ${
-            active
-              ? 'bg-[var(--panel-raised)] font-bold text-[var(--brand)]'
-              : 'font-medium text-[var(--ink)]'
-          } ${item.to == null ? 'cursor-not-allowed opacity-40' : ''}`
+      <SidebarNavList
+        activeKey={activeKey}
+        collapsed={collapsed}
+        focusYear={focusYear}
+        focusMonth={focusMonth}
+      />
 
-          const content = (
-            <>
-              <Icon />
-              {collapsed ? <span className="sr-only">{label}</span> : label}
-            </>
-          )
-
-          if (item.to == null) {
-            return (
-              <span key={item.key} className={className} aria-disabled title={label}>
-                {content}
-              </span>
-            )
-          }
-
-          return (
-            <Link
-              key={item.key}
-              to={item.to}
-              className={className}
-              title={label}
-              aria-current={active ? 'page' : undefined}
-            >
-              {content}
-            </Link>
-          )
-        })}
-      </nav>
-
-      <div className={`mt-auto flex flex-col gap-3 ${collapsed ? 'items-center' : ''}`}>
-        {collapsed ? null : (
-          <p className="text-[13px] font-medium text-[var(--muted)]">
-            {focusLabel ?? t('home.sidebar.noMonth')}
-          </p>
-        )}
-        <div className={collapsed ? 'flex justify-center' : 'flex items-center gap-2'}>
+      <div className={`sidebar-account${collapsed ? ' is-collapsed' : ''}`}>
+        <span className="sidebar-account-body">
           <span className="inline-flex size-11 items-center justify-center">
             <UserButton
               appearance={{
@@ -149,11 +87,9 @@ export function AppSidebar({
             />
           </span>
           {collapsed ? null : (
-            <p className="text-[13px] font-medium text-[var(--ink)]">
-              {t('home.sidebar.account')}
-            </p>
+            <p className="sidebar-account-label">{t('home.sidebar.account')}</p>
           )}
-        </div>
+        </span>
       </div>
     </aside>
   )

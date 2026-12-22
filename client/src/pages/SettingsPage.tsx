@@ -1,7 +1,7 @@
 import { useQuery } from '@apollo/client'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { SignedInShell } from '../components/Home/shared/SignedInShell'
+import { useSignedInChrome } from '../hooks/useSignedInChrome'
 import { AccountExportSetting } from '../components/Settings/AccountExportSetting'
 import { AccountImportSetting } from '../components/Settings/AccountImportSetting'
 import { AppearanceSetting } from '../components/Settings/AppearanceSetting'
@@ -30,16 +30,17 @@ export function SettingsPage() {
   const [addOpen, setAddOpen] = useState(false)
   const addCloseRef = useRef<() => void>(() => setAddOpen(false))
   const { saving, addError, submitAdd } = useAddMonthTransaction(focus)
+  useSignedInChrome({
+    activeKey: 'settings',
+    focusLabel: focus?.label ?? null,
+    focusYear: focus?.year ?? null,
+    focusMonth: focus?.month ?? null,
+    focusReady: Boolean(data),
+    onAdd: focus ? () => setAddOpen(true) : undefined,
+  })
 
   return (
-    <SignedInShell
-      activeKey="settings"
-      focusLabel={focus?.label ?? null}
-      focusYear={focus?.year ?? null}
-      focusMonth={focus?.month ?? null}
-      focusReady={Boolean(data)}
-      onAdd={focus ? () => setAddOpen(true) : undefined}
-    >
+    <>
         <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-[18px] px-5 py-5 lg:max-w-none lg:gap-[22px] lg:px-9 lg:py-7">
           <h1 className="display text-[28px] font-bold leading-8 text-[var(--ink)]">
             {t('settings.title')}
@@ -106,6 +107,6 @@ export function SettingsPage() {
           />
         </Modal>
       ) : null}
-    </SignedInShell>
+    </>
   )
 }

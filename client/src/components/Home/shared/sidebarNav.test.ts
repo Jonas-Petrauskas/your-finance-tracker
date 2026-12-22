@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { phoneNavActive, sidebarItems } from './sidebarNav'
+import {
+  phoneNavActive,
+  sidebarItems,
+  sidebarKeyFromLocation,
+} from './sidebarNav'
 
 describe('sidebarItems', () => {
   it('points month destinations at the focus month', () => {
@@ -14,6 +18,20 @@ describe('sidebarItems', () => {
     const items = sidebarItems(null, null)
     expect(items.find((item) => item.key === 'transactions')?.to).toBeNull()
     expect(items.find((item) => item.key === 'months')?.to).toBe('/months')
+  })
+})
+
+describe('sidebarKeyFromLocation', () => {
+  it('reads Home, Settings, and month tabs from the URL', () => {
+    expect(sidebarKeyFromLocation('/months', '')).toBe('months')
+    expect(sidebarKeyFromLocation('/settings', '')).toBe('settings')
+    expect(sidebarKeyFromLocation('/months/2026/12', '')).toBe('overview')
+    expect(sidebarKeyFromLocation('/months/2026/12', '?tab=transactions')).toBe(
+      'transactions',
+    )
+    expect(sidebarKeyFromLocation('/months/2026/12', '?tab=bills')).toBe(
+      'scheduled',
+    )
   })
 })
 

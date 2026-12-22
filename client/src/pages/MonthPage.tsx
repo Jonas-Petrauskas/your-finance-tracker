@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import iconPlus from '../assets/home/icon-plus.svg'
 import type { SidebarNavKey } from '../components/Home/shared/AppSidebar'
-import { SignedInShell } from '../components/Home/shared/SignedInShell'
+import { useSignedInChrome } from '../hooks/useSignedInChrome'
 import { GoalForm } from '../components/Goals/GoalForm'
 import { BudgetsTab } from '../components/Month/sections/BudgetsTab'
 import { GoalsTab } from '../components/Month/sections/GoalsTab'
@@ -122,15 +122,17 @@ export function MonthPage() {
     })()
   }
 
+  useSignedInChrome({
+    activeKey,
+    focusLabel: monthRecord?.label ?? null,
+    focusYear: valid ? year : null,
+    focusMonth: valid ? month : null,
+    focusReady: hasData || Boolean(error) || !valid,
+    onAdd: monthRecord ? openAddTransaction : undefined,
+  })
+
   return (
-    <SignedInShell
-      activeKey={activeKey}
-      focusLabel={monthRecord?.label ?? null}
-      focusYear={valid ? year : null}
-      focusMonth={valid ? month : null}
-      focusReady={hasData || Boolean(error) || !valid}
-      onAdd={monthRecord ? openAddTransaction : undefined}
-    >
+    <>
         <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-[18px] px-5 py-5 lg:max-w-none lg:gap-[22px] lg:px-9 lg:py-7">
           <MonthPageHeading
             title={
@@ -409,6 +411,6 @@ export function MonthPage() {
       ) : null}
 
       <ConfirmDialog {...confirmProps} />
-    </SignedInShell>
+    </>
   )
 }

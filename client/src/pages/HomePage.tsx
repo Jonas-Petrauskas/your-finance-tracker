@@ -5,7 +5,7 @@ import { HomeWeekCheck } from '../components/Home/sections/HomeWeekCheck'
 import { WeekPulseSkeleton } from '../components/Home/sections/WeekPulseSkeleton'
 import { AddNextMonthButton } from '../components/Home/shared/AddNextMonthButton'
 import { DeleteMonthConfirm } from '../components/Home/shared/DeleteMonthConfirm'
-import { SignedInShell } from '../components/Home/shared/SignedInShell'
+import { useSignedInChrome } from '../hooks/useSignedInChrome'
 import { Modal } from '../components/ui/Modal'
 import { QueryStatus } from '../components/ui/QueryStatus'
 import { TransactionForm } from '../components/ui/TransactionForm'
@@ -38,6 +38,14 @@ export function HomePage() {
   const [addOpen, setAddOpen] = useState(false)
   const addCloseRef = useRef<() => void>(() => setAddOpen(false))
   const { saving, addError, submitAdd } = useAddMonthTransaction(focus)
+  useSignedInChrome({
+    activeKey: 'months',
+    focusLabel: focus?.label ?? null,
+    focusYear: focus?.year ?? null,
+    focusMonth: focus?.month ?? null,
+    focusReady: hasData,
+    onAdd: focus ? () => setAddOpen(true) : undefined,
+  })
 
   const nextMonth = useMemo(() => {
     if (!pendingDelete) return null
@@ -50,14 +58,7 @@ export function HomePage() {
   }, [months, pendingDelete])
 
   return (
-    <SignedInShell
-      activeKey="months"
-      focusLabel={focus?.label ?? null}
-      focusYear={focus?.year ?? null}
-      focusMonth={focus?.month ?? null}
-      focusReady={hasData}
-      onAdd={focus ? () => setAddOpen(true) : undefined}
-    >
+    <>
         <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-[18px] px-5 py-5 lg:max-w-none lg:gap-[22px] lg:px-9 lg:py-7">
           <QueryStatus
             loading={loading}
@@ -134,6 +135,6 @@ export function HomePage() {
           />
         </Modal>
       ) : null}
-    </SignedInShell>
+    </>
   )
 }

@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { ToastContainer } from 'react-toastify'
 import { RequireAuth } from './components/auth/RequireAuth'
+import { SignedInLayout } from './components/Home/shared/SignedInLayout'
 import { HomePage } from './pages/HomePage'
 import { LandingPage } from './pages/LandingPage'
 import { PrivacyPage, TermsPage } from './pages/LegalPage'
@@ -15,30 +16,17 @@ export default function App() {
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route
-          path="/months"
           element={
             <RequireAuth>
-              <HomePage />
+              <SignedInLayout />
             </RequireAuth>
           }
-        />
+        >
+          <Route path="/months" element={<HomePage />} />
+          <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/months/:year/:month" element={<MonthPage />} />
+        </Route>
         <Route path="/setup" element={<Navigate to="/months" replace />} />
-        <Route
-          path="/settings"
-          element={
-            <RequireAuth>
-              <SettingsPage />
-            </RequireAuth>
-          }
-        />
-        <Route
-          path="/months/:year/:month"
-          element={
-            <RequireAuth>
-              <MonthPage />
-            </RequireAuth>
-          }
-        />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <ToastContainer
