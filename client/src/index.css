@@ -136,36 +136,13 @@ html:has(.app-signed-in) ::selection {
 }
 
 .sidebar-nav {
-  position: relative;
   margin-top: 18px;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.sidebar-nav-pill {
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  z-index: 0;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--panel-raised);
-  pointer-events: none;
-  transform: translateY(0);
-  transform-origin: center;
-  opacity: 0;
-  transition: opacity 160ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.sidebar-nav[data-pill-ready='true'] .sidebar-nav-pill {
-  opacity: 1;
-}
-
 .sidebar-nav-item {
-  position: relative;
-  z-index: 1;
   display: flex;
   min-height: 44px;
   width: 100%;
@@ -210,10 +187,6 @@ html:has(.app-signed-in) ::selection {
 
 .sidebar-nav-item.is-collapsed.is-active {
   font-weight: 500;
-}
-
-.sidebar-nav[data-pill-ready='true'] .sidebar-nav-item.is-active {
-  background: transparent;
 }
 
 .sidebar-nav-item:not(.is-disabled):hover,
@@ -1017,7 +990,6 @@ html[data-signed-appearance='light'] .app-signed-in .page-loader-ring {
     transition: none;
   }
 
-  .sidebar-nav-pill,
   .sidebar-nav-item,
   .sidebar-nav-item-body {
     transition: none !important;

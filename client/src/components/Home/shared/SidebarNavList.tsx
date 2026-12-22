@@ -1,8 +1,5 @@
-import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { useSidebarNavPill } from '../../../hooks/useSidebarNavPill'
-import { useSidebarPillMotion } from '../../../hooks/useSidebarPillMotion'
 import type { SidebarNavKey } from './AppSidebar'
 import {
   BudgetsNavIcon,
@@ -41,20 +38,14 @@ export function SidebarNavList({
   focusMonth,
 }: Props) {
   const { t } = useTranslation()
-  const navRef = useRef<HTMLElement>(null)
-  const pill = useSidebarNavPill(navRef, activeKey, collapsed)
-  const pillRef = useSidebarPillMotion(pill)
   const items = sidebarItems(focusYear, focusMonth)
 
   return (
     <nav
-      ref={navRef}
       className="sidebar-nav"
       data-collapsed={collapsed ? 'true' : 'false'}
-      data-pill-ready={pill.ready ? 'true' : 'false'}
       aria-label={t('home.sidebar.navAria')}
     >
-      <span ref={pillRef} className="sidebar-nav-pill" aria-hidden="true" />
       {items.map((item) => {
         const label =
           item.key === 'months' ? t('home.nav.home') : t(`home.sidebar.${item.key}`)
@@ -81,7 +72,6 @@ export function SidebarNavList({
             <span
               key={item.key}
               className={className}
-              data-sidebar-active={active ? 'true' : undefined}
               aria-disabled
               title={label}
             >
@@ -95,7 +85,6 @@ export function SidebarNavList({
             key={item.key}
             to={item.to}
             className={className}
-            data-sidebar-active={active ? 'true' : undefined}
             title={label}
             aria-current={active ? 'page' : undefined}
           >
