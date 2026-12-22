@@ -1,5 +1,8 @@
+import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
+import { usePhoneNavHideMotion } from '../../../hooks/usePhoneNavHideMotion'
+import { usePhoneNavPill } from '../../../hooks/usePhoneNavPill'
 import type { SidebarNavKey } from './AppSidebar'
 import {
   BudgetsNavIcon,
@@ -15,6 +18,7 @@ type Props = {
   focusYear: number | null
   focusMonth: number | null
   moreOpen: boolean
+  hidden: boolean
   onMore: () => void
 }
 
@@ -30,35 +34,53 @@ export function AppBottomNav({
   focusYear,
   focusMonth,
   moreOpen,
+  hidden,
   onMore,
 }: Props) {
   const { t } = useTranslation()
   const items = sidebarItems(focusYear, focusMonth)
   const current = moreOpen ? 'more' : phoneNavActive(activeKey)
+  const navRef = useRef<HTMLElement>(null)
+  const capsuleRef = useRef<HTMLDivElement>(null)
+  const pillRef = usePhoneNavPill(capsuleRef, current)
+  usePhoneNavHideMotion(navRef, hidden)
 
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--line)] bg-[var(--panel)] px-1 pt-1.5 pb-[calc(8px+env(safe-area-inset-bottom,0px))] md:hidden"
+      ref={navRef}
+      className={`phone-nav md:hidden${hidden ? ' is-hidden' : ''}`}
       aria-label={t('home.nav.aria')}
     >
-      <div className="flex">
+      <div ref={capsuleRef} className="phone-nav-capsule">
+        <span ref={pillRef} className="phone-nav-pill" aria-hidden="true" />
         {PHONE_NAV_KEYS.map((key) => {
           const item = items.find((entry) => entry.key === key)
           const Icon = NAV_ICONS[key]
           const selected = current === key
           const label =
-            key === 'months' ? t('home.nav.home') : t(`home.sidebar.${key}`)
-          const className = `flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-0.5 py-1.5 text-center text-[11px] leading-[13px] tracking-tight ${
-            selected
-              ? 'font-bold text-[var(--brand)]'
-              : 'font-medium text-[var(--muted)]'
-          } ${item?.to == null ? 'opacity-40' : ''}`
+            key === 'months'
+              ? t('home.nav.home')
+              : key === 'scheduled'
+                ? t('home.nav.scheduled')
+                : t(`home.sidebar.${key}`)
+          const className = [
+            'phone-nav-item',
+            selected ? 'is-selected' : '',
+            item?.to == null ? 'is-disabled' : '',
+          ]
+            .filter(Boolean)
+            .join(' ')
+          const content = (
+            <>
+              <Icon className="phone-nav-icon" />
+              <span className="phone-nav-label">{label}</span>
+            </>
+          )
 
           if (item?.to == null) {
             return (
               <span key={key} className={className} aria-disabled>
-                <Icon />
-                {label}
+                {content}
               </span>
             )
           }
@@ -70,8 +92,7 @@ export function AppBottomNav({
               className={className}
               aria-current={selected ? 'page' : undefined}
             >
-              <Icon />
-              {label}
+              {content}
             </Link>
           )
         })}
@@ -83,14 +104,10 @@ export function AppBottomNav({
           aria-controls="app-more-screen"
           aria-haspopup="dialog"
           aria-current={current === 'more' && !moreOpen ? 'page' : undefined}
-          className={`flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-0.5 py-1.5 text-center text-[11px] leading-[13px] tracking-tight ${
-            current === 'more'
-              ? 'font-bold text-[var(--brand)]'
-              : 'font-medium text-[var(--muted)]'
-          }`}
+          className={`phone-nav-item${current === 'more' ? ' is-selected' : ''}`}
         >
-          <MoreNavIcon />
-          {t('home.nav.more')}
+          <MoreNavIcon className="phone-nav-icon" />
+          <span className="phone-nav-label">{t('home.nav.more')}</span>
         </button>
       </div>
     </nav>

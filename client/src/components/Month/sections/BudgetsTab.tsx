@@ -111,7 +111,7 @@ export function BudgetsTab({
         <p className="text-sm text-[var(--expense)]">{formError}</p>
       ) : null}
 
-      <div className="sticky bottom-[calc(80px+env(safe-area-inset-bottom,0px))] z-30 bg-[var(--paper)] py-2 md:static md:bg-transparent md:py-0">
+      <div className="sticky bottom-[var(--phone-nav-clearance)] z-30 bg-[var(--paper)] py-2 md:static md:bg-transparent md:py-0">
         <button
           type="button"
           onClick={onAdd}

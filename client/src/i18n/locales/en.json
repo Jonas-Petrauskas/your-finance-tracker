@@ -189,6 +189,7 @@
     "nav": {
       "aria": "Primary",
       "home": "Home",
+      "scheduled": "Scheduled",
       "more": "More"
     },
     "more": {

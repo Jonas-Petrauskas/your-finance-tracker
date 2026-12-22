@@ -79,7 +79,7 @@ Week number today: daily amount = month leftover / days left in the month. Home 
 | Budgets | Total and category spend caps | Month cap and category caps with spent versus cap | Keep caps beside the week check. They do not change leftover or the daily amount. |
 | Bank sync / import | Bank connect, CSV/XLSX import | CSV/XLSX import with preview, CSV export | Stay without bank sync. File import is not a bank connection. |
 | Search and filters | Command palette, transaction search, period filters | None | Later, after the week number is honest. |
-| Phone nav | App sections always reachable | Phone uses bottom navigation | Home, Scheduled bills, Transactions, Budgets, and More. |
+| Phone nav | App sections always reachable | Phone uses bottom navigation | Home, Scheduled, Transactions, Budgets, and More. The capsule hides on scroll down and returns on scroll up. |
 | Categories | Full Spendee lists, custom, colors, icons | Short fixed lists | Expand a bit. No custom categories. |
 | Labels | Second tag on transactions | Optional label on the add form and row. Starters: Coffee, Lunch, Must Haves, Wants. | Done. |
 | Merchant ranking | Premium counterparties | None | Out of scope. |

@@ -61,7 +61,7 @@ Confirmed from the 21 Dec 2026 Spendee review:
 - Transactions page: search, This month, category filter, income-and-spend graph, and spend by category. Real date control comes with the add form.
 - Expand categories a bit toward Spendee, still a short list, no custom categories.
 - Add labels as a second tag on transactions.
-- Phone Home can reach Scheduled bills and Transactions without opening a month first. Phone uses bottom navigation: Home, Scheduled bills, Transactions, Budgets, and More.
+- Phone Home can reach Scheduled bills and Transactions without opening a month first. Phone uses bottom navigation: Home, Scheduled, Transactions, Budgets, and More. The phone capsule hides when the page scrolls down and returns when the page scrolls up.
 - Add CSV/XLSX import and CSV export. Import is file-based. It is not a bank connection.
 - Settings: currency, appearance (light, dark, or system), and language.
 - Clarify projected wealth so leftover is not read as extra cash already in hand.

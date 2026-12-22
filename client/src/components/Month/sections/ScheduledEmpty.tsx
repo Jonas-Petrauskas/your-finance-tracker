@@ -13,7 +13,7 @@ export function ScheduledEmpty({ onOpenAdd }: Props) {
       <div className="rounded-2xl border border-dashed border-[var(--line)] bg-[var(--panel)] px-4 py-8 text-center text-[var(--muted)]">
         {t('month.scheduled.empty')}
       </div>
-      <div className="sticky bottom-[calc(80px+env(safe-area-inset-bottom,0px))] z-30 md:static">
+      <div className="sticky bottom-[var(--phone-nav-clearance)] z-30 md:static">
         <ScheduledAddButton onOpenAdd={onOpenAdd} />
       </div>
     </div>

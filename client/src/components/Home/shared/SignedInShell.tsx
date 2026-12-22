@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useApplySignedSettings } from '../../../hooks/useApplySignedSettings'
+import { usePhoneNavScrollHidden } from '../../../hooks/usePhoneNavScrollHidden'
 import {
   clearNavFocus,
   readNavFocus,
@@ -35,6 +36,7 @@ export function SignedInShell({
   const locationKey = `${location.pathname}${location.search}`
   const [more, setMore] = useState({ open: false, key: locationKey })
   const moreOpen = more.open && more.key === locationKey
+  const phoneNavHidden = usePhoneNavScrollHidden(moreOpen, locationKey)
   const remembered = !focusReady ? readNavFocus() : null
   const navYear = focusYear ?? remembered?.year ?? null
   const navMonth = focusMonth ?? remembered?.month ?? null
@@ -54,7 +56,10 @@ export function SignedInShell({
   }, [focusReady, focusYear, focusMonth, focusLabel])
 
   return (
-    <div className="app-signed-in flex min-h-svh w-full">
+    <div
+      className="app-signed-in flex min-h-svh w-full"
+      data-phone-nav={phoneNavHidden ? 'hidden' : 'shown'}
+    >
       <div className="flex min-h-svh w-full" inert={moreOpen}>
         <AppSidebar
           activeKey={activeKey}
@@ -62,7 +67,7 @@ export function SignedInShell({
           focusYear={navYear}
           focusMonth={navMonth}
         />
-        <div className="flex min-w-0 flex-1 flex-col pb-[calc(80px+env(safe-area-inset-bottom,0px))] md:pb-0">
+        <div className="flex min-w-0 flex-1 flex-col pb-[var(--phone-nav-pad)] md:pb-0">
           <SignedInTopBar onAdd={onAdd} />
           {children}
         </div>
@@ -71,6 +76,7 @@ export function SignedInShell({
           focusYear={navYear}
           focusMonth={navMonth}
           moreOpen={moreOpen}
+          hidden={phoneNavHidden}
           onMore={() => setMore({ open: true, key: locationKey })}
         />
       </div>

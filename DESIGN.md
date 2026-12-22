@@ -67,9 +67,14 @@ typography:
     lineHeight: 1.4
   nav:
     fontFamily: "Figtree, Segoe UI, sans-serif"
-    fontSize: "0.75rem"
+    fontSize: "0.6875rem"
     fontWeight: 500
     lineHeight: 1.25
+  nav-narrow:
+    fontFamily: "Figtree, Segoe UI, sans-serif"
+    fontSize: "0.625rem"
+    fontWeight: 500
+    lineHeight: 1.2
   label:
     fontFamily: "Figtree, Segoe UI, sans-serif"
     fontSize: "0.6875rem"
@@ -80,6 +85,7 @@ rounded:
   sm: "8px"
   md: "12px"
   lg: "18px"
+  capsule: "999px"
 spacing:
   xs: "8px"
   sm: "12px"
@@ -172,12 +178,12 @@ Display and headlines use Plus Jakarta Sans. Body, labels, and controls use Figt
 - **Body** (500, 15px): Supporting week-check copy.
 - **Control** (500, 14px): Signed-in controls.
 - **Caption** (500, 13px): Hints and square labels.
-- **Nav** (500, 11–12px): Phone bottom navigation.
+- **Nav** (500, 11px, 10px below 360px): Phone bottom navigation.
 - **Label** (700, 11px, tracking 0.08em): Small tracked labels.
 
 ## Layout
 
-Landing `/` opens on a void orbit of week check, easy add, scheduled bills, transactions, and leftover. The next section pins and reveals those five jobs one by one as the person scrolls. Home first viewport: compact week check, unused cash, then four squares for total wealth, cash flow, scheduled bills, and transactions. Add next month sits below the check. Desktop and tablet from 768px keep a labeled sidebar that can collapse to an icon rail. Phone Home uses the same four squares. Phone navigation is a bottom bar: Home, Scheduled bills, Transactions, Budgets, and More. Phone content pads above the bar, including the safe area.
+Landing `/` opens on a void orbit of week check, easy add, scheduled bills, transactions, and leftover. The next section pins and reveals those five jobs one by one as the person scrolls. Home first viewport: compact week check, unused cash, then four squares for total wealth, cash flow, scheduled bills, and transactions. Add next month sits below the check. Desktop and tablet from 768px keep a labeled sidebar that can collapse to an icon rail. Phone Home uses the same four squares. Phone navigation is a floating capsule inset from the left, right, and bottom: Home, Scheduled, Transactions, Budgets, and More. Phone content pads above the capsule, including the safe area. On phone, the capsule slides away when the page scrolls down and returns when the page scrolls up.
 
 The always-visible Add action lives at the top of every signed-in page. Currency lives in Settings. The account button sits at the bottom of the desktop sidebar and in the phone More screen.
 
@@ -193,7 +199,7 @@ Flat tonal layering. No drop shadows. Separation comes from panel against void a
 
 ## Shapes
 
-Controls use 12px radius. Cards use 18px. Calendar day cells use 8px. Status is a fill or a mark, not a pill stack. Touch targets stay at least 44px.
+Controls use 12px radius. Cards use 18px. Calendar day cells use 8px. The phone nav capsule and its selected fill are fully rounded. Status is a fill or a mark, not a pill stack. Touch targets stay at least 44px.
 
 ## Components
 
@@ -204,7 +210,7 @@ Controls use 12px radius. Cards use 18px. Calendar day cells use 8px. Status is 
 - **Transactions:** search, This month, and category filter. Search matches name, amount, category, and label. Income-and-spend graph beside spend by category. Day list below, with the label on the row when present. Add transaction sits at the bottom of the page. The chart is never named Cash flow.
 - **Budgets:** this month’s cap remaining first when a month cap exists, then category cards with spent, cap, and left of cap. Quiet bars, not a dashboard of rings. Later caps stay rows. Add budget sits at the bottom of the page. A cap does not change leftover or the daily amount.
 - **Settings:** currency, appearance (dark, light, or system), language (English in this pass), import, and export. Import names required columns, one example row, preview, and skippable failed rows. Copy says this is a file, not a bank connection. Export downloads a CSV of the signed-in account.
-- **Nav:** labeled destinations on desktop and tablet, with Home as the `/months` name. Hover and keyboard focus magnify a sidebar icon and label a little, while the raised fill stays at rest size and sand paints the icon and label. The collapse control and the expanded account row use that same hover. Collapsed account hover scales the avatar on a transparent fill. Items sit 8px apart. One raised highlight slides between selected items, including long jumps such as Home to Settings. Collapsed and expanded rails share that motion. Phone uses bottom navigation. More opens every remaining page, account, and Settings. Current page is announced. More is a dialog.
+- **Nav:** labeled destinations on desktop and tablet, with Home as the `/months` name. Hover and keyboard focus magnify a sidebar icon and label a little, while the raised fill stays at rest size and sand paints the icon and label. The collapse control and the expanded account row use that same hover. Collapsed account hover scales the avatar on a transparent fill. Items sit 8px apart. One raised highlight slides between selected items, including long jumps such as Home to Settings. Collapsed and expanded rails share that motion. Phone uses a floating capsule with icon-over-label items. The selected phone item sits in a soft rounded fill, with sand on the icon and label, and that fill slides between items. On phone, scrolling down hides the capsule and scrolling up brings it back. More opens every remaining page, account, and Settings. Current page is announced. More is a dialog.
 
 ## Do's and Don'ts
 
