@@ -1,6 +1,6 @@
 # Code structure
 
-These rules apply when writing new files and when refactoring. Docs must describe current code. `PRODUCT.md` owns product truth. `DESIGN.md` owns visual direction.
+These rules apply when writing new files and when refactoring. The always-on Cursor rules already hold the day-to-day jobs. Open this file when splitting files or changing repo layout. `PRODUCT.md` owns product truth. `DESIGN.md` owns visual direction. Open those files only when a money rule, scope, visual token, or page layout direction is in question.
 
 ## One job per file
 
@@ -56,4 +56,4 @@ Keep a section in one file while it still has one visible job. Split when a sect
 
 ## Docs
 
-When behavior changes, update `PRODUCT.md`, `README.md`, and any flow notes in the same change. Do not leave Plan or Bills language in docs after those surfaces are gone.
+When behavior or visuals change, update `PRODUCT.md`, `DESIGN.md`, and `README.md` in the same change. Do not update historical notes, critiques, or old briefs. Do not leave Plan or Bills language in docs after those surfaces are gone.

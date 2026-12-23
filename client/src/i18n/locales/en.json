@@ -199,7 +199,6 @@
     "pulse": {
       "loading": "Loading week pulse",
       "leftCaption": "left",
-      "perDay": "left per day",
       "honestLine_one": "{{moneyIn}} in, {{moneyOut}} out, {{leftover}} left. {{daily}} left per day · {{count}} day left in {{month}}. Cash {{cash}} is unused in this daily number.",
       "honestLine_other": "{{moneyIn}} in, {{moneyOut}} out, {{leftover}} left. {{daily}} left per day · {{count}} days left in {{month}}. Cash {{cash}} is unused in this daily number.",
       "orbitAria_one": "{{moneyIn}} in, {{moneyOut}} out, {{leftover}} left, {{daily}} left per day, {{count}} day left in {{month}}.",

@@ -5,11 +5,12 @@ alwaysApply: true
 
 # Product truth
 
-Follow `PRODUCT.md` and `DESIGN.md`.
+These constraints are the operating product truth. Open `PRODUCT.md` or `DESIGN.md` only when a money rule, scope, product copy, visual token, or page layout direction is in question. Do not re-read those files in full on every command.
 
-- Home answers the week check. Daily amount = month leftover / days left in the month.
+- Home answers the week check. The orbit shows money in, money out, and leftover in the center. A small line names the daily amount and days left. Daily amount = month leftover / days left in the month.
 - Cash is unused in that number. Paid status does not change leftover.
 - Transfers are log-only. Say that cash and leftover stay the same.
 - Manual entry and file import only. Never imply a bank connection.
 - Out of scope: wallets, bank accounts, merchant ranking, bank sync.
-- Signed-in UI follows the quiet dark direction in `DESIGN.md`. Landing can keep Soft Ledger until a later pass.
+- Signed-in UI follows quiet dark: void `#121412`, panel `#1b1e1b`, raised `#242824`, line `#343a34`, ink `#f4f1ea`, muted `#c8cec4`, sand `#c7bba6`. Landing can keep Soft Ledger until a later pass.
+- Do not load critiques, mocks, shots, question files, or historical briefs unless the current task names them.

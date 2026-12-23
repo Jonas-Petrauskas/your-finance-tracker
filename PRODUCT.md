@@ -97,7 +97,6 @@ Visual direction from the 21 Dec 2026 review: a quieter dark theme, without Spen
 
 - Live demo named in README: https://your-finance-tracker.pages.dev
 - Product copy in `README.md` and `client/src/i18n/locales/en.json`
-- Spendee walkthrough notes in `docs/SPENDEE-COMPARISON.md`
 - No testimonials, customer counts, press, or case studies. Do not fabricate them.
 - Privacy and terms pages are prototype placeholders, not published legal policy.
 - Do not claim bank sync. File import is not a bank connection.

@@ -1,0 +1,19 @@
+# Historical design artifacts. Recreated files stay out of agent context.
+.impeccable/reference/
+.impeccable/mocks/
+.impeccable/shots/
+.impeccable/questions/
+.impeccable/critique/
+.impeccable/audit/
+.impeccable/review/
+.impeccable/hook.cache.json
+client/.impeccable/critique/
+client/.impeccable/live/sessions/
+client/.impeccable/live/accept-receipts/
+client/.impeccable/live/previews/
+client/.impeccable/live/annotations/
+client/.impeccable/live/artifacts/
+
+# Cursor uses the Impeccable plugin. This copy is for GitHub/Copilot and the detector hook.
+.github/skills/impeccable/
+.github/agents/
