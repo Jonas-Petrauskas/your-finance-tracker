@@ -31,6 +31,8 @@ export type HomePulseSnapshot = {
   year: number
   month: number
   label: string
+  incomeCents: number
+  expenseCents: number
   leftCents: number
   dailyBudgetCents: number
   daysRemaining: number
@@ -140,6 +142,8 @@ export function buildHomePulse(params: {
     year: focus.year,
     month: focus.month,
     label: focus.label,
+    incomeCents: focus.summary.incomeCents,
+    expenseCents: focus.summary.expenseCents,
     leftCents: focus.summary.leftCents,
     dailyBudgetCents: runway.dailyBudgetCents,
     daysRemaining: runway.daysRemaining,

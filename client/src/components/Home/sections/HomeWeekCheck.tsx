@@ -17,6 +17,9 @@ export function HomeWeekCheck({ pulse, currency }: Props) {
     count: pulse.daysRemaining,
     month: monthName,
     cash: formatMoney(pulse.cashCents, currency),
+    moneyIn: formatMoney(pulse.incomeCents, currency),
+    moneyOut: formatMoney(pulse.expenseCents, currency),
+    daily: formatMoney(pulse.dailyBudgetCents, currency),
   })
 
   if (pulse.incomplete) {
@@ -38,20 +41,15 @@ export function HomeWeekCheck({ pulse, currency }: Props) {
           })}
         </p>
         <HomeWeekOrbit
-          year={pulse.year}
-          month={pulse.month}
           monthName={monthName}
           daysRemaining={pulse.daysRemaining}
+          incomeCents={pulse.incomeCents}
+          expenseCents={pulse.expenseCents}
           leftCents={pulse.leftCents}
-          cashCents={pulse.cashCents}
+          dailyBudgetCents={pulse.dailyBudgetCents}
           currency={currency}
           incomplete
-          negative={false}
-          amountLabel=""
-          perDayLabel={t('home.pulse.factDays', {
-            count: pulse.daysRemaining,
-            month: monthName,
-          })}
+          negative={pulse.leftCents < 0}
         />
       </section>
     )
@@ -60,20 +58,18 @@ export function HomeWeekCheck({ pulse, currency }: Props) {
   return (
     <section className="week-check flex flex-col gap-3 rounded-[18px] border border-[var(--line)] bg-[var(--panel)] p-5 lg:p-6">
       <h1 className="sr-only">
-        {formatMoney(pulse.dailyBudgetCents, currency)} {t('home.pulse.perDay')}
+        {formatMoney(pulse.leftCents, currency)} {t('home.pulse.leftCaption')}
       </h1>
       <HomeWeekOrbit
-        year={pulse.year}
-        month={pulse.month}
         monthName={monthName}
         daysRemaining={pulse.daysRemaining}
+        incomeCents={pulse.incomeCents}
+        expenseCents={pulse.expenseCents}
         leftCents={pulse.leftCents}
-        cashCents={pulse.cashCents}
+        dailyBudgetCents={pulse.dailyBudgetCents}
         currency={currency}
         incomplete={false}
-        negative={pulse.dailyBudgetCents < 0 || pulse.leftCents < 0}
-        amountLabel={formatMoney(pulse.dailyBudgetCents, currency)}
-        perDayLabel={t('home.pulse.perDay')}
+        negative={pulse.leftCents < 0}
       />
       <p className="sr-only">{honest}</p>
     </section>

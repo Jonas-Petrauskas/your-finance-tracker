@@ -57,7 +57,7 @@ Home answers the week check. The month holds overview, scheduled bills, transact
 
 | Surface | Current behavior |
 | --- | --- |
-| Home `/months` | Week check, unused cash, four squares, month list with in, out, left, cash |
+| Home `/months` | Week check with money in, money out, leftover, daily amount, and days left, then scheduled bills and transactions, month list with in, out, left, cash |
 | Overview | Money in, money out, leftover, last-month compare, cash + savings |
 | Scheduled bills | This week first, then a Monday-start month calendar; a day click lists that day’s items; paid / received toggle; add recurring income or bill |
 | Transactions | Search, This month, category filter, income-and-spend graph, spend by category, day list, add at the bottom |
@@ -65,7 +65,7 @@ Home answers the week check. The month holds overview, scheduled bills, transact
 | Goals | Targets compared with cash + savings |
 | Landing | Still talks about a monthly plan. Example pulse uses $42 while the app is EUR |
 
-Week number today: daily amount = month leftover / days left in the month. Home copy names leftover, days left, and unused cash. Incomplete months hide the daily amount. Paid status does not change leftover.
+Week number today: daily amount = month leftover / days left in the month. Home shows money in, money out, and leftover, with the daily amount on a small line. Cash is unused in the daily number. Incomplete months hide the daily amount. Paid status does not change leftover.
 
 ## Feature comparison
 

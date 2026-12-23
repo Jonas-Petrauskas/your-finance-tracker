@@ -24,7 +24,7 @@ export function WeekPulseSkeleton() {
       <div className="page-loader-bar h-3.5 w-3/4 max-w-xs rounded-full" />
 
       <div className="grid grid-cols-2 gap-3">
-        {Array.from({ length: 4 }, (_, index) => (
+        {Array.from({ length: 2 }, (_, index) => (
           <div
             key={index}
             className="page-loader-bar h-[132px] min-w-0 rounded-[18px]"

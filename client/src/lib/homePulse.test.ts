@@ -109,6 +109,7 @@ describe('buildHomePulse', () => {
         month: 3,
         bankBalanceCents: 80_000,
         savingsCents: 20_000,
+        summary: { incomeCents: 250_000, expenseCents: 0, leftCents: 250_000 },
       }),
       items: [
         bill({
@@ -126,5 +127,7 @@ describe('buildHomePulse', () => {
     expect(pulse.action.kind).toBe('add_bill')
     expect(pulse.cashCents).toBe(80_000)
     expect(pulse.wealthCents).toBe(100_000)
+    expect(pulse.incomeCents).toBe(250_000)
+    expect(pulse.expenseCents).toBe(0)
   })
 })

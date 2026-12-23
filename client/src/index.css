@@ -144,7 +144,7 @@ html:has(.app-signed-in) ::selection {
 
 .week-orbit {
   display: grid;
-  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 320px) minmax(220px, 1fr);
   gap: 18px 22px;
   align-items: center;
 }
@@ -184,47 +184,42 @@ html:has(.app-signed-in) ::selection {
   transition: fill 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.week-orbit-track,
 .week-orbit-arc {
   fill: none;
   stroke-width: 14;
   stroke-linecap: butt;
+}
+
+.week-orbit-track {
+  stroke: var(--line);
+}
+
+.week-orbit-arc {
   animation: week-orbit-draw 720ms cubic-bezier(0.16, 1, 0.3, 1);
   transition: stroke-width 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.week-orbit-arc.is-passed {
-  stroke: color-mix(in srgb, var(--orbit-steel) 72%, var(--panel));
+.week-orbit-arc.is-spent {
+  stroke: var(--expense);
 }
 
 .week-orbit-arc.is-left {
   stroke: var(--brand);
 }
 
-.week-orbit-arc.is-today {
-  stroke: var(--unpaid);
-  stroke-width: 18;
-}
-
-.week-orbit.is-negative .week-orbit-arc.is-left,
-.week-orbit.is-negative .week-orbit-arc.is-today {
-  stroke: var(--expense);
-}
-
 .week-orbit.is-incomplete .week-orbit-arc.is-left {
   stroke: color-mix(in srgb, var(--muted) 78%, var(--panel));
 }
 
-.week-orbit.is-passed .week-orbit-arc:not(.is-passed),
-.week-orbit.is-days .week-orbit-arc:not(.is-left),
-.week-orbit.is-today .week-orbit-arc:not(.is-today),
-.week-orbit.is-leftover .week-orbit-arc,
-.week-orbit.is-cash .week-orbit-arc {
+.week-orbit.is-out .week-orbit-arc:not(.is-spent),
+.week-orbit.is-leftover .week-orbit-arc:not(.is-left) {
   stroke-width: 10;
 }
 
-.week-orbit.is-passed .week-orbit-arc.is-passed,
-.week-orbit.is-days .week-orbit-arc.is-left,
-.week-orbit.is-today .week-orbit-arc.is-today {
+.week-orbit.is-in .week-orbit-arc,
+.week-orbit.is-out .week-orbit-arc.is-spent,
+.week-orbit.is-leftover .week-orbit-arc.is-left {
   stroke-width: 18;
 }
 
@@ -236,53 +231,58 @@ html:has(.app-signed-in) ::selection {
   fill: color-mix(in srgb, var(--expense) 22%, var(--panel-raised));
 }
 
-.week-orbit.is-negative .week-orbit-leftover {
+.week-orbit.is-negative .week-orbit-fact.is-leftover .week-orbit-fact-value {
   color: var(--expense);
-}
-
-.week-orbit.is-leftover .week-orbit-leftover {
-  color: var(--ink);
 }
 
 .week-orbit-center {
   position: absolute;
-  inset: 18%;
+  inset: 14%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 4px;
   text-align: center;
   pointer-events: none;
 }
 
-.week-orbit-caption,
-.week-orbit-leftover {
+.week-orbit .week-check-amount {
+  max-width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+.week-orbit-caption {
   margin: 0;
   max-width: 10.5rem;
+  color: var(--muted);
   font-size: 13px;
   font-weight: 500;
   line-height: 18px;
 }
 
-.week-orbit-caption {
-  color: var(--ink);
-}
-
-.week-orbit-leftover {
+.week-orbit-days {
+  margin: 0;
   color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
 }
 
 .week-orbit-side {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 12px;
 }
 
-.week-orbit-cash,
 .week-orbit-fact {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  flex-direction: column;
+  gap: 2px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: transparent;
@@ -291,7 +291,9 @@ html:has(.app-signed-in) ::selection {
   font-weight: 500;
   line-height: 18px;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
+  padding: 11px 12px;
   transition:
     color 160ms cubic-bezier(0.16, 1, 0.3, 1),
     background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
@@ -299,102 +301,63 @@ html:has(.app-signed-in) ::selection {
     transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.week-orbit-cash {
-  width: fit-content;
-  min-height: 44px;
-  padding: 11px 16px;
-  border-radius: 999px;
-  color: var(--orbit-steel);
+.week-orbit-fact-label {
+  color: var(--muted);
 }
 
-.week-orbit-fact.is-leftover {
+.week-orbit-fact-value {
   color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 22px;
 }
 
-.week-orbit-fact.is-days {
-  color: var(--brand);
+.week-orbit-fact.is-in .week-orbit-fact-value {
+  color: var(--income);
 }
 
-.week-orbit-fact.is-today {
-  color: var(--unpaid);
-}
-
-.week-orbit-fact.is-passed {
-  color: var(--orbit-steel);
+.week-orbit-fact.is-out .week-orbit-fact-value {
+  color: var(--expense);
 }
 
 .week-orbit-facts {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.week-orbit-fact {
-  min-height: 44px;
-  padding: 11px 12px;
-}
-
-.week-orbit-cash:hover,
-.week-orbit-cash:focus-visible,
 .week-orbit-fact:hover,
 .week-orbit-fact:focus-visible,
-.week-orbit-fact.is-active,
-.week-orbit.is-cash .week-orbit-cash {
+.week-orbit-fact.is-active {
   background: var(--panel-raised);
   transform: translateY(-1px);
 }
 
-.week-orbit-cash:hover,
-.week-orbit-cash:focus-visible,
-.week-orbit.is-cash .week-orbit-cash,
-.week-orbit-fact.is-passed:hover,
-.week-orbit-fact.is-passed:focus-visible,
-.week-orbit-fact.is-passed.is-active {
-  border-color: var(--orbit-steel);
-  color: var(--orbit-steel);
+.week-orbit-fact.is-in:hover,
+.week-orbit-fact.is-in:focus-visible,
+.week-orbit-fact.is-in.is-active {
+  border-color: var(--income);
 }
 
-.week-orbit-fact.is-days:hover,
-.week-orbit-fact.is-days:focus-visible,
-.week-orbit-fact.is-days.is-active {
-  border-color: var(--brand);
-  color: var(--brand);
-}
-
-.week-orbit-fact.is-today:hover,
-.week-orbit-fact.is-today:focus-visible,
-.week-orbit-fact.is-today.is-active {
-  border-color: var(--unpaid);
-  color: var(--unpaid);
+.week-orbit-fact.is-out:hover,
+.week-orbit-fact.is-out:focus-visible,
+.week-orbit-fact.is-out.is-active {
+  border-color: var(--expense);
 }
 
 .week-orbit-fact.is-leftover:hover,
 .week-orbit-fact.is-leftover:focus-visible,
 .week-orbit-fact.is-leftover.is-active {
   border-color: var(--ink);
-  color: var(--ink);
-}
-
-.week-orbit.is-negative .week-orbit-fact.is-leftover,
-.week-orbit.is-negative .week-orbit-fact.is-days,
-.week-orbit.is-negative .week-orbit-fact.is-today {
-  color: var(--expense);
 }
 
 .week-orbit.is-negative .week-orbit-fact.is-leftover:hover,
 .week-orbit.is-negative .week-orbit-fact.is-leftover:focus-visible,
-.week-orbit.is-negative .week-orbit-fact.is-leftover.is-active,
-.week-orbit.is-negative .week-orbit-fact.is-days:hover,
-.week-orbit.is-negative .week-orbit-fact.is-days:focus-visible,
-.week-orbit.is-negative .week-orbit-fact.is-days.is-active,
-.week-orbit.is-negative .week-orbit-fact.is-today:hover,
-.week-orbit.is-negative .week-orbit-fact.is-today:focus-visible,
-.week-orbit.is-negative .week-orbit-fact.is-today.is-active {
+.week-orbit.is-negative .week-orbit-fact.is-leftover.is-active {
   border-color: var(--expense);
-  color: var(--expense);
 }
 
 @keyframes week-amount-in {
@@ -419,7 +382,7 @@ html:has(.app-signed-in) ::selection {
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 1023px) {
   .week-orbit {
     grid-template-columns: 1fr;
     justify-items: center;
@@ -428,10 +391,6 @@ html:has(.app-signed-in) ::selection {
   .week-orbit-side {
     width: 100%;
     align-items: stretch;
-  }
-
-  .week-orbit-cash {
-    align-self: center;
   }
 }
 
@@ -1314,19 +1273,15 @@ html[data-signed-appearance='light'] .app-signed-in .page-loader-ring {
   .week-check-amount,
   .week-orbit-arc,
   .week-orbit-well,
-  .week-orbit-cash,
   .week-orbit-fact {
     animation: none;
     transition: none;
     transform: none;
   }
 
-  .week-orbit-cash:hover,
-  .week-orbit-cash:focus-visible,
   .week-orbit-fact:hover,
   .week-orbit-fact:focus-visible,
-  .week-orbit-fact.is-active,
-  .week-orbit.is-cash .week-orbit-cash {
+  .week-orbit-fact.is-active {
     transform: none;
   }
 }

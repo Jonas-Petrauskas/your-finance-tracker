@@ -21,20 +21,6 @@ export function HomeSquares({ pulse, currency, items, transactions }: Props) {
 
   const squares = [
     {
-      key: 'wealth',
-      title: t('home.squares.wealth'),
-      value: formatMoney(pulse.wealthCents, currency),
-      hint: t('home.squares.wealthHint'),
-      to: monthTabPath(pulse.year, pulse.month, 'wealth'),
-    },
-    {
-      key: 'cashflow',
-      title: t('home.squares.cashFlow'),
-      value: formatMoney(pulse.leftCents, currency),
-      hint: t('home.squares.cashFlowHint'),
-      to: monthTabPath(pulse.year, pulse.month, 'overview'),
-    },
-    {
       key: 'scheduled',
       title: t('home.squares.scheduled'),
       value: nextBill

@@ -1,37 +1,36 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatMoney } from '../../../lib/format'
-import { daysInMonth } from '../../../lib/runway'
+import { spendShare } from '../../../lib/spendShare'
 
-type Fact = 'leftover' | 'days' | 'today' | 'passed' | 'cash'
+type Fact = 'in' | 'out' | 'leftover'
 
 type Props = {
-  year: number
-  month: number
   monthName: string
   daysRemaining: number
+  incomeCents: number
+  expenseCents: number
   leftCents: number
-  cashCents: number
+  dailyBudgetCents: number
   currency: string
   incomplete: boolean
   negative: boolean
-  amountLabel: string
-  perDayLabel: string
 }
 
 const RADIUS = 78
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS
 
 function arcStyle(
-  startDays: number,
-  lengthDays: number,
-  totalDays: number,
+  startUnits: number,
+  lengthUnits: number,
+  totalUnits: number,
   inset = 0,
+  minLength = 2,
 ) {
-  const rawLength = (CIRCUMFERENCE * lengthDays) / totalDays
-  const rawStart = (CIRCUMFERENCE * startDays) / totalDays
+  const rawLength = (CIRCUMFERENCE * lengthUnits) / totalUnits
+  const rawStart = (CIRCUMFERENCE * startUnits) / totalUnits
   const gap = Math.min(inset, rawLength / 4)
-  const length = Math.max(2, rawLength - gap * 2)
+  const length = Math.max(minLength, rawLength - gap * 2)
   const start = rawStart + gap
   return {
     strokeDasharray: `${length} ${CIRCUMFERENCE}`,
@@ -40,41 +39,32 @@ function arcStyle(
 }
 
 export function HomeWeekOrbit({
-  year,
-  month,
   monthName,
   daysRemaining,
+  incomeCents,
+  expenseCents,
   leftCents,
-  cashCents,
+  dailyBudgetCents,
   currency,
   incomplete,
   negative,
-  amountLabel,
-  perDayLabel,
 }: Props) {
   const { t } = useTranslation()
   const [hovered, setHovered] = useState<Fact | null>(null)
   const [focused, setFocused] = useState<Fact | null>(null)
   const [selected, setSelected] = useState<Fact | null>(null)
   const active = focused ?? hovered ?? selected
-  const totalDays = daysInMonth(year, month)
-  const passedDays = Math.max(0, totalDays - daysRemaining)
-  const laterDays = incomplete ? daysRemaining : Math.max(0, daysRemaining - 1)
+  const share = spendShare(incomeCents, expenseCents)
   const leftover = formatMoney(leftCents, currency)
-  const cash = formatMoney(cashCents, currency)
+  const moneyIn = formatMoney(incomeCents, currency)
+  const moneyOut = formatMoney(expenseCents, currency)
+  const daily = formatMoney(dailyBudgetCents, currency)
+  const bothArcs = share.spentShare > 0 && share.leftoverShare > 0
 
-  const facts: { id: Fact; label: string }[] = [
-    { id: 'leftover', label: t('home.pulse.labelLeftover') },
-    {
-      id: 'days',
-      label: t('home.pulse.factDays', { count: daysRemaining, month: monthName }),
-    },
-    ...(incomplete
-      ? []
-      : [{ id: 'today' as const, label: t('home.pulse.factToday') }]),
-    ...(passedDays > 0
-      ? [{ id: 'passed' as const, label: t('home.pulse.factPassed', { count: passedDays }) }]
-      : []),
+  const facts: { id: Fact; label: string; value: string }[] = [
+    { id: 'in', label: t('home.pulse.labelIn'), value: moneyIn },
+    { id: 'out', label: t('home.pulse.labelOut'), value: moneyOut },
+    { id: 'leftover', label: t('home.pulse.labelLeftover'), value: leftover },
   ]
 
   function bind(fact: Fact) {
@@ -109,13 +99,19 @@ export function HomeWeekOrbit({
           aria-label={
             incomplete
               ? t('home.pulse.orbitIncompleteAria', {
+                  moneyIn,
+                  moneyOut,
+                  leftover,
                   count: daysRemaining,
                   month: monthName,
                 })
               : t('home.pulse.orbitAria', {
+                  moneyIn,
+                  moneyOut,
+                  leftover,
+                  daily,
                   count: daysRemaining,
                   month: monthName,
-                  leftover,
                 })
           }
         >
@@ -123,80 +119,63 @@ export function HomeWeekOrbit({
             className="week-orbit-well"
             cx="100"
             cy="100"
-            r="58"
+            r="64"
             {...bind('leftover')}
           />
           <g transform="rotate(-90 100 100)">
-            {passedDays > 0 ? (
+            <circle
+              className="week-orbit-track"
+              cx="100"
+              cy="100"
+              r={RADIUS}
+            />
+            {share.totalCents > 0 && share.spentShare > 0 ? (
               <circle
-                className="week-orbit-arc is-passed"
+                className="week-orbit-arc is-spent"
                 cx="100"
                 cy="100"
                 r={RADIUS}
-                style={arcStyle(0, passedDays, totalDays)}
-                {...bind('passed')}
+                style={arcStyle(
+                  0,
+                  share.spentCents,
+                  share.totalCents,
+                  bothArcs ? 2.5 : 0,
+                  10,
+                )}
+                {...bind('out')}
               />
             ) : null}
-            {incomplete ? (
+            {share.totalCents > 0 && share.leftoverShare > 0 ? (
               <circle
                 className="week-orbit-arc is-left"
                 cx="100"
                 cy="100"
                 r={RADIUS}
-                style={arcStyle(passedDays, daysRemaining, totalDays)}
-                {...bind('days')}
+                style={arcStyle(
+                  share.spentCents,
+                  Math.max(0, share.totalCents - share.spentCents),
+                  share.totalCents,
+                  bothArcs ? 2.5 : 0,
+                  10,
+                )}
+                {...bind('leftover')}
               />
-            ) : (
-              <>
-                <circle
-                  className="week-orbit-arc is-today"
-                  cx="100"
-                  cy="100"
-                  r={RADIUS}
-                  style={arcStyle(passedDays, 1, totalDays, 2.5)}
-                  {...bind('today')}
-                />
-                {laterDays > 0 ? (
-                  <circle
-                    className="week-orbit-arc is-left"
-                    cx="100"
-                    cy="100"
-                    r={RADIUS}
-                    style={arcStyle(passedDays + 1, laterDays, totalDays)}
-                    {...bind('days')}
-                  />
-                ) : null}
-              </>
-            )}
+            ) : null}
           </g>
         </svg>
         <div className="week-orbit-center">
-          {amountLabel ? (
-            <p
-              className={`week-check-amount display font-bold leading-none tracking-[-0.03em] ${
-                negative ? 'text-[var(--expense)]' : 'text-[var(--ink)]'
-              }`}
-            >
-              {amountLabel}
-            </p>
-          ) : null}
-          <p className="week-orbit-caption">{perDayLabel}</p>
-          {incomplete ? null : (
-            <p className="week-orbit-leftover">
-              {t('home.pulse.factLeftover', { leftover })}
-            </p>
-          )}
+          <p
+            className={`week-check-amount display font-bold leading-none tracking-[-0.03em] ${
+              leftCents < 0 ? 'text-[var(--expense)]' : 'text-[var(--ink)]'
+            }`}
+          >
+            {leftover}
+          </p>
+          <p className="week-orbit-caption">{t('home.pulse.leftCaption')}</p>
         </div>
       </div>
 
       <div className="week-orbit-side">
-        <button
-          type="button"
-          className="week-orbit-cash"
-          {...press('cash')}
-        >
-          {t('home.pulse.cashBeside', { cash })}
-        </button>
         <ul className="week-orbit-facts">
           {facts.map((fact) => (
             <li key={fact.id}>
@@ -207,11 +186,24 @@ export function HomeWeekOrbit({
                 }`}
                 {...press(fact.id)}
               >
-                {fact.label}
+                <span className="week-orbit-fact-label">{fact.label}</span>
+                <span className="week-orbit-fact-value">{fact.value}</span>
               </button>
             </li>
           ))}
         </ul>
+        <p className="week-orbit-days">
+          {incomplete
+            ? t('home.pulse.factDays', {
+                count: daysRemaining,
+                month: monthName,
+              })
+            : t('home.pulse.dailyDays', {
+                daily,
+                count: daysRemaining,
+                month: monthName,
+              })}
+        </p>
       </div>
     </div>
   )

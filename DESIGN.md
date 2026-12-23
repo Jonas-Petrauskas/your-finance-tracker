@@ -135,7 +135,7 @@ Anti-references: Spendee premium rainbow, flashy orange, white page chrome in th
 
 ## Colors
 
-Charcoal ground, warm ink, and sand as the signed-in action color. Steel blue marks unused cash and days already passed.
+Charcoal ground, warm ink, and sand as the signed-in action color. Income marks money in. Expense marks money out on the orbit.
 
 ### Primary
 - **Sand** (`#c7bba6`): Primary signed-in actions, current nav, and focus. Used sparingly.
@@ -153,7 +153,7 @@ Charcoal ground, warm ink, and sand as the signed-in action color. Steel blue ma
 - **Paid** (`#7d9a78`): Paid or received marks, on paid-soft fills.
 - **Unpaid** (`#c4a574`): Unpaid due days, on unpaid-soft fills. Also today’s slice on the month orbit.
 - **Income** (`#8fbf9a`) and **expense** (`#d0897c`): Amount text, not large fills. Expense also marks a negative leftover or daily amount.
-- **Steel** (`#8aa0b0`): Unused cash and days already passed on the month orbit. Light appearance uses `#3d5a6c`.
+- **Steel** (`#8aa0b0`): Quiet supporting marks. Light appearance uses `#3d5a6c`.
 
 ### Light appearance
 - **Light paper** (`#f7f6ef`), **light ink** (`#202a20`), **light brand** (`#233b2b`): Soft Ledger until a later light pass.
@@ -171,7 +171,7 @@ Charcoal ground, warm ink, and sand as the signed-in action color. Steel blue ma
 Display and headlines use Plus Jakarta Sans. Body, labels, and controls use Figtree.
 
 ### Hierarchy
-- **Display** (700, 28px below 360px / 34px phone / 40px desktop, line-height 1, tracking -0.03em): Home daily amount in the month orbit.
+- **Display** (700, 28px below 360px / 34px phone / 40px desktop, line-height 1, tracking -0.03em): Home leftover amount in the week orbit.
 - **Landing name** (700, 23px phone / clamp 27–54px desktop, line-height 0.95, tracking -0.03em): Pocket friend on `/`.
 - **Landing story** (700, clamp 38–74px, line-height 0.95, tracking -0.03em): Pinned chapter titles on `/`.
 - **Headline** (700, 28px phone / 36px desktop): Page titles such as Settings and month headings.
@@ -185,7 +185,7 @@ Display and headlines use Plus Jakarta Sans. Body, labels, and controls use Figt
 
 ## Layout
 
-Landing `/` opens on a void orbit of week check, easy add, scheduled bills, transactions, and leftover. The next section pins and reveals those five jobs one by one as the person scrolls. Home first viewport: compact week check with a month orbit and unused cash, then four squares for total wealth, cash flow, scheduled bills, and transactions. Add next month sits below the check. Desktop and tablet from 768px keep a labeled sidebar that can collapse to an icon rail. Phone Home uses the same four squares. Phone navigation is a floating capsule inset from the left, right, and bottom: Home, Scheduled, Transactions, Budgets, and More. Phone content pads above the capsule, including the safe area. On phone, the capsule slides away when the page scrolls down and returns when the page scrolls up.
+Landing `/` opens on a void orbit of week check, easy add, scheduled bills, transactions, and leftover. The next section pins and reveals those five jobs one by one as the person scrolls. Home first viewport: compact week check with money in, money out, and leftover in the orbit, then two squares for scheduled bills and transactions. Add next month sits below the check. Desktop and tablet from 768px keep a labeled sidebar that can collapse to an icon rail. Phone Home uses the same check and two squares. Phone navigation is a floating capsule inset from the left, right, and bottom: Home, Scheduled, Transactions, Budgets, and More. Phone content pads above the capsule, including the safe area. On phone, the capsule slides away when the page scrolls down and returns when the page scrolls up.
 
 The always-visible Add action lives at the top of every signed-in page. Currency lives in Settings. The account button sits at the bottom of the desktop sidebar and in the phone More screen.
 
@@ -201,12 +201,12 @@ Flat tonal layering. No drop shadows. Separation comes from panel against void a
 
 ## Shapes
 
-Controls use 12px radius. Cards use 18px. Calendar day cells use 8px. The phone nav capsule, its selected fill, and the unused-cash bead are fully rounded. Status is a fill or a mark, not a pill stack. Touch targets stay at least 44px.
+Controls use 12px radius. Cards use 18px. Calendar day cells use 8px. The phone nav capsule and its selected fill are fully rounded. Status is a fill or a mark, not a pill stack. Touch targets stay at least 44px.
 
 ## Components
 
-- **Week pulse:** leftover, days left in the month, daily amount, unused cash. A month orbit shows days already passed in steel, days left in sand, and today in unpaid amber, with the daily amount in the center. Today is a heavier slice with a gap on each side of the ring. Leftover sits under the daily amount on a raised well. Cash sits outside the circle as an unused steel bead. Negative leftover or daily amount uses expense red. The circle draws on load. Hover, focus, or a pressed cash or fact control brings that part of the orbit forward and thins the other slices, which stay at 3:1 on the panel. The cash bead and fact chips keep their visible names and expose the highlight as a pressed state. Reduced motion keeps that highlight and drops the 1px lift. Incomplete months show no spendable daily amount, and the remaining arc stays at 3:1 on the panel. The daily amount sits in the orbit center at 28px below 360px, 34px on phone, and 40px on desktop. Incomplete months put Add your first bill first, after the incomplete title, at a 44px minimum height. The header Add stays at the top of the page.
-- **Home squares:** total wealth, cash flow leftover, scheduled bills, transactions. Raised panel, 18px radius, 132px minimum height on phone.
+- **Week pulse:** money in, money out, and leftover. The orbit shows money out in expense and leftover in sand, with leftover in the center and the small caption left. Beside the circle: Money in, Money out, and What is left. Under those facts, a small line names the daily amount and days left in the month. Negative leftover uses expense red. The circle draws on load. Hover, focus, or a pressed money-in, money-out, or leftover control brings that part of the orbit forward and thins the other slice, which stays at 3:1 on the panel. Those three facts keep their visible names and expose the highlight as a pressed state. Reduced motion keeps that highlight and drops the 1px lift. Incomplete months show no daily amount on that small line, and the leftover arc stays at 3:1 on the panel. The leftover amount sits in the orbit center at 28px below 360px, 34px on phone, and 40px on desktop. Incomplete months put Add your first bill first, after the incomplete title, at a 44px minimum height. The header Add stays at the top of the page.
+- **Home squares:** scheduled bills and transactions. Raised panel, 18px radius, 132px minimum height on phone.
 - **Add form:** amount focused first, then name, date, category, and optional label. Category required. Keep open clears amount, name, and label; date stays. Stay or Discard on a dirty close.
 - **Scheduled calendar:** this week first, then a Monday-start month. Today can still show unpaid or paid. A day click shows that day's items. Phone week strip scrolls sideways. Add scheduled bill sits at the bottom of the page.
 - **Transactions:** search, This month, and category filter. Search matches name, amount, category, and label. Income-and-spend graph beside spend by category. Day list below, with the label on the row when present. Add transaction sits at the bottom of the page. The chart is never named Cash flow.

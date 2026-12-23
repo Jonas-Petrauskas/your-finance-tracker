@@ -33,19 +33,19 @@ Goal: Home tells the truth in under a minute.
 - Rewrite pulse copy to name leftover, days left, and that cash is unused.
 - Remove the “next 7 days, after upcoming bills” line unless the formula changes.
 - If payday is in and no bills exist, hide the spendable daily amount, say the day is incomplete, and make Add your first bill the first action.
-- Show cash beside the pulse, labeled unused.
+- Cash is unused in the daily number. Wealth stays on the Wealth page.
 - Paid status still does not change leftover.
 
 Done when Home copy matches the formula on a complete month, and an incomplete month cannot look spendable.
 
 ## Step 3. Home hierarchy and phone reach
 
-- Put the week check first. Then four squares: total wealth, cash flow, scheduled bills, and transactions. Move Add next month below the check.
+- Put the week check first. Then two squares: scheduled bills and transactions. Move Add next month below the check.
 - Incomplete months hide the daily amount and make Add your first bill the first action.
 - Phone Home can open Scheduled bills and Transactions without opening a month first.
 - Phone uses bottom navigation: Home, Scheduled, Transactions, Budgets, and More. The phone capsule hides on scroll down and returns on scroll up.
 
-Done when a phone user can go from Home to Transactions in one tap, and the first Home screen is the week check plus the four squares.
+Done when a phone user can go from Home to Transactions in one tap, and the first Home screen is the week check plus scheduled bills and transactions.
 
 ## Step 4. One add path
 
