@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatMoney } from '../../../lib/format'
-import { spendShare } from '../../../lib/spendShare'
+import { WeekLiquidSphere } from './WeekLiquidSphere'
 
 type Fact = 'in' | 'out' | 'leftover'
 
@@ -15,27 +15,6 @@ type Props = {
   currency: string
   incomplete: boolean
   negative: boolean
-}
-
-const RADIUS = 78
-const CIRCUMFERENCE = 2 * Math.PI * RADIUS
-
-function arcStyle(
-  startUnits: number,
-  lengthUnits: number,
-  totalUnits: number,
-  inset = 0,
-  minLength = 2,
-) {
-  const rawLength = (CIRCUMFERENCE * lengthUnits) / totalUnits
-  const rawStart = (CIRCUMFERENCE * startUnits) / totalUnits
-  const gap = Math.min(inset, rawLength / 4)
-  const length = Math.max(minLength, rawLength - gap * 2)
-  const start = rawStart + gap
-  return {
-    strokeDasharray: `${length} ${CIRCUMFERENCE}`,
-    strokeDashoffset: `${-start}`,
-  }
 }
 
 export function HomeWeekOrbit({
@@ -54,12 +33,10 @@ export function HomeWeekOrbit({
   const [focused, setFocused] = useState<Fact | null>(null)
   const [selected, setSelected] = useState<Fact | null>(null)
   const active = focused ?? hovered ?? selected
-  const share = spendShare(incomeCents, expenseCents)
   const leftover = formatMoney(leftCents, currency)
   const moneyIn = formatMoney(incomeCents, currency)
   const moneyOut = formatMoney(expenseCents, currency)
   const daily = formatMoney(dailyBudgetCents, currency)
-  const bothArcs = share.spentShare > 0 && share.leftoverShare > 0
 
   const facts: { id: Fact; label: string; value: string }[] = [
     { id: 'in', label: t('home.pulse.labelIn'), value: moneyIn },
@@ -85,6 +62,23 @@ export function HomeWeekOrbit({
     }
   }
 
+  const sphereLabel = incomplete
+    ? t('home.pulse.orbitIncompleteAria', {
+        moneyIn,
+        moneyOut,
+        leftover,
+        count: daysRemaining,
+        month: monthName,
+      })
+    : t('home.pulse.orbitAria', {
+        moneyIn,
+        moneyOut,
+        leftover,
+        daily,
+        count: daysRemaining,
+        month: monthName,
+      })
+
   return (
     <div
       className={`week-orbit${active ? ` is-${active}` : ''}${
@@ -92,78 +86,14 @@ export function HomeWeekOrbit({
       }${incomplete ? ' is-incomplete' : ''}`}
     >
       <div className="week-orbit-stage">
-        <svg
-          className="week-orbit-svg"
-          viewBox="0 0 200 200"
-          role="img"
-          aria-label={
-            incomplete
-              ? t('home.pulse.orbitIncompleteAria', {
-                  moneyIn,
-                  moneyOut,
-                  leftover,
-                  count: daysRemaining,
-                  month: monthName,
-                })
-              : t('home.pulse.orbitAria', {
-                  moneyIn,
-                  moneyOut,
-                  leftover,
-                  daily,
-                  count: daysRemaining,
-                  month: monthName,
-                })
-          }
-        >
-          <circle
-            className="week-orbit-well"
-            cx="100"
-            cy="100"
-            r="64"
-            {...bind('leftover')}
-          />
-          <g transform="rotate(-90 100 100)">
-            <circle
-              className="week-orbit-track"
-              cx="100"
-              cy="100"
-              r={RADIUS}
-            />
-            {share.totalCents > 0 && share.spentShare > 0 ? (
-              <circle
-                className="week-orbit-arc is-spent"
-                cx="100"
-                cy="100"
-                r={RADIUS}
-                style={arcStyle(
-                  0,
-                  share.spentCents,
-                  share.totalCents,
-                  bothArcs ? 2.5 : 0,
-                  10,
-                )}
-                {...bind('out')}
-              />
-            ) : null}
-            {share.totalCents > 0 && share.leftoverShare > 0 ? (
-              <circle
-                className="week-orbit-arc is-left"
-                cx="100"
-                cy="100"
-                r={RADIUS}
-                style={arcStyle(
-                  share.spentCents,
-                  Math.max(0, share.totalCents - share.spentCents),
-                  share.totalCents,
-                  bothArcs ? 2.5 : 0,
-                  10,
-                )}
-                {...bind('leftover')}
-              />
-            ) : null}
-          </g>
-        </svg>
-        <div className="week-orbit-center">
+        <WeekLiquidSphere
+          incomeCents={incomeCents}
+          expenseCents={expenseCents}
+          incomplete={incomplete}
+          negative={negative}
+          label={sphereLabel}
+        />
+        <div className="week-orbit-readout">
           <p
             className={`week-check-amount display font-bold leading-none tracking-[-0.03em] ${
               leftCents < 0 ? 'text-[var(--expense)]' : 'text-[var(--ink)]'

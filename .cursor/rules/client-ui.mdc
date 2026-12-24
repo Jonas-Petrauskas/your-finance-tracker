@@ -11,5 +11,5 @@ alwaysApply: false
 - After create, update, or delete, refetch Home and the open month.
 - Phone and desktop both need a path to Scheduled bills and Transactions.
 - Desktop sidebar collapses to an icon rail. Phone uses bottom navigation and a More screen. Add stays at the top of the page. Currency lives in Settings.
-- Home first viewport: leftover in the orbit center, Money in / Money out / What is left beside it, daily amount and days left on a small line, then Scheduled bills and Transactions.
+- Home first viewport: liquid glass sphere, leftover amount under the sphere, Money in / Money out / What is left beside it, daily amount and days left on a small line, then Scheduled bills and Transactions.
 - Open `DESIGN.md` only when changing visual tokens, type, or page layout direction.

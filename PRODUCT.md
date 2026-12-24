@@ -53,7 +53,7 @@ Confirmed from the 21 Dec 2026 Spendee review:
 - Keep the week-check formula: daily amount = month leftover / days left in the month. Change the copy so it names leftover, days left, and that cash is unused.
 - If payday is in and no bills exist, do not show a spendable daily amount. Say the day is incomplete and make Add your first bill the first action.
 - Cash is unused in the daily number. Wealth stays on the Wealth page: cash plus savings, money on hand, not leftover.
-- Home hierarchy: week pulse first. The orbit shows money in, money out, and leftover in the center. A small line names the daily amount and days left. Then two squares: scheduled bills and transactions. Move Add next month below the check. Incomplete months hide the daily amount and make Add your first bill the first action.
+- Home hierarchy: week pulse first. A liquid glass sphere shows leftover, money in, and money out. The leftover amount sits under the sphere. A small line names the daily amount and days left. Then two squares: scheduled bills and transactions. Move Add next month below the check. Incomplete months hide the daily amount and make Add your first bill the first action.
 - One add path: amount first, category required, keep the form open for the next spend, always-visible Add action.
 - Keep log-only transfers. Say on the form and the list that cash and leftover stay the same.
 - Month and category spend caps sit beside the week check. Progress is spent versus cap. Caps do not change leftover or the daily amount.

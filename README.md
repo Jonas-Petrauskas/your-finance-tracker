@@ -12,7 +12,7 @@ Sign in with Google → week check, then scheduled bills and transactions.
 
 ## What it does
 
-- **Week check** — money in, money out, and leftover in the orbit, with daily amount and days left on a small line, then scheduled bills and transactions
+- **Week check** — a liquid glass sphere for leftover, money in, and money out, with the leftover amount under the sphere and daily amount and days left on a small line, then scheduled bills and transactions
 - **Navigation** — desktop sidebar that collapses to an icon rail; phone floating capsule with Home, Scheduled, Transactions, Budgets, and More. On phone the capsule hides on scroll down and returns on scroll up. Currency lives in Settings. Add stays at the top of every signed-in page
 - **Scheduled bills** — this week first, then a Monday-start month calendar; a day click lists that day’s items; mark paid; add / edit / turn off
 - **Transactions** — search, This month, and category filter; income-and-spend graph beside spend by category; day list; add at the bottom. Search matches name, amount, category, and label. The add form uses a date in the open month and an optional label. Scheduled items carry forward; transactions stay on their month
