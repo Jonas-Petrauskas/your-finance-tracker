@@ -19,17 +19,6 @@ export function HomeNavIcon({ className }: IconProps) {
   )
 }
 
-export function OverviewNavIcon({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 20 20" fill="none" className={iconClass(className)} aria-hidden>
-      <rect x="3.2" y="3.2" width="5.6" height="5.6" rx="1.2" stroke="currentColor" strokeWidth="1.4" />
-      <rect x="11.2" y="3.2" width="5.6" height="5.6" rx="1.2" stroke="currentColor" strokeWidth="1.4" />
-      <rect x="3.2" y="11.2" width="5.6" height="5.6" rx="1.2" stroke="currentColor" strokeWidth="1.4" />
-      <rect x="11.2" y="11.2" width="5.6" height="5.6" rx="1.2" stroke="currentColor" strokeWidth="1.4" />
-    </svg>
-  )
-}
-
 export function ScheduledNavIcon({ className }: IconProps) {
   return (
     <svg viewBox="0 0 20 20" fill="none" className={iconClass(className)} aria-hidden>

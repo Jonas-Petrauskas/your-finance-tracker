@@ -26,7 +26,7 @@ describe('sidebarKeyFromLocation', () => {
   it('reads Home, Settings, and month tabs from the URL', () => {
     expect(sidebarKeyFromLocation('/months', '')).toBe('months')
     expect(sidebarKeyFromLocation('/settings', '')).toBe('settings')
-    expect(sidebarKeyFromLocation('/months/2026/12', '')).toBe('overview')
+    expect(sidebarKeyFromLocation('/months/2026/12', '')).toBe('transactions')
     expect(sidebarKeyFromLocation('/months/2026/12', '?tab=transactions')).toBe(
       'transactions',
     )
@@ -52,7 +52,6 @@ describe('phoneNavActive', () => {
   it('keeps the four phone destinations and sends the rest to More', () => {
     expect(phoneNavActive('months')).toBe('months')
     expect(phoneNavActive('scheduled')).toBe('scheduled')
-    expect(phoneNavActive('overview')).toBe('more')
     expect(phoneNavActive('settings')).toBe('more')
     expect(phoneNavActive('wealth')).toBe('more')
   })

@@ -5,7 +5,6 @@ import {
   BudgetsNavIcon,
   GoalsNavIcon,
   HomeNavIcon,
-  OverviewNavIcon,
   ScheduledNavIcon,
   SettingsNavIcon,
   TransactionsNavIcon,
@@ -15,7 +14,6 @@ import { sidebarItems } from './sidebarNav'
 
 const NAV_ICONS = {
   months: HomeNavIcon,
-  overview: OverviewNavIcon,
   scheduled: ScheduledNavIcon,
   transactions: TransactionsNavIcon,
   budgets: BudgetsNavIcon,

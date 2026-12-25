@@ -30,7 +30,7 @@ The month workspace may feel closer to a personal ledger: fast add, calendar, la
 
 People use the product after Google sign-in. The weekly ritual is: open Home, read the week pulse, check scheduled bills if needed, and leave.
 
-Supporting work lives in the month workspace: overview, scheduled bills, transactions, budgets, wealth, and goals. Adding the next month carries scheduled items, bank balance, and spend caps forward. Transactions stay on the month they happened.
+Supporting work lives in the month workspace: scheduled bills, transactions, budgets, wealth, and goals. There is no overview page: Home answers that for the current month, and opening a month shows its transactions. Adding the next month carries scheduled items, bank balance, and spend caps forward. Transactions stay on the month they happened.
 
 Local development runs the Vite client at `http://localhost:5173` and the GraphQL API at `http://localhost:4000/graphql`.
 

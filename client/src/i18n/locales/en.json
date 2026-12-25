@@ -203,7 +203,6 @@
     "deletedBannerTitle": "{{label}} deleted",
     "sidebar": {
       "navAria": "Workspace",
-      "overview": "Overview",
       "scheduled": "Scheduled bills",
       "transactions": "Transactions",
       "budgets": "Budgets",
@@ -273,7 +272,6 @@
     "titleFallback": "Month",
     "notFound": "That month does not exist yet. Go back and add the next month from the home page.",
     "tabs": {
-      "overview": "Overview",
       "scheduled": "Bills",
       "transactions": "Spend",
       "budgets": "Budgets",
@@ -347,24 +345,6 @@
       "itemActions": "Transaction actions",
       "savedBannerTitle": "{{name}} added",
       "savedBannerHint": "This month’s leftover is updated."
-    },
-    "overview": {
-      "subtitle": "Know what’s coming in, going out, and left over.",
-      "moneyIn": "Money in",
-      "moneyOut": "Money out",
-      "leftOver": "Left over",
-      "cashSavings": "Cash + savings",
-      "viewWealth": "View wealth",
-      "compare": {
-        "title": "Compared to last month",
-        "empty": "Add another month to compare spending.",
-        "spendingDown": "Spending is down",
-        "spendingUp": "Spending is up",
-        "spendingSame": "Spending is steady",
-        "lessPlanned": "{{amount}} less planned than in {{month}}.",
-        "morePlanned": "{{amount}} more planned than in {{month}}.",
-        "samePlanned": "About the same planned as in {{month}}."
-      }
     },
     "wealth": {
       "subtitle": "See how much cash and savings you have today.",

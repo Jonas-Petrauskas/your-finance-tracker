@@ -42,7 +42,7 @@ export function useMonthWorkspace() {
   }, [rawTab, setSearchParams])
 
   function setTab(next: MonthTab) {
-    setSearchParams(next === 'overview' ? {} : { tab: next }, { replace: true })
+    setSearchParams({ tab: next }, { replace: true })
   }
 
   const form = useItemFormState(setTab)

@@ -23,10 +23,6 @@ export function sidebarItems(
   return [
     { key: 'months', to: '/months' },
     {
-      key: 'overview',
-      to: hasFocus ? monthTabPath(focusYear, focusMonth, 'overview') : null,
-    },
-    {
       key: 'scheduled',
       to: hasFocus ? monthTabPath(focusYear, focusMonth, 'scheduled') : null,
     },

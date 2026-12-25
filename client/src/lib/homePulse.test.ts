@@ -41,7 +41,6 @@ describe('month paths', () => {
     expect(monthTabPath(2026, 3, 'scheduled')).toBe(
       '/months/2026/3?tab=scheduled',
     )
-    expect(monthTabPath(2026, 3, 'overview')).toBe('/months/2026/3')
   })
 })
 

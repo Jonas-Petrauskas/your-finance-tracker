@@ -1,3 +1,4 @@
+import type { MonthTab } from './monthTab'
 import { clampBillingDay, computeRunway } from './runway'
 import type { MonthListItem, RecurringItem } from './types'
 
@@ -21,10 +22,9 @@ export function monthPath(year: number, month: number) {
 export function monthTabPath(
   year: number,
   month: number,
-  tab?: 'overview' | 'scheduled' | 'transactions' | 'budgets' | 'wealth' | 'goals',
+  tab: MonthTab,
 ) {
-  const base = monthPath(year, month)
-  return tab && tab !== 'overview' ? `${base}?tab=${tab}` : base
+  return `${monthPath(year, month)}?tab=${tab}`
 }
 
 export type WeekStatus =

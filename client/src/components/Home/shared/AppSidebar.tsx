@@ -6,7 +6,6 @@ import { SidebarNavList } from './SidebarNavList'
 
 export type SidebarNavKey =
   | 'months'
-  | 'overview'
   | 'scheduled'
   | 'transactions'
   | 'budgets'

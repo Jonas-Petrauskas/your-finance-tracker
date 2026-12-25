@@ -1,12 +1,10 @@
 import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import iconPlus from '../assets/home/icon-plus.svg'
-import type { SidebarNavKey } from '../components/Home/shared/AppSidebar'
 import { useSignedInChrome } from '../hooks/useSignedInChrome'
 import { GoalForm } from '../components/Goals/GoalForm'
 import { BudgetsTab } from '../components/Month/sections/BudgetsTab'
 import { GoalsTab } from '../components/Month/sections/GoalsTab'
-import { OverviewTab } from '../components/Month/sections/OverviewTab'
 import { ScheduledTab } from '../components/Month/sections/ScheduledTab'
 import { TransactionsTab } from '../components/Month/sections/TransactionsTab'
 import { WealthTab } from '../components/Month/sections/WealthTab'
@@ -68,15 +66,6 @@ export function MonthPage() {
   const label =
     monthRecord?.label ??
     (valid ? `${year}-${month}` : t('month.titleFallback'))
-  const activeKey = (tab === 'overview' ||
-  tab === 'scheduled' ||
-  tab === 'transactions' ||
-  tab === 'budgets' ||
-  tab === 'wealth' ||
-  tab === 'goals'
-    ? tab
-    : 'overview') as SidebarNavKey
-
   const headingAction = monthRecord && tab === 'goals'
   const usedBudgetCategories =
     monthRecord?.budgets.map((budget) => budget.category) ?? []
@@ -123,7 +112,7 @@ export function MonthPage() {
   }
 
   useSignedInChrome({
-    activeKey,
+    activeKey: tab,
     focusLabel: monthRecord?.label ?? null,
     focusYear: valid ? year : null,
     focusMonth: valid ? month : null,
@@ -149,9 +138,7 @@ export function MonthPage() {
                     ? t('month.scheduled.weekHint')
                     : tab === 'budgets'
                       ? t('month.budgets.subtitle')
-                      : t(`month.${tab}.subtitle`, {
-                          defaultValue: t('month.overview.subtitle'),
-                        })
+                      : t('month.wealth.subtitle')
             }
             action={
               headingAction ? (
@@ -195,18 +182,6 @@ export function MonthPage() {
 
           {monthRecord ? (
             <div className="flex flex-col gap-8">
-              {tab === 'overview' ? (
-                <OverviewTab
-                  year={year}
-                  month={month}
-                  label={label}
-                  summary={monthRecord.summary}
-                  currency={currency}
-                  netWorthCents={netWorthCents}
-                  onOpenWealth={() => setTab('wealth')}
-                />
-              ) : null}
-
               {tab === 'scheduled' ? (
                 <ScheduledTab
                   key={`${year}-${month}`}

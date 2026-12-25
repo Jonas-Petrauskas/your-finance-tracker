@@ -45,7 +45,7 @@ Vitest only picks up `src/**/*.test.ts`, not `.test.tsx`. Existing tests cover p
 - `pages/` compose; `components/<Area>/sections/` each render one block; `components/<Area>/shared/` holds that area's chrome; `components/ui/` stays generic; `hooks/` own queries, mutations and form state; `lib/` holds pure helpers.
 - All GraphQL documents are in `graphql/operations.ts`. There is no codegen: shapes in `lib/types.ts` are hand-written and must be kept in step with the server schema.
 - `ApolloAuthBridge` passes Clerk's `getToken` to the Apollo auth link in `lib/apollo.ts`.
-- `/months` is Home. `/months/:year/:month` is one page whose tabs (overview, scheduled, transactions, budgets, wealth, goals) come from `?tab=`; see `lib/monthTab.ts`. `useMonthWorkspace` is its central hook.
+- `/months` is Home. `/months/:year/:month` is one page whose tabs (scheduled, transactions, budgets, wealth, goals) come from `?tab=`, with transactions as the default; see `lib/monthTab.ts`. `useMonthWorkspace` is its central hook.
 - After a write, refetch Home and the open month with `homeAndMonthRefetch` in `lib/apolloRefetch.ts`.
 - User-facing copy goes in `i18n/locales/en.json`.
 - Show mutation errors in the form or `QueryStatus`.
