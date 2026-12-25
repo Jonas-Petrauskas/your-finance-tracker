@@ -3,6 +3,13 @@
     "title": "Pocket friend"
   },
   "common": {
+    "search": {
+      "results": "Search results",
+      "error": "Search could not load.",
+      "showAll": "Show all {{count}}",
+      "count_one": "{{count}} result",
+      "count_other": "{{count}} results"
+    },
     "loading": "Loading…",
     "loadingTitle": "Getting things ready",
     "loadingHint": "Pulling in your months and balances.",
@@ -162,14 +169,10 @@
       "aria": "Search transactions, bills and months",
       "open": "Open search",
       "close": "Close search",
-      "results": "Search results",
-      "loading": "Loading your months…",
-      "error": "Search could not load.",
       "latest": "Latest",
       "transactions": "Transactions",
       "bills": "Scheduled bills",
       "months": "Months",
-      "showAll": "Show all {{count}}",
       "none": "Nothing found. Try a name, an amount or a month.",
       "start": "No transactions yet. Once you add some, find them here.",
       "transfer": "Transfer",
@@ -177,9 +180,7 @@
       "unpaid": "Unpaid",
       "received": "Received",
       "expected": "Not received yet",
-      "off": "Turned off",
-      "count_one": "{{count}} result",
-      "count_other": "{{count}} results"
+      "off": "Turned off"
     },
     "monthsHeading": "Your months",
     "addMonth": "Add {{month}}",

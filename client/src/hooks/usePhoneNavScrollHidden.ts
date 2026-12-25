@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
+import { PHONE_MQ } from '../lib/breakpoints'
 
-const PHONE_MQ = '(max-width: 767px)'
 const TOP_PX = 12
 const DOWN_PX = 10
 const UP_PX = 6

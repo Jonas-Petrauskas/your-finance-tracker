@@ -120,6 +120,21 @@ export type GoalInput = {
   targetCents: number
 }
 
+/** Rows for the shared `SearchResults`, already formatted. */
+export type SearchRow = {
+  id: string
+  to: string
+  name: string
+  hint?: string
+  amount?: string
+}
+
+export type SearchGroup = {
+  key: string
+  title: string
+  rows: SearchRow[]
+}
+
 import i18n from '../i18n'
 
 export function categoryLabel(category: Category): string {

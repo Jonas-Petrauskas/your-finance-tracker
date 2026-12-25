@@ -15,6 +15,7 @@ import { useAddMonthTransaction } from '../hooks/useAddMonthTransaction'
 import { useHomeMonths } from '../hooks/useHomeMonths'
 import { useHomePulse } from '../hooks/useHomePulse'
 import { monthName, pickMonthToAdd } from '../lib/homePulse'
+import { homeTiles } from '../lib/homeTiles'
 import type { MonthListItem } from '../lib/types'
 
 function monthKey(month: MonthListItem) {
@@ -96,10 +97,12 @@ export function HomePage() {
               <div className="home-main">
                 <HomeWeekCheck pulse={pulse} currency={pulseState.currency} />
                 <HomeSquares
-                  pulse={pulse}
-                  currency={pulseState.currency}
-                  items={pulseState.items}
-                  transactions={pulseState.transactions}
+                  tiles={homeTiles({
+                    pulse,
+                    currency: pulseState.currency,
+                    items: pulseState.items,
+                    transactions: pulseState.transactions,
+                  })}
                 />
               </div>
             ) : showPulse ? (

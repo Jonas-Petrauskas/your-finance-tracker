@@ -143,8 +143,11 @@ html:has(.app-signed-in) ::selection {
   align-items: center;
   justify-content: center;
   gap: 9px;
+  min-height: 48px;
   border: 0;
+  border-radius: 12px;
   background: var(--add);
+  padding: 0 20px 0 16px;
   color: #121412;
   font-size: 15px;
   font-weight: 700;
@@ -182,8 +185,8 @@ html:has(.app-signed-in) ::selection {
   flex-shrink: 0;
 }
 
-/* Home: title, search, add. */
-.home-bar {
+/* Page top bar: title, search, one action. */
+.page-bar {
   position: sticky;
   top: 0;
   z-index: 30;
@@ -196,11 +199,11 @@ html:has(.app-signed-in) ::selection {
   transition: border-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.home-bar.is-scrolled {
+.page-bar.is-scrolled {
   border-color: var(--line);
 }
 
-.home-bar-title {
+.page-bar-title {
   flex: 1;
   color: var(--ink);
   font-size: 26px;
@@ -209,17 +212,17 @@ html:has(.app-signed-in) ::selection {
   line-height: 32px;
 }
 
-.home-bar-add {
+.page-bar-action {
   display: none;
 }
 
-.home-search-icon {
+.search-box-icon {
   width: 19px;
   height: 19px;
   flex-shrink: 0;
 }
 
-.home-search-toggle {
+.search-box-toggle {
   display: grid;
   width: 44px;
   height: 44px;
@@ -232,7 +235,7 @@ html:has(.app-signed-in) ::selection {
   cursor: pointer;
 }
 
-.home-search-field {
+.search-box-field {
   display: none;
   height: 48px;
   min-width: 0;
@@ -246,17 +249,17 @@ html:has(.app-signed-in) ::selection {
   color: var(--muted);
 }
 
-.home-search-field:focus-within {
+.search-box-field:focus-within {
   border-color: var(--brand);
   outline: 1px solid var(--brand);
 }
 
 /* The field around it shows the focus. */
-.app-signed-in .home-search-field input:focus-visible {
+.app-signed-in .search-box-field input:focus-visible {
   outline: 0;
 }
 
-.home-search-field input {
+.search-box-field input {
   width: 100%;
   min-width: 0;
   height: 100%;
@@ -270,16 +273,16 @@ html:has(.app-signed-in) ::selection {
   outline: 0;
 }
 
-.home-search-field input::placeholder {
+.search-box-field input::placeholder {
   color: var(--muted);
   opacity: 1;
 }
 
-.home-search-field input::-webkit-search-cancel-button {
+.search-box-field input::-webkit-search-cancel-button {
   display: none;
 }
 
-.home-search-field kbd {
+.search-box-field kbd {
   display: none;
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -290,16 +293,16 @@ html:has(.app-signed-in) ::selection {
   line-height: 20px;
 }
 
-.home-search-close {
+.search-box-close {
   display: none;
 }
 
-.home-search-panel {
+.search-panel {
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 
-.home-search-heading {
+.search-heading {
   margin-top: 12px;
   color: var(--muted);
   font-size: 13px;
@@ -307,11 +310,11 @@ html:has(.app-signed-in) ::selection {
   line-height: 20px;
 }
 
-.home-search-panel li + li {
+.search-panel li + li {
   border-top: 1px solid var(--line);
 }
 
-.home-search-row {
+.search-row {
   display: flex;
   min-height: 56px;
   align-items: center;
@@ -325,48 +328,48 @@ html:has(.app-signed-in) ::selection {
   text-decoration: none;
 }
 
-.home-search-row:hover,
-.home-search-row:focus-visible {
+.search-row:hover,
+.search-row:focus-visible {
   background: var(--panel-raised);
 }
 
-.app-signed-in .home-search-row:focus-visible {
+.app-signed-in .search-row:focus-visible {
   outline-offset: -2px;
 }
 
-.home-search-text {
+.search-row-text {
   display: grid;
   min-width: 0;
   flex: 1;
 }
 
-.home-search-name {
+.search-row-name {
   overflow: hidden;
   font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.home-search-hint {
+.search-row-hint {
   color: var(--muted);
   font-size: 13px;
   line-height: 18px;
 }
 
-.home-search-amount {
+.search-row-amount {
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
   font-weight: 700;
 }
 
-.home-search-note {
+.search-note {
   padding: 14px 0 10px;
   color: var(--muted);
   font-size: 15px;
   line-height: 22px;
 }
 
-.home-search-more {
+.search-more {
   min-height: 44px;
   color: var(--brand);
   font-size: 13px;
@@ -375,33 +378,33 @@ html:has(.app-signed-in) ::selection {
 }
 
 @media (max-width: 767px) {
-  .home-bar:has(.home-search.is-open) {
+  .page-bar:has(.search-box.is-open) {
     z-index: 45;
   }
 
-  .home-bar:has(.home-search.is-open) .home-bar-title,
-  .home-search.is-open .home-search-open {
+  .page-bar:has(.search-box.is-open) .page-bar-title,
+  .search-box.is-open .search-box-open {
     display: none;
   }
 
-  .home-search.is-open {
+  .search-box.is-open {
     display: flex;
     min-width: 0;
     flex: 1;
     gap: 8px;
   }
 
-  .home-search.is-open .home-search-field {
+  .search-box.is-open .search-box-field {
     display: flex;
   }
 
-  .home-search.is-open .home-search-close {
+  .search-box.is-open .search-box-close {
     display: grid;
     width: 48px;
     height: 48px;
   }
 
-  .home-search-panel {
+  .search-panel {
     position: absolute;
     top: 100%;
     right: 0;
@@ -413,26 +416,26 @@ html:has(.app-signed-in) ::selection {
   }
 
   /* Keep keyboard focus out of what the results cover. */
-  .app-signed-in:has(.home-search.is-open) .phone-nav,
-  .app-signed-in:has(.home-search.is-open) .phone-add,
-  .app-signed-in:has(.home-search.is-open) .home-bar ~ main {
+  .app-signed-in:has(.search-box.is-open) .phone-nav,
+  .app-signed-in:has(.search-box.is-open) .phone-add,
+  .app-signed-in:has(.search-box.is-open) .page-bar ~ main {
     visibility: hidden;
   }
 }
 
 @media (min-width: 768px) {
-  .home-bar {
+  .page-bar {
     gap: 16px;
     padding: 24px 36px 20px;
   }
 
-  .home-bar-title {
+  .page-bar-title {
     flex: none;
     font-size: 28px;
     line-height: 34px;
   }
 
-  .home-search {
+  .search-box {
     position: relative;
     min-width: 0;
     max-width: 440px;
@@ -440,24 +443,21 @@ html:has(.app-signed-in) ::selection {
     margin: 0 auto;
   }
 
-  .home-search-field {
+  .search-box-field {
     display: flex;
   }
 
-  .home-search-open,
+  .search-box-open,
   .app-signed-in .phone-add {
     display: none;
   }
 
-  .home-bar-add {
-    display: flex;
-    min-height: 48px;
+  .page-bar-action {
+    display: block;
     flex: none;
-    border-radius: 12px;
-    padding: 0 20px 0 16px;
   }
 
-  .home-search-panel {
+  .search-panel {
     position: absolute;
     top: calc(100% + 8px);
     left: 50%;
@@ -473,15 +473,15 @@ html:has(.app-signed-in) ::selection {
 
 @media (min-width: 1024px) {
   /* Same width as the add button, so search sits in the middle. */
-  .home-bar-title {
+  .page-bar-title {
     min-width: 177px;
   }
 
-  .home-search-field kbd {
+  .search-box-field kbd {
     display: block;
   }
 
-  .home-search-field:focus-within kbd {
+  .search-box-field:focus-within kbd {
     display: none;
   }
 }
@@ -1373,6 +1373,7 @@ html:has(.app-signed-in) ::selection {
   margin-left: -32px;
   border-radius: 999px;
   box-shadow: 0 0 0 6px var(--paper);
+  padding: 0;
   transform: translateY(-14px);
   transition:
     background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
@@ -2038,7 +2039,7 @@ html[data-signed-appearance='light'] .app-signed-in .page-loader-ring {
   .phone-nav-item,
   .add-button,
   .phone-add,
-  .home-bar {
+  .page-bar {
     transition: none;
   }
 

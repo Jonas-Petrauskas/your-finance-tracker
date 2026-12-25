@@ -27,6 +27,17 @@ A page may stay longer than 200 lines when the length is composition. Split when
 
 Each page is its own file for the browser too. Register it in `client/src/pages/lazyPages.ts` and import it from there, never from the page file, or it goes back into the main bundle.
 
+## Smart and dumb components
+
+Every component is one or the other. Never both.
+
+- **Smart** components connect. They call data hooks, hold feature state, and pass plain props down. They render other components, not detailed markup.
+- **Dumb** components draw. They get plain props and callbacks. They do not query, mutate, read app state, or work out totals, dates, or statuses. Formatting a value with a `lib/` helper is fine. Local state for display only, such as an expanded list, is fine.
+- Put focus, keyboard, and scroll behavior in a hook, such as `useSearchBox` or `useBodyScrollLock`.
+- Turn data into rows and labels in `lib/`, with a test.
+
+Look in `components/ui/` before writing a control. If a second place needs the same markup, move it to `components/ui/` and name it for what it is, not for the page that used it first. `SearchBox`, `SearchResults`, `PageTopBar`, and `AddButton` are examples: `HomeSearch` and `HomeTopBar` only connect them to Home.
+
 ## Extract when the job splits
 
 Extract a form when a page owns field state. Extract a hook when a page owns query or mutation flow. Extract a helper when the same money, date, or tab rule is used twice.

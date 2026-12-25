@@ -8,6 +8,7 @@ alwaysApply: true
 These jobs are enough for day-to-day work. Open `docs/CODE-STRUCTURE.md` only when splitting files or changing repo layout.
 
 - One job per file. Pages compose. Extract forms, hooks, and helpers when a file starts a second job.
+- Components are smart or dumb, never both. Smart ones call data hooks and pass props. Dumb ones only draw from props. Reuse `components/ui/` before writing a control.
 - Client copy lives in `en.json`. GraphQL documents live in `client/src/graphql/operations.ts`.
 - Server writes: require user, check ownership, validate, then write.
 - Leftover math stays in `server/src/modules/months/summary.ts`.

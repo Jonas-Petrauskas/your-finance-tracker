@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { PlusIcon } from '../../ui/icons'
 
 type Props = {
   /** Name of the month that will be created, e.g. "January". */
@@ -27,17 +28,7 @@ export function AddNextMonthButton({
           : 'border-[var(--line)] bg-[var(--panel-raised)] font-semibold text-[var(--ink)] hover:border-[var(--brand)]'
       }`}
     >
-      <svg
-        viewBox="0 0 15 15"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        className="size-[15px] shrink-0"
-        aria-hidden="true"
-      >
-        <path d="M7.5 3.1v8.8M3.1 7.5h8.8" />
-      </svg>
+      <PlusIcon className="size-[15px] shrink-0" strokeWidth={1.87} />
       {creating
         ? t('home.addingNextMonth')
         : t('home.addMonth', { month: monthName })}

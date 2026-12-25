@@ -3,12 +3,12 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { usePhoneNavHideMotion } from '../../../hooks/usePhoneNavHideMotion'
 import { usePhoneNavPill } from '../../../hooks/usePhoneNavPill'
+import { AddButton } from '../../ui/AddButton'
 import type { SidebarNavKey } from './AppSidebar'
 import {
   BudgetsNavIcon,
   HomeNavIcon,
   MoreNavIcon,
-  PlusIcon,
   ScheduledNavIcon,
   TransactionsNavIcon,
 } from './navIcons'
@@ -120,15 +120,12 @@ export function AppBottomNav({
         </div>
       </nav>
       {centerAdd ? (
-        <button
-          type="button"
+        <AddButton
+          label={t('home.addTransaction')}
           onClick={onAdd}
-          disabled={!onAdd}
-          aria-label={t('home.addTransaction')}
-          className="add-button phone-add"
-        >
-          <PlusIcon className="add-button-icon" />
-        </button>
+          iconOnly
+          className="phone-add"
+        />
       ) : null}
     </>
   )
