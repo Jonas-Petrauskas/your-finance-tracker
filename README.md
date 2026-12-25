@@ -12,7 +12,8 @@ Sign in with Google → week check, then scheduled bills and transactions.
 
 ## What it does
 
-- **Week check** — a liquid glass sphere for leftover, money in, and money out, with the leftover amount under the sphere and daily amount and days left on a small line, then scheduled bills and transactions
+- **Week check** — the leftover amount, a strip of the month’s days, the daily amount and days to go, a money stream, then the next bill and the latest transaction. A status line appears only when something needs attention. The flowing stream of light shows money in splitting into money out and what is left, with widths that match the amounts. Hover, focus, or tap Money in or Money out to light that stream
+- **Your months** — every month with what was left, under the week check: a grid on desktop, a row that scrolls sideways on phone and tablet. The add button names the next month, and a banner offers it when a new month has begun
 - **Navigation** — desktop sidebar that collapses to an icon rail; phone floating capsule with Home, Scheduled, Transactions, Budgets, and More. On phone the capsule hides on scroll down and returns on scroll up. Currency lives in Settings. Add stays at the top of every signed-in page
 - **Scheduled bills** — this week first, then a Monday-start month calendar; a day click lists that day’s items; mark paid; add / edit / turn off
 - **Transactions** — search, This month, and category filter; income-and-spend graph beside spend by category; day list; add at the bottom. Search matches name, amount, category, and label. The add form uses a date in the open month and an optional label. Scheduled items carry forward; transactions stay on their month
@@ -71,7 +72,7 @@ pnpm dev
 pnpm check   # typecheck, lint, test, client build
 ```
 
-**Add next month** copies scheduled bills, bank balance, and spend caps from the latest month. Transactions are not copied.
+**Adding the next month** copies scheduled bills, bank balance, and spend caps from the latest month. Transactions are not copied.
 
 ---
 

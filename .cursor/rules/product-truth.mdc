@@ -7,7 +7,7 @@ alwaysApply: true
 
 These constraints are the operating product truth. Open `PRODUCT.md` or `DESIGN.md` only when a money rule, scope, product copy, visual token, or page layout direction is in question. Do not re-read those files in full on every command.
 
-- Home answers the week check. A liquid glass sphere shows leftover, money in, and money out. The leftover amount sits under the sphere. A small line names the daily amount and days left. Daily amount = month leftover / days left in the month.
+- Home answers the week check. The leftover amount comes first, then the daily amount and days left. A status line shows only when the month is not fine. An animated money stream shows money in splitting into money out and what is left. Daily amount = month leftover / days left in the month.
 - Cash is unused in that number. Paid status does not change leftover.
 - Transfers are log-only. Say that cash and leftover stay the same.
 - Manual entry and file import only. Never imply a bank connection.

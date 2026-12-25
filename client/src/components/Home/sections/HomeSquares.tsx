@@ -1,7 +1,12 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { formatMoney } from '../../../lib/format'
-import { monthTabPath, type HomePulseSnapshot } from '../../../lib/homePulse'
+import {
+  billDayLabel,
+  isBillPastDue,
+  monthTabPath,
+  type HomePulseSnapshot,
+} from '../../../lib/homePulse'
 import type { RecurringItem, Transaction } from '../../../lib/types'
 
 type Props = {
@@ -11,68 +16,95 @@ type Props = {
   transactions: Transaction[]
 }
 
-export function HomeSquares({ pulse, currency, items, transactions }: Props) {
-  const { t } = useTranslation()
-  const nextBill = pulse.unpaidSoon[0]
-  const recent = [...transactions]
-    .sort((a, b) => b.occurredOn - a.occurredOn || a.name.localeCompare(b.name))
-    .slice(0, 2)
-  const scheduledCount = items.filter((item) => item.active).length
+type Tile = {
+  key: 'scheduled' | 'transactions'
+  title: string
+  name: string
+  hint: string
+  amount: string | null
+}
 
-  const squares = [
-    {
+export function HomeSquares({ pulse, currency, items, transactions }: Props) {
+  const { t, i18n } = useTranslation()
+  const { year, month } = pulse
+  const dayLabel = (day: number) => billDayLabel(year, month, day, i18n.language)
+
+  function billTile(): Tile {
+    const bill = pulse.unpaidSoon[0]
+    if (!bill) {
+      return {
+        key: 'scheduled',
+        title: t('home.squares.scheduled'),
+        name: t('home.squares.scheduledCount', {
+          count: items.filter((item) => item.active).length,
+        }),
+        hint: t('home.squares.scheduledClear'),
+        amount: null,
+      }
+    }
+    const hintKey = isBillPastDue(year, month, bill.billingDay)
+      ? 'home.squares.billWasDue'
+      : 'home.squares.billDue'
+    return {
       key: 'scheduled',
-      title: t('home.squares.scheduled'),
-      value: nextBill
-        ? nextBill.name
-        : t('home.squares.scheduledCount', { count: scheduledCount }),
-      hint: nextBill
-        ? t('home.squares.scheduledDue', {
-            amount: formatMoney(nextBill.amountCents, currency),
-          })
-        : t('home.squares.scheduledClear'),
-      to: monthTabPath(pulse.year, pulse.month, 'scheduled'),
-    },
-    {
+      title: t('home.squares.nextBill'),
+      name: bill.name,
+      hint: t(hintKey, { date: dayLabel(bill.billingDay) }),
+      amount: formatMoney(bill.amountCents, currency),
+    }
+  }
+
+  function transactionTile(): Tile {
+    const latest = [...transactions].sort(
+      (a, b) => b.occurredOn - a.occurredOn || a.name.localeCompare(b.name),
+    )[0]
+    if (!latest) {
+      return {
+        key: 'transactions',
+        title: t('home.squares.transactions'),
+        name: t('home.squares.transactionsEmpty'),
+        hint: t('home.squares.transactionsHint'),
+        amount: null,
+      }
+    }
+    return {
       key: 'transactions',
-      title: t('home.squares.transactions'),
-      value:
-        recent[0] != null
-          ? recent[0].name
-          : t('home.squares.transactionsEmpty'),
-      hint:
-        recent[0] != null
-          ? formatMoney(
-              recent[0].kind === 'EXPENSE'
-                ? -recent[0].amountCents
-                : recent[0].amountCents,
-              currency,
-            )
-          : t('home.squares.transactionsHint'),
-      to: monthTabPath(pulse.year, pulse.month, 'transactions'),
-    },
-  ] as const
+      title: t('home.squares.latestTransaction'),
+      name: latest.name,
+      hint: dayLabel(latest.occurredOn),
+      amount: formatMoney(
+        latest.kind === 'EXPENSE' ? -latest.amountCents : latest.amountCents,
+        currency,
+      ),
+    }
+  }
 
   return (
-    <section
-      className="grid grid-cols-2 gap-3 lg:gap-4"
-      aria-label={t('home.squares.aria')}
-    >
-      {squares.map((square) => (
+    <section className="home-tiles" aria-label={t('home.squares.aria')}>
+      {[billTile(), transactionTile()].map((tile) => (
         <Link
-          key={square.key}
-          to={square.to}
-          className="flex min-h-[132px] flex-col gap-2 rounded-[18px] border border-[var(--line)] bg-[var(--panel-raised)] p-4 lg:min-h-[168px] lg:p-5"
+          key={tile.key}
+          to={monthTabPath(year, month, tile.key)}
+          className="home-tile"
         >
-          <p className="text-[13px] font-medium text-[var(--muted)]">
-            {square.title}
-          </p>
-          <p className="display text-[22px] font-bold leading-7 text-[var(--ink)] lg:text-[26px]">
-            {square.value}
-          </p>
-          <p className="mt-auto text-[13px] leading-5 text-[var(--muted)]">
-            {square.hint}
-          </p>
+          <div className="home-tile-body">
+            <p className="home-tile-label">{tile.title}</p>
+            <p className="home-tile-name display">{tile.name}</p>
+            <p className="home-tile-label">{tile.hint}</p>
+          </div>
+          {tile.amount ? <p className="home-tile-amount">{tile.amount}</p> : null}
+          <svg
+            className="home-tile-arrow"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 10h12M11 5l5 5-5 5" />
+          </svg>
         </Link>
       ))}
     </section>

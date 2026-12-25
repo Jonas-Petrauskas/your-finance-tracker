@@ -1,4 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { HomeMonthStart } from '../components/Home/sections/HomeMonthStart'
 import { HomeMonthsSection } from '../components/Home/sections/HomeMonthsSection'
 import { HomeSquares } from '../components/Home/sections/HomeSquares'
 import { HomeWeekCheck } from '../components/Home/sections/HomeWeekCheck'
@@ -12,6 +14,7 @@ import { TransactionForm } from '../components/ui/TransactionForm'
 import { useAddMonthTransaction } from '../hooks/useAddMonthTransaction'
 import { useHomeMonths } from '../hooks/useHomeMonths'
 import { useHomePulse } from '../hooks/useHomePulse'
+import { monthName, pickMonthToAdd } from '../lib/homePulse'
 import type { MonthListItem } from '../lib/types'
 
 function monthKey(month: MonthListItem) {
@@ -19,6 +22,7 @@ function monthKey(month: MonthListItem) {
 }
 
 export function HomePage() {
+  const { i18n } = useTranslation()
   const {
     months,
     currency,
@@ -57,9 +61,22 @@ export function HomePage() {
     )
   }, [months, pendingDelete])
 
+  const monthToAdd = pickMonthToAdd(months)
+  const addMonthName = monthName(monthToAdd.year, monthToAdd.month, i18n.language)
+  const addMonthButton = (
+    <AddNextMonthButton
+      monthName={addMonthName}
+      creating={creating}
+      primary={monthToAdd.started}
+      onClick={() => void addNextMonth()}
+    />
+  )
+  const { pulse } = pulseState
+  const showPulse = pulse != null || (hasData && pulseState.loading)
+
   return (
     <>
-        <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-[18px] px-5 py-5 lg:max-w-none lg:gap-[22px] lg:px-9 lg:py-7">
+        <main className="flex w-full min-w-0 flex-1 flex-col gap-[18px] px-5 py-4 md:gap-[22px] md:px-9 md:py-7">
           <QueryStatus
             loading={loading}
             hasData={hasData}
@@ -70,40 +87,37 @@ export function HomePage() {
             }}
           />
 
-          {pulseState.pulse || (hasData && pulseState.loading) ? (
-            pulseState.pulse ? (
-              <>
-                <HomeWeekCheck
-                  pulse={pulseState.pulse}
-                  currency={pulseState.currency}
-                />
+          {hasData && monthToAdd.started ? (
+            <HomeMonthStart monthName={addMonthName} addButton={addMonthButton} />
+          ) : null}
+
+          <div className="home-layout">
+            {pulse ? (
+              <div className="home-main">
+                <HomeWeekCheck pulse={pulse} currency={pulseState.currency} />
                 <HomeSquares
-                  pulse={pulseState.pulse}
+                  pulse={pulse}
                   currency={pulseState.currency}
                   items={pulseState.items}
                   transactions={pulseState.transactions}
                 />
-              </>
-            ) : (
+              </div>
+            ) : showPulse ? (
               <WeekPulseSkeleton />
-            )
-          ) : null}
+            ) : null}
 
-          <div className="flex justify-start">
-            <AddNextMonthButton
-              creating={creating}
-              onClick={() => void addNextMonth()}
-            />
+            {hasData ? (
+              <HomeMonthsSection
+                months={months}
+                currency={currency}
+                addMonthName={addMonthName}
+                addButton={monthToAdd.started ? null : addMonthButton}
+                highlightedYear={highlightedMonth?.year ?? null}
+                highlightedMonth={highlightedMonth?.month ?? null}
+                onDelete={setPendingDelete}
+              />
+            ) : null}
           </div>
-
-          <HomeMonthsSection
-            months={months}
-            currency={currency}
-            hasData={hasData}
-            highlightedYear={highlightedMonth?.year ?? null}
-            highlightedMonth={highlightedMonth?.month ?? null}
-            onDelete={setPendingDelete}
-          />
         </main>
 
       <DeleteMonthConfirm

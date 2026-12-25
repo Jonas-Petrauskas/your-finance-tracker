@@ -9,12 +9,15 @@ import App from './App.tsx'
 import { ApolloAuthBridge } from './components/auth/ApolloAuthBridge.tsx'
 import './index.css'
 import { apolloClient } from './lib/apollo.ts'
+import { preloadFirstPage } from './pages/lazyPages.ts'
 
 const publishableKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY
 
 if (!publishableKey) {
   throw new Error('Missing VITE_CLERK_PUBLISHABLE_KEY')
 }
+
+preloadFirstPage(window.location.pathname)
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -1,16 +1,22 @@
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { ToastContainer } from 'react-toastify'
 import { RequireAuth } from './components/auth/RequireAuth'
 import { SignedInLayout } from './components/Home/shared/SignedInLayout'
-import { HomePage } from './pages/HomePage'
-import { LandingPage } from './pages/LandingPage'
-import { PrivacyPage, TermsPage } from './pages/LegalPage'
-import { MonthPage } from './pages/MonthPage'
-import { SettingsPage } from './pages/SettingsPage'
+import { PageBoundary } from './components/ui/PageBoundary'
+import {
+  HomePage,
+  LandingPage,
+  MonthPage,
+  PrivacyPage,
+  SettingsPage,
+  TermsPage,
+} from './pages/lazyPages'
 
 export default function App() {
+  const { pathname } = useLocation()
+
   return (
-    <>
+    <PageBoundary resetKey={pathname} fallback={null}>
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
@@ -36,6 +42,6 @@ export default function App() {
         autoClose={2500}
         className="app-toast-container"
       />
-    </>
+    </PageBoundary>
   )
 }

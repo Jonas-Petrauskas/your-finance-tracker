@@ -1,6 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import iconDots from '../../assets/home/icon-dots.svg'
 
 const OPEN_EVENT = 'finance:actions-menu-open'
 
@@ -137,15 +136,18 @@ export function ActionsMenu({ label, items, onOpenChange }: Props) {
         aria-expanded={open}
         aria-haspopup="menu"
         onClick={() => updateOpen(!open)}
-          className="flex min-h-11 min-w-11 items-center justify-center rounded-[7px] bg-[var(--panel)] p-[7px]"
+        className="flex min-h-11 min-w-11 items-center justify-center rounded-[12px] text-[var(--muted)] transition-colors duration-[160ms] hover:bg-[var(--panel-raised)] hover:text-[var(--ink)]"
+      >
+        <svg
+          viewBox="0 0 20 20"
+          fill="currentColor"
+          className="size-5"
+          aria-hidden="true"
         >
-          <img
-            src={iconDots}
-            alt=""
-            width={17}
-            height={17}
-            className="size-[17px] invert"
-          />
+          <circle cx="4.5" cy="10" r="1.5" />
+          <circle cx="10" cy="10" r="1.5" />
+          <circle cx="15.5" cy="10" r="1.5" />
+        </svg>
       </button>
 
       {open && position && typeof document !== 'undefined'

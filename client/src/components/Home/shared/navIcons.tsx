@@ -96,19 +96,3 @@ export function MoreNavIcon({ className }: IconProps) {
     </svg>
   )
 }
-
-export function CollapseNavIcon({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 20 20" fill="none" className={iconClass(className)} aria-hidden>
-      <path d="M12.2 4.8 7.4 10l4.8 5.2" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-export function ExpandNavIcon({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 20 20" fill="none" className={iconClass(className)} aria-hidden>
-      <path d="M7.8 4.8 12.6 10l-4.8 5.2" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}

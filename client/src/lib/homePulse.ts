@@ -27,7 +27,16 @@ export function monthTabPath(
   return tab && tab !== 'overview' ? `${base}?tab=${tab}` : base
 }
 
+export type WeekStatus =
+  | 'fine'
+  | 'zero'
+  | 'over'
+  | 'empty'
+  | 'incomplete'
+  | 'other-month'
+
 export type HomePulseSnapshot = {
+  status: WeekStatus
   year: number
   month: number
   label: string
@@ -54,6 +63,25 @@ export function isMonthIncomplete(items: RecurringItem[]) {
   return paydayIn && !hasBill
 }
 
+/** What Home may honestly say. "Fine" only means leftover is above zero. */
+export function weekStatus(params: {
+  year: number
+  month: number
+  incomeCents: number
+  expenseCents: number
+  leftCents: number
+  incomplete: boolean
+  today?: Date
+}): WeekStatus {
+  if (params.incomplete) return 'incomplete'
+  if (monthRelation(params.year, params.month, params.today) !== 'current') {
+    return 'other-month'
+  }
+  if (params.incomeCents === 0 && params.expenseCents === 0) return 'empty'
+  if (params.leftCents < 0) return 'over'
+  return params.leftCents === 0 ? 'zero' : 'fine'
+}
+
 const SOON_WINDOW_DAYS = 7
 
 /** Prefer calendar current month in the list; else latest chronologically. */
@@ -69,6 +97,30 @@ export function pickFocusMonth(
   return [...months].sort((a, b) =>
     a.year === b.year ? a.month - b.month : a.year - b.year,
   ).at(-1)!
+}
+
+export type MonthToAdd = {
+  year: number
+  month: number
+  /** True when tracking has fallen behind and this month has already begun. */
+  started: boolean
+}
+
+/** The month the server creates next: after the latest one, or this month first. */
+export function pickMonthToAdd(
+  months: Pick<MonthListItem, 'year' | 'month'>[],
+  today = new Date(),
+): MonthToAdd {
+  const monthIndex = (year: number, month: number) => year * 12 + month - 1
+  const current = monthIndex(today.getFullYear(), today.getMonth() + 1)
+  const next = months.length
+    ? Math.max(...months.map((entry) => monthIndex(entry.year, entry.month))) + 1
+    : current
+  return {
+    year: Math.floor(next / 12),
+    month: (next % 12) + 1,
+    started: months.length > 0 && next <= current,
+  }
 }
 
 export function listUnpaidSoon(
@@ -139,6 +191,13 @@ export function buildHomePulse(params: {
   }
 
   return {
+    status: weekStatus({
+      year: focus.year,
+      month: focus.month,
+      ...focus.summary,
+      incomplete,
+      today,
+    }),
     year: focus.year,
     month: focus.month,
     label: focus.label,
@@ -182,5 +241,26 @@ export function billDayLabel(
   return new Date(year, month - 1, day).toLocaleDateString(locale, {
     month: 'short',
     day: 'numeric',
+  })
+}
+
+export function isBillPastDue(
+  year: number,
+  month: number,
+  day: number,
+  today = new Date(),
+) {
+  const startOfToday = new Date(
+    today.getFullYear(),
+    today.getMonth(),
+    today.getDate(),
+  )
+  return new Date(year, month - 1, day) < startOfToday
+}
+
+/** e.g. "January". */
+export function monthName(year: number, month: number, locale = 'en') {
+  return new Date(year, month - 1, 1).toLocaleDateString(locale, {
+    month: 'long',
   })
 }

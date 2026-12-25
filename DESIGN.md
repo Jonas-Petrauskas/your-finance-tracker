@@ -108,11 +108,11 @@ components:
     textColor: "{colors.ink}"
     rounded: "{rounded.lg}"
     padding: "24px"
-  home-square:
-    backgroundColor: "{colors.panel-raised}"
+  home-tile:
+    backgroundColor: "{colors.panel}"
     textColor: "{colors.ink}"
     rounded: "{rounded.lg}"
-    padding: "16px"
+    padding: "18px 20px"
 ---
 
 # Design System: Pocket friend
@@ -135,7 +135,7 @@ Anti-references: Spendee premium rainbow, flashy orange, white page chrome in th
 
 ## Colors
 
-Charcoal ground, warm ink, and sand as the signed-in action color. Income marks money in. Expense marks money out on the week sphere.
+Charcoal ground, warm ink, and sand as the signed-in action color. Income marks money in. Expense marks money out on the week stream.
 
 ### Primary
 - **Sand** (`#c7bba6`): Primary signed-in actions, current nav, and focus. Used sparingly.
@@ -143,8 +143,8 @@ Charcoal ground, warm ink, and sand as the signed-in action color. Income marks 
 
 ### Neutral
 - **Void** (`#121412`): Dark page ground.
-- **Panel** (`#1b1e1b`): Week check, month cards, Settings panels.
-- **Panel raised** (`#242824`): Home squares and raised controls.
+- **Panel** (`#1b1e1b`): Week check, Home tiles, month cards, Settings panels.
+- **Panel raised** (`#242824`): Raised controls and selected fills.
 - **Line** (`#343a34`): 1px separation.
 - **Ink** (`#f4f1ea`): Body and amounts.
 - **Muted** (`#c8cec4`): Supporting copy.
@@ -171,7 +171,7 @@ Charcoal ground, warm ink, and sand as the signed-in action color. Income marks 
 Display and headlines use Plus Jakarta Sans. Body, labels, and controls use Figtree.
 
 ### Hierarchy
-- **Display** (700, 28px below 360px / 34px phone / 40px desktop, line-height 1, tracking -0.03em): Home leftover amount under the week sphere.
+- **Display** (700, 46px phone / 44px tablet / 48px desktop; 38px below 360px; amounts over 11 characters use 34px below 1024px and 28px below 360px; line-height 1.1, tracking -0.03em): Home leftover amount.
 - **Landing name** (700, 23px phone / clamp 27–54px desktop, line-height 0.95, tracking -0.03em): Pocket friend on `/`.
 - **Landing story** (700, clamp 38–74px, line-height 0.95, tracking -0.03em): Pinned chapter titles on `/`.
 - **Headline** (700, 28px phone / 36px desktop): Page titles such as Settings and month headings.
@@ -185,11 +185,11 @@ Display and headlines use Plus Jakarta Sans. Body, labels, and controls use Figt
 
 ## Layout
 
-Landing `/` opens on a void orbit of week check, easy add, scheduled bills, transactions, and leftover. The next section pins and reveals those five jobs one by one as the person scrolls. Home first viewport: compact week check with a liquid glass sphere, leftover under the sphere, and money in, money out, and leftover beside it, then two squares for scheduled bills and transactions. Add next month sits below the check. Desktop and tablet from 768px keep a labeled sidebar that can collapse to an icon rail. Phone Home uses the same check and two squares. Phone navigation is a floating capsule inset from the left, right, and bottom: Home, Scheduled, Transactions, Budgets, and More. Phone content pads above the capsule, including the safe area. On phone, the capsule slides away when the page scrolls down and returns when the page scrolls up.
+Landing `/` opens on a void orbit of week check, easy add, scheduled bills, transactions, and leftover. The next section pins and reveals those five jobs one by one as the person scrolls. Home answers the week check first: leftover, month strip and daily amount, then the money stream, which always runs left to right with Money in and Money out under its ends. Two tiles follow, Next bill and Latest transaction, then Your months. On phone the week check has no card: it sits on the page and the stream runs edge to edge, 104px high. From 768px it is a card with the amount left and the stream right. The months are cards under the tiles, with the add button beside the heading. Below 1024px they are one row, 204px to 300px each, that scrolls sideways. From 1024px they wrap in a grid of at least 220px columns. Desktop and tablet from 768px keep a labeled sidebar that can collapse to an icon rail. Until the person chooses, it starts collapsed below 1024px. Phone navigation is a floating capsule inset from the left, right, and bottom: Home, Scheduled, Transactions, Budgets, and More. Phone content pads above the capsule, including the safe area. On phone, the capsule slides away when the page scrolls down and returns when the page scrolls up.
 
 The always-visible Add action lives at the top of every signed-in page. Currency lives in Settings. The account button sits at the bottom of the desktop sidebar and in the phone More screen.
 
-Month cards use 18px gaps on phone and 22px on desktop. Home padding is 20px, then 36px from the large breakpoint.
+Home sections use 24px gaps. Tiles and month cards sit 8px apart, and tiles 12px from 768px. Home padding is 20px, then 36px from 768px.
 
 ## Elevation & Depth
 
@@ -205,8 +205,10 @@ Controls use 12px radius. Cards use 18px. Calendar day cells use 8px. The phone 
 
 ## Components
 
-- **Week pulse:** money in, money out, and leftover. A liquid glass sphere sits in the week check: champagne ribbons for leftover, sage for money in, muted coral for money out. The leftover amount and the caption left sit under the sphere, not inside it. Beside the sphere: Money in, Money out, and What is left. Under those facts, a small line names the daily amount and days left in the month. Negative leftover uses expense red. The liquid inside the sphere keeps moving. Reduced motion holds a still frame. Incomplete months show no daily amount on that small line. The leftover amount sits under the sphere at 28px below 360px, 34px on phone, and 40px on desktop. Incomplete months put Add your first bill first, after the incomplete title, at a 44px minimum height. The header Add stays at the top of the page.
-- **Home squares:** scheduled bills and transactions. Raised panel, 18px radius, 132px minimum height on phone.
+- **Week pulse:** money in, money out, and leftover. A fine month shows no status line; overspent, zero, empty, incomplete and other months show one across the top. The leftover amount always stays on one line, then a month strip: one bar per day, with past days in line color, today tallest in ink and the days ahead in sand (expense red when overspent), and the first and last date below from 768px. Under a 1px line, the daily amount and days to go are two 20px figures with 13px captions. When overspent, a short note replaces the daily amount. Incomplete and other months show no strip or figures. The money stream is fine fibers and particles: money in starts sage, then splits into sand for what is left and coral for money out. Widths match the amounts; a part that exists never drops below 2% of the stream. Coral rests quieter than sand. When overspent, the part with no income behind it joins at the split as a faint coral edge. Money in and Money out sit under the ends of the stream, and stack, left-aligned, when the stream is 240px wide or less. They are buttons without a border: hover, keyboard focus, or a tap gives them a raised fill and brightens and speeds up that stream. Money out fades what is left; money in lights everything. This light is the one exception to flat surfaces. Negative leftover uses expense red. The stream flows slowly; reduced motion holds a still frame. Without WebGL a flat drawing shows the same split. Incomplete months show no daily amount. Incomplete months put Add your first bill first, after the incomplete title, at a 44px minimum height. The header Add stays at the top of the page.
+- **Home tiles:** Next bill and Latest transaction, side by side under the week check. Panel fill, 14px radius on phone and 18px from 768px. Each shows a label, a name of at most two lines, a hint and an amount: under the text on phone, at the right from 768px. The bill hint says "Due Dec 28, already counted", or "Was due" once the day has passed, because leftover already includes it. With nothing to show, the tile falls back to the scheduled count or "No spends yet". Hover and keyboard focus grow the text a little, turn the name sand and slide in a sand arrow at the top right. A press shrinks the tile slightly. Reduced motion keeps the color and arrow without movement.
+- **Your months:** month name and what was left, expense red below zero. The current month says "This month" because the week check already shows its numbers. The whole row opens the month; Delete sits in the "…" menu. The add button names the month it creates, such as Add January.
+- **Month start banner:** when a new month has begun but was not added, a sand-bordered panel at the top of Home says so and holds the only add button, filled in sand.
 - **Add form:** amount focused first, then name, date, category, and optional label. Category required. Keep open clears amount, name, and label; date stays. Stay or Discard on a dirty close.
 - **Scheduled calendar:** this week first, then a Monday-start month. Today can still show unpaid or paid. A day click shows that day's items. Phone week strip scrolls sideways. Add scheduled bill sits at the bottom of the page.
 - **Transactions:** search, This month, and category filter. Search matches name, amount, category, and label. Income-and-spend graph beside spend by category. Day list below, with the label on the row when present. Add transaction sits at the bottom of the page. The chart is never named Cash flow.
@@ -227,5 +229,5 @@ Controls use 12px radius. Cards use 18px. Calendar day cells use 8px. The phone 
 - **Don't** copy Spendee's wallet home, merchant ranking, or premium chrome.
 - **Don't** use white pages in the dark appearance.
 - **Don't** hide unpaid status behind today's highlight.
-- **Don't** put Add next month above the week pulse.
+- **Don't** put the add-month button above the week pulse, unless a new month has begun and was not added yet.
 - **Don't** imply a bank connection in import UI.

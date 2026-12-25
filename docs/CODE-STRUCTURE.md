@@ -25,6 +25,8 @@ Pages wire hooks, sections, and modals. They do not own leftover math, GraphQL f
 
 A page may stay longer than 200 lines when the length is composition. Split when the page starts rendering a section's internals or holding mutation details.
 
+Each page is its own file for the browser too. Register it in `client/src/pages/lazyPages.ts` and import it from there, never from the page file, or it goes back into the main bundle.
+
 ## Extract when the job splits
 
 Extract a form when a page owns field state. Extract a hook when a page owns query or mutation flow. Extract a helper when the same money, date, or tab rule is used twice.

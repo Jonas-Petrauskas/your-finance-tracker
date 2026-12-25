@@ -4,33 +4,34 @@ export function WeekPulseSkeleton() {
   const { t } = useTranslation()
 
   return (
-    <section
-      className="flex w-full flex-col gap-[13px] rounded-[18px] border border-[var(--line)] bg-[var(--panel)] p-4 text-left"
+    <div
+      className="home-main"
       role="status"
       aria-live="polite"
       aria-busy="true"
       aria-label={t('home.pulse.loading')}
     >
-      <div className="flex items-center gap-2">
-        <div className="page-loader-bar h-2.5 w-20 rounded-full" />
-        <div className="ml-auto page-loader-bar h-2.5 w-14 rounded-full" />
+      <div className="week-check">
+        <div className="week-stream">
+          <div className="week-stream-answer">
+            <div className="page-loader-bar h-[50px] w-[264px] rounded-[12px]" />
+            <div className="page-loader-bar mt-2 h-4 w-32 rounded-full" />
+            <div className="page-loader-bar mt-[14px] h-7 rounded-[8px] md:mt-5 md:h-[34px]" />
+            <div className="page-loader-bar mt-[27px] h-[50px] w-48 rounded-[12px] md:mt-[57px]" />
+          </div>
+          <div className="week-stream-side">
+            <div className="week-stream-flow" />
+            <div className="week-stream-facts mx-0!">
+              <div className="page-loader-bar h-12 w-24 rounded-[12px]" />
+              <div className="page-loader-bar h-12 w-24 rounded-[12px]" />
+            </div>
+          </div>
+        </div>
       </div>
-
-      <div className="flex flex-col gap-2">
-        <div className="page-loader-bar h-14 w-44 rounded-[12px]" />
-        <div className="page-loader-bar h-4 w-36 rounded-full" />
+      <div className="home-tiles">
+        <div className="page-loader-bar home-tile" />
+        <div className="page-loader-bar home-tile" />
       </div>
-
-      <div className="page-loader-bar h-3.5 w-3/4 max-w-xs rounded-full" />
-
-      <div className="grid grid-cols-2 gap-3">
-        {Array.from({ length: 2 }, (_, index) => (
-          <div
-            key={index}
-            className="page-loader-bar h-[132px] min-w-0 rounded-[18px]"
-          />
-        ))}
-      </div>
-    </section>
+    </div>
   )
 }

@@ -1,12 +1,19 @@
 import { useTranslation } from 'react-i18next'
-import iconPlus from '../../../assets/home/icon-plus.svg'
 
 type Props = {
+  /** Name of the month that will be created, e.g. "January". */
+  monthName: string
   creating: boolean
+  primary?: boolean
   onClick: () => void
 }
 
-export function AddNextMonthButton({ creating, onClick }: Props) {
+export function AddNextMonthButton({
+  monthName,
+  creating,
+  primary = false,
+  onClick,
+}: Props) {
   const { t } = useTranslation()
 
   return (
@@ -14,16 +21,26 @@ export function AddNextMonthButton({ creating, onClick }: Props) {
       type="button"
       disabled={creating}
       onClick={onClick}
-      className="inline-flex w-fit shrink-0 items-center justify-center gap-[7px] rounded-[12px] border border-[var(--line)] bg-[var(--panel-raised)] px-[13px] py-[11px] text-[13px] font-semibold leading-[18px] text-[var(--ink)] disabled:opacity-50"
+      className={`inline-flex min-h-11 shrink-0 items-center justify-center gap-[7px] rounded-[12px] border px-4 text-[13px] leading-[18px] transition-colors duration-[160ms] disabled:opacity-50 ${
+        primary
+          ? 'border-[var(--brand)] bg-[var(--brand)] font-bold text-[var(--on-accent)]'
+          : 'border-[var(--line)] bg-[var(--panel-raised)] font-semibold text-[var(--ink)] hover:border-[var(--brand)]'
+      }`}
     >
-      <img
-        src={iconPlus}
-        alt=""
-        width={15}
-        height={15}
+      <svg
+        viewBox="0 0 15 15"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
         className="size-[15px] shrink-0"
-      />
-      {creating ? t('home.addingNextMonth') : t('home.addNextMonth')}
+        aria-hidden="true"
+      >
+        <path d="M7.5 3.1v8.8M3.1 7.5h8.8" />
+      </svg>
+      {creating
+        ? t('home.addingNextMonth')
+        : t('home.addMonth', { month: monthName })}
     </button>
   )
 }
