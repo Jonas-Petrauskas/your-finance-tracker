@@ -19,11 +19,18 @@ export type HomeSearchResults = {
 }
 
 type Options = {
-  query: string
   /** The month Home is about. Its copy of a bill is the one to show. */
   focusId: string | null
   categoryName: (category: Category) => string
   formattedAmount: (amountCents: number) => string
+}
+
+type Indexed<T> = { hit: T; entry: string; month: string }
+
+export type HomeSearchIndex = {
+  transactions: Indexed<TransactionHit>[]
+  bills: Indexed<BillHit>[]
+  months: { hit: SearchMonth; month: string }[]
 }
 
 function normalize(text: string) {
@@ -47,9 +54,7 @@ function amountText(amountCents: number, formatted: string) {
  * Every word must be found. A month name narrows the results, but at least one
  * word has to be in the entry itself, so "november" does not list all of November.
  */
-function matches(words: string[], own: string, monthLabel: string) {
-  const entry = normalize(own)
-  const month = normalize(monthLabel)
+function matches(words: string[], { entry, month }: Indexed<unknown>) {
   return (
     words.some((word) => entry.includes(word)) &&
     words.every((word) => entry.includes(word) || month.includes(word))
@@ -74,65 +79,81 @@ function newestTransactions(months: SearchMonth[]): TransactionHit[] {
     )
 }
 
-export function searchHome(
+/** Prepares the searchable text once, so typing stays fast with a long history. */
+export function indexMonths(
   months: SearchMonth[],
-  { query, focusId, categoryName, formattedAmount }: Options,
+  { focusId, categoryName, formattedAmount }: Options,
+): HomeSearchIndex {
+  const monthText = new Map(
+    months.map((month) => [month.id, normalize(month.label)]),
+  )
+
+  function indexed<T extends { month: SearchMonth }>(hit: T, parts: string[]) {
+    return {
+      hit,
+      entry: normalize(parts.join(' ')),
+      month: monthText.get(hit.month.id) ?? '',
+    }
+  }
+
+  return {
+    transactions: newestTransactions(months).map((hit) => {
+      const { transaction } = hit
+      return indexed(hit, [
+        transaction.name,
+        transaction.kind === 'TRANSFER'
+          ? ''
+          : categoryName(transaction.category),
+        transaction.label?.name ?? '',
+        amountText(
+          transaction.amountCents,
+          formattedAmount(transaction.amountCents),
+        ),
+      ])
+    }),
+    bills: [...months]
+      .sort((a, b) => {
+        if (a.id === focusId) return -1
+        if (b.id === focusId) return 1
+        return monthOrder(b) - monthOrder(a)
+      })
+      .flatMap((month) =>
+        month.items.map((item) =>
+          indexed({ month, item }, [
+            item.name,
+            categoryName(item.category),
+            amountText(item.amountCents, formattedAmount(item.amountCents)),
+          ]),
+        ),
+      ),
+    months: [...months]
+      .sort((a, b) => monthOrder(b) - monthOrder(a))
+      .map((month) => ({ hit: month, month: monthText.get(month.id) ?? '' })),
+  }
+}
+
+export function searchHome(
+  index: HomeSearchIndex,
+  query: string,
 ): HomeSearchResults {
   const words = normalize(query).split(/\s+/).filter(Boolean)
   if (words.length === 0) return { transactions: [], bills: [], months: [] }
 
-  const transactions = newestTransactions(months).filter(
-    ({ month, transaction }) =>
-      matches(
-        words,
-        [
-          transaction.name,
-          transaction.kind === 'TRANSFER'
-            ? ''
-            : categoryName(transaction.category),
-          transaction.label?.name ?? '',
-          amountText(
-            transaction.amountCents,
-            formattedAmount(transaction.amountCents),
-          ),
-        ].join(' '),
-        month.label,
-      ),
-  )
-
   // Bills are copied into every month, so each one is listed once.
-  const seen = new Set<string>()
-  const bills = [...months]
-    .sort((a, b) => {
-      if (a.id === focusId) return -1
-      if (b.id === focusId) return 1
-      return monthOrder(b) - monthOrder(a)
-    })
-    .flatMap((month) => month.items.map((item) => ({ month, item })))
-    .filter(({ month, item }) => {
-      const key = `${item.direction}:${normalize(item.name)}`
-      if (seen.has(key)) return false
-      const found = matches(
-        words,
-        [
-          item.name,
-          categoryName(item.category),
-          amountText(item.amountCents, formattedAmount(item.amountCents)),
-        ].join(' '),
-        month.label,
-      )
-      if (found) seen.add(key)
-      return found
-    })
+  const bills = new Map<string, BillHit>()
+  for (const entry of index.bills) {
+    const { item } = entry.hit
+    const key = `${item.direction}:${normalize(item.name)}`
+    if (!bills.has(key) && matches(words, entry)) bills.set(key, entry.hit)
+  }
 
   return {
-    transactions,
-    bills,
-    months: [...months]
-      .sort((a, b) => monthOrder(b) - monthOrder(a))
-      .filter((month) => {
-        const label = normalize(month.label)
-        return words.every((word) => label.includes(word))
-      }),
+    transactions: index.transactions
+      .filter((entry) => matches(words, entry))
+      .map((entry) => entry.hit),
+    bills: [...bills.values()],
+    months: index.months
+      .filter(({ month }) => words.every((word) => month.includes(word)))
+      .map((entry) => entry.hit),
   }
 }

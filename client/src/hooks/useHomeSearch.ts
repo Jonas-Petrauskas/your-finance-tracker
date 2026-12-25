@@ -1,13 +1,18 @@
 import { useQuery } from '@apollo/client'
 import { useMemo } from 'react'
 import { GET_HOME_SEARCH } from '../graphql/operations'
-import { formatMoney } from '../lib/format'
+import { moneyFormatter } from '../lib/format'
 import { pickFocusMonth } from '../lib/homePulse'
-import { latestTransactions, searchHome, type SearchMonth } from '../lib/homeSearch'
-import { categoryLabel, type MonthListItem } from '../lib/types'
+import {
+  indexMonths,
+  latestTransactions,
+  searchHome,
+  type SearchMonth,
+} from '../lib/homeSearch'
+import { categoryLabel } from '../lib/types'
 
 type SearchData = {
-  months: Array<SearchMonth & MonthListItem>
+  months: SearchMonth[]
   settings: { currency: string }
 }
 
@@ -17,33 +22,39 @@ const LATEST_COUNT = 3
 export function useHomeSearch(query: string, enabled: boolean) {
   const { data, loading, error, refetch } = useQuery<SearchData>(
     GET_HOME_SEARCH,
-    { skip: !enabled },
+    { skip: !enabled, notifyOnNetworkStatusChange: true },
   )
   const months = data?.months
   const currency = data?.settings.currency ?? 'EUR'
 
+  const index = useMemo(
+    () =>
+      months
+        ? indexMonths(months, {
+            focusId: pickFocusMonth(months)?.id ?? null,
+            categoryName: categoryLabel,
+            formattedAmount: moneyFormatter(currency),
+          })
+        : null,
+    [months, currency],
+  )
+
   const results = useMemo(() => {
-    if (!months) return null
-    if (!query.trim()) {
-      return {
-        transactions: latestTransactions(months, LATEST_COUNT),
-        bills: [],
-        months: [],
-      }
+    if (!months || !index) return null
+    if (query.trim()) return searchHome(index, query)
+    return {
+      transactions: latestTransactions(months, LATEST_COUNT),
+      bills: [],
+      months: [],
     }
-    return searchHome(months, {
-      query,
-      focusId: pickFocusMonth(months)?.id ?? null,
-      categoryName: categoryLabel,
-      formattedAmount: (cents) => formatMoney(cents, currency),
-    })
-  }, [months, query, currency])
+  }, [months, index, query])
 
   return {
     results,
     currency,
     loading: loading && !data,
-    error: Boolean(error) && !data,
-    retry: () => void refetch(),
+    error: Boolean(error) && !loading && !data,
+    // A failed retry shows up as `error` again.
+    retry: () => void refetch().catch(() => {}),
   }
 }

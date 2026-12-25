@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { latestTransactions, searchHome, type SearchMonth } from './homeSearch'
+import { indexMonths, latestTransactions, searchHome, type SearchMonth } from './homeSearch'
 import type { RecurringItem, Transaction } from './types'
 
 function tx(id: string, name: string, more: Partial<Transaction> = {}): Transaction {
@@ -57,12 +57,12 @@ const november: SearchMonth = {
 const months = [november, january, december]
 
 function run(query: string) {
-  const found = searchHome(months, {
-    query,
+  const index = indexMonths(months, {
     focusId: 'dec',
     categoryName: (category) => category.toLowerCase(),
     formattedAmount: (cents) => `€${(cents / 100).toFixed(2)}`,
   })
+  const found = searchHome(index, query)
   return {
     transactions: found.transactions.map((hit) => hit.transaction.id),
     bills: found.bills.map((hit) => hit.item.id),

@@ -1,10 +1,16 @@
 import i18n from '../i18n'
 
-export function formatMoney(amountCents: number, currency: string): string {
-  return new Intl.NumberFormat(i18n.language, {
+/** Creating a formatter is slow, so reuse one when formatting many amounts. */
+export function moneyFormatter(currency: string) {
+  const format = new Intl.NumberFormat(i18n.language, {
     style: 'currency',
     currency,
-  }).format(amountCents / 100)
+  })
+  return (amountCents: number) => format.format(amountCents / 100)
+}
+
+export function formatMoney(amountCents: number, currency: string): string {
+  return moneyFormatter(currency)(amountCents)
 }
 
 /** Parse a decimal money string into positive integer cents. */

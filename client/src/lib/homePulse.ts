@@ -85,10 +85,10 @@ export function weekStatus(params: {
 const SOON_WINDOW_DAYS = 7
 
 /** Prefer calendar current month in the list; else latest chronologically. */
-export function pickFocusMonth(
-  months: MonthListItem[],
+export function pickFocusMonth<T extends { year: number; month: number }>(
+  months: T[],
   today = new Date(),
-): MonthListItem | null {
+): T | null {
   if (months.length === 0) return null
   const y = today.getFullYear()
   const m = today.getMonth() + 1

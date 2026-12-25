@@ -59,11 +59,17 @@ export const GET_HOME = gql`
   }
 `
 
-/** Every month with its entries, for search on Home. */
+/**
+ * Every month with its entries, for search on Home. Settings has no id, so ask
+ * for all of its fields: a partial copy would replace the cached one.
+ */
 export const GET_HOME_SEARCH = gql`
   query GetHomeSearch {
     months {
-      ${MONTH_LIST_FIELDS}
+      id
+      year
+      month
+      label
       items {
         ${ITEM_FIELDS}
       }
@@ -73,6 +79,8 @@ export const GET_HOME_SEARCH = gql`
     }
     settings {
       currency
+      appearance
+      language
     }
   }
 `

@@ -33,8 +33,9 @@ export function SignedInShell({
   children,
 }: Props) {
   useApplySignedSettings()
-  const isHome = activeKey === 'months'
   const location = useLocation()
+  // A broken month link also marks Home in the nav, but it is not Home.
+  const isHome = /^\/months\/?$/.test(location.pathname)
   const locationKey = `${location.pathname}${location.search}`
   const [more, setMore] = useState({ open: false, key: locationKey })
   const moreOpen = more.open && more.key === locationKey
