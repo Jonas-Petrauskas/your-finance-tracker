@@ -58,10 +58,11 @@ Confirmed from the 21 Dec 2026 Spendee review:
 - Keep log-only transfers. Say on the form and the list that cash and leftover stay the same.
 - Month and category spend caps sit beside the week check. Progress is spent versus cap. Caps do not change leftover or the daily amount.
 - Keep the monthly paid / received ritual. Show unpaid or paid color even when the day is today. Scheduled bills shows this week first, then the month. Make calendar days clickable.
+- Home search: one field finds transactions, scheduled bills, and months across all months. It opens the month page that holds the result. The Transactions page keeps its own search within one month.
 - Transactions page: search, This month, category filter, income-and-spend graph, and spend by category. Real date control comes with the add form.
 - Expand categories a bit toward Spendee, still a short list, no custom categories.
 - Add labels as a second tag on transactions.
-- Phone Home can reach Scheduled bills and Transactions without opening a month first. Phone uses bottom navigation: Home, Scheduled, Transactions, Budgets, and More. The phone capsule hides when the page scrolls down and returns when the page scrolls up.
+- Phone Home can reach Scheduled bills and Transactions without opening a month first. Phone uses bottom navigation: Home, Scheduled, Transactions, Budgets, and More. On Home, Add transaction takes the middle and Budgets is reached through More. The phone capsule hides when the page scrolls down and returns when the page scrolls up.
 - Add CSV/XLSX import and CSV export. Import is file-based. It is not a bank connection.
 - Settings: currency, appearance (light, dark, or system), and language.
 - Clarify projected wealth so leftover is not read as extra cash already in hand.
@@ -74,7 +75,7 @@ Out of scope:
 - Wallet-first home.
 - Recurrence cadences beyond monthly.
 - Custom categories.
-- Search and command palette until the week number is honest.
+- Command palette.
 - Passcode and hide amounts.
 - First-run setup, landing rewrite, and legal pages in this pass.
 

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   phoneNavActive,
+  phoneNavKeys,
   sidebarItems,
   sidebarKeyFromLocation,
 } from './sidebarNav'
@@ -32,6 +33,18 @@ describe('sidebarKeyFromLocation', () => {
     expect(sidebarKeyFromLocation('/months/2026/12', '?tab=bills')).toBe(
       'scheduled',
     )
+  })
+})
+
+describe('phoneNavKeys', () => {
+  it('drops Budgets only when the add button sits in the middle', () => {
+    expect(phoneNavKeys(true)).toEqual(['months', 'scheduled', 'transactions'])
+    expect(phoneNavKeys(false)).toEqual([
+      'months',
+      'scheduled',
+      'transactions',
+      'budgets',
+    ])
   })
 })
 

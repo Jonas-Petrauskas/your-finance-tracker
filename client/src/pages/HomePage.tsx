@@ -76,7 +76,7 @@ export function HomePage() {
 
   return (
     <>
-        <main className="flex w-full min-w-0 flex-1 flex-col gap-[18px] px-5 py-4 md:gap-[22px] md:px-9 md:py-7">
+        <main className="flex w-full min-w-0 flex-1 flex-col gap-[18px] px-5 pt-1 pb-4 md:gap-[22px] md:px-9 md:pb-7">
           <QueryStatus
             loading={loading}
             hasData={hasData}

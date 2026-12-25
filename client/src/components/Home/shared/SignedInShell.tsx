@@ -10,6 +10,7 @@ import {
 import { AppBottomNav } from './AppBottomNav'
 import { AppMoreScreen } from './AppMoreScreen'
 import { AppSidebar, type SidebarNavKey } from './AppSidebar'
+import { HomeTopBar } from './HomeTopBar'
 import { SignedInTopBar } from './SignedInTopBar'
 
 type Props = {
@@ -32,6 +33,7 @@ export function SignedInShell({
   children,
 }: Props) {
   useApplySignedSettings()
+  const isHome = activeKey === 'months'
   const location = useLocation()
   const locationKey = `${location.pathname}${location.search}`
   const [more, setMore] = useState({ open: false, key: locationKey })
@@ -68,7 +70,11 @@ export function SignedInShell({
           focusMonth={navMonth}
         />
         <div className="flex min-w-0 flex-1 flex-col pb-[var(--phone-nav-pad)] md:pb-0">
-          <SignedInTopBar onAdd={onAdd} />
+          {isHome ? (
+            <HomeTopBar onAdd={onAdd} />
+          ) : (
+            <SignedInTopBar onAdd={onAdd} />
+          )}
           {children}
         </div>
         <AppBottomNav
@@ -77,6 +83,8 @@ export function SignedInShell({
           focusMonth={navMonth}
           moreOpen={moreOpen}
           hidden={phoneNavHidden}
+          centerAdd={isHome}
+          onAdd={onAdd}
           onMore={() => setMore({ open: true, key: locationKey })}
         />
       </div>

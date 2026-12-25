@@ -59,6 +59,24 @@ export const GET_HOME = gql`
   }
 `
 
+/** Every month with its entries, for search on Home. */
+export const GET_HOME_SEARCH = gql`
+  query GetHomeSearch {
+    months {
+      ${MONTH_LIST_FIELDS}
+      items {
+        ${ITEM_FIELDS}
+      }
+      transactions {
+        ${TRANSACTION_FIELDS}
+      }
+    }
+    settings {
+      currency
+    }
+  }
+`
+
 export const GET_MONTH = gql`
   query GetMonth($year: Int!, $month: Int!) {
     monthByDate(year: $year, month: $month) {

@@ -21,14 +21,14 @@ export function HomeWeekCheck({ pulse, currency }: Props) {
   const monthName = pulse.label.split(' ')[0] ?? pulse.label
   const { status } = pulse
 
-  // A fine month needs no headline, but the page still needs a heading.
+  // A fine month needs no headline, but the section still needs a heading.
   const intro = status === 'fine' ? (
-    <h1 className="sr-only">{pulse.label}</h1>
+    <h2 className="sr-only">{pulse.label}</h2>
   ) : (
     <div className="week-stream-intro">
-      <h1 className="week-stream-status display">
+      <h2 className="week-stream-status display">
         {status === 'other-month' ? pulse.label : t(STATUS_KEYS[status])}
-      </h1>
+      </h2>
       {status === 'incomplete' ? (
         <>
           <Link
