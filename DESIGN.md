@@ -145,7 +145,7 @@ Charcoal ground, warm ink, and sand as the signed-in action color. Add transacti
 
 ### Neutral
 - **Void** (`#121412`): Dark page ground.
-- **Panel** (`#1b1e1b`): Week check, Home tiles, month cards, Settings panels.
+- **Panel** (`#1b1e1b`): Week check, Home tiles, the month list, Settings panels.
 - **Panel raised** (`#242824`): Raised controls and selected fills.
 - **Line** (`#343a34`): 1px separation.
 - **Ink** (`#f4f1ea`): Body and amounts.
@@ -188,11 +188,11 @@ Landing `/` is one screen without a navbar. A rounded panel (32px, 28px on phone
 
 The logo is the name with a green wave as its "w". The tick, taken from the end of that wave, stands in for it in the collapsed sidebar, the loading screen and the browser tab.
 
-Home answers the week check first: leftover, month strip and daily amount, then the money stream, which always runs left to right with Money in and Money out under its ends. Two tiles follow, Next bill and Latest transaction, then Your months. On phone the week check has no card: it sits on the page and the stream runs edge to edge, 104px high. From 768px it is a card with the amount left and the stream right. The months are cards under the tiles, with the add button beside the heading. Below 1024px they are one row, 204px to 300px each, that scrolls sideways. From 1024px they wrap in a grid of at least 220px columns. Desktop and tablet from 768px keep a labeled sidebar that can collapse to an icon rail. Until the person chooses, it starts collapsed below 1024px. Phone navigation is a floating capsule inset from the left, right, and bottom: Home, Scheduled, Transactions, Budgets, and More. Phone content pads above the capsule, including the safe area. On phone, the capsule slides away when the page scrolls down and returns when the page scrolls up.
+Home answers the week check first: leftover, month strip and daily amount, then the money stream, which always runs left to right with Money in and Money out under its ends. Two tiles follow, Next bill and Latest transaction, then Your months. On phone the week check has no card: it sits on the page and the stream runs edge to edge, 104px high. From 768px it is a card with the amount left and the stream right. The months are one panel under the tiles, with the add button beside the heading: one 56px row per month, newest first, name left and amount right. It shows 10 rows, and Show all opens the rest. Desktop and tablet from 768px keep a labeled sidebar that can collapse to an icon rail. Until the person chooses, it starts collapsed below 1024px. Phone navigation is a floating capsule inset from the left, right, and bottom: Home, Scheduled, Transactions, Budgets, and More. Phone content pads above the capsule, including the safe area. On phone, the capsule slides away when the page scrolls down and returns when the page scrolls up.
 
 Home has a sticky top bar in one row: title, search (at most 440px, centered), and Add transaction at the right. A 1px line appears under it once the page scrolls. On phone the bar holds the title and a search icon, and the add button is a 64px green circle in the middle of the bottom capsule. It stays when the capsule slides away. On Home, Budgets is reached through More to make that room. The other signed-in pages keep the sand Add at the top and all five capsule items. Currency lives in Settings. The account button sits at the bottom of the desktop sidebar and in the phone More screen.
 
-Home sections use 24px gaps. Tiles and month cards sit 8px apart, and tiles 12px from 768px. Home padding is 20px, then 36px from 768px.
+Home sections use 24px gaps. Tiles sit 8px apart, 12px from 768px. Home padding is 20px, then 36px from 768px.
 
 ## Elevation & Depth
 

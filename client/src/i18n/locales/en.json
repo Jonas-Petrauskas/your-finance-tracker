@@ -226,6 +226,8 @@
       "off": "Turned off"
     },
     "monthsHeading": "Your months",
+    "monthsShowAll": "Show all {{total}} months",
+    "monthsShowFewer": "Show fewer",
     "addMonth": "Add {{month}}",
     "addingNextMonth": "Adding…",
     "emptyMonths": "No months yet. Tap “Add {{month}}” to start tracking.",
