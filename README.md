@@ -1,4 +1,4 @@
-# Pocket friend
+# FineFlow
 
 Money tracking that stays out of your way. Sign in and answer **“am I fine this week?”** in under a minute.
 

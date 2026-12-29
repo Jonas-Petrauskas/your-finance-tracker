@@ -1,5 +1,5 @@
 ---
-name: Pocket friend
+name: FineFlow
 description: Quiet dark cashflow companion with a personal month ledger
 colors:
   void: "#121412"
@@ -116,7 +116,7 @@ components:
     padding: "18px 20px"
 ---
 
-# Design System: Pocket friend
+# Design System: FineFlow
 
 ## Overview
 
@@ -124,7 +124,7 @@ components:
 
 The first screen is the week check, not a widget board. Surfaces are low-contrast charcoal. Type stays Figtree and Plus Jakarta Sans. Accent is sand, used sparingly. Paid and received use a muted sage-green. Unpaid uses a muted amber, never a neon warning.
 
-Signed-in screens default to void `#121412`, sand `#c7bba6`, and lighter ink. Settings can switch appearance to light or system. Light keeps Soft Ledger paper and ink until a later light pass. `/` is the Pocket friend landing: a moving feature orbit, then a pinned scroll story. Legal pages can keep Soft Ledger.
+Signed-in screens default to void `#121412`, sand `#c7bba6`, and lighter ink. Settings can switch appearance to light or system. Light keeps Soft Ledger paper and ink until a later light pass. `/` is the FineFlow landing: one dark screen led by the money stream, whatever the appearance setting. Legal pages can keep Soft Ledger.
 
 Anti-references: Spendee premium rainbow, flashy orange, white page chrome in the dark appearance, wallet-first dashboards, category-budget rings as the home hero.
 
@@ -162,7 +162,7 @@ Charcoal ground, warm ink, and sand as the signed-in action color. Add transacti
 ### Named Rules
 **The Quiet Ground Rule.** Dark appearance never uses a pure white page. White panels belong to light Soft Ledger only.
 
-**The Sand Accent Rule.** Sand is the signed-in action color. Add green belongs to one button, Add transaction on Home, so the main action stands out. Never use it for status, income, or a second button. Income stays sage.
+**The Sand Accent Rule.** Sand is the signed-in action color. Add green belongs to one button per screen: Add transaction on Home and Get started (or Open app) on the landing page. The logo wave is the only other green mark. Never use it for status, income, or a second button. Income stays sage.
 
 ## Typography
 
@@ -173,11 +173,9 @@ Display and headlines use Plus Jakarta Sans. Body, labels, and controls use Figt
 
 ### Hierarchy
 - **Display** (700, 46px phone / 44px tablet / 48px desktop; 38px below 360px; amounts over 11 characters use 34px below 1024px and 28px below 360px; line-height 1.1, tracking -0.03em): Home leftover amount.
-- **Landing name** (700, 23px phone / clamp 27–54px desktop, line-height 0.95, tracking -0.03em): Pocket friend on `/`.
-- **Landing story** (700, clamp 38–74px, line-height 0.95, tracking -0.03em): Pinned chapter titles on `/`.
+- **Landing question** (700, clamp 42–58px phone / clamp 56–112px from 768px, line-height 1, tracking -0.04em): "Am I fine this week?" on `/`.
 - **Headline** (700, 28px phone / 36px desktop): Page titles such as Settings and month headings.
 - **Title** (700, 22px): Square values and More title.
-- **Story body** (500, 18px): Landing chapter copy.
 - **Body** (500, 15px): Supporting week-check copy.
 - **Control** (500, 14px): Signed-in controls.
 - **Caption** (500, 13px): Hints and square labels.
@@ -186,7 +184,11 @@ Display and headlines use Plus Jakarta Sans. Body, labels, and controls use Figt
 
 ## Layout
 
-Landing `/` opens on a void orbit of week check, easy add, scheduled bills, transactions, and leftover. The next section pins and reveals those five jobs one by one as the person scrolls. Home answers the week check first: leftover, month strip and daily amount, then the money stream, which always runs left to right with Money in and Money out under its ends. Two tiles follow, Next bill and Latest transaction, then Your months. On phone the week check has no card: it sits on the page and the stream runs edge to edge, 104px high. From 768px it is a card with the amount left and the stream right. The months are cards under the tiles, with the add button beside the heading. Below 1024px they are one row, 204px to 300px each, that scrolls sideways. From 1024px they wrap in a grid of at least 220px columns. Desktop and tablet from 768px keep a labeled sidebar that can collapse to an icon rail. Until the person chooses, it starts collapsed below 1024px. Phone navigation is a floating capsule inset from the left, right, and bottom: Home, Scheduled, Transactions, Budgets, and More. Phone content pads above the capsule, including the safe area. On phone, the capsule slides away when the page scrolls down and returns when the page scrolls up.
+Landing `/` is one screen without a navbar. The money stream carries example figures, labeled Example month: from 768px it runs left to right across the full width, with the question bottom left and the buttons bottom right. On phone it runs down towards the question, and the logo and amounts sit beside it. Pointing at an amount lights its part of the stream, and particles make way for the mouse. With reduced motion the stream stands still. Short, wide windows hide the amounts.
+
+The logo is the name with a green wave as its "w". The tick, taken from the end of that wave, stands in for it in the collapsed sidebar, the loading screen and the browser tab.
+
+Home answers the week check first: leftover, month strip and daily amount, then the money stream, which always runs left to right with Money in and Money out under its ends. Two tiles follow, Next bill and Latest transaction, then Your months. On phone the week check has no card: it sits on the page and the stream runs edge to edge, 104px high. From 768px it is a card with the amount left and the stream right. The months are cards under the tiles, with the add button beside the heading. Below 1024px they are one row, 204px to 300px each, that scrolls sideways. From 1024px they wrap in a grid of at least 220px columns. Desktop and tablet from 768px keep a labeled sidebar that can collapse to an icon rail. Until the person chooses, it starts collapsed below 1024px. Phone navigation is a floating capsule inset from the left, right, and bottom: Home, Scheduled, Transactions, Budgets, and More. Phone content pads above the capsule, including the safe area. On phone, the capsule slides away when the page scrolls down and returns when the page scrolls up.
 
 Home has a sticky top bar in one row: title, search (at most 440px, centered), and Add transaction at the right. A 1px line appears under it once the page scrolls. On phone the bar holds the title and a search icon, and the add button is a 64px green circle in the middle of the bottom capsule. It stays when the capsule slides away. On Home, Budgets is reached through More to make that room. The other signed-in pages keep the sand Add at the top and all five capsule items. Currency lives in Settings. The account button sits at the bottom of the desktop sidebar and in the phone More screen.
 

@@ -12,7 +12,7 @@ They are not looking for a dense accounting practice. Mid-month money questions 
 
 ## Product Purpose
 
-Pocket friend is a calm cashflow companion with a personal month ledger behind it. Home answers the week check. The month holds the supporting work.
+FineFlow is a calm cashflow companion with a personal month ledger behind it. Home answers the week check. The month holds the supporting work.
 
 Promise: know if you're fine this week, in under a minute.
 
@@ -40,7 +40,7 @@ Confirmed now:
 - Clerk Google sign-in. Each account sees only its own data.
 - Platform is web, used on phone and desktop.
 - EUR-first, with a currency setting for EUR, USD, GBP, and BRL.
-- Current routes: `/`, `/privacy`, `/terms`, `/months`, `/months/:year/:month`, `/settings`. `/` is the Pocket friend landing: an orbiting feature stage, then a pinned scroll story of five product jobs. `/setup` currently redirects to `/months`.
+- Current routes: `/`, `/privacy`, `/terms`, `/months`, `/months/:year/:month`, `/settings`. `/` is the FineFlow landing: one screen with an example money stream running across it, the question "Am I fine this week?", and Get started and Sign in. It has no navbar and nothing to scroll to. Signed-in visitors see Open app instead. `/setup` currently redirects to `/months`.
 - Transactions support income, expense, and log-only transfer.
 - Transactions can carry one optional label. Starter labels are Coffee, Lunch, Must Haves, and Wants. The person can add their own labels.
 - The add form uses a date control limited to the open month.
@@ -75,7 +75,7 @@ Out of scope:
 - Custom categories.
 - Command palette.
 - Passcode and hide amounts.
-- First-run setup, landing rewrite, and legal pages in this pass.
+- First-run setup and legal pages in this pass.
 
 Preserve for future design work:
 - The week-check promise.
@@ -88,9 +88,9 @@ Open:
 
 ## Brand Commitments
 
-The product name is Pocket friend. The line under it is: Money tracking that stays out of your way.
+The product name is FineFlow. The "w" in the logo is a green wave that ends as a tick, and the tick alone is the icon. The line under it is: Money tracking that stays out of your way.
 
-Visual direction from the 21 Dec 2026 review: a quieter dark theme, without Spendee's flashy premium styling. Signed-in screens follow that quiet dark system by default. Settings can switch appearance to light or system. Light keeps Soft Ledger paper and ink until a later light pass. `/` is the Pocket friend landing: an orbiting feature stage, then a pinned scroll story. Legal pages can keep Soft Ledger. Do not treat leftover redesign artifacts as a locked brand.
+Visual direction from the 21 Dec 2026 review: a quieter dark theme, without Spendee's flashy premium styling. Signed-in screens follow that quiet dark system by default. Settings can switch appearance to light or system. Light keeps Soft Ledger paper and ink until a later light pass. `/` is the FineFlow landing: one screen with an example money stream running across it, the question "Am I fine this week?", and Get started and Sign in. Legal pages can keep Soft Ledger. Do not treat leftover redesign artifacts as a locked brand.
 
 ## Evidence on Hand
 

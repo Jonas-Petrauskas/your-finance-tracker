@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { moneyStreamShape, STREAM_THICKNESS, streamPartPath } from './moneyStream'
+import { HOME_PATH, moneyStreamShape, streamPartPath } from './moneyStream'
+import { LANDING_PHONE_LOOK, LANDING_WIDE_LOOK } from './streamLooks'
 
 describe('moneyStreamShape', () => {
   it('splits the stream by what is left', () => {
@@ -21,7 +22,7 @@ describe('moneyStreamShape', () => {
 
   it('stays inside the box when there is only spending', () => {
     const shape = moneyStreamShape(0, 5_000)
-    expect(shape.startOffset + STREAM_THICKNESS).toBeLessThan(1)
+    expect(shape.startOffset + HOME_PATH.thickness[0]).toBeLessThan(1)
   })
 
   it('marks a month with nothing logged', () => {
@@ -45,5 +46,24 @@ describe('streamPartPath', () => {
     const shape = moneyStreamShape(0, 5_000)
     expect(streamPartPath(shape, 'out')).toBeNull()
     expect(streamPartPath(shape, 'missing')).not.toBeNull()
+  })
+
+  it.each([
+    ['wide', LANDING_WIDE_LOOK.path],
+    ['phone', LANDING_PHONE_LOOK.path],
+  ])('keeps the %s landing stream inside the page', (_, path) => {
+    const shape = moneyStreamShape(290_000, 72_000, path)
+    for (const part of ['leftover', 'out'] as const) {
+      const numbers = streamPartPath(shape, part, path)?.match(/-?\d+\.\d+/g)
+      expect(numbers?.every((n) => Number(n) >= 0 && Number(n) <= 100)).toBe(true)
+    }
+  })
+
+  it('runs down the box when the path is vertical', () => {
+    const { path } = LANDING_PHONE_LOOK
+    const shape = moneyStreamShape(290_000, 72_000, path)
+    const edge = ((path.startCentre - path.thickness[0] / 2) * 100).toFixed(2)
+    const drawn = streamPartPath(shape, 'leftover', path)
+    expect(drawn?.startsWith(`M${edge} 0.00 L${edge} 3.13`)).toBe(true)
   })
 })
