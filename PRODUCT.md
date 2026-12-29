@@ -90,14 +90,14 @@ Open:
 
 The product name is FineFlow. The "w" in the logo is a green wave that ends as a tick, and the tick alone is the icon. The line under it is: Money tracking that stays out of your way.
 
-Visual direction from the 21 Dec 2026 review: a quieter dark theme, without Spendee's flashy premium styling. Signed-in screens follow that quiet dark system by default. Settings can switch appearance to light or system. Light keeps Soft Ledger paper and ink until a later light pass. `/` is the FineFlow landing: one screen with the question "Am I fine this week?", Get started and Sign in, and an example money stream that shows what came in, what is left and what went out. Legal pages can keep Soft Ledger. Do not treat leftover redesign artifacts as a locked brand.
+Visual direction from the 21 Dec 2026 review: a quieter dark theme, without Spendee's flashy premium styling. Signed-in screens follow that quiet dark system by default. Settings can switch appearance to light or system. Light keeps Soft Ledger paper and ink until a later light pass. `/` is the FineFlow landing: one screen with the question "Am I fine this week?", Get started and Sign in, and an example money stream that shows what came in, what is left and what went out. Privacy and Terms use the same dark panel without the stream. Do not treat leftover redesign artifacts as a locked brand.
 
 ## Evidence on Hand
 
 - Live demo named in README: https://your-finance-tracker.pages.dev
 - Product copy in `README.md` and `client/src/i18n/locales/en.json`
 - No testimonials, customer counts, press, or case studies. Do not fabricate them.
-- Privacy and terms pages are prototype placeholders, not published legal policy.
+- Privacy and terms pages describe what the app does today, for a service open to everyone. No lawyer has reviewed them. The contact email in `client/src/lib/legal.ts` is still empty and must be set before launch. Update them when stored data, providers or account deletion change.
 - Do not claim bank sync. File import is not a bank connection.
 
 ## Product Principles
