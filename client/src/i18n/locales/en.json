@@ -55,16 +55,17 @@
   "landing": {
     "brand": "FineFlow",
     "title": "Am I fine this week?",
-    "line": "Add what comes in and what goes out. See what is left for each day.",
+    "line": "See what is left for each day.",
+    "noBank": "No bank connection.",
+    "account": "Have an account?",
     "start": "Get started",
     "signIn": "Sign in",
     "openApp": "Open app",
     "facts": {
-      "in": "Money in",
-      "left": "What is left",
-      "out": "Money out"
+      "in": "In",
+      "left": "Left",
+      "out": "Out"
     },
-    "example": "Example month",
     "privacy": "Privacy",
     "terms": "Terms",
     "streamAria": "Example of money coming in and splitting into what is left and money out."

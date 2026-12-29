@@ -17,8 +17,6 @@ export type StreamShape = {
 
 /** Where the stream runs in its box. Offsets are the position of lane 0. */
 export type StreamPath = {
-  /** Flows top to bottom instead of left to right. */
-  vertical: boolean
   /** Thickness of all lanes together, at the start and at the end. */
   thickness: readonly [number, number]
   startCentre: number
@@ -32,8 +30,17 @@ export type StreamPath = {
   bleed: number
 }
 
+/** An opening in the strands where text can sit. Sizes are in pixels. */
+export type StreamGap = {
+  /** Middle of the opening along the stream, from 0 to 1. */
+  at: number
+  halfWidth: number
+  halfHeight: number
+}
+
+export type StreamGaps = Record<StreamFact, StreamGap>
+
 export const HOME_PATH: StreamPath = {
-  vertical: false,
   thickness: [0.62, 0.62],
   startCentre: 0.5,
   leftOffset: 0.04,
@@ -100,6 +107,24 @@ function laneAcross(
   return base + (end - base) * smoothstep(path.outBend, along)
 }
 
+/** Middle of a gap in percent of the box, so text can be placed in it. */
+export function streamGapPoint(
+  shape: StreamShape,
+  path: StreamPath,
+  fact: StreamFact,
+  at: number,
+) {
+  const lane = {
+    in: shape.incomeShare / 2,
+    left: shape.leftShare / 2,
+    out: (shape.leftShare + shape.incomeShare) / 2,
+  }[fact]
+  return {
+    x: (at * (1 + 2 * path.bleed) - path.bleed) * 100,
+    y: laneAcross(path, shape, lane, fact === 'out', at) * 100,
+  }
+}
+
 const OUTLINE_STEPS = 32
 
 /** Filled outline of one part, in a 100 by 100 box. Null when it has no width. */
@@ -121,8 +146,7 @@ export function streamPartPath(
     Array.from({ length: OUTLINE_STEPS + 1 }, (_, step) => {
       const along = begin + ((1 - begin) * step) / OUTLINE_STEPS
       const across = laneAcross(path, shape, lane, part !== 'leftover', along)
-      const [x, y] = path.vertical ? [across, along] : [along, across]
-      return `${(x * 100).toFixed(2)} ${(y * 100).toFixed(2)}`
+      return `${(along * 100).toFixed(2)} ${(across * 100).toFixed(2)}`
     })
 
   return `M${[...edge(from), ...edge(to).reverse()].join(' L')} Z`

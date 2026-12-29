@@ -40,7 +40,7 @@ Confirmed now:
 - Clerk Google sign-in. Each account sees only its own data.
 - Platform is web, used on phone and desktop.
 - EUR-first, with a currency setting for EUR, USD, GBP, and BRL.
-- Current routes: `/`, `/privacy`, `/terms`, `/months`, `/months/:year/:month`, `/settings`. `/` is the FineFlow landing: one screen with an example money stream running across it, the question "Am I fine this week?", and Get started and Sign in. It has no navbar and nothing to scroll to. Signed-in visitors see Open app instead. `/setup` currently redirects to `/months`.
+- Current routes: `/`, `/privacy`, `/terms`, `/months`, `/months/:year/:month`, `/settings`. `/` is the FineFlow landing: one screen with the question "Am I fine this week?", Get started and Sign in, and an example money stream that shows what came in, what is left and what went out. It has no navbar and nothing to scroll to. Signed-in visitors see Open app instead. `/setup` currently redirects to `/months`.
 - Transactions support income, expense, and log-only transfer.
 - Transactions can carry one optional label. Starter labels are Coffee, Lunch, Must Haves, and Wants. The person can add their own labels.
 - The add form uses a date control limited to the open month.
@@ -90,7 +90,7 @@ Open:
 
 The product name is FineFlow. The "w" in the logo is a green wave that ends as a tick, and the tick alone is the icon. The line under it is: Money tracking that stays out of your way.
 
-Visual direction from the 21 Dec 2026 review: a quieter dark theme, without Spendee's flashy premium styling. Signed-in screens follow that quiet dark system by default. Settings can switch appearance to light or system. Light keeps Soft Ledger paper and ink until a later light pass. `/` is the FineFlow landing: one screen with an example money stream running across it, the question "Am I fine this week?", and Get started and Sign in. Legal pages can keep Soft Ledger. Do not treat leftover redesign artifacts as a locked brand.
+Visual direction from the 21 Dec 2026 review: a quieter dark theme, without Spendee's flashy premium styling. Signed-in screens follow that quiet dark system by default. Settings can switch appearance to light or system. Light keeps Soft Ledger paper and ink until a later light pass. `/` is the FineFlow landing: one screen with the question "Am I fine this week?", Get started and Sign in, and an example money stream that shows what came in, what is left and what went out. Legal pages can keep Soft Ledger. Do not treat leftover redesign artifacts as a locked brand.
 
 ## Evidence on Hand
 

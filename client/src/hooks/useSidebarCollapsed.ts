@@ -1,4 +1,5 @@
-import { useState, useSyncExternalStore } from 'react'
+import { useState } from 'react'
+import { useMediaQuery } from './useMediaQuery'
 
 const STORAGE_KEY = 'finance.sidebar.collapsed'
 // An upright tablet has no room for the labeled sidebar beside the page.
@@ -13,18 +14,9 @@ function readSaved() {
   }
 }
 
-function subscribeNarrow(onChange: () => void) {
-  const media = window.matchMedia(NARROW)
-  media.addEventListener('change', onChange)
-  return () => media.removeEventListener('change', onChange)
-}
-
 export function useSidebarCollapsed() {
   const [saved, setSaved] = useState(readSaved)
-  const narrow = useSyncExternalStore(
-    subscribeNarrow,
-    () => window.matchMedia(NARROW).matches,
-  )
+  const narrow = useMediaQuery(NARROW)
   // Follow the screen until the person picks a side.
   const collapsed = saved ?? narrow
 

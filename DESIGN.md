@@ -124,7 +124,7 @@ components:
 
 The first screen is the week check, not a widget board. Surfaces are low-contrast charcoal. Type stays Figtree and Plus Jakarta Sans. Accent is sand, used sparingly. Paid and received use a muted sage-green. Unpaid uses a muted amber, never a neon warning.
 
-Signed-in screens default to void `#121412`, sand `#c7bba6`, and lighter ink. Settings can switch appearance to light or system. Light keeps Soft Ledger paper and ink until a later light pass. `/` is the FineFlow landing: one dark screen led by the money stream, whatever the appearance setting. Legal pages can keep Soft Ledger.
+Signed-in screens default to void `#121412`, sand `#c7bba6`, and lighter ink. Settings can switch appearance to light or system. Light keeps Soft Ledger paper and ink until a later light pass. `/` is the FineFlow landing: one dark screen with the money stream inside a rounded panel, whatever the appearance setting. Legal pages can keep Soft Ledger.
 
 Anti-references: Spendee premium rainbow, flashy orange, white page chrome in the dark appearance, wallet-first dashboards, category-budget rings as the home hero.
 
@@ -140,7 +140,7 @@ Charcoal ground, warm ink, and sand as the signed-in action color. Add transacti
 
 ### Primary
 - **Sand** (`#c7bba6`): Primary signed-in actions, current nav, and focus. Used sparingly.
-- **Add green** (`#3fd98a`, hover `#67e6a5`): The Add transaction button on Home, in dark and light. Nothing else.
+- **Add green** (`#3fd98a`, hover `#67e6a5`): The Add transaction button on Home, in dark and light, the main button on the landing page, and the logo wave. On light pages the wave uses the darker `#1c9e5b` (`--flow`). Nothing else.
 - **On accent** (`#121412`): Text on sand and on add green.
 
 ### Neutral
@@ -173,7 +173,7 @@ Display and headlines use Plus Jakarta Sans. Body, labels, and controls use Figt
 
 ### Hierarchy
 - **Display** (700, 46px phone / 44px tablet / 48px desktop; 38px below 360px; amounts over 11 characters use 34px below 1024px and 28px below 360px; line-height 1.1, tracking -0.03em): Home leftover amount.
-- **Landing question** (700, clamp 42–58px phone / clamp 56–112px from 768px, line-height 1, tracking -0.04em): "Am I fine this week?" on `/`.
+- **Landing question** (700, clamp 40–52px on two lines on phone / clamp 52–96px on one line from 768px, line-height 1.04, tracking -0.04em): "Am I fine this week?" on `/`.
 - **Headline** (700, 28px phone / 36px desktop): Page titles such as Settings and month headings.
 - **Title** (700, 22px): Square values and More title.
 - **Body** (500, 15px): Supporting week-check copy.
@@ -184,7 +184,7 @@ Display and headlines use Plus Jakarta Sans. Body, labels, and controls use Figt
 
 ## Layout
 
-Landing `/` is one screen without a navbar. The money stream carries example figures, labeled Example month: from 768px it runs left to right across the full width, with the question bottom left and the buttons bottom right. On phone it runs down towards the question, and the logo and amounts sit beside it. Pointing at an amount lights its part of the stream, and particles make way for the mouse. With reduced motion the stream stands still. Short, wide windows hide the amounts.
+Landing `/` is one screen without a navbar. A rounded panel (32px, 28px on phone) on `#0e100e` holds everything, centered: logo, question, one line of text, buttons, stream, then Privacy and Terms. On phone the buttons sit under the stream, full width. The stream runs left to right and its strands part around three made-up amounts: In, Left and Out, in whole euros. The amounts count up from zero once as the stream reaches them. Pointing at an amount lights its part of the stream, and the strands bend away from the mouse. With reduced motion the stream stands still and the amounts show at once.
 
 The logo is the name with a green wave as its "w". The tick, taken from the end of that wave, stands in for it in the collapsed sidebar, the loading screen and the browser tab.
 

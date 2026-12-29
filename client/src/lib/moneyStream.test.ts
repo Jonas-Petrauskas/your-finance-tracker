@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { HOME_PATH, moneyStreamShape, streamPartPath } from './moneyStream'
+import {
+  HOME_PATH,
+  moneyStreamShape,
+  streamGapPoint,
+  streamPartPath,
+  type StreamFact,
+} from './moneyStream'
 import { LANDING_PHONE_LOOK, LANDING_WIDE_LOOK } from './streamLooks'
 
 describe('moneyStreamShape', () => {
@@ -58,12 +64,20 @@ describe('streamPartPath', () => {
       expect(numbers?.every((n) => Number(n) >= 0 && Number(n) <= 100)).toBe(true)
     }
   })
+})
 
-  it('runs down the box when the path is vertical', () => {
-    const { path } = LANDING_PHONE_LOOK
+describe('streamGapPoint', () => {
+  it.each([
+    ['wide', LANDING_WIDE_LOOK],
+    ['phone', LANDING_PHONE_LOOK],
+  ])('puts each %s landing amount in its own part', (_, { path, gaps }) => {
     const shape = moneyStreamShape(290_000, 72_000, path)
-    const edge = ((path.startCentre - path.thickness[0] / 2) * 100).toFixed(2)
-    const drawn = streamPartPath(shape, 'leftover', path)
-    expect(drawn?.startsWith(`M${edge} 0.00 L${edge} 3.13`)).toBe(true)
+    const point = (fact: StreamFact) =>
+      streamGapPoint(shape, path, fact, gaps[fact].at)
+    expect(point('in').x).toBeLessThan(25)
+    expect(point('in').y).toBeCloseTo(path.startCentre * 100, -1)
+    expect(point('left').y).toBeLessThan(point('in').y)
+    expect(point('out').y).toBeGreaterThan(point('in').y)
+    expect(point('out').y).toBeLessThan(95)
   })
 })

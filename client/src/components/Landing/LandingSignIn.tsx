@@ -1,9 +1,6 @@
 import { SignInButton, SignUpButton, useAuth } from '@clerk/react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
-
-const startClass = 'landing-button is-main'
-const signInClass = 'landing-button'
+import { LandingButton, LandingButtonLink } from './shared/LandingButton'
 
 export function LandingSignIn() {
   const { t } = useTranslation()
@@ -11,21 +8,20 @@ export function LandingSignIn() {
 
   if (isLoaded && isSignedIn) {
     return (
-      <Link to="/months" className={startClass}>
-        {t('landing.openApp')}
-      </Link>
+      <LandingButtonLink to="/months">{t('landing.openApp')}</LandingButtonLink>
     )
   }
 
   const start = (
-    <button type="button" className={startClass} disabled={!isLoaded}>
+    <LandingButton main disabled={!isLoaded}>
       {t('landing.start')}
-    </button>
+    </LandingButton>
   )
   const signIn = (
-    <button type="button" className={signInClass} disabled={!isLoaded}>
+    <LandingButton disabled={!isLoaded}>
+      <span className="landing-account">{t('landing.account')}</span>
       {t('landing.signIn')}
-    </button>
+    </LandingButton>
   )
 
   // Clerk's buttons only work once it has loaded.

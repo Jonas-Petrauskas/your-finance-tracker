@@ -14,7 +14,7 @@ import {
   Vector3,
   WebGLRenderer,
 } from 'three'
-import type { StreamFact, StreamShape } from '../../lib/moneyStream'
+import type { StreamFact, StreamGap, StreamShape } from '../../lib/moneyStream'
 import { PHONE_MQ } from '../../lib/breakpoints'
 import type { StreamLook } from '../../lib/streamLooks'
 
@@ -59,7 +59,9 @@ uniform float uPixelRatio;
 uniform float uPoints;
 uniform float uLight;
 uniform vec3 uGlow; // in, out, left
-uniform float uVertical;
+uniform vec3 uGapIn; // middle, half width, half height
+uniform vec3 uGapLeft;
+uniform vec3 uGapOut;
 uniform float uBleed;
 uniform float uOutFollows;
 uniform float uParticleSize;
@@ -74,6 +76,14 @@ uniform vec3 uOut;
 uniform vec3 uLeft;
 uniform vec3 uNeutral;
 varying vec4 vColor;
+
+// Strands part around text. Each keeps its side, so none cross the opening.
+float part(vec3 gap, float along, float low, float high) {
+  if (gap.y <= 0.0) return 0.0;
+  float t = (along - gap.x) / gap.y;
+  float side = (aSeed.x - (low + high) * 0.5) / max((high - low) * 0.5, 0.001);
+  return (side < 0.0 ? -1.0 : 1.0) * gap.z * exp(-t * t * t * t) * (1.0 - 0.62 * min(1.0, abs(side)));
+}
 
 void main() {
   float lane = aSeed.x;
@@ -92,12 +102,15 @@ void main() {
   // Neighbouring fibers weave over each other instead of running in rows.
   across += 0.02 * (aSeed.w - 0.5) * sin(along * (5.0 + 5.0 * aSeed.z) + aSeed.w * 6.2832 + uTime * 0.35);
   across += uPoints * (aSeed.w - 0.5) * 0.016;
+  across += part(uGapIn, along, 0.0, uIncomeShare);
+  across += mix(part(uGapLeft, along, 0.0, uLeftShare), part(uGapOut, along, uLeftShare, uIncomeShare), isOut);
 
   float run = along * (1.0 + 2.0 * uBleed) - uBleed;
-  vec2 place = mix(vec2(run, across), vec2(across, run), uVertical);
+  vec2 place = vec2(run, across);
   vec2 away = (place - uPointer.xy) * uSize;
   float push = exp(-dot(away, away) / 16000.0) * uPointer.z;
-  place += normalize(away + 0.001) * push * 26.0 / uSize;
+  // Eases to nothing at the mouse itself, so fibers bend instead of tearing.
+  place += away / (length(away) + 70.0) * push * 46.0 / uSize;
 
   gl_Position = vec4(place.x * 2.0 - 1.0, 1.0 - place.y * 2.0, 0.0, 1.0);
   // Mostly fine dust, with a few larger sparks.
@@ -227,7 +240,9 @@ export function createMoneyStreamScene(
     uPixelRatio: { value: 1 },
     uLight: { value: 0 },
     uGlow: { value: new Vector3() },
-    uVertical: { value: path.vertical ? 1 : 0 },
+    uGapIn: { value: new Vector3() },
+    uGapLeft: { value: new Vector3() },
+    uGapOut: { value: new Vector3() },
     uBleed: { value: path.bleed },
     uOutFollows: { value: path.outFollows ? 1 : 0 },
     uParticleSize: { value: look.particleSize },
@@ -384,6 +399,15 @@ export function createMoneyStreamScene(
       renderer.setPixelRatio(ratio)
       renderer.setSize(width, height, false)
       uniforms.uSize.value.set(width, height)
+      if (look.gaps) {
+        const { in: inGap, left, out } = look.gaps
+        const run = width * (1 + 2 * path.bleed)
+        const fit = (target: Vector3, gap: StreamGap) =>
+          target.set(gap.at, gap.halfWidth / run, gap.halfHeight / height)
+        fit(uniforms.uGapIn.value, inGap)
+        fit(uniforms.uGapLeft.value, left)
+        fit(uniforms.uGapOut.value, out)
+      }
       render()
     },
     dispose() {
