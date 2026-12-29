@@ -1,31 +1,55 @@
-import { SignInButton, useAuth } from '@clerk/react'
+import { SignInButton, SignUpButton, useAuth } from '@clerk/react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
-
-const signInClass =
-  'inline-flex min-h-11 items-center justify-center rounded-[12px] bg-[#c7bba6] px-4 text-[14px] font-bold text-[#121412]'
+import { LandingButton, LandingButtonLink } from './shared/LandingButton'
 
 export function LandingSignIn() {
   const { t } = useTranslation()
   const { isLoaded, isSignedIn } = useAuth()
 
-  if (!isLoaded) {
-    return <span className={`${signInClass} opacity-60`}>{t('landing.signIn')}</span>
+  if (isLoaded && isSignedIn) {
+    return (
+      <LandingButtonLink to="/months">{t('landing.openApp')}</LandingButtonLink>
+    )
   }
 
-  if (isSignedIn) {
+  const start = (
+    <LandingButton main disabled={!isLoaded}>
+      {t('landing.start')}
+    </LandingButton>
+  )
+  const signIn = (
+    <LandingButton disabled={!isLoaded}>
+      <span className="landing-account">{t('landing.account')}</span>
+      {t('landing.signIn')}
+    </LandingButton>
+  )
+
+  // Clerk's buttons only work once it has loaded.
+  if (!isLoaded) {
     return (
-      <Link to="/months" className={signInClass}>
-        {t('landing.openApp')}
-      </Link>
+      <>
+        {start}
+        {signIn}
+      </>
     )
   }
 
   return (
-    <SignInButton mode="modal" forceRedirectUrl="/months">
-      <button type="button" className={signInClass}>
-        {t('landing.signIn')}
-      </button>
-    </SignInButton>
+    <>
+      <SignUpButton
+        mode="modal"
+        forceRedirectUrl="/months"
+        signInForceRedirectUrl="/months"
+      >
+        {start}
+      </SignUpButton>
+      <SignInButton
+        mode="modal"
+        forceRedirectUrl="/months"
+        signUpForceRedirectUrl="/months"
+      >
+        {signIn}
+      </SignInButton>
+    </>
   )
 }

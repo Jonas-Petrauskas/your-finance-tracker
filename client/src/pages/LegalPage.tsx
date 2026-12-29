@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import brandMark from '../assets/brand-mark.svg'
+import { BrandLogo } from '../components/ui/BrandLogo'
 import iconBack from '../assets/landing/icon-back.svg'
 
 type LegalDoc = 'privacy' | 'terms'
@@ -25,20 +25,7 @@ function LegalPage({ doc }: { doc: LegalDoc }) {
             <img src={iconBack} alt="" width={16} height={16} className="shrink-0" />
             <span>{t('legal.back')}</span>
           </Link>
-          <div className="flex min-w-0 items-center gap-2">
-            <div className="flex shrink-0 items-center rounded-lg bg-[#233b2b] p-1.5">
-              <img
-                src={brandMark}
-                alt=""
-                width={19}
-                height={19}
-                className="size-5"
-              />
-            </div>
-            <p className="truncate text-sm font-bold leading-5 text-[#202a20]">
-              {t('landing.brand')}
-            </p>
-          </div>
+          <BrandLogo label={t('landing.brand')} className="ml-1 h-6 w-auto" />
         </div>
       </header>
 

@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { moneyStreamShape, STREAM_THICKNESS, streamPartPath } from './moneyStream'
+import {
+  HOME_PATH,
+  moneyStreamShape,
+  streamGapPoint,
+  streamPartPath,
+  type StreamFact,
+} from './moneyStream'
+import { LANDING_PHONE_LOOK, LANDING_WIDE_LOOK } from './streamLooks'
 
 describe('moneyStreamShape', () => {
   it('splits the stream by what is left', () => {
@@ -21,7 +28,7 @@ describe('moneyStreamShape', () => {
 
   it('stays inside the box when there is only spending', () => {
     const shape = moneyStreamShape(0, 5_000)
-    expect(shape.startOffset + STREAM_THICKNESS).toBeLessThan(1)
+    expect(shape.startOffset + HOME_PATH.thickness[0]).toBeLessThan(1)
   })
 
   it('marks a month with nothing logged', () => {
@@ -45,5 +52,32 @@ describe('streamPartPath', () => {
     const shape = moneyStreamShape(0, 5_000)
     expect(streamPartPath(shape, 'out')).toBeNull()
     expect(streamPartPath(shape, 'missing')).not.toBeNull()
+  })
+
+  it.each([
+    ['wide', LANDING_WIDE_LOOK.path],
+    ['phone', LANDING_PHONE_LOOK.path],
+  ])('keeps the %s landing stream inside the page', (_, path) => {
+    const shape = moneyStreamShape(290_000, 72_000, path)
+    for (const part of ['leftover', 'out'] as const) {
+      const numbers = streamPartPath(shape, part, path)?.match(/-?\d+\.\d+/g)
+      expect(numbers?.every((n) => Number(n) >= 0 && Number(n) <= 100)).toBe(true)
+    }
+  })
+})
+
+describe('streamGapPoint', () => {
+  it.each([
+    ['wide', LANDING_WIDE_LOOK],
+    ['phone', LANDING_PHONE_LOOK],
+  ])('puts each %s landing amount in its own part', (_, { path, gaps }) => {
+    const shape = moneyStreamShape(290_000, 72_000, path)
+    const point = (fact: StreamFact) =>
+      streamGapPoint(shape, path, fact, gaps[fact].at)
+    expect(point('in').x).toBeLessThan(25)
+    expect(point('in').y).toBeCloseTo(path.startCentre * 100, -1)
+    expect(point('left').y).toBeLessThan(point('in').y)
+    expect(point('out').y).toBeGreaterThan(point('in').y)
+    expect(point('out').y).toBeLessThan(95)
   })
 })

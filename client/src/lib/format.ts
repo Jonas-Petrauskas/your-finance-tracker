@@ -13,6 +13,15 @@ export function formatMoney(amountCents: number, currency: string): string {
   return moneyFormatter(currency)(amountCents)
 }
 
+/** Whole units without cents, for display type such as the landing page. */
+export function formatWholeMoney(amountCents: number, currency: string): string {
+  return new Intl.NumberFormat(i18n.language, {
+    style: 'currency',
+    currency,
+    maximumFractionDigits: 0,
+  }).format(amountCents / 100)
+}
+
 export function currencySymbol(currency: string, locale: string): string {
   try {
     const parts = new Intl.NumberFormat(locale, {

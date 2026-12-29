@@ -14,14 +14,9 @@ import {
   Vector3,
   WebGLRenderer,
 } from 'three'
-import {
-  LEFT_OFFSET,
-  OUT_OFFSET,
-  STREAM_BEND,
-  STREAM_THICKNESS,
-  type StreamFact,
-  type StreamShape,
-} from '../../../lib/moneyStream'
+import type { StreamFact, StreamGap, StreamShape } from '../../lib/moneyStream'
+import { PHONE_MQ } from '../../lib/breakpoints'
+import type { StreamLook } from '../../lib/streamLooks'
 
 export type MoneyStreamMood = {
   shape: StreamShape
@@ -31,6 +26,8 @@ export type MoneyStreamMood = {
 export type MoneyStreamHandle = {
   setMood: (mood: MoneyStreamMood) => void
   setActive: (fact: StreamFact | null) => void
+  /** Mouse position in the box, from 0 to 1. Null when it leaves. */
+  setPointer: (point: { x: number; y: number } | null) => void
   setReducedMotion: (reduced: boolean) => void
   setPaused: (paused: boolean) => void
   refreshColors: () => void
@@ -44,9 +41,7 @@ const GLOW_TAU = 0.055
 const FILL_SECONDS = 0.9
 const FILL_END = 1.3
 const FLOW_SPEED = 0.075
-const FIBER_STEPS = 72
-
-const f = (value: number) => value.toFixed(4)
+const POINTER_TAU = 0.12
 
 // Fibers and particles share one path, so they always line up.
 const VERTEX = /* glsl */ `
@@ -63,12 +58,32 @@ uniform float uStrength;
 uniform float uPixelRatio;
 uniform float uPoints;
 uniform float uLight;
-uniform vec2 uGlow; // in, out
+uniform vec3 uGlow; // in, out, left
+uniform vec3 uGapIn; // middle, half width, half height
+uniform vec3 uGapLeft;
+uniform vec3 uGapOut;
+uniform float uBleed;
+uniform float uOutFollows;
+uniform float uParticleSize;
+uniform vec2 uThickness; // start, end
+uniform vec2 uOffsets; // left, out
+uniform vec2 uLeftBend;
+uniform vec2 uOutBend;
+uniform vec2 uSize;
+uniform vec3 uPointer; // x, y, strength
 uniform vec3 uIn;
 uniform vec3 uOut;
 uniform vec3 uLeft;
 uniform vec3 uNeutral;
 varying vec4 vColor;
+
+// Strands part around text. Each keeps its side, so none cross the opening.
+float part(vec3 gap, float along, float low, float high) {
+  if (gap.y <= 0.0) return 0.0;
+  float t = (along - gap.x) / gap.y;
+  float side = (aSeed.x - (low + high) * 0.5) / max((high - low) * 0.5, 0.001);
+  return (side < 0.0 ? -1.0 : 1.0) * gap.z * exp(-t * t * t * t) * (1.0 - 0.62 * min(1.0, abs(side)));
+}
 
 void main() {
   float lane = aSeed.x;
@@ -77,19 +92,30 @@ void main() {
   float flow = mix(uFlowLeft, uFlowOut, isOut);
 
   float along = mix(aSeed.y, fract(aSeed.y + flow * (0.75 + 0.5 * aSeed.z)), uPoints);
-  float bend = smoothstep(${f(STREAM_BEND[0])}, ${f(STREAM_BEND[1])}, along);
-  float from = uStart + lane * ${f(STREAM_THICKNESS)};
-  float to = mix(${f(LEFT_OFFSET)}, ${f(OUT_OFFSET)}, isOut) + lane * ${f(STREAM_THICKNESS)};
-  float across = mix(from, to, bend);
+  // Same path as laneAcross in lib/moneyStream.ts.
+  float from = uStart + lane * uThickness.x;
+  float leftBend = smoothstep(uLeftBend.x, uLeftBend.y, along);
+  float outBend = smoothstep(uOutBend.x, uOutBend.y, along) * isOut;
+  float across = mix(from, uOffsets.x + lane * uThickness.y, leftBend * mix(1.0, uOutFollows, isOut));
+  across = mix(across, uOffsets.y + lane * uThickness.y, outBend);
   across += 0.007 * sin(along * 7.0 + uTime * 0.5 + lane * 9.0);
   // Neighbouring fibers weave over each other instead of running in rows.
   across += 0.02 * (aSeed.w - 0.5) * sin(along * (5.0 + 5.0 * aSeed.z) + aSeed.w * 6.2832 + uTime * 0.35);
   across += uPoints * (aSeed.w - 0.5) * 0.016;
+  across += part(uGapIn, along, 0.0, uIncomeShare);
+  across += mix(part(uGapLeft, along, 0.0, uLeftShare), part(uGapOut, along, uLeftShare, uIncomeShare), isOut);
 
-  gl_Position = vec4(along * 2.0 - 1.0, 1.0 - across * 2.0, 0.0, 1.0);
+  float run = along * (1.0 + 2.0 * uBleed) - uBleed;
+  vec2 place = vec2(run, across);
+  vec2 away = (place - uPointer.xy) * uSize;
+  float push = exp(-dot(away, away) / 16000.0) * uPointer.z;
+  // Eases to nothing at the mouse itself, so fibers bend instead of tearing.
+  place += away / (length(away) + 70.0) * push * 46.0 / uSize;
+
+  gl_Position = vec4(place.x * 2.0 - 1.0, 1.0 - place.y * 2.0, 0.0, 1.0);
   // Mostly fine dust, with a few larger sparks.
   float near = pow(aSeed.z, 7.0);
-  gl_PointSize = (1.3 + 3.4 * near) * uPixelRatio;
+  gl_PointSize = (1.3 + 3.4 * near) * uPixelRatio * uParticleSize;
 
   // Feather the edge of each part so nothing ends in a hard line.
   float low = mix(0.0, uLeftShare, isOut);
@@ -101,10 +127,12 @@ void main() {
   vec3 branch = mix(uLeft, uOut, isOut);
   vec3 color = mix(mix(uIn, branch, max(turned, isMissing)), uNeutral, uEmpty);
 
-  float own = uGlow.y * isOut;
-  float other = uGlow.y * (1.0 - isOut);
+  float own = mix(uGlow.z, uGlow.y, isOut);
+  float other = mix(uGlow.y, uGlow.z, isOut);
   float rest = mix(1.0, mix(1.4, 0.72, isOut), turned);
   float bright = mix(rest, 1.7, max(own, uGlow.x)) * (1.0 - 0.8 * other);
+
+  bright *= 1.0 + 0.9 * push;
 
   // A slow pulse of light travels along every fiber.
   float pulse = 0.5 + 0.5 * sin((along * 2.0 - flow * 2.2) * 6.2832 + lane * 23.0 + aSeed.z * 6.0);
@@ -169,16 +197,16 @@ function particleSeeds(count: number) {
   return seeds
 }
 
-function fiberSeeds(count: number) {
-  const seeds = new Float32Array(count * FIBER_STEPS * 2 * 4)
+function fiberSeeds(count: number, steps: number) {
+  const seeds = new Float32Array(count * steps * 2 * 4)
   const random = randomSource()
   let offset = 0
   for (let i = 0; i < count; i += 1) {
     const lane = (i + random()) / count
     const [phase, weight] = [random(), random()]
-    for (let step = 0; step < FIBER_STEPS; step += 1) {
-      seeds.set([lane, step / FIBER_STEPS, phase, weight], offset)
-      seeds.set([lane, (step + 1) / FIBER_STEPS, phase, weight], offset + 4)
+    for (let step = 0; step < steps; step += 1) {
+      seeds.set([lane, step / steps, phase, weight], offset)
+      seeds.set([lane, (step + 1) / steps, phase, weight], offset + 4)
       offset += 8
     }
   }
@@ -188,8 +216,12 @@ function fiberSeeds(count: number) {
 export function createMoneyStreamScene(
   canvas: HTMLCanvasElement,
   initialMood: MoneyStreamMood,
+  look: StreamLook,
 ): MoneyStreamHandle {
-  const compact = window.innerWidth < 768
+  const { path } = look
+  const density = window.matchMedia(PHONE_MQ).matches
+    ? look.compact
+    : look.regular
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true })
   renderer.setClearColor(0x000000, 0)
   const scene = new Scene()
@@ -207,7 +239,19 @@ export function createMoneyStreamScene(
     uStrength: { value: initialMood.dimmed ? 0.6 : 1 },
     uPixelRatio: { value: 1 },
     uLight: { value: 0 },
-    uGlow: { value: new Vector2() },
+    uGlow: { value: new Vector3() },
+    uGapIn: { value: new Vector3() },
+    uGapLeft: { value: new Vector3() },
+    uGapOut: { value: new Vector3() },
+    uBleed: { value: path.bleed },
+    uOutFollows: { value: path.outFollows ? 1 : 0 },
+    uParticleSize: { value: look.particleSize },
+    uThickness: { value: new Vector2(...path.thickness) },
+    uOffsets: { value: new Vector2(path.leftOffset, path.outOffset) },
+    uLeftBend: { value: new Vector2(...path.leftBend) },
+    uOutBend: { value: new Vector2(...path.outBend) },
+    uSize: { value: new Vector2(1, 1) },
+    uPointer: { value: new Vector3() },
     uIn: { value: new Vector3() },
     uOut: { value: new Vector3() },
     uLeft: { value: new Vector3() },
@@ -226,11 +270,11 @@ export function createMoneyStreamScene(
   }
 
   const fibers = new LineSegments(
-    seededGeometry(fiberSeeds(compact ? 130 : 260)),
+    seededGeometry(fiberSeeds(density.fibers, look.fiberSteps)),
     material(0),
   )
   const particles = new Points(
-    seededGeometry(particleSeeds(compact ? 1600 : 6000)),
+    seededGeometry(particleSeeds(density.particles)),
     material(1),
   )
   const parts = [fibers, particles]
@@ -241,6 +285,7 @@ export function createMoneyStreamScene(
 
   let mood = initialMood
   let active: StreamFact | null = null
+  let pointer: { x: number; y: number } | null = null
   let reduced = false
   let paused = false
   let frame = 0
@@ -265,6 +310,14 @@ export function createMoneyStreamScene(
     const glow = uniforms.uGlow.value
     glow.x += ((active === 'in' ? 1 : 0) - glow.x) * quick
     glow.y += ((active === 'out' ? 1 : 0) - glow.y) * quick
+    glow.z += ((active === 'left' ? 1 : 0) - glow.z) * quick
+    const push = 1 - Math.exp(-dt / POINTER_TAU)
+    const at = uniforms.uPointer.value
+    if (pointer) {
+      at.x += (pointer.x - at.x) * push
+      at.y += (pointer.y - at.y) * push
+    }
+    at.z += ((pointer ? 1 : 0) - at.z) * push
   }
 
   function render() {
@@ -323,6 +376,13 @@ export function createMoneyStreamScene(
       active = next
       if (reduced) sync()
     },
+    setPointer(next) {
+      // Coming back in, start at the mouse instead of sliding from the old spot.
+      if (next && !pointer && uniforms.uPointer.value.z < 0.05) {
+        uniforms.uPointer.value.setX(next.x).setY(next.y)
+      }
+      pointer = reduced ? null : next
+    },
     setReducedMotion(next) {
       reduced = next
       sync()
@@ -338,6 +398,16 @@ export function createMoneyStreamScene(
       uniforms.uPixelRatio.value = ratio
       renderer.setPixelRatio(ratio)
       renderer.setSize(width, height, false)
+      uniforms.uSize.value.set(width, height)
+      if (look.gaps) {
+        const { in: inGap, left, out } = look.gaps
+        const run = width * (1 + 2 * path.bleed)
+        const fit = (target: Vector3, gap: StreamGap) =>
+          target.set(gap.at, gap.halfWidth / run, gap.halfHeight / height)
+        fit(uniforms.uGapIn.value, inGap)
+        fit(uniforms.uGapLeft.value, left)
+        fit(uniforms.uGapOut.value, out)
+      }
       render()
     },
     dispose() {

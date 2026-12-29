@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { formatMoney } from '../../../lib/format'
 import type { HomePulseSnapshot } from '../../../lib/homePulse'
 import type { StreamFact } from '../../../lib/moneyStream'
+import { MoneyStream } from '../../ui/MoneyStream'
 import { HomeMonthStrip } from './HomeMonthStrip'
-import { MoneyStream } from './MoneyStream'
 
 type Props = {
   pulse: HomePulseSnapshot
@@ -110,6 +110,7 @@ export function HomeWeekStream({
 
       <div className="week-stream-side">
         <MoneyStream
+          className="week-stream-flow"
           incomeCents={incomeCents}
           expenseCents={expenseCents}
           dimmed={pulse.incomplete}

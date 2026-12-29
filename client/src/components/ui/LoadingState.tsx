@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import brandMark from '../../assets/brand-mark.svg'
+import { BrandTick } from './BrandTick'
 
 export function LoadingState() {
   const { t } = useTranslation()
@@ -12,15 +12,9 @@ export function LoadingState() {
       aria-busy="true"
     >
       <div className="flex items-center gap-3">
-        <div className="page-loader-mark relative flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-[var(--brand)]">
+        <div className="page-loader-mark relative flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-[var(--panel-raised)]">
           <span className="page-loader-ring absolute inset-[-4px] rounded-[14px]" aria-hidden />
-          <img
-            src={brandMark}
-            alt=""
-            width={20}
-            height={20}
-            className="relative size-5"
-          />
+          <BrandTick className="relative size-7" />
         </div>
         <div className="flex min-w-0 flex-col gap-1">
           <p className="text-[15px] font-semibold leading-[21px] text-[var(--ink)]">

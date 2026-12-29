@@ -1,6 +1,6 @@
 {
   "app": {
-    "title": "Pocket friend"
+    "title": "FineFlow"
   },
   "common": {
     "search": {
@@ -53,39 +53,22 @@
     }
   },
   "landing": {
-    "brand": "Pocket friend",
-    "line": "Money tracking that stays out of your way.",
+    "brand": "FineFlow",
+    "title": "Am I fine this week?",
+    "line": "See what is left for each day.",
+    "noBank": "No bank connection.",
+    "account": "Have an account?",
+    "start": "Get started",
     "signIn": "Sign in",
     "openApp": "Open app",
-    "features": {
-      "week": "Week check",
-      "add": "Easy add",
-      "bills": "Scheduled bills",
-      "transactions": "Transactions",
-      "leftover": "Leftover"
+    "facts": {
+      "in": "In",
+      "left": "Left",
+      "out": "Out"
     },
-    "story": {
-      "week": {
-        "title": "Week check",
-        "body": "Know if you are fine this week."
-      },
-      "add": {
-        "title": "Easy add",
-        "body": "Log money quickly."
-      },
-      "bills": {
-        "title": "Scheduled bills",
-        "body": "See what is due."
-      },
-      "transactions": {
-        "title": "Transactions",
-        "body": "The month’s money in and out."
-      },
-      "leftover": {
-        "title": "Leftover",
-        "body": "What is left. Cash is unused in the daily number."
-      }
-    }
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "streamAria": "Example of money coming in and splitting into what is left and money out."
   },
   "legal": {
     "back": "Back",
@@ -93,14 +76,14 @@
     "placeholderTitle": "Prototype placeholder",
     "placeholderBody": "Use your existing policy text here before publishing. This preview is not the legal policy.",
     "backToLanding": "Back to landing",
-    "footerNote": "These pages describe how Pocket friend works today. They are written in plain language for a friends demo and are not a substitute for formal legal counsel.",
+    "footerNote": "These pages describe how FineFlow works today. They are written in plain language for a friends demo and are not a substitute for formal legal counsel.",
     "privacy": {
       "title": "Privacy",
       "subtitle": "How your information would be handled.",
       "updated": "Last updated: 26 November 2026",
       "s1": {
         "heading": "Who this is for",
-        "body": "Pocket friend is a personal cashflow companion shared as a private demo. This notice explains what information the app handles when you sign in and use it."
+        "body": "FineFlow is a personal cashflow companion shared as a private demo. This notice explains what information the app handles when you sign in and use it."
       },
       "s2": {
         "heading": "What we collect",
@@ -129,11 +112,11 @@
     },
     "terms": {
       "title": "Terms",
-      "subtitle": "What to know before using Pocket friend.",
+      "subtitle": "What to know before using FineFlow.",
       "updated": "Last updated: 26 November 2026",
       "s1": {
-        "heading": "What Pocket friend is",
-        "body": "Pocket friend is a simple tool to check whether your week looks okay—bills, planned spend, and what’s left. It is provided as a personal / friends demo, not as a bank, advisor, or regulated financial service."
+        "heading": "What FineFlow is",
+        "body": "FineFlow is a simple tool to check whether your week looks okay—bills, planned spend, and what’s left. It is provided as a personal / friends demo, not as a bank, advisor, or regulated financial service."
       },
       "s2": {
         "heading": "Not financial advice",
