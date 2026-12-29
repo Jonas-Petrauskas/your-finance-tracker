@@ -849,6 +849,10 @@ html:has(.app-signed-in) ::selection {
     transform: scale(1.04);
   }
 
+  .home-month:hover {
+    background: var(--panel-raised);
+  }
+
   .home-tile:hover .home-tile-name,
   .home-month:hover .home-month-name {
     color: var(--brand);
@@ -890,50 +894,60 @@ html:has(.app-signed-in) ::selection {
   text-align: center;
 }
 
-/* Below 1024px the months are a row that scrolls sideways, edge to edge. */
+/* One panel, one month per row. */
 .home-months-list {
-  display: grid;
   grid-column: 1 / -1;
-  grid-auto-columns: minmax(204px, 300px);
-  grid-auto-flow: column;
-  gap: 8px;
-  margin-inline: -20px;
-  overflow-x: auto;
-  padding-inline: 20px;
-  scroll-padding-inline: 20px;
-  scroll-snap-type: x proximity;
-  scrollbar-width: none;
-}
-
-.home-months-list::-webkit-scrollbar {
-  display: none;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
 }
 
 .home-month {
   position: relative;
   display: flex;
   min-width: 0;
-  min-height: 66px;
+  min-height: 56px;
   align-items: center;
   gap: 4px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: var(--panel);
-  padding: 10px 6px 10px 16px;
-  scroll-snap-align: start;
+  padding: 0 6px 0 16px;
+  transition: background-color 160ms;
+}
+
+.home-month + .home-month {
+  border-top: 1px solid var(--line);
+}
+
+.home-months-toggle {
+  grid-column: 1 / -1;
+  justify-self: center;
+  min-height: 44px;
+  border-radius: 14px;
+  padding: 0 16px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.home-months-toggle:hover {
+  color: var(--ink);
 }
 
 .home-month-link {
-  display: block;
+  display: flex;
   min-width: 0;
   flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 16px;
+  padding: 7px 0;
 }
 
 /* The whole row opens the month; the menu button sits above this area. */
 .home-month-link::after {
   position: absolute;
   inset: 0;
-  border-radius: 17px;
   content: '';
 }
 
@@ -952,7 +966,6 @@ html:has(.app-signed-in) ::selection {
 
 .home-month-name,
 .home-month-detail {
-  display: block;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1077,12 +1090,6 @@ html:has(.app-signed-in) ::selection {
     font-size: 18px;
     line-height: 26px;
   }
-
-  .home-months-list {
-    margin-inline: -36px;
-    padding-inline: 36px;
-    scroll-padding-inline: 36px;
-  }
 }
 
 @media (min-width: 1024px) {
@@ -1102,16 +1109,6 @@ html:has(.app-signed-in) ::selection {
   .week-stream-flow {
     height: 210px;
   }
-
-  /* A mouse cannot scroll sideways easily, so the months wrap instead. */
-  .home-months-list {
-    grid-auto-columns: auto;
-    grid-auto-flow: row;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    margin-inline: 0;
-    overflow: visible;
-    padding-inline: 0;
-  }
 }
 
 @keyframes week-amount-in {
@@ -1125,7 +1122,6 @@ html:has(.app-signed-in) ::selection {
     transform: none;
   }
 }
-
 
 .sidebar-nav {
   margin-top: 18px;
