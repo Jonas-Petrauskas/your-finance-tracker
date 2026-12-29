@@ -65,41 +65,18 @@ describe('pickFocusMonth', () => {
 })
 
 describe('buildHomePulse', () => {
-  it('asks to open bills when unpaid items are due soon', () => {
-    const today = new Date(2026, 2, 7)
-    const pulse = buildHomePulse({
-      focus: month({ id: 'mar', year: 2026, month: 3, summary: { incomeCents: 0, expenseCents: 0, leftCents: 40_000 } }),
-      items: [bill({ id: 'b1', name: 'Internet', billingDay: 10 })],
-      today,
-    })
-
-    expect(pulse.action.kind).toBe('open_bills')
-    expect(pulse.action.nextName).toBe('Internet')
-    expect(pulse.unpaidSoonCount).toBe(1)
-  })
-
-  it('asks to add a bill when there are no active expenses', () => {
-    const today = new Date(2026, 2, 7)
+  it('lists unpaid bills that are due soon', () => {
     const pulse = buildHomePulse({
       focus: month({ id: 'mar', year: 2026, month: 3 }),
-      items: [],
-      today,
+      items: [
+        bill({ id: 'b1', name: 'Internet', billingDay: 10 }),
+        bill({ id: 'b2', name: 'Rent', billingDay: 4, paid: true }),
+        bill({ id: 'b3', name: 'Phone', billingDay: 28 }),
+      ],
+      today: new Date(2026, 2, 7),
     })
 
-    expect(pulse.action.kind).toBe('add_bill')
-    expect(pulse.action.href).toContain('tab=scheduled')
-  })
-
-  it('sends review to transactions when bills exist and nothing is due soon', () => {
-    const today = new Date(2026, 2, 20)
-    const pulse = buildHomePulse({
-      focus: month({ id: 'mar', year: 2026, month: 3 }),
-      items: [bill({ id: 'b1', name: 'Internet', billingDay: 4, paid: true })],
-      today,
-    })
-
-    expect(pulse.action.kind).toBe('review_month')
-    expect(pulse.action.href).toContain('tab=transactions')
+    expect(pulse.unpaidSoon.map((item) => item.name)).toEqual(['Internet'])
   })
 
   it('marks a month incomplete when payday is in and no bills exist', () => {
@@ -126,9 +103,7 @@ describe('buildHomePulse', () => {
     })
 
     expect(pulse.incomplete).toBe(true)
-    expect(pulse.action.kind).toBe('add_bill')
     expect(pulse.cashCents).toBe(80_000)
-    expect(pulse.wealthCents).toBe(100_000)
     expect(pulse.incomeCents).toBe(250_000)
     expect(pulse.expenseCents).toBe(0)
   })

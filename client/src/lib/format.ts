@@ -13,6 +13,18 @@ export function formatMoney(amountCents: number, currency: string): string {
   return moneyFormatter(currency)(amountCents)
 }
 
+export function currencySymbol(currency: string, locale: string): string {
+  try {
+    const parts = new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency,
+    }).formatToParts(0)
+    return parts.find((part) => part.type === 'currency')?.value ?? ''
+  } catch {
+    return ''
+  }
+}
+
 /** Parse a decimal money string into positive integer cents. */
 export function amountToCents(value: string): number | null {
   const normalized = value.trim().replace(',', '.')

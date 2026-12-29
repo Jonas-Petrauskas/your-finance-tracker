@@ -1,9 +1,6 @@
 import { createContext, type Dispatch, type SetStateAction } from 'react'
-import type { SidebarNavKey } from './AppSidebar'
 
 export type SignedInChrome = {
-  activeKey: SidebarNavKey
-  focusLabel: string | null
   focusYear: number | null
   focusMonth: number | null
   focusReady: boolean
@@ -11,8 +8,6 @@ export type SignedInChrome = {
 }
 
 export const DEFAULT_SIGNED_IN_CHROME: SignedInChrome = {
-  activeKey: 'months',
-  focusLabel: null,
   focusYear: null,
   focusMonth: null,
   focusReady: false,

@@ -1,5 +1,3 @@
-import { spendShare } from './spendShare'
-
 export type StreamFact = 'in' | 'out'
 
 /**
@@ -18,10 +16,9 @@ export type StreamShape = {
 }
 
 export const STREAM_THICKNESS = 0.62
-export const STREAM_MARGIN = 0.04
 export const STREAM_BEND = [0.3, 0.8] as const
-export const LEFT_OFFSET = STREAM_MARGIN
-export const OUT_OFFSET = 1 - STREAM_MARGIN - STREAM_THICKNESS
+export const LEFT_OFFSET = 0.04
+export const OUT_OFFSET = 1 - LEFT_OFFSET - STREAM_THICKNESS
 
 const MIN_VISIBLE_SHARE = 0.02
 
@@ -36,14 +33,15 @@ export function moneyStreamShape(
   incomeCents: number,
   expenseCents: number,
 ): StreamShape {
-  const share = spendShare(incomeCents, expenseCents)
-  const empty = share.totalCents === 0
+  const spentCents = Math.max(0, expenseCents)
+  const totalCents = Math.max(incomeCents, spentCents)
+  const empty = totalCents === 0
   const incomeShare = empty
     ? 1
-    : visible(Math.max(0, incomeCents) / share.totalCents)
+    : visible(Math.max(0, incomeCents) / totalCents)
   return {
     empty,
-    leftShare: empty ? 0.5 : visible(share.leftoverShare),
+    leftShare: empty ? 0.5 : visible(1 - spentCents / totalCents),
     incomeShare,
     // Centre money in, but keep the missing part inside the box.
     startOffset: Math.min(0.5 - (incomeShare * STREAM_THICKNESS) / 2, OUT_OFFSET),

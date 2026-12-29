@@ -2,6 +2,14 @@ export function daysInMonth(year: number, month: number): number {
   return new Date(year, month, 0).getDate()
 }
 
+export function isCurrentMonth(
+  year: number,
+  month: number,
+  today = new Date(),
+): boolean {
+  return today.getFullYear() === year && today.getMonth() + 1 === month
+}
+
 export function clampBillingDay(
   day: number,
   year: number,
@@ -10,9 +18,17 @@ export function clampBillingDay(
   return Math.min(day, daysInMonth(year, month))
 }
 
+/** Today in the current month, otherwise the first day. */
+export function defaultMonthDay(
+  year: number,
+  month: number,
+  today = new Date(),
+): number {
+  return isCurrentMonth(year, month, today) ? today.getDate() : 1
+}
+
 export type RunwayStats = {
   daysRemaining: number
-  daysInMonth: number
   dailyBudgetCents: number
 }
 
@@ -23,14 +39,11 @@ export function computeRunway(
   today = new Date(),
 ): RunwayStats {
   const totalDays = daysInMonth(year, month)
-  const isCurrentMonth =
-    today.getFullYear() === year && today.getMonth() + 1 === month
-  const dayOfMonth = isCurrentMonth ? today.getDate() : 1
+  const dayOfMonth = defaultMonthDay(year, month, today)
   const daysRemaining = Math.max(1, totalDays - dayOfMonth + 1)
 
   return {
     daysRemaining,
-    daysInMonth: totalDays,
     dailyBudgetCents: Math.floor(leftCents / daysRemaining),
   }
 }

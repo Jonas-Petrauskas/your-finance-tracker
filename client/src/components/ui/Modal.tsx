@@ -1,50 +1,27 @@
 import { useEffect, useId, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
+import { useDialogDismiss } from '../../hooks/useDialogDismiss'
 
 type Props = {
   open: boolean
   onClose: () => void
   children: ReactNode
-  labelledBy?: string
-  className?: string
-  /** Full-screen cream task shell (Figma add bill). */
-  variant?: 'dialog' | 'task'
 }
 
-export function Modal({
-  open,
-  onClose,
-  children,
-  labelledBy,
-  className = '',
-  variant = 'dialog',
-}: Props) {
+export function Modal({ open, onClose, children }: Props) {
   const { t } = useTranslation()
   const fallbackTitleId = useId()
   const panelRef = useRef<HTMLDivElement>(null)
-  const onCloseRef = useRef(onClose)
-
-  useEffect(() => {
-    onCloseRef.current = onClose
-  }, [onClose])
+  useDialogDismiss(open, onClose)
 
   useLayoutEffect(() => {
-    if (!open) return
     const panel = panelRef.current
-    if (!panel) return
-    if (labelledBy) {
-      panel.setAttribute('aria-labelledby', labelledBy)
-      return
-    }
+    if (!open || !panel) return
     const heading = panel.querySelector('h1, h2')
-    if (!(heading instanceof HTMLElement)) {
-      panel.setAttribute('aria-labelledby', fallbackTitleId)
-      return
-    }
-    if (!heading.id) heading.id = fallbackTitleId
-    panel.setAttribute('aria-labelledby', heading.id)
-  }, [open, labelledBy, fallbackTitleId])
+    if (heading && !heading.id) heading.id = fallbackTitleId
+    panel.setAttribute('aria-labelledby', heading?.id ?? fallbackTitleId)
+  }, [open, fallbackTitleId])
 
   useEffect(() => {
     if (!open) return
@@ -55,38 +32,10 @@ export function Modal({
     )
     ;(preferred ?? panelRef.current)?.focus()
 
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') onCloseRef.current()
-    }
-
-    document.addEventListener('keydown', onKeyDown)
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-
-    return () => {
-      document.removeEventListener('keydown', onKeyDown)
-      document.body.style.overflow = previousOverflow
-      previouslyFocused?.focus?.()
-    }
+    return () => previouslyFocused?.focus?.()
   }, [open])
 
   if (!open || typeof document === 'undefined') return null
-
-  if (variant === 'task') {
-    return createPortal(
-      <div
-        ref={panelRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={labelledBy}
-        tabIndex={-1}
-        className={`fixed inset-0 z-50 overflow-y-auto bg-[var(--panel-raised)] outline-none ${className}`}
-      >
-        {children}
-      </div>,
-      document.body,
-    )
-  }
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center p-4 sm:items-center">
@@ -100,9 +49,8 @@ export function Modal({
         ref={panelRef}
         role="dialog"
         aria-modal="true"
-        aria-labelledby={labelledBy}
         tabIndex={-1}
-        className={`relative z-10 max-h-[min(90svh,44rem)] w-full max-w-[510px] overflow-y-auto rounded-2xl border border-[var(--line)] bg-[var(--panel)] outline-none ${className}`}
+        className="relative z-10 max-h-[min(90svh,44rem)] w-full max-w-[510px] overflow-y-auto rounded-2xl border border-[var(--line)] bg-[var(--panel)] outline-none"
       >
         {children}
       </div>

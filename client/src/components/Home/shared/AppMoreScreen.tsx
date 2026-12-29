@@ -2,6 +2,7 @@ import { UserButton } from '@clerk/react'
 import { useEffect, useId, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
+import { useDialogDismiss } from '../../../hooks/useDialogDismiss'
 import type { SidebarNavKey } from './AppSidebar'
 import { sidebarItems } from './sidebarNav'
 
@@ -33,24 +34,14 @@ export function AppMoreScreen({
   const items = sidebarItems(focusYear, focusMonth)
   const panelRef = useRef<HTMLDivElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
-  const onCloseRef = useRef(onClose)
-
-  useEffect(() => {
-    onCloseRef.current = onClose
-  }, [onClose])
+  useDialogDismiss(open, onClose)
 
   useEffect(() => {
     if (!open) return
     const previouslyFocused = document.activeElement as HTMLElement | null
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
     closeRef.current?.focus()
 
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') {
-        onCloseRef.current()
-        return
-      }
       if (event.key !== 'Tab' || panelRef.current == null) return
       const focusable = focusableIn(panelRef.current)
       if (focusable.length === 0) return
@@ -69,7 +60,6 @@ export function AppMoreScreen({
 
     document.addEventListener('keydown', onKeyDown)
     return () => {
-      document.body.style.overflow = previousOverflow
       document.removeEventListener('keydown', onKeyDown)
       previouslyFocused?.focus?.()
     }

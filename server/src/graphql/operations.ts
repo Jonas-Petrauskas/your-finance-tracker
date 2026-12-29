@@ -1,7 +1,6 @@
 /** Root Query / Mutation fields — keep in sync when adding module operations. */
 export const operationsTypeDefs = /* GraphQL */ `
   type Query {
-    me: Me!
     months: [Month!]!
     monthByDate(year: Int!, month: Int!): Month
     settings: Settings!

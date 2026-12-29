@@ -7,13 +7,9 @@ import {
   GET_HOME,
 } from '../graphql/operations'
 import { graphqlErrorMessage } from '../lib/format'
+import { monthName } from '../lib/homePulse'
 import { notifySuccess } from '../lib/notify'
-import type { MonthListItem } from '../lib/types'
-
-type HomeData = {
-  months: MonthListItem[]
-  settings: { currency: string }
-}
+import type { HomeData, MonthListItem } from '../lib/types'
 
 type HighlightedMonth = {
   year: number
@@ -49,12 +45,11 @@ export function useHomeMonths() {
       const result = await createNextMonth()
       const created = result.data?.createNextMonth as MonthListItem | undefined
       if (created) {
-        const monthName = new Intl.DateTimeFormat(i18n.language, {
-          month: 'long',
-        }).format(new Date(created.year, created.month - 1, 1))
         notifySuccess({
           title: t('home.savedBannerTitle', { label: created.label }),
-          hint: t('home.savedBannerHint', { month: monthName }),
+          hint: t('home.savedBannerHint', {
+            month: monthName(created.year, created.month, i18n.language),
+          }),
         })
         setHighlightedMonth({
           year: created.year,

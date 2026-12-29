@@ -19,7 +19,6 @@ type Props = {
   transactions: Transaction[]
   expenseCents: number
   currency: string
-  formError?: string | null
   onAdd: () => void
   onEditMonth: () => void
   onEditCategory: (budget: CategoryBudget) => void
@@ -34,7 +33,6 @@ export function BudgetsTab({
   transactions,
   expenseCents,
   currency,
-  formError,
   onAdd,
   onEditMonth,
   onEditCategory,
@@ -105,10 +103,6 @@ export function BudgetsTab({
         <p className="text-[13px] leading-5 text-[var(--muted)]">
           {t('month.budgets.allCapsSet')}
         </p>
-      ) : null}
-
-      {formError ? (
-        <p className="text-sm text-[var(--expense)]">{formError}</p>
       ) : null}
 
       <div className="sticky bottom-[var(--phone-nav-clearance)] z-30 bg-[var(--paper)] py-2 md:static md:bg-transparent md:py-0">

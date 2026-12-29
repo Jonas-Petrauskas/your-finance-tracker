@@ -8,7 +8,7 @@ import { monthTabPath } from '../../../lib/homePulse'
 import {
   categoryLabel,
   type Category,
-  type MonthListItem,
+  type HomeData,
   type Transaction,
 } from '../../../lib/types'
 import {
@@ -34,10 +34,6 @@ type Props = {
   onOpenAdd: () => void
   onEdit: (transaction: Transaction) => void
   onDelete: (transaction: Transaction) => void
-}
-
-type HomeData = {
-  months: MonthListItem[]
 }
 
 export function TransactionsTab({

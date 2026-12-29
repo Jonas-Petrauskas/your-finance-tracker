@@ -1,26 +1,21 @@
 import { useMutation } from '@apollo/client'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { CREATE_TRANSACTION, GET_HOME } from '../graphql/operations'
+import { CREATE_TRANSACTION } from '../graphql/operations'
 import { homeAndMonthRefetch } from '../lib/apolloRefetch'
 import { graphqlErrorMessage } from '../lib/format'
 import { notifySuccess } from '../lib/notify'
 import type { MonthListItem, TransactionInput } from '../lib/types'
 
-export function useAddMonthTransaction(focus: MonthListItem | null) {
+export function useAddMonthTransaction(focus: MonthListItem) {
   const { t } = useTranslation()
   const [addError, setAddError] = useState<string | null>(null)
   const [createTransaction, { loading: saving }] = useMutation(
     CREATE_TRANSACTION,
-    {
-      refetchQueries: focus
-        ? homeAndMonthRefetch(focus.year, focus.month)
-        : [{ query: GET_HOME }],
-    },
+    { refetchQueries: homeAndMonthRefetch(focus.year, focus.month) },
   )
 
   async function submitAdd(input: TransactionInput) {
-    if (!focus) return
     try {
       setAddError(null)
       await createTransaction({

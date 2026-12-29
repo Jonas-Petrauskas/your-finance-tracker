@@ -7,12 +7,18 @@ import { billDayLabel } from '../lib/homePulse'
 import { resolveMonthTab, type MonthTab } from '../lib/monthTab'
 import { notifySuccess } from '../lib/notify'
 import { clampBillingDay } from '../lib/runway'
-import type { Goal, ItemInput, Month, TransactionInput } from '../lib/types'
+import type {
+  Goal,
+  ItemInput,
+  Month,
+  RecurringItem,
+  Transaction,
+  TransactionInput,
+} from '../lib/types'
 import { computeNetWorthCents } from '../lib/wealth'
-import { useItemFormState } from './useItemFormState'
+import { useFormState } from './useFormState'
 import { useMonthItemActions } from './useMonthItemActions'
 import { useMonthTransactionActions } from './useMonthTransactionActions'
-import { useTransactionFormState } from './useTransactionFormState'
 
 type MonthData = {
   monthByDate: Month | null
@@ -45,8 +51,10 @@ export function useMonthWorkspace() {
     setSearchParams({ tab: next }, { replace: true })
   }
 
-  const form = useItemFormState(setTab)
-  const transactionForm = useTransactionFormState(setTab)
+  const form = useFormState<RecurringItem>(() => setTab('scheduled'))
+  const transactionForm = useFormState<Transaction>(() =>
+    setTab('transactions'),
+  )
 
   const monthRecord = data?.monthByDate ?? null
   const currency = data?.settings.currency ?? 'EUR'
@@ -74,7 +82,6 @@ export function useMonthWorkspace() {
     year,
     month,
     editing: transactionForm.editing,
-    onCreated: () => undefined,
     onUpdated: transactionForm.closeForm,
     onDeletedEditing: transactionForm.closeForm,
   })

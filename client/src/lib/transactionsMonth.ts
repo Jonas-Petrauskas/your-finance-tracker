@@ -1,4 +1,4 @@
-import { daysInMonth } from './runway'
+import { daysInMonth, isCurrentMonth } from './runway'
 import type { Category, Transaction } from './types'
 
 export type MonthChartBucket = {
@@ -19,10 +19,9 @@ export function chartThroughDay(
   month: number,
   today = new Date(),
 ) {
-  if (today.getFullYear() === year && today.getMonth() + 1 === month) {
-    return today.getDate()
-  }
-  return daysInMonth(year, month)
+  return isCurrentMonth(year, month, today)
+    ? today.getDate()
+    : daysInMonth(year, month)
 }
 
 export function monthChartBuckets(

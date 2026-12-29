@@ -1,18 +1,17 @@
 import type { MonthTab } from './monthTab'
-import { clampBillingDay, computeRunway } from './runway'
+import {
+  clampBillingDay,
+  computeRunway,
+  defaultMonthDay,
+  isCurrentMonth,
+} from './runway'
 import type { MonthListItem, RecurringItem } from './types'
 
-export type PulseDueItem = {
+type PulseDueItem = {
   id: string
   name: string
   amountCents: number
   billingDay: number
-}
-
-export type HomePulseAction = {
-  kind: 'open_bills' | 'add_bill' | 'review_month'
-  href: string
-  nextName?: string
 }
 
 export function monthPath(year: number, month: number) {
@@ -46,14 +45,11 @@ export type HomePulseSnapshot = {
   dailyBudgetCents: number
   daysRemaining: number
   unpaidSoon: PulseDueItem[]
-  unpaidSoonCount: number
   incomplete: boolean
   cashCents: number
-  wealthCents: number
-  action: HomePulseAction
 }
 
-export function isMonthIncomplete(items: RecurringItem[]) {
+function isMonthIncomplete(items: RecurringItem[]) {
   const paydayIn = items.some(
     (item) => item.active && item.direction === 'INCOME',
   )
@@ -123,17 +119,13 @@ export function pickMonthToAdd(
   }
 }
 
-export function listUnpaidSoon(
+function listUnpaidSoon(
   year: number,
   month: number,
   items: RecurringItem[],
-  today = new Date(),
-  withinDays = SOON_WINDOW_DAYS,
+  today: Date,
 ): PulseDueItem[] {
-  const isCurrentMonth =
-    today.getFullYear() === year && today.getMonth() + 1 === month
-  const todayDay = isCurrentMonth ? today.getDate() : 1
-  const horizon = todayDay + withinDays
+  const horizon = defaultMonthDay(year, month, today) + SOON_WINDOW_DAYS
 
   return items
     .filter((item) => {
@@ -164,32 +156,7 @@ export function buildHomePulse(params: {
     focus.summary.leftCents,
     today,
   )
-  const unpaidSoon = listUnpaidSoon(focus.year, focus.month, items, today)
-  const billsPath = monthTabPath(focus.year, focus.month, 'scheduled')
   const incomplete = isMonthIncomplete(items)
-  const hasAnyActiveExpense = items.some(
-    (item) => item.active && item.direction === 'EXPENSE',
-  )
-
-  let action: HomePulseAction
-  if (incomplete || !hasAnyActiveExpense) {
-    action = {
-      kind: 'add_bill',
-      href: billsPath,
-    }
-  } else if (unpaidSoon.length > 0) {
-    action = {
-      kind: 'open_bills',
-      href: billsPath,
-      nextName: unpaidSoon[0]!.name,
-    }
-  } else {
-    action = {
-      kind: 'review_month',
-      href: monthTabPath(focus.year, focus.month, 'transactions'),
-    }
-  }
-
   return {
     status: weekStatus({
       year: focus.year,
@@ -206,12 +173,9 @@ export function buildHomePulse(params: {
     leftCents: focus.summary.leftCents,
     dailyBudgetCents: runway.dailyBudgetCents,
     daysRemaining: runway.daysRemaining,
-    unpaidSoon,
-    unpaidSoonCount: unpaidSoon.length,
+    unpaidSoon: listUnpaidSoon(focus.year, focus.month, items, today),
     incomplete,
     cashCents: focus.bankBalanceCents,
-    wealthCents: focus.bankBalanceCents + focus.savingsCents,
-    action,
   }
 }
 
@@ -222,13 +186,8 @@ export function monthRelation(
   month: number,
   today = new Date(),
 ): MonthRelation {
-  const currentYear = today.getFullYear()
-  const currentMonth = today.getMonth() + 1
-  if (year === currentYear && month === currentMonth) return 'current'
-  if (year > currentYear || (year === currentYear && month > currentMonth)) {
-    return 'upcoming'
-  }
-  return 'previous'
+  if (isCurrentMonth(year, month, today)) return 'current'
+  return new Date(year, month - 1, 1) > today ? 'upcoming' : 'previous'
 }
 
 /** e.g. "Dec 10" for a billing day in a given month. */

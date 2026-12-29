@@ -3,68 +3,53 @@ import { ensureSettings, prisma } from '../../db.js'
 import { validateCurrency } from '../../lib/money.js'
 import { validateAppearance, validateLanguage } from './validators.js'
 
-function settingsPayload(settings: {
-  currency: string
-  appearance: string
-  language: string
-}) {
-  return {
-    currency: settings.currency,
-    appearance: settings.appearance,
-    language: settings.language,
-  }
+type SettingsPatch = {
+  currency?: string
+  appearance?: string
+  language?: string
+}
+
+function saveSettings(userId: string, patch: SettingsPatch) {
+  return prisma.settings.upsert({
+    where: { userId },
+    create: { userId, ...patch },
+    update: patch,
+  })
 }
 
 export const settingsResolvers = {
   Query: {
-    settings: async (_: unknown, __: unknown, ctx: GraphQLContext) => {
+    settings: (_: unknown, __: unknown, ctx: GraphQLContext) => {
       const user = requireUser(ctx)
-      const settings = await ensureSettings(user.id)
-      return settingsPayload(settings)
+      return ensureSettings(user.id)
     },
   },
   Mutation: {
-    setCurrency: async (
+    setCurrency: (
       _: unknown,
       { currency }: { currency: string },
       ctx: GraphQLContext,
     ) => {
       const user = requireUser(ctx)
-      const code = validateCurrency(currency)
-      const settings = await prisma.settings.upsert({
-        where: { userId: user.id },
-        create: { userId: user.id, currency: code },
-        update: { currency: code },
-      })
-      return settingsPayload(settings)
+      return saveSettings(user.id, { currency: validateCurrency(currency) })
     },
-    setAppearance: async (
+    setAppearance: (
       _: unknown,
       { appearance }: { appearance: string },
       ctx: GraphQLContext,
     ) => {
       const user = requireUser(ctx)
-      const value = validateAppearance(appearance)
-      const settings = await prisma.settings.upsert({
-        where: { userId: user.id },
-        create: { userId: user.id, appearance: value },
-        update: { appearance: value },
+      return saveSettings(user.id, {
+        appearance: validateAppearance(appearance),
       })
-      return settingsPayload(settings)
     },
-    setLanguage: async (
+    setLanguage: (
       _: unknown,
       { language }: { language: string },
       ctx: GraphQLContext,
     ) => {
       const user = requireUser(ctx)
-      const value = validateLanguage(language)
-      const settings = await prisma.settings.upsert({
-        where: { userId: user.id },
-        create: { userId: user.id, language: value },
-        update: { language: value },
-      })
-      return settingsPayload(settings)
+      return saveSettings(user.id, { language: validateLanguage(language) })
     },
   },
 }

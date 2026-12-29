@@ -1,4 +1,4 @@
-export const APPEARANCES = ['dark', 'light', 'system'] as const
+const APPEARANCES = ['dark', 'light', 'system'] as const
 export type Appearance = (typeof APPEARANCES)[number]
 export type ResolvedAppearance = 'dark' | 'light'
 

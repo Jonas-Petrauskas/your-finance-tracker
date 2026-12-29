@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 
 const OPEN_EVENT = 'finance:actions-menu-open'
 
-export type ActionsMenuItem = {
+type ActionsMenuItem = {
   id: string
   label: string
   onSelect: () => void
@@ -13,8 +13,6 @@ export type ActionsMenuItem = {
 type Props = {
   label: string
   items: ActionsMenuItem[]
-  /** Called whenever open state changes (e.g. parent z-index). */
-  onOpenChange?: (open: boolean) => void
 }
 
 type MenuPosition = {
@@ -23,22 +21,16 @@ type MenuPosition = {
   width: number
 }
 
-export function ActionsMenu({ label, items, onOpenChange }: Props) {
+export function ActionsMenu({ label, items }: Props) {
   const menuId = useId()
   const rootRef = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
-  const onOpenChangeRef = useRef(onOpenChange)
   const [open, setOpen] = useState(false)
   const [position, setPosition] = useState<MenuPosition | null>(null)
 
-  useEffect(() => {
-    onOpenChangeRef.current = onOpenChange
-  }, [onOpenChange])
-
   function updateOpen(next: boolean) {
     setOpen(next)
-    onOpenChangeRef.current?.(next)
     if (next) {
       window.dispatchEvent(
         new CustomEvent(OPEN_EVENT, { detail: menuId }),
@@ -54,7 +46,6 @@ export function ActionsMenu({ label, items, onOpenChange }: Props) {
       if (otherId === menuId) return
       setOpen(false)
       setPosition(null)
-      onOpenChangeRef.current?.(false)
     }
 
     window.addEventListener(OPEN_EVENT, onOtherOpen)
@@ -109,14 +100,12 @@ export function ActionsMenu({ label, items, onOpenChange }: Props) {
       }
       setOpen(false)
       setPosition(null)
-      onOpenChangeRef.current?.(false)
     }
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.key !== 'Escape') return
       setOpen(false)
       setPosition(null)
-      onOpenChangeRef.current?.(false)
     }
 
     document.addEventListener('pointerdown', onPointerDown)

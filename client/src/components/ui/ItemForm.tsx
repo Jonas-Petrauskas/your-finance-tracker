@@ -1,7 +1,8 @@
 import { useId, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { amountToCents, centsToInput } from '../../lib/format'
-import { daysInMonth } from '../../lib/runway'
+import { monthDateBounds, monthDateValue } from '../../lib/monthDate'
+import { clampBillingDay, defaultMonthDay } from '../../lib/runway'
 import {
   categoriesForDirection,
   categoryLabel,
@@ -11,6 +12,9 @@ import {
   type ItemInput,
   type RecurringItem,
 } from '../../lib/types'
+import { AmountField } from './AmountField'
+import { fieldClass } from './fieldClass'
+import { FormActions } from './FormActions'
 import { SelectMenu } from './SelectMenu'
 
 type Props = {
@@ -20,7 +24,7 @@ type Props = {
   monthLabel: string
   currency: string
   onSubmit: (input: ItemInput) => Promise<void>
-  onCancel?: () => void
+  onCancel: () => void
   submitting?: boolean
   submitError?: string | null
 }
@@ -36,22 +40,6 @@ function formatDueDateDisplay(
     day: 'numeric',
     year: 'numeric',
   }).format(new Date(year, month - 1, day))
-}
-
-function toIsoDate(year: number, month: number, day: number): string {
-  const safeDay = Math.min(Math.max(day, 1), daysInMonth(year, month))
-  return `${year}-${String(month).padStart(2, '0')}-${String(safeDay).padStart(2, '0')}`
-}
-
-const fieldClass =
-  'w-full rounded-[9px] border border-[var(--line)] bg-[var(--panel-raised)] px-3 py-[11px] text-[15px] font-medium leading-[21px] text-[var(--ink)] outline-none placeholder:text-[var(--muted)]/60 focus:border-[var(--brand)]'
-
-function todayBillingDay(year: number, month: number) {
-  const today = new Date()
-  if (today.getFullYear() === year && today.getMonth() + 1 === month) {
-    return String(today.getDate())
-  }
-  return '1'
 }
 
 export function ItemForm({
@@ -83,7 +71,7 @@ export function ItemForm({
   const [billingDay, setBillingDay] = useState(
     initial?.billingDay != null
       ? String(initial.billingDay)
-      : todayBillingDay(year, month),
+      : String(defaultMonthDay(year, month)),
   )
   const [active, setActive] = useState(initial?.active ?? true)
   const [error, setError] = useState<string | null>(null)
@@ -101,11 +89,10 @@ export function ItemForm({
     if (!billingDay.trim()) return ''
     const day = Number(billingDay)
     if (!Number.isInteger(day) || day < 1 || day > 31) return ''
-    return toIsoDate(year, month, day)
+    return monthDateValue(year, month, clampBillingDay(day, year, month))
   }, [billingDay, year, month])
 
-  const dueDateMax = toIsoDate(year, month, daysInMonth(year, month))
-  const dueDateMin = toIsoDate(year, month, 1)
+  const dueDateBounds = monthDateBounds(year, month)
 
   function applyDirection(next: Direction) {
     setDirection(next)
@@ -128,18 +115,6 @@ export function ItemForm({
     input.focus()
     input.click()
   }
-
-  const currencySymbol = useMemo(() => {
-    try {
-      const parts = new Intl.NumberFormat(i18n.language, {
-        style: 'currency',
-        currency,
-      }).formatToParts(0)
-      return parts.find((part) => part.type === 'currency')?.value ?? ''
-    } catch {
-      return ''
-    }
-  }, [currency, i18n.language])
 
   return (
     <form
@@ -184,7 +159,7 @@ export function ItemForm({
             if (!initial) {
               setName('')
               setAmount('')
-              setBillingDay(todayBillingDay(year, month))
+              setBillingDay(String(defaultMonthDay(year, month)))
               setCategory('BILL')
               setDirection('EXPENSE')
               setActive(true)
@@ -249,26 +224,14 @@ export function ItemForm({
       </label>
 
       <div className="flex gap-2">
-        <label className="flex min-w-0 flex-1 flex-col gap-[5px]">
-          <span className="text-[13px] font-bold leading-[19px] text-[var(--ink)]">
-            {t('common.fields.amount')}
-          </span>
-          <div className="relative">
-            {currencySymbol ? (
-              <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[15px] font-medium leading-[21px] text-[var(--ink)]">
-                {currencySymbol}
-              </span>
-            ) : null}
-            <input
-              className={`${fieldClass} ${currencySymbol ? 'pl-7' : ''}`}
-              inputMode="decimal"
-              value={amount}
-              onChange={(event) => setAmount(event.target.value)}
-              placeholder={t('month.itemForm.amountPlaceholder')}
-              required
-            />
-          </div>
-        </label>
+        <div className="min-w-0 flex-1">
+          <AmountField
+            value={amount}
+            currency={currency}
+            placeholder={t('month.itemForm.amountPlaceholder')}
+            onChange={setAmount}
+          />
+        </div>
 
         <div className="flex min-w-0 flex-1 flex-col gap-[5px]">
           <span className="text-[13px] font-bold leading-[19px] text-[var(--ink)]">
@@ -279,9 +242,9 @@ export function ItemForm({
               ref={dueDateInputRef}
               className="sr-only"
               type="date"
-              value={dueDateIso || dueDateMin}
-              min={dueDateMin}
-              max={dueDateMax}
+              value={dueDateIso || dueDateBounds.min}
+              min={dueDateBounds.min}
+              max={dueDateBounds.max}
               tabIndex={-1}
               onChange={(event) => {
                 const value = event.target.value
@@ -330,41 +293,28 @@ export function ItemForm({
         </div>
       </div>
 
-      {direction === 'EXPENSE' || direction === 'INCOME' ? (
-        <SelectMenu
-          label={t('common.fields.category')}
-          value={category}
-          options={categoryOptions}
-          onChange={(next) => {
-            setCategory(next)
-            if (!initial) {
-              setDirection(defaultDirectionForCategory(next))
-            }
-          }}
-        />
-      ) : null}
+      <SelectMenu
+        label={t('common.fields.category')}
+        value={category}
+        options={categoryOptions}
+        onChange={(next) => {
+          setCategory(next)
+          if (!initial) {
+            setDirection(defaultDirectionForCategory(next))
+          }
+        }}
+      />
 
-      {error || submitError ? (
-        <p className="text-sm text-[var(--expense)]">{error ?? submitError}</p>
-      ) : null}
-
-      <button
-        type="submit"
-        disabled={submitting}
-        className="inline-flex w-full items-center justify-center rounded-[10px] bg-[var(--brand)] px-[14px] py-[11px] text-[13px] font-bold leading-[19px] text-[var(--on-accent)] disabled:opacity-50"
-      >
-        {isEdit ? t('common.saveChanges') : t('month.itemForm.submitSaveScheduled')}
-      </button>
-
-      {onCancel ? (
-        <button
-          type="button"
-          onClick={onCancel}
-          className="inline-flex w-full items-center justify-center rounded-[10px] border border-[var(--line)] bg-[var(--panel)] px-[14px] py-[11px] text-[13px] font-bold leading-[19px] text-[var(--ink)]"
-        >
-          {t('common.cancel')}
-        </button>
-      ) : null}
+      <FormActions
+        error={error ?? submitError}
+        submitLabel={
+          isEdit
+            ? t('common.saveChanges')
+            : t('month.itemForm.submitSaveScheduled')
+        }
+        submitting={submitting}
+        onCancel={onCancel}
+      />
     </form>
   )
 }

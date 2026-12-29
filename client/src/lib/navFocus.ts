@@ -3,7 +3,6 @@ const STORAGE_KEY = 'finance.nav.focus'
 export type NavFocus = {
   year: number
   month: number
-  label: string | null
 }
 
 export function readNavFocus(): NavFocus | null {
@@ -19,11 +18,7 @@ export function readNavFocus(): NavFocus | null {
     ) {
       return null
     }
-    return {
-      year: parsed.year,
-      month: parsed.month,
-      label: typeof parsed.label === 'string' ? parsed.label : null,
-    }
+    return { year: parsed.year, month: parsed.month }
   } catch {
     return null
   }

@@ -1,6 +1,5 @@
 import { operationsTypeDefs } from './operations.js'
 import { sharedTypeDefs } from '../modules/shared/typeDefs.js'
-import { meTypeDefs } from '../modules/me/typeDefs.js'
 import { monthsTypeDefs } from '../modules/months/typeDefs.js'
 import { itemsTypeDefs } from '../modules/items/typeDefs.js'
 import { transactionsTypeDefs } from '../modules/transactions/typeDefs.js'
@@ -12,7 +11,6 @@ import { accountTypeDefs } from '../modules/account/typeDefs.js'
 
 export const typeDefs = [
   sharedTypeDefs,
-  meTypeDefs,
   monthsTypeDefs,
   itemsTypeDefs,
   transactionsTypeDefs,

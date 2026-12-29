@@ -94,6 +94,12 @@ export type Settings = {
   language: string
 }
 
+/** Result of the GET_HOME query. */
+export type HomeData = {
+  months: MonthListItem[]
+  settings: Settings
+}
+
 export type ItemInput = {
   name: string
   amountCents: number
@@ -205,6 +211,5 @@ export function defaultDirectionForCategory(category: Category): Direction {
   if (category === 'INCOME' || category === 'SALARY' || category === 'GOVERNMENT') {
     return 'INCOME'
   }
-  if (category === 'OTHER') return 'EXPENSE'
   return 'EXPENSE'
 }

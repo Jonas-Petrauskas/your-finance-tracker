@@ -4,6 +4,7 @@ import type {
   MoneyStreamMood,
 } from '../components/Home/sections/moneyStreamScene'
 import { moneyStreamShape, type StreamFact } from '../lib/moneyStream'
+import { REDUCED_MOTION_MQ } from '../lib/motion'
 
 type Options = {
   incomeCents: number
@@ -61,7 +62,7 @@ export function useMoneyStream({
       handleRef.current = handle
       handle.setActive(latest.active)
 
-      const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+      const media = window.matchMedia(REDUCED_MOTION_MQ)
       const syncMotion = () => handle.setReducedMotion(media.matches)
       let onScreen = true
       const syncPaused = () => handle.setPaused(!onScreen || document.hidden)

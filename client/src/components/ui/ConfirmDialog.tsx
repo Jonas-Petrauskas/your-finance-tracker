@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
+import { useDialogDismiss } from '../../hooks/useDialogDismiss'
 
 type Props = {
   open: boolean
@@ -25,28 +26,10 @@ export function ConfirmDialog({
   const titleId = useId()
   const messageId = useId()
   const cancelRef = useRef<HTMLButtonElement>(null)
-  const onCancelRef = useRef(onCancel)
+  useDialogDismiss(open, onCancel)
 
   useEffect(() => {
-    onCancelRef.current = onCancel
-  }, [onCancel])
-
-  useEffect(() => {
-    if (!open) return
-    cancelRef.current?.focus()
-
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') onCancelRef.current()
-    }
-
-    document.addEventListener('keydown', onKeyDown)
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-
-    return () => {
-      document.removeEventListener('keydown', onKeyDown)
-      document.body.style.overflow = previousOverflow
-    }
+    if (open) cancelRef.current?.focus()
   }, [open])
 
   if (!open || typeof document === 'undefined') return null

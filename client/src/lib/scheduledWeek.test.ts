@@ -1,20 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  clampSelectedDay,
-  defaultScheduledDay,
-  scheduledDayHeading,
-  scheduledWeekDays,
-} from './scheduledWeek'
-
-describe('defaultScheduledDay', () => {
-  it('uses today in the open month', () => {
-    expect(defaultScheduledDay(2026, 12, new Date(2026, 11, 21))).toBe(21)
-  })
-
-  it('uses day 1 in another month', () => {
-    expect(defaultScheduledDay(2026, 11, new Date(2026, 11, 21))).toBe(1)
-  })
-})
+import { scheduledDayHeading, scheduledWeekDays } from './scheduledWeek'
 
 describe('scheduledWeekDays', () => {
   it('returns the Monday week that holds 21 December 2026', () => {
@@ -38,11 +23,5 @@ describe('scheduledDayHeading', () => {
       'Monday 21 December',
     )
     expect(scheduledDayHeading(2026, 12, 21, 'en')).toBe('Monday 21 December')
-  })
-})
-
-describe('clampSelectedDay', () => {
-  it('keeps the day inside the month', () => {
-    expect(clampSelectedDay(31, 2026, 2)).toBe(28)
   })
 })

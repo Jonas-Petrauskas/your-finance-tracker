@@ -15,13 +15,6 @@ export function monthDateBounds(year: number, month: number) {
   }
 }
 
-export function defaultOccurredOn(year: number, month: number, today = new Date()) {
-  if (today.getFullYear() === year && today.getMonth() + 1 === month) {
-    return today.getDate()
-  }
-  return 1
-}
-
 export function dayFromMonthDate(
   value: string,
   year: number,

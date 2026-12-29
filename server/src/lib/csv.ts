@@ -1,4 +1,4 @@
-export function csvCell(value: string) {
+function csvCell(value: string) {
   if (/[",\n\r]/.test(value)) {
     return `"${value.replace(/"/g, '""')}"`
   }

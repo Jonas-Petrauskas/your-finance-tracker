@@ -13,8 +13,6 @@ export function useSignedInChrome(chrome: SignedInChrome) {
     onAddRef.current = chrome.onAdd
     if (!setChrome) return
     setChrome({
-      activeKey: chrome.activeKey,
-      focusLabel: chrome.focusLabel,
       focusYear: chrome.focusYear,
       focusMonth: chrome.focusMonth,
       focusReady: chrome.focusReady,
@@ -22,8 +20,6 @@ export function useSignedInChrome(chrome: SignedInChrome) {
     })
   }, [
     setChrome,
-    chrome.activeKey,
-    chrome.focusLabel,
     chrome.focusYear,
     chrome.focusMonth,
     chrome.focusReady,

@@ -24,7 +24,6 @@ export function SignedInLayout() {
     <SignedInChromeContext.Provider value={setChrome}>
       <SignedInShell
         activeKey={sidebarKeyFromLocation(location.pathname, location.search)}
-        focusLabel={chrome.focusLabel}
         focusYear={chrome.focusYear}
         focusMonth={chrome.focusMonth}
         focusReady={chrome.focusReady}

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { formatMoney } from '../../../lib/format'
-import type { HomePulseSnapshot } from '../../../lib/homePulse'
+import { monthTabPath, type HomePulseSnapshot } from '../../../lib/homePulse'
 import { HomeWeekStream } from './HomeWeekStream'
 
 type Props = {
@@ -32,7 +32,7 @@ export function HomeWeekCheck({ pulse, currency }: Props) {
       {status === 'incomplete' ? (
         <>
           <Link
-            to={pulse.action.href}
+            to={monthTabPath(pulse.year, pulse.month, 'scheduled')}
             className="mt-3 inline-flex min-h-[44px] w-fit items-center justify-center rounded-[12px] bg-[var(--brand)] px-4 py-[11px] text-[13px] font-bold text-[var(--on-accent)]"
           >
             {t('home.pulse.actionFirstBill')}

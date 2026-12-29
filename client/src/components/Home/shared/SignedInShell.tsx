@@ -15,7 +15,6 @@ import { SignedInTopBar } from './SignedInTopBar'
 
 type Props = {
   activeKey: SidebarNavKey
-  focusLabel: string | null
   focusYear: number | null
   focusMonth: number | null
   focusReady?: boolean
@@ -25,7 +24,6 @@ type Props = {
 
 export function SignedInShell({
   activeKey,
-  focusLabel,
   focusYear,
   focusMonth,
   focusReady = true,
@@ -43,20 +41,15 @@ export function SignedInShell({
   const remembered = !focusReady ? readNavFocus() : null
   const navYear = focusYear ?? remembered?.year ?? null
   const navMonth = focusMonth ?? remembered?.month ?? null
-  const navLabel = focusLabel ?? remembered?.label ?? null
 
   useEffect(() => {
     if (!focusReady) return
     if (focusYear != null && focusMonth != null) {
-      writeNavFocus({
-        year: focusYear,
-        month: focusMonth,
-        label: focusLabel,
-      })
+      writeNavFocus({ year: focusYear, month: focusMonth })
       return
     }
     clearNavFocus()
-  }, [focusReady, focusYear, focusMonth, focusLabel])
+  }, [focusReady, focusYear, focusMonth])
 
   return (
     <div
@@ -66,7 +59,6 @@ export function SignedInShell({
       <div className="flex min-h-svh w-full" inert={moreOpen}>
         <AppSidebar
           activeKey={activeKey}
-          focusLabel={navLabel}
           focusYear={navYear}
           focusMonth={navMonth}
         />

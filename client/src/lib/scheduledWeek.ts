@@ -1,19 +1,14 @@
-import { daysInMonth } from './runway'
+import { isCurrentMonth } from './runway'
 
 function startOfDay(date: Date) {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate())
 }
 
-/** Monday-start week containing `today`. */
-export function weekContaining(today = new Date()) {
-  const start = startOfDay(today)
-  const day = start.getDay()
-  const mondayOffset = day === 0 ? -6 : 1 - day
-  const monday = new Date(start)
-  monday.setDate(start.getDate() + mondayOffset)
-  const sunday = new Date(monday)
-  sunday.setDate(monday.getDate() + 6)
-  return { monday, sunday }
+/** Monday of the week containing `date`. */
+function mondayOf(date: Date) {
+  const monday = startOfDay(date)
+  monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7))
+  return monday
 }
 
 export type ScheduledWeekDay = {
@@ -31,32 +26,16 @@ export function scheduledWeekdayKey(index: number) {
   return WEEKDAY_KEYS[index] ?? 'mon'
 }
 
-export function defaultScheduledDay(
-  year: number,
-  month: number,
-  today = new Date(),
-) {
-  if (today.getFullYear() === year && today.getMonth() + 1 === month) {
-    return today.getDate()
-  }
-  return 1
-}
-
 export function scheduledWeekDays(
   year: number,
   month: number,
   today = new Date(),
 ): ScheduledWeekDay[] {
-  const anchor =
-    today.getFullYear() === year && today.getMonth() + 1 === month
-      ? today
-      : new Date(year, month - 1, 1)
-  const { monday } = weekContaining(anchor)
-  const todayStart = new Date(
-    today.getFullYear(),
-    today.getMonth(),
-    today.getDate(),
-  ).getTime()
+  const anchor = isCurrentMonth(year, month, today)
+    ? today
+    : new Date(year, month - 1, 1)
+  const monday = mondayOf(anchor)
+  const todayStart = startOfDay(today).getTime()
 
   return Array.from({ length: 7 }, (_, index) => {
     const day = new Date(monday)
@@ -71,8 +50,7 @@ export function scheduledWeekDays(
       date,
       weekdayIndex: index,
       inMonth,
-      isToday:
-        new Date(dayYear, dayMonth - 1, date).getTime() === todayStart,
+      isToday: day.getTime() === todayStart,
     }
   })
 }
@@ -89,8 +67,4 @@ export function scheduledDayHeading(
     day: 'numeric',
     month: 'long',
   })
-}
-
-export function clampSelectedDay(day: number, year: number, month: number) {
-  return Math.min(Math.max(1, day), daysInMonth(year, month))
 }

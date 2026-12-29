@@ -29,9 +29,7 @@ export type TransactionInput = {
 }
 
 function defaultCategory(kind: TransactionKind): Category {
-  if (kind === 'INCOME') return 'INCOME'
-  if (kind === 'EXPENSE') return 'OTHER'
-  return 'OTHER'
+  return kind === 'INCOME' ? 'INCOME' : 'OTHER'
 }
 
 function validateCategory(kind: TransactionKind, category: Category) {

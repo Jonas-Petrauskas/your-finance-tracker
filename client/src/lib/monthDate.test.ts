@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
   dayFromMonthDate,
-  defaultOccurredOn,
   monthDateBounds,
   monthDateValue,
 } from './monthDate'
@@ -18,16 +17,6 @@ describe('monthDateBounds', () => {
       min: '2026-02-01',
       max: '2026-02-28',
     })
-  })
-})
-
-describe('defaultOccurredOn', () => {
-  it('uses today in the current month', () => {
-    expect(defaultOccurredOn(2026, 12, new Date(2026, 11, 21))).toBe(21)
-  })
-
-  it('uses the first day in another month', () => {
-    expect(defaultOccurredOn(2026, 11, new Date(2026, 11, 21))).toBe(1)
   })
 })
 

@@ -1,24 +1,17 @@
 import { useQuery } from '@apollo/client'
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSignedInChrome } from '../hooks/useSignedInChrome'
+import { AddTransactionModal } from '../components/Home/shared/AddTransactionModal'
 import { AccountExportSetting } from '../components/Settings/AccountExportSetting'
 import { AccountImportSetting } from '../components/Settings/AccountImportSetting'
 import { AppearanceSetting } from '../components/Settings/AppearanceSetting'
 import { CurrencySetting } from '../components/Settings/CurrencySetting'
 import { LanguageSetting } from '../components/Settings/LanguageSetting'
-import { Modal } from '../components/ui/Modal'
 import { QueryStatus } from '../components/ui/QueryStatus'
-import { TransactionForm } from '../components/ui/TransactionForm'
 import { GET_HOME } from '../graphql/operations'
-import { useAddMonthTransaction } from '../hooks/useAddMonthTransaction'
 import { pickFocusMonth } from '../lib/homePulse'
-import type { MonthListItem } from '../lib/types'
-
-type HomeData = {
-  months: MonthListItem[]
-  settings: { currency: string; appearance: string; language: string }
-}
+import type { HomeData } from '../lib/types'
 
 export function SettingsPage() {
   const { t } = useTranslation()
@@ -28,11 +21,7 @@ export function SettingsPage() {
   const language = data?.settings.language ?? 'en'
   const focus = pickFocusMonth(data?.months ?? [])
   const [addOpen, setAddOpen] = useState(false)
-  const addCloseRef = useRef<() => void>(() => setAddOpen(false))
-  const { saving, addError, submitAdd } = useAddMonthTransaction(focus)
   useSignedInChrome({
-    activeKey: 'settings',
-    focusLabel: focus?.label ?? null,
     focusYear: focus?.year ?? null,
     focusMonth: focus?.month ?? null,
     focusReady: Boolean(data),
@@ -91,21 +80,12 @@ export function SettingsPage() {
         </main>
 
       {focus ? (
-        <Modal open={addOpen} onClose={() => addCloseRef.current()}>
-          <TransactionForm
-            year={focus.year}
-            month={focus.month}
-            monthLabel={focus.label}
-            currency={currency}
-            submitting={saving}
-            submitError={addError}
-            onCancel={() => setAddOpen(false)}
-            onBindClose={(requestClose) => {
-              addCloseRef.current = requestClose
-            }}
-            onSubmit={submitAdd}
-          />
-        </Modal>
+        <AddTransactionModal
+          open={addOpen}
+          focus={focus}
+          currency={currency}
+          onClose={() => setAddOpen(false)}
+        />
       ) : null}
     </>
   )

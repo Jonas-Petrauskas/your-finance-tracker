@@ -17,7 +17,7 @@ export const IMPORT_COLUMNS = [
   'category',
 ] as const
 
-export const IMPORT_OPTIONAL_COLUMNS = ['label', 'notes'] as const
+const IMPORT_OPTIONAL_COLUMNS = ['label', 'notes'] as const
 
 export const IMPORT_EXAMPLE_ROW = [
   '2026-12-21',

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { useSetLanguage } from '../../hooks/useSetLanguage'
+import { useSaveSetting } from '../../hooks/useSaveSetting'
 import { SelectMenu } from '../ui/SelectMenu'
 
 type Props = {
@@ -10,14 +10,13 @@ type Props = {
 
 export function LanguageSetting({ language, year, month }: Props) {
   const { t } = useTranslation()
-  const { loading, save } = useSetLanguage(year, month)
-  const value = 'en'
+  const { loading, save } = useSaveSetting('language', year, month)
 
   return (
     <div className="w-fit text-left">
       <SelectMenu
         label={t('settings.language.label')}
-        value={value}
+        value="en"
         options={[{ value: 'en', label: t('settings.language.english') }]}
         disabled={loading}
         showCheck={false}

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { notifySuccess } from '../../../lib/notify'
+import { defaultMonthDay, isCurrentMonth } from '../../../lib/runway'
 import {
   datedScheduledItems,
   firstUnpaidOnDay,
@@ -9,7 +10,6 @@ import {
   undatedScheduledItems,
 } from '../../../lib/scheduledLists'
 import {
-  defaultScheduledDay,
   scheduledDayHeading,
   scheduledWeekDays,
 } from '../../../lib/scheduledWeek'
@@ -46,7 +46,7 @@ export function ScheduledTab({
   const { t, i18n } = useTranslation()
   const [today] = useState(() => new Date())
   const [selectedDay, setSelectedDay] = useState(() =>
-    defaultScheduledDay(year, month, today),
+    defaultMonthDay(year, month, today),
   )
 
   const datedItems = useMemo(
@@ -59,10 +59,7 @@ export function ScheduledTab({
     [datedItems, year, month],
   )
 
-  const todayDay =
-    today.getFullYear() === year && today.getMonth() + 1 === month
-      ? today.getDate()
-      : null
+  const todayDay = isCurrentMonth(year, month, today) ? today.getDate() : null
 
   const weekDays = useMemo(
     () => scheduledWeekDays(year, month, today),

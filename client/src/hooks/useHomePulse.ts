@@ -5,12 +5,7 @@ import {
   pickFocusMonth,
   type HomePulseSnapshot,
 } from '../lib/homePulse'
-import type { Month, MonthListItem } from '../lib/types'
-
-type HomeData = {
-  months: MonthListItem[]
-  settings: { currency: string }
-}
+import type { HomeData, Month, MonthListItem } from '../lib/types'
 
 type MonthData = {
   monthByDate: Month | null

@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { HomeMonthStart } from '../components/Home/sections/HomeMonthStart'
 import { HomeMonthsSection } from '../components/Home/sections/HomeMonthsSection'
@@ -6,12 +6,10 @@ import { HomeSquares } from '../components/Home/sections/HomeSquares'
 import { HomeWeekCheck } from '../components/Home/sections/HomeWeekCheck'
 import { WeekPulseSkeleton } from '../components/Home/sections/WeekPulseSkeleton'
 import { AddNextMonthButton } from '../components/Home/shared/AddNextMonthButton'
+import { AddTransactionModal } from '../components/Home/shared/AddTransactionModal'
 import { DeleteMonthConfirm } from '../components/Home/shared/DeleteMonthConfirm'
 import { useSignedInChrome } from '../hooks/useSignedInChrome'
-import { Modal } from '../components/ui/Modal'
 import { QueryStatus } from '../components/ui/QueryStatus'
-import { TransactionForm } from '../components/ui/TransactionForm'
-import { useAddMonthTransaction } from '../hooks/useAddMonthTransaction'
 import { useHomeMonths } from '../hooks/useHomeMonths'
 import { useHomePulse } from '../hooks/useHomePulse'
 import { monthName, pickMonthToAdd } from '../lib/homePulse'
@@ -41,11 +39,7 @@ export function HomePage() {
   const focus = pulseState.focus
   const [pendingDelete, setPendingDelete] = useState<MonthListItem | null>(null)
   const [addOpen, setAddOpen] = useState(false)
-  const addCloseRef = useRef<() => void>(() => setAddOpen(false))
-  const { saving, addError, submitAdd } = useAddMonthTransaction(focus)
   useSignedInChrome({
-    activeKey: 'months',
-    focusLabel: focus?.label ?? null,
     focusYear: focus?.year ?? null,
     focusMonth: focus?.month ?? null,
     focusReady: hasData,
@@ -136,21 +130,12 @@ export function HomePage() {
       />
 
       {focus ? (
-        <Modal open={addOpen} onClose={() => addCloseRef.current()}>
-          <TransactionForm
-            year={focus.year}
-            month={focus.month}
-            monthLabel={focus.label}
-            currency={pulseState.currency}
-            submitting={saving}
-            submitError={addError}
-            onCancel={() => setAddOpen(false)}
-            onBindClose={(requestClose) => {
-              addCloseRef.current = requestClose
-            }}
-            onSubmit={submitAdd}
-          />
-        </Modal>
+        <AddTransactionModal
+          open={addOpen}
+          focus={focus}
+          currency={pulseState.currency}
+          onClose={() => setAddOpen(false)}
+        />
       ) : null}
     </>
   )

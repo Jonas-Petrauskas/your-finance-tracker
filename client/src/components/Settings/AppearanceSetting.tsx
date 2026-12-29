@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { useSetAppearance } from '../../hooks/useSetAppearance'
+import { useSaveSetting } from '../../hooks/useSaveSetting'
 import { isAppearance } from '../../lib/appearance'
 import { SelectMenu } from '../ui/SelectMenu'
 
@@ -11,7 +11,7 @@ type Props = {
 
 export function AppearanceSetting({ appearance, year, month }: Props) {
   const { t } = useTranslation()
-  const { loading, save } = useSetAppearance(year, month)
+  const { loading, save } = useSaveSetting('appearance', year, month)
   const value = isAppearance(appearance) ? appearance : 'dark'
 
   return (

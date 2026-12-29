@@ -42,15 +42,7 @@ function validateCategoryDirection(category: Category, direction: Direction) {
   }
 }
 
-function validateSharedItemFields(input: {
-  name: string
-  amountCents: number
-  direction: Direction
-  category: Category
-  billingDay?: number | null
-  notes?: string | null
-  active?: boolean | null
-}) {
+export function validateItemInput(input: ItemInput) {
   const name = input.name.trim()
   if (!name) throw new Error('Name is required')
   if (!Number.isInteger(input.amountCents) || input.amountCents <= 0) {
@@ -65,12 +57,6 @@ function validateSharedItemFields(input: {
     billingDay: validateBillingDay(input.billingDay),
     notes: input.notes?.trim() ? input.notes.trim() : null,
     active: input.active ?? true,
-  }
-}
-
-export function validateItemInput(input: ItemInput) {
-  return {
-    ...validateSharedItemFields(input),
     paid: input.paid ?? false,
   }
 }

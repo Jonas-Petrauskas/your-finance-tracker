@@ -13,7 +13,7 @@ const SECTION_COUNTS: Record<LegalDoc, number> = {
 const outlineBtn =
   'inline-flex items-center justify-center gap-2 rounded-lg border border-[#dbdfd3] bg-white px-3.5 py-2.5 text-sm font-bold text-[#202a20]'
 
-export function LegalPage({ doc }: { doc: LegalDoc }) {
+function LegalPage({ doc }: { doc: LegalDoc }) {
   const { t } = useTranslation()
   const sectionCount = SECTION_COUNTS[doc]
 

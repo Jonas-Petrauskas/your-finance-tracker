@@ -1,13 +1,10 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { prefersReducedMotion, REDUCED_MOTION_MQ } from '../lib/motion'
 
 const ITEM_COUNT = 5
 
-function prefersReducedMotion() {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
-}
-
 function subscribeReducedMotion(onStoreChange: () => void) {
-  const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+  const media = window.matchMedia(REDUCED_MOTION_MQ)
   media.addEventListener('change', onStoreChange)
   return () => media.removeEventListener('change', onStoreChange)
 }

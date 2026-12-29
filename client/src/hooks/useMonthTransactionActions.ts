@@ -15,7 +15,6 @@ type Options = {
   year: number
   month: number
   editing: Transaction | null
-  onCreated?: () => void
   onUpdated?: () => void
   onDeletedEditing?: () => void
 }
@@ -25,7 +24,6 @@ export function useMonthTransactionActions({
   year,
   month,
   editing,
-  onCreated,
   onUpdated,
   onDeletedEditing,
 }: Options) {
@@ -50,7 +48,6 @@ export function useMonthTransactionActions({
     try {
       setFormError(null)
       await createTransaction({ variables: { monthId, input } })
-      onCreated?.()
       return true
     } catch (err) {
       setFormError(graphqlErrorMessage(err, t('errors.createTransaction')))

@@ -1,10 +1,7 @@
 import { useLayoutEffect, useRef, type RefObject } from 'react'
+import { prefersReducedMotion } from '../lib/motion'
 
 const PILL_EASE = 'cubic-bezier(0.16, 1, 0.3, 1)'
-
-function prefersReducedMotion() {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
-}
 
 function readPillX(el: HTMLElement) {
   const transform = getComputedStyle(el).transform

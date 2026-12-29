@@ -7,12 +7,8 @@ afterEach(() => {
 
 describe('navFocus', () => {
   it('round-trips a remembered focus month', () => {
-    writeNavFocus({ year: 2026, month: 12, label: 'December 2026' })
-    expect(readNavFocus()).toEqual({
-      year: 2026,
-      month: 12,
-      label: 'December 2026',
-    })
+    writeNavFocus({ year: 2026, month: 12 })
+    expect(readNavFocus()).toEqual({ year: 2026, month: 12 })
   })
 
   it('ignores invalid stored months', () => {

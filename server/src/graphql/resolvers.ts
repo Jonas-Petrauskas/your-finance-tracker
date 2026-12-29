@@ -1,4 +1,3 @@
-import { meResolvers } from '../modules/me/resolvers.js'
 import { monthsResolvers } from '../modules/months/resolvers.js'
 import { itemsResolvers } from '../modules/items/resolvers.js'
 import { transactionsResolvers } from '../modules/transactions/resolvers.js'
@@ -21,7 +20,6 @@ function mergeResolvers(...maps: ResolverMap[]): ResolverMap {
 }
 
 export const resolvers = mergeResolvers(
-  meResolvers,
   monthsResolvers,
   itemsResolvers,
   transactionsResolvers,

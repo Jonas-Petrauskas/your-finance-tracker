@@ -3,14 +3,10 @@ import { useEffect } from 'react'
 import i18n from '../i18n'
 import { GET_HOME } from '../graphql/operations'
 import { resolveAppearance } from '../lib/appearance'
-import type { Settings } from '../lib/types'
-
-type HomeSettings = {
-  settings: Settings
-}
+import type { HomeData } from '../lib/types'
 
 export function useApplySignedSettings() {
-  const { data } = useQuery<HomeSettings>(GET_HOME)
+  const { data } = useQuery<HomeData>(GET_HOME)
   const appearance = data?.settings.appearance ?? 'dark'
   const language = data?.settings.language ?? 'en'
 

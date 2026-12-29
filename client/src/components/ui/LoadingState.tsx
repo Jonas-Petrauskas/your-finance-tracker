@@ -1,11 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import brandMark from '../../assets/brand-mark.svg'
 
-type Props = {
-  label?: string
-}
-
-export function LoadingState({ label }: Props) {
+export function LoadingState() {
   const { t } = useTranslation()
 
   return (
@@ -28,7 +24,7 @@ export function LoadingState({ label }: Props) {
         </div>
         <div className="flex min-w-0 flex-col gap-1">
           <p className="text-[15px] font-semibold leading-[21px] text-[var(--ink)]">
-            {label ?? t('common.loadingTitle')}
+            {t('common.loadingTitle')}
           </p>
           <p className="text-[13px] leading-[18px] text-[var(--muted)]">
             {t('common.loadingHint')}

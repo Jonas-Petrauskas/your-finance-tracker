@@ -6,6 +6,8 @@ import {
   categoryLabel,
   type Category,
 } from '../../lib/types'
+import { AmountField } from './AmountField'
+import { FormActions } from './FormActions'
 import { SelectMenu, type SelectOption } from './SelectMenu'
 
 export type BudgetFormValue =
@@ -16,18 +18,12 @@ type Props = {
   currency: string
   monthCapCents: number | null
   usedCategories: Category[]
-  editing:
-    | { kind: 'month'; amountCents: number }
-    | { kind: 'category'; category: Category; amountCents: number }
-    | null
+  editing: BudgetFormValue | null
   submitting?: boolean
   formError?: string | null
   onSubmit: (value: BudgetFormValue) => Promise<boolean>
   onCancel: () => void
 }
-
-const fieldClass =
-  'w-full rounded-[9px] border border-[var(--line)] bg-[var(--panel-raised)] px-3 py-[11px] text-[15px] font-medium leading-[21px] text-[var(--ink)] outline-none placeholder:text-[var(--muted)]/60 focus:border-[var(--brand)]'
 
 export function BudgetForm({
   currency,
@@ -39,7 +35,7 @@ export function BudgetForm({
   onSubmit,
   onCancel,
 }: Props) {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const titleId = useId()
   const usedKey = usedCategories.slice().sort().join(',')
   const availableCategories = useMemo(() => {
@@ -64,18 +60,6 @@ export function BudgetForm({
     editing ? centsToInput(editing.amountCents) : '',
   )
   const [error, setError] = useState<string | null>(null)
-
-  const currencySymbol = useMemo(() => {
-    try {
-      const parts = new Intl.NumberFormat(i18n.language, {
-        style: 'currency',
-        currency,
-      }).formatToParts(0)
-      return parts.find((part) => part.type === 'currency')?.value ?? ''
-    } catch {
-      return ''
-    }
-  }, [currency, i18n.language])
 
   const categoryOptions: SelectOption<Category>[] = availableCategories.map(
     (value) => ({ value, label: categoryLabel(value) }),
@@ -153,47 +137,22 @@ export function BudgetForm({
         </label>
       ) : null}
 
-      <label className="flex flex-col gap-[5px]">
-        <span className="text-[13px] font-bold leading-[19px] text-[var(--ink)]">
-          {t('common.fields.amount')}
-        </span>
-        <div className="relative">
-          {currencySymbol ? (
-            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[15px] font-medium leading-[21px] text-[var(--ink)]">
-              {currencySymbol}
-            </span>
-          ) : null}
-          <input
-            className={`${fieldClass} ${currencySymbol ? 'pl-7' : ''}`}
-            inputMode="decimal"
-            value={amount}
-            onChange={(event) => setAmount(event.target.value)}
-            placeholder={t('month.itemForm.amountPlaceholder')}
-            required
-            autoFocus
-          />
-        </div>
-      </label>
+      <AmountField
+        value={amount}
+        currency={currency}
+        placeholder={t('month.itemForm.amountPlaceholder')}
+        onChange={setAmount}
+        autoFocus
+      />
 
-      {error || formError ? (
-        <p className="text-sm text-[var(--expense)]">{error ?? formError}</p>
-      ) : null}
-
-      <button
-        type="submit"
-        disabled={submitting}
-        className="inline-flex w-full items-center justify-center rounded-[10px] bg-[var(--brand)] px-[14px] py-[11px] text-[13px] font-bold leading-[19px] text-[var(--on-accent)] disabled:opacity-50"
-      >
-        {isEdit ? t('common.saveChanges') : t('month.budgets.submitAdd')}
-      </button>
-
-      <button
-        type="button"
-        onClick={onCancel}
-        className="inline-flex w-full items-center justify-center rounded-[10px] border border-[var(--line)] bg-[var(--panel)] px-[14px] py-[11px] text-[13px] font-bold leading-[19px] text-[var(--ink)]"
-      >
-        {t('common.cancel')}
-      </button>
+      <FormActions
+        error={error ?? formError}
+        submitLabel={
+          isEdit ? t('common.saveChanges') : t('month.budgets.submitAdd')
+        }
+        submitting={submitting}
+        onCancel={onCancel}
+      />
     </form>
   )
 }

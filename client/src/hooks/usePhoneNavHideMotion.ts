@@ -1,11 +1,8 @@
 import { useLayoutEffect, type RefObject } from 'react'
+import { prefersReducedMotion } from '../lib/motion'
 
 const HIDE_EASE = 'cubic-bezier(0.25, 0.8, 0.25, 1)'
 const HIDE_MS = 500
-
-function prefersReducedMotion() {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
-}
 
 function hiddenOffset(el: HTMLElement) {
   return el.offsetHeight + 16

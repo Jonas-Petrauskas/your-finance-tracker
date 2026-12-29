@@ -1,7 +1,10 @@
-import { useId, useMemo, useState } from 'react'
+import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { amountToCents, centsToInput } from '../../lib/format'
 import type { Goal, GoalInput } from '../../lib/types'
+import { AmountField } from '../ui/AmountField'
+import { fieldClass } from '../ui/fieldClass'
+import { FormActions } from '../ui/FormActions'
 
 type Props = {
   initial?: Goal | null
@@ -12,9 +15,6 @@ type Props = {
   onCancel: () => void
 }
 
-const fieldClass =
-  'w-full rounded-[9px] border border-[var(--line)] bg-[var(--panel-raised)] px-3 py-[11px] text-[15px] font-medium leading-[21px] text-[var(--ink)] outline-none placeholder:text-[var(--muted)]/60 focus:border-[var(--brand)]'
-
 export function GoalForm({
   initial,
   currency,
@@ -23,25 +23,13 @@ export function GoalForm({
   onSubmit,
   onCancel,
 }: Props) {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const titleId = useId()
   const [name, setName] = useState(initial?.name ?? '')
   const [target, setTarget] = useState(
     initial ? centsToInput(initial.targetCents) : '',
   )
   const [error, setError] = useState<string | null>(null)
-
-  const currencySymbol = useMemo(() => {
-    try {
-      const parts = new Intl.NumberFormat(i18n.language, {
-        style: 'currency',
-        currency,
-      }).formatToParts(0)
-      return parts.find((part) => part.type === 'currency')?.value ?? ''
-    } catch {
-      return ''
-    }
-  }, [currency, i18n.language])
 
   const isEdit = initial != null
 
@@ -96,46 +84,21 @@ export function GoalForm({
         />
       </label>
 
-      <label className="flex flex-col gap-[5px]">
-        <span className="text-[13px] font-bold leading-[19px] text-[var(--ink)]">
-          {t('common.fields.amount')}
-        </span>
-        <div className="relative">
-          {currencySymbol ? (
-            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[15px] font-medium leading-[21px] text-[var(--ink)]">
-              {currencySymbol}
-            </span>
-          ) : null}
-          <input
-            className={`${fieldClass} ${currencySymbol ? 'pl-7' : ''}`}
-            inputMode="decimal"
-            value={target}
-            onChange={(event) => setTarget(event.target.value)}
-            placeholder={t('month.goals.targetPlaceholder')}
-            required
-          />
-        </div>
-      </label>
+      <AmountField
+        value={target}
+        currency={currency}
+        placeholder={t('month.goals.targetPlaceholder')}
+        onChange={setTarget}
+      />
 
-      {error || submitError ? (
-        <p className="text-sm text-[var(--expense)]">{error ?? submitError}</p>
-      ) : null}
-
-      <button
-        type="submit"
-        disabled={submitting}
-        className="inline-flex w-full items-center justify-center rounded-[10px] bg-[var(--brand)] px-[14px] py-[11px] text-[13px] font-bold leading-[19px] text-[var(--on-accent)] disabled:opacity-50"
-      >
-        {isEdit ? t('common.saveChanges') : t('month.goals.submitAdd')}
-      </button>
-
-      <button
-        type="button"
-        onClick={onCancel}
-        className="inline-flex w-full items-center justify-center rounded-[10px] border border-[var(--line)] bg-[var(--panel)] px-[14px] py-[11px] text-[13px] font-bold leading-[19px] text-[var(--ink)]"
-      >
-        {t('common.cancel')}
-      </button>
+      <FormActions
+        error={error ?? submitError}
+        submitLabel={
+          isEdit ? t('common.saveChanges') : t('month.goals.submitAdd')
+        }
+        submitting={submitting}
+        onCancel={onCancel}
+      />
     </form>
   )
 }

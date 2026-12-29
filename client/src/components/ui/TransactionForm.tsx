@@ -3,8 +3,7 @@ import { useCallback, useEffect, useId, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { GET_LABELS } from '../../graphql/operations'
 import { amountToCents, centsToInput } from '../../lib/format'
-import { defaultOccurredOn } from '../../lib/monthDate'
-import { daysInMonth } from '../../lib/runway'
+import { daysInMonth, defaultMonthDay } from '../../lib/runway'
 import {
   categoriesForTransactionKind,
   categoryLabel,
@@ -15,7 +14,9 @@ import {
   type TransactionInput,
   type TransactionKind,
 } from '../../lib/types'
+import { AmountField } from './AmountField'
 import { ConfirmDialog } from './ConfirmDialog'
+import { FormActions } from './FormActions'
 import { LabelField } from './LabelField'
 import { MonthDateField } from './MonthDateField'
 import { SelectMenu, type SelectOption } from './SelectMenu'
@@ -27,8 +28,8 @@ type Props = {
   monthLabel: string
   currency: string
   onSubmit: (input: TransactionInput) => Promise<void>
-  onCancel?: () => void
-  onBindClose?: (requestClose: () => void) => void
+  onCancel: () => void
+  onBindClose: (requestClose: () => void) => void
   submitting?: boolean
   submitError?: string | null
 }
@@ -52,7 +53,7 @@ export function TransactionForm({
   submitting,
   submitError,
 }: Props) {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const titleId = useId()
   const isEdit = initial != null
   const { data: labelsData } = useQuery<LabelsData>(GET_LABELS)
@@ -66,7 +67,7 @@ export function TransactionForm({
     initial?.category ?? 'FOOD',
   )
   const [occurredOn, setOccurredOn] = useState(
-    initial?.occurredOn ?? defaultOccurredOn(year, month),
+    initial?.occurredOn ?? defaultMonthDay(year, month),
   )
   const [labelName, setLabelName] = useState(initial?.label?.name ?? '')
   const [error, setError] = useState<string | null>(null)
@@ -78,7 +79,7 @@ export function TransactionForm({
       name.trim() !== '' ||
       kind !== 'EXPENSE' ||
       category !== 'FOOD' ||
-      occurredOn !== defaultOccurredOn(year, month) ||
+      occurredOn !== defaultMonthDay(year, month) ||
       labelName.trim() !== '')
 
   const requestClose = useCallback(() => {
@@ -86,24 +87,12 @@ export function TransactionForm({
       setAskDiscard(true)
       return
     }
-    onCancel?.()
+    onCancel()
   }, [dirty, onCancel])
 
   useEffect(() => {
-    onBindClose?.(requestClose)
+    onBindClose(requestClose)
   }, [onBindClose, requestClose])
-
-  const currencySymbol = useMemo(() => {
-    try {
-      const parts = new Intl.NumberFormat(i18n.language, {
-        style: 'currency',
-        currency,
-      }).formatToParts(0)
-      return parts.find((part) => part.type === 'currency')?.value ?? ''
-    } catch {
-      return ''
-    }
-  }, [currency, i18n.language])
 
   const kindOptions: Array<{ id: TransactionKind; label: string }> = [
     { id: 'EXPENSE', label: t('month.transactions.kindExpense') },
@@ -220,27 +209,14 @@ export function TransactionForm({
           </div>
         ) : null}
 
-        <label className="flex flex-col gap-[5px]">
-          <span className="text-[13px] font-bold leading-[19px] text-[var(--ink)]">
-            {t('common.fields.amount')}
-          </span>
-          <div className="relative">
-            {currencySymbol ? (
-              <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[15px] font-medium leading-[21px] text-[var(--ink)]">
-                {currencySymbol}
-              </span>
-            ) : null}
-            <input
-              className={`${fieldClass} ${currencySymbol ? 'pl-7' : ''}`}
-              inputMode="decimal"
-              value={amount}
-              onChange={(event) => setAmount(event.target.value)}
-              placeholder={t('month.itemForm.amountPlaceholder')}
-              required
-              autoFocus
-            />
-          </div>
-        </label>
+        <AmountField
+          value={amount}
+          currency={currency}
+          placeholder={t('month.itemForm.amountPlaceholder')}
+          onChange={setAmount}
+          autoFocus
+          className={fieldClass}
+        />
 
         <label className="flex flex-col gap-[5px]">
           <span className="text-[13px] font-bold leading-[19px] text-[var(--ink)]">
@@ -291,27 +267,14 @@ export function TransactionForm({
           className={fieldClass}
         />
 
-        {error || submitError ? (
-          <p className="text-sm text-[var(--expense)]">{error ?? submitError}</p>
-        ) : null}
-
-        <button
-          type="submit"
-          disabled={submitting}
-          className="inline-flex w-full items-center justify-center rounded-[10px] bg-[var(--brand)] px-[14px] py-[11px] text-[13px] font-bold leading-[19px] text-[var(--on-accent)] disabled:opacity-50"
-        >
-          {isEdit ? t('common.saveChanges') : t('month.transactions.submitAdd')}
-        </button>
-
-        {onCancel ? (
-          <button
-            type="button"
-            onClick={requestClose}
-            className="inline-flex w-full items-center justify-center rounded-[10px] border border-[var(--line)] bg-[var(--panel)] px-[14px] py-[11px] text-[13px] font-bold leading-[19px] text-[var(--ink)]"
-          >
-            {t('common.cancel')}
-          </button>
-        ) : null}
+        <FormActions
+          error={error ?? submitError}
+          submitLabel={
+            isEdit ? t('common.saveChanges') : t('month.transactions.submitAdd')
+          }
+          submitting={submitting}
+          onCancel={requestClose}
+        />
       </form>
 
       <ConfirmDialog
@@ -323,7 +286,7 @@ export function TransactionForm({
         onCancel={() => setAskDiscard(false)}
         onConfirm={() => {
           setAskDiscard(false)
-          onCancel?.()
+          onCancel()
         }}
       />
     </>

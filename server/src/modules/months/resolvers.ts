@@ -5,12 +5,10 @@ import { requireOwnedMonth } from '../authz.js'
 import { createNextMonthForUser, summarizeMonth } from './service.js'
 import { validateMonthBalances, validateYearMonth } from './validators.js'
 
-export type MonthRow = {
+type MonthRow = {
   id: string
   year: number
   month: number
-  bankBalanceCents: number
-  savingsCents: number
 }
 
 export const monthsResolvers = {

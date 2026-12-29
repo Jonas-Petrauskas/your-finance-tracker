@@ -21,17 +21,10 @@ type Props<T extends string> = {
   options: SelectOption<T>[]
   onChange: (value: T) => void
   label?: string
-  id?: string
   disabled?: boolean
   showCheck?: boolean
   compact?: boolean
-  /** Compact pill used in headers (e.g. currency chip). */
-  variant?: 'default' | 'chip'
-  leadingIcon?: string
 }
-
-const chipTriggerClass =
-  'inline-flex items-center justify-center gap-[7px] rounded-[10px] border border-[var(--line)] bg-[var(--panel)] px-[9px] py-[7px] text-[12px] font-semibold leading-[17px] text-[var(--ink)] outline-none focus:border-[var(--brand)] disabled:opacity-50'
 
 const fieldTriggerClass =
   'flex w-full items-center rounded-[9px] border bg-[var(--panel-raised)] text-left text-[15px] font-medium leading-[21px] text-[var(--ink)] outline-none focus:border-[var(--brand)] disabled:opacity-50'
@@ -41,17 +34,12 @@ export function SelectMenu<T extends string>({
   options,
   onChange,
   label,
-  id,
   disabled = false,
   showCheck = true,
   compact = false,
-  variant = 'default',
-  leadingIcon,
 }: Props<T>) {
-  const isChip = variant === 'chip'
-  const generatedId = useId()
-  const listboxId = `${id ?? generatedId}-listbox`
-  const buttonId = id ?? generatedId
+  const buttonId = useId()
+  const listboxId = `${buttonId}-listbox`
   const rootRef = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLUListElement>(null)
@@ -68,9 +56,7 @@ export function SelectMenu<T extends string>({
     open,
     anchorRef: buttonRef,
     menuRef,
-    alignEnd: isChip,
-    minWidth: isChip ? 128 : undefined,
-    contentKey: `${isChip ? 'chip' : 'field'}-${options.length}`,
+    contentKey: options.length,
   })
 
   useEffect(() => {
@@ -151,18 +137,13 @@ export function SelectMenu<T extends string>({
     }
   }
 
-  const triggerClass = isChip
-    ? `${chipTriggerClass} ${open ? 'border-[var(--brand)]' : ''}`
-    : `${fieldTriggerClass} ${
-        compact ? 'gap-1.5 px-2.5 py-1.5' : 'justify-between gap-3 px-3 py-[11px]'
-      } ${open ? 'border-[var(--brand)]' : 'border-[var(--line)]'}`
+  const triggerClass = `${fieldTriggerClass} ${
+    compact ? 'gap-1.5 px-2.5 py-1.5' : 'justify-between gap-3 px-3 py-[11px]'
+  } ${open ? 'border-[var(--brand)]' : 'border-[var(--line)]'}`
 
   return (
-    <div
-      ref={rootRef}
-      className={isChip ? 'relative' : 'relative grid gap-1.5 text-sm'}
-    >
-      {label && !isChip ? (
+    <div ref={rootRef} className="relative grid gap-1.5 text-sm">
+      {label ? (
         <span
           id={`${buttonId}-label`}
           className="text-[13px] font-bold leading-[19px] text-[var(--ink)]"
@@ -179,33 +160,20 @@ export function SelectMenu<T extends string>({
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listboxId}
-        aria-label={isChip ? (label ?? selected?.label) : undefined}
-        aria-labelledby={!isChip && label ? `${buttonId}-label` : undefined}
+        aria-labelledby={label ? `${buttonId}-label` : undefined}
         onClick={() => (open ? setOpen(false) : openMenu())}
         onKeyDown={onTriggerKeyDown}
         className={triggerClass}
       >
         <span className="min-w-0 truncate">{selected?.label}</span>
-        {isChip && leadingIcon ? (
-          <img
-            src={leadingIcon}
-            alt=""
-            width={15}
-            height={15}
-            className={`size-[15px] shrink-0 invert transition-transform duration-150 ${
-              open ? 'rotate-180' : ''
-            }`}
-          />
-        ) : !isChip ? (
-          <span
-            className={`shrink-0 text-[var(--muted)] transition-transform duration-150 ${
-              open ? 'rotate-180' : ''
-            }`}
-            aria-hidden
-          >
-            <ChevronIcon />
-          </span>
-        ) : null}
+        <span
+          className={`shrink-0 text-[var(--muted)] transition-transform duration-150 ${
+            open ? 'rotate-180' : ''
+          }`}
+          aria-hidden
+        >
+          <ChevronIcon />
+        </span>
       </button>
 
       {open && position
@@ -236,7 +204,7 @@ export function SelectMenu<T extends string>({
                       onMouseEnter={() => setActiveIndex(index)}
                       onClick={() => selectValue(option.value)}
                       className={`flex w-full items-center justify-between gap-2 text-left outline-none ${
-                        compact || isChip
+                        compact
                           ? 'px-3 py-2 text-[13px] font-semibold leading-[19px]'
                           : 'px-3 py-2.5 text-sm font-medium'
                       } ${

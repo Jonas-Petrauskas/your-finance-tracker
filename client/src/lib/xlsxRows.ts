@@ -26,7 +26,7 @@ function findEocd(view: DataView) {
   throw new Error('This file is not a readable XLSX spreadsheet')
 }
 
-export async function unzipEntries(buffer: ArrayBuffer) {
+async function unzipEntries(buffer: ArrayBuffer) {
   const view = new DataView(buffer)
   const bytes = new Uint8Array(buffer)
   const eocd = findEocd(view)

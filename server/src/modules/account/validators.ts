@@ -1,12 +1,11 @@
 import type { Category, TransactionKind } from '../../generated/prisma/index.js'
 import { daysInMonth, validateYearMonth } from '../../lib/dates.js'
-import { validateOptionalLabelName } from '../labels/validators.js'
 import {
   validateTransactionInput,
   type TransactionInput,
 } from '../transactions/validators.js'
 
-export const IMPORT_ROW_LIMIT = 500
+const IMPORT_ROW_LIMIT = 500
 
 export type ImportTransactionRow = {
   date: string
@@ -18,7 +17,7 @@ export type ImportTransactionRow = {
   notes?: string | null
 }
 
-export function parseImportDate(value: string) {
+function parseImportDate(value: string) {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim())
   if (!match) {
     throw new Error('Date must be YYYY-MM-DD')
@@ -43,7 +42,7 @@ export function validateImportRow(row: ImportTransactionRow) {
     category: row.category,
     occurredOn,
     notes: row.notes,
-    labelName: validateOptionalLabelName(row.labelName),
+    labelName: row.labelName,
   }
   return {
     year,

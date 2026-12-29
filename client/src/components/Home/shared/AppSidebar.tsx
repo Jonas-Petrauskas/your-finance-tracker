@@ -14,7 +14,6 @@ export type SidebarNavKey =
   | 'settings'
 
 type Props = {
-  focusLabel: string | null
   focusYear: number | null
   focusMonth: number | null
   activeKey?: SidebarNavKey

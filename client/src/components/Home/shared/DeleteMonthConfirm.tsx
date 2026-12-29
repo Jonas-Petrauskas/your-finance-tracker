@@ -1,6 +1,8 @@
 import { useEffect, useId, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
+import { useDialogDismiss } from '../../../hooks/useDialogDismiss'
+import { monthName } from '../../../lib/homePulse'
 import type { MonthListItem } from '../../../lib/types'
 
 type Props = {
@@ -9,12 +11,6 @@ type Props = {
   nextMonth: MonthListItem | null
   onConfirm: () => void
   onCancel: () => void
-}
-
-function monthLongName(year: number, month: number, locale: string) {
-  return new Intl.DateTimeFormat(locale, { month: 'long' }).format(
-    new Date(year, month - 1, 1),
-  )
 }
 
 export function DeleteMonthConfirm({
@@ -28,35 +24,17 @@ export function DeleteMonthConfirm({
   const titleId = useId()
   const messageId = useId()
   const cancelRef = useRef<HTMLButtonElement>(null)
-  const onCancelRef = useRef(onCancel)
+  useDialogDismiss(open, onCancel)
 
   useEffect(() => {
-    onCancelRef.current = onCancel
-  }, [onCancel])
-
-  useEffect(() => {
-    if (!open) return
-    cancelRef.current?.focus()
-
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') onCancelRef.current()
-    }
-
-    document.addEventListener('keydown', onKeyDown)
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-
-    return () => {
-      document.removeEventListener('keydown', onKeyDown)
-      document.body.style.overflow = previousOverflow
-    }
+    if (open) cancelRef.current?.focus()
   }, [open])
 
   if (!open || !month || typeof document === 'undefined') return null
 
-  const name = monthLongName(month.year, month.month, i18n.language)
+  const name = monthName(month.year, month.month, i18n.language)
   const nextName = nextMonth
-    ? monthLongName(nextMonth.year, nextMonth.month, i18n.language)
+    ? monthName(nextMonth.year, nextMonth.month, i18n.language)
     : null
 
   return createPortal(
