@@ -8,7 +8,7 @@ type NotifySuccessOptions = {
 
 export function notifySuccess({ title, hint }: NotifySuccessOptions) {
   toast.success(
-    <div className="flex min-w-0 flex-col gap-0.5 text-[#233b2b]">
+    <div className="flex min-w-0 flex-col gap-0.5 text-[var(--ink)]">
       <p className="text-[13px] font-bold leading-[18px]">{title}</p>
       {hint ? <p className="text-xs leading-[17px]">{hint}</p> : null}
     </div>,
@@ -19,7 +19,7 @@ export function notifySuccess({ title, hint }: NotifySuccessOptions) {
           alt=""
           width={18}
           height={18}
-          className="size-[18px] shrink-0"
+          className="size-[18px] shrink-0 invert"
         />
       ),
     },

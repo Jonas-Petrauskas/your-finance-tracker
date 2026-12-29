@@ -4,6 +4,12 @@ export const sharedTypeDefs = /* GraphQL */ `
     EXPENSE
   }
 
+  enum TransactionKind {
+    INCOME
+    EXPENSE
+    TRANSFER
+  }
+
   enum Category {
     SUBSCRIPTION
     RENT
@@ -11,5 +17,13 @@ export const sharedTypeDefs = /* GraphQL */ `
     BANK
     GOVERNMENT
     OTHER
+    INCOME
+    SALARY
+    FOOD
+    DRINKS
+    TRANSPORT
+    SHOPPING
+    HEALTH
+    ENTERTAINMENT
   }
 `

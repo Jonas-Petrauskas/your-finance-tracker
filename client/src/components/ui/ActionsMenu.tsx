@@ -1,10 +1,9 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import iconDots from '../../assets/home/icon-dots.svg'
 
 const OPEN_EVENT = 'finance:actions-menu-open'
 
-export type ActionsMenuItem = {
+type ActionsMenuItem = {
   id: string
   label: string
   onSelect: () => void
@@ -14,8 +13,6 @@ export type ActionsMenuItem = {
 type Props = {
   label: string
   items: ActionsMenuItem[]
-  /** Called whenever open state changes (e.g. parent z-index). */
-  onOpenChange?: (open: boolean) => void
 }
 
 type MenuPosition = {
@@ -24,19 +21,16 @@ type MenuPosition = {
   width: number
 }
 
-export function ActionsMenu({ label, items, onOpenChange }: Props) {
+export function ActionsMenu({ label, items }: Props) {
   const menuId = useId()
   const rootRef = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
-  const onOpenChangeRef = useRef(onOpenChange)
-  onOpenChangeRef.current = onOpenChange
   const [open, setOpen] = useState(false)
   const [position, setPosition] = useState<MenuPosition | null>(null)
 
   function updateOpen(next: boolean) {
     setOpen(next)
-    onOpenChangeRef.current?.(next)
     if (next) {
       window.dispatchEvent(
         new CustomEvent(OPEN_EVENT, { detail: menuId }),
@@ -52,7 +46,6 @@ export function ActionsMenu({ label, items, onOpenChange }: Props) {
       if (otherId === menuId) return
       setOpen(false)
       setPosition(null)
-      onOpenChangeRef.current?.(false)
     }
 
     window.addEventListener(OPEN_EVENT, onOtherOpen)
@@ -107,14 +100,12 @@ export function ActionsMenu({ label, items, onOpenChange }: Props) {
       }
       setOpen(false)
       setPosition(null)
-      onOpenChangeRef.current?.(false)
     }
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.key !== 'Escape') return
       setOpen(false)
       setPosition(null)
-      onOpenChangeRef.current?.(false)
     }
 
     document.addEventListener('pointerdown', onPointerDown)
@@ -134,15 +125,18 @@ export function ActionsMenu({ label, items, onOpenChange }: Props) {
         aria-expanded={open}
         aria-haspopup="menu"
         onClick={() => updateOpen(!open)}
-        className="flex items-center rounded-[7px] bg-[#f0f2e9] p-[7px]"
+        className="flex min-h-11 min-w-11 items-center justify-center rounded-[12px] text-[var(--muted)] transition-colors duration-[160ms] hover:bg-[var(--panel-raised)] hover:text-[var(--ink)]"
       >
-        <img
-          src={iconDots}
-          alt=""
-          width={17}
-          height={17}
-          className="size-[17px]"
-        />
+        <svg
+          viewBox="0 0 20 20"
+          fill="currentColor"
+          className="size-5"
+          aria-hidden="true"
+        >
+          <circle cx="4.5" cy="10" r="1.5" />
+          <circle cx="10" cy="10" r="1.5" />
+          <circle cx="15.5" cy="10" r="1.5" />
+        </svg>
       </button>
 
       {open && position && typeof document !== 'undefined'
@@ -155,7 +149,7 @@ export function ActionsMenu({ label, items, onOpenChange }: Props) {
                 left: position.left,
                 width: position.width,
               }}
-              className="fixed z-[70] overflow-hidden rounded-[10px] border border-[#dbdfd3] bg-white shadow-sm"
+              className="fixed z-[70] overflow-hidden rounded-[10px] border border-[var(--line)] bg-[var(--panel)]"
             >
               {items.map((item) => {
                 const isDanger = item.tone === 'danger'
@@ -166,8 +160,8 @@ export function ActionsMenu({ label, items, onOpenChange }: Props) {
                     role="menuitem"
                     className={`block w-full px-3 py-2 text-left text-sm ${
                       isDanger
-                        ? 'text-[#d6453a] lg:hover:bg-[#ffe1dc]'
-                        : 'text-[#202a20] lg:hover:bg-[#f0f2e9]'
+                        ? 'text-[var(--expense)] lg:hover:bg-[var(--panel-raised)]'
+                        : 'text-[var(--ink)] lg:hover:bg-[var(--panel-raised)]'
                     }`}
                     onClick={() => {
                       updateOpen(false)

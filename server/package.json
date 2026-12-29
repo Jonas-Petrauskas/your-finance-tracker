@@ -12,8 +12,7 @@
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:migrate:deploy": "prisma migrate deploy",
-    "db:migrate:deploy:retry": "node ./scripts/migrate-deploy.mjs",
-    "db:push": "prisma db push"
+    "db:migrate:deploy:retry": "node ./scripts/migrate-deploy.mjs"
   },
   "dependencies": {
     "@clerk/backend": "3.33.0",

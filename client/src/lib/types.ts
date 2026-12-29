@@ -1,4 +1,5 @@
 export type Direction = 'INCOME' | 'EXPENSE'
+export type TransactionKind = 'INCOME' | 'EXPENSE' | 'TRANSFER'
 export type Category =
   | 'SUBSCRIPTION'
   | 'RENT'
@@ -6,6 +7,14 @@ export type Category =
   | 'BANK'
   | 'GOVERNMENT'
   | 'OTHER'
+  | 'INCOME'
+  | 'SALARY'
+  | 'FOOD'
+  | 'DRINKS'
+  | 'TRANSPORT'
+  | 'SHOPPING'
+  | 'HEALTH'
+  | 'ENTERTAINMENT'
 
 export type RecurringItem = {
   id: string
@@ -18,7 +27,29 @@ export type RecurringItem = {
   notes: string | null
   active: boolean
   paid: boolean
-  oneOff: boolean
+}
+
+export type Label = {
+  id: string
+  name: string
+}
+
+export type Transaction = {
+  id: string
+  monthId: string
+  kind: TransactionKind
+  name: string
+  amountCents: number
+  category: Category
+  occurredOn: number
+  notes: string | null
+  label: Label | null
+}
+
+export type CategoryBudget = {
+  id: string
+  category: Category
+  amountCents: number
 }
 
 export type Goal = {
@@ -40,7 +71,10 @@ export type Month = {
   label: string
   bankBalanceCents: number
   savingsCents: number
+  monthCapCents: number | null
   items: RecurringItem[]
+  transactions: Transaction[]
+  budgets: CategoryBudget[]
   summary: MonthlySummary
 }
 
@@ -56,6 +90,14 @@ export type MonthListItem = {
 
 export type Settings = {
   currency: string
+  appearance: string
+  language: string
+}
+
+/** Result of the GET_HOME query. */
+export type HomeData = {
+  months: MonthListItem[]
+  settings: Settings
 }
 
 export type ItemInput = {
@@ -67,12 +109,36 @@ export type ItemInput = {
   notes?: string | null
   active?: boolean
   paid?: boolean
-  oneOff?: boolean
+}
+
+export type TransactionInput = {
+  kind: TransactionKind
+  name: string
+  amountCents: number
+  category?: Category | null
+  occurredOn: number
+  notes?: string | null
+  labelName?: string | null
 }
 
 export type GoalInput = {
   name: string
   targetCents: number
+}
+
+/** Rows for the shared `SearchResults`, already formatted. */
+export type SearchRow = {
+  id: string
+  to: string
+  name: string
+  hint?: string
+  amount?: string
+}
+
+export type SearchGroup = {
+  key: string
+  title: string
+  rows: SearchRow[]
 }
 
 import i18n from '../i18n'
@@ -81,7 +147,7 @@ export function categoryLabel(category: Category): string {
   return i18n.t(`common.category.${category}`)
 }
 
-const EXPENSE_CATEGORIES: Category[] = [
+const SCHEDULED_EXPENSE_CATEGORIES: Category[] = [
   'SUBSCRIPTION',
   'RENT',
   'BILL',
@@ -89,14 +155,61 @@ const EXPENSE_CATEGORIES: Category[] = [
   'OTHER',
 ]
 
-const INCOME_CATEGORIES: Category[] = ['GOVERNMENT', 'OTHER']
+const INCOME_CATEGORIES: Category[] = ['INCOME', 'SALARY', 'GOVERNMENT', 'OTHER']
+
+const TRANSACTION_EXPENSE_CATEGORIES: Category[] = [
+  'FOOD',
+  'DRINKS',
+  'TRANSPORT',
+  'SHOPPING',
+  'HEALTH',
+  'ENTERTAINMENT',
+  'OTHER',
+]
 
 export function categoriesForDirection(direction: Direction): Category[] {
-  return direction === 'INCOME' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES
+  return direction === 'INCOME'
+    ? INCOME_CATEGORIES
+    : SCHEDULED_EXPENSE_CATEGORIES
+}
+
+export function categoriesForTransactionKind(
+  kind: TransactionKind,
+): Category[] {
+  if (kind === 'INCOME') return INCOME_CATEGORIES
+  if (kind === 'EXPENSE') return TRANSACTION_EXPENSE_CATEGORIES
+  return ['OTHER']
+}
+
+const BUDGET_CATEGORIES: Category[] = [
+  'SUBSCRIPTION',
+  'RENT',
+  'BILL',
+  'BANK',
+  'FOOD',
+  'DRINKS',
+  'TRANSPORT',
+  'SHOPPING',
+  'HEALTH',
+  'ENTERTAINMENT',
+  'OTHER',
+]
+
+export function categoriesForBudget(): Category[] {
+  return BUDGET_CATEGORIES
+}
+
+export function defaultCategoryForTransactionKind(
+  kind: TransactionKind,
+): Category {
+  if (kind === 'INCOME') return 'INCOME'
+  if (kind === 'EXPENSE') return 'FOOD'
+  return 'OTHER'
 }
 
 export function defaultDirectionForCategory(category: Category): Direction {
-  if (category === 'GOVERNMENT') return 'INCOME'
-  if (category === 'OTHER') return 'EXPENSE'
+  if (category === 'INCOME' || category === 'SALARY' || category === 'GOVERNMENT') {
+    return 'INCOME'
+  }
   return 'EXPENSE'
 }

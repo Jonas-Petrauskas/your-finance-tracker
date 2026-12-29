@@ -1,20 +1,26 @@
-# Personal money
+# Pocket friend
 
-A calm cashflow companion: sign in and answer **“am I fine this week?”** in under a minute.
+Money tracking that stays out of your way. Sign in and answer **“am I fine this week?”** in under a minute.
 
 Built as a full-stack product demo (auth, hosted API, Neon DB)—not a UI mock. Manual entry by design (no bank sync).
 
 **Live demo:** [your-finance-tracker.pages.dev](https://your-finance-tracker.pages.dev/)  
-Sign in with Google → week pulse + bills checklist.  
+Sign in with Google → week check, then scheduled bills and transactions.  
 (App routes like `/months` require auth.)
 
 ---
 
 ## What it does
 
-- **Week pulse** — money left per day, unpaid bills, one clear next action
-- **Bills ritual** — checklist by due day; mark paid; simple add (name / amount / due)
-- **Month plan** — income & expenses carry forward; overview, wealth buffer, goals
+- **Week check** — the leftover amount, a strip of the month’s days, the daily amount and days to go, a money stream, then the next bill and the latest transaction. A status line appears only when something needs attention. The flowing stream of light shows money in splitting into money out and what is left, with widths that match the amounts. Hover, focus, or tap Money in or Money out to light that stream
+- **Home search** — find transactions, scheduled bills, and months across every month by name, amount, category, or label. Press `/` on desktop
+- **Your months** — every month with what was left, under the week check: a grid on desktop, a row that scrolls sideways on phone and tablet. The add button names the next month, and a banner offers it when a new month has begun
+- **Navigation** — desktop sidebar that collapses to an icon rail; phone floating capsule with Home, Scheduled, Transactions, Budgets, and More. On phone the capsule hides on scroll down and returns on scroll up. Currency lives in Settings. Home has a top bar with search and a green Add transaction button, which on phone sits in the middle of the capsule and stays while scrolling (Budgets is then in More). Other pages keep Add at the top
+- **Scheduled bills** — this week first, then a Monday-start month calendar; a day click lists that day’s items; mark paid; add / edit / turn off
+- **Transactions** — search, This month, and category filter; income-and-spend graph beside spend by category; day list; add at the bottom. Search matches name, amount, category, and label. The add form uses a date in the open month and an optional label. Scheduled items carry forward; transactions stay on their month
+- **Budgets** — this month’s cap first when set, then category caps with spent and left of cap. Caps do not change leftover or the daily amount
+- **Import and export** — Settings can preview a CSV or XLSX transaction file and import selected rows. Export downloads a CSV of the signed-in account. File import is not a bank connection
+- **Settings** — currency, appearance (dark, light, or system), and language. Dark is the signed-in default. Light keeps Soft Ledger. Language is English in this pass
 - **Per-user data** — Clerk Google sign-in; everything scoped to the signed-in account
 
 Product direction: cashflow companion for people who bounce off dense finance apps—not a bank ledger or YNAB clone.
@@ -37,7 +43,7 @@ Monorepo: `client/` + `server/` (pnpm workspaces). CI runs typecheck, lint, test
 
 Worth a look if you’re reviewing the code:
 
-- Modular GraphQL schema (auth → months → items → goals) with ownership checks
+- Modular GraphQL schema (auth → months → items → budgets → labels → account files → goals) with ownership checks
 - Client hooks + GraphQL ops for month workspace and home pulse
 - Unit tests around money/validators and week-pulse helpers (`pnpm test`)
 
@@ -67,7 +73,7 @@ pnpm dev
 pnpm check   # typecheck, lint, test, client build
 ```
 
-**Add next month** copies non-one-off items and bank balance from the latest month.
+**Adding the next month** copies scheduled bills, bank balance, and spend caps from the latest month. Transactions are not copied.
 
 ---
 

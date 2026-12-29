@@ -1,7 +1,15 @@
-import type { Category, Direction } from '@prisma/client'
+import type { Category, Direction } from '../../generated/prisma/index.js'
 
 const EXPENSE_ONLY = new Set<Category>(['SUBSCRIPTION', 'RENT', 'BILL', 'BANK'])
-const INCOME_ONLY = new Set<Category>(['GOVERNMENT'])
+const INCOME_ONLY = new Set<Category>(['INCOME', 'SALARY', 'GOVERNMENT'])
+const SPEND_ONLY = new Set<Category>([
+  'FOOD',
+  'DRINKS',
+  'TRANSPORT',
+  'SHOPPING',
+  'HEALTH',
+  'ENTERTAINMENT',
+])
 
 export type ItemInput = {
   name: string
@@ -12,7 +20,6 @@ export type ItemInput = {
   notes?: string | null
   active?: boolean | null
   paid?: boolean | null
-  oneOff?: boolean | null
 }
 
 function validateBillingDay(billingDay: number | null | undefined) {
@@ -24,6 +31,9 @@ function validateBillingDay(billingDay: number | null | undefined) {
 }
 
 function validateCategoryDirection(category: Category, direction: Direction) {
+  if (SPEND_ONLY.has(category)) {
+    throw new Error(`${category} can only be used on transactions`)
+  }
   if (direction === 'EXPENSE' && INCOME_ONLY.has(category)) {
     throw new Error(`${category} can only be used as income`)
   }
@@ -32,15 +42,7 @@ function validateCategoryDirection(category: Category, direction: Direction) {
   }
 }
 
-function validateSharedItemFields(input: {
-  name: string
-  amountCents: number
-  direction: Direction
-  category: Category
-  billingDay?: number | null
-  notes?: string | null
-  active?: boolean | null
-}) {
+export function validateItemInput(input: ItemInput) {
   const name = input.name.trim()
   if (!name) throw new Error('Name is required')
   if (!Number.isInteger(input.amountCents) || input.amountCents <= 0) {
@@ -55,13 +57,6 @@ function validateSharedItemFields(input: {
     billingDay: validateBillingDay(input.billingDay),
     notes: input.notes?.trim() ? input.notes.trim() : null,
     active: input.active ?? true,
-  }
-}
-
-export function validateItemInput(input: ItemInput) {
-  return {
-    ...validateSharedItemFields(input),
     paid: input.paid ?? false,
-    oneOff: input.oneOff ?? false,
   }
 }

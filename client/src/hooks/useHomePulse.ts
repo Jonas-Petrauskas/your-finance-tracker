@@ -5,12 +5,7 @@ import {
   pickFocusMonth,
   type HomePulseSnapshot,
 } from '../lib/homePulse'
-import type { Month, MonthListItem } from '../lib/types'
-
-type HomeData = {
-  months: MonthListItem[]
-  settings: { currency: string }
-}
+import type { HomeData, Month, MonthListItem } from '../lib/types'
 
 type MonthData = {
   monthByDate: Month | null
@@ -18,9 +13,13 @@ type MonthData = {
 
 export type HomePulseState = {
   loading: boolean
+  error: boolean
   currency: string
   focus: MonthListItem | null
   pulse: HomePulseSnapshot | null
+  items: Month['items']
+  transactions: Month['transactions']
+  refetch: () => Promise<unknown>
 }
 
 export function useHomePulse(): HomePulseState {
@@ -37,24 +36,63 @@ export function useHomePulse(): HomePulseState {
   const loading =
     home.loading || (focus != null && detail.loading && !detail.data)
 
-  if (!focus) {
-    return { loading: home.loading, currency, focus: null, pulse: null }
+  async function refetch() {
+    await Promise.all([
+      home.refetch(),
+      focus ? detail.refetch() : Promise.resolve(),
+    ])
   }
 
-  const items = detail.data?.monthByDate?.items
+  if (!focus) {
+    return {
+      loading: home.loading,
+      error: Boolean(home.error),
+      currency,
+      focus: null,
+      pulse: null,
+      items: [],
+      transactions: [],
+      refetch,
+    }
+  }
+
+  const monthRecord = detail.data?.monthByDate
+  const items = monthRecord?.items
   if (items == null && (detail.loading || detail.error)) {
-    return { loading, currency, focus, pulse: null }
+    return {
+      loading,
+      error: Boolean(home.error || detail.error),
+      currency,
+      focus,
+      pulse: null,
+      items: [],
+      transactions: [],
+      refetch,
+    }
   }
 
   // While first fetch in flight, avoid a flash of empty unpaid — wait for items.
   if (items == null) {
-    return { loading: true, currency, focus, pulse: null }
+    return {
+      loading: true,
+      error: Boolean(home.error || detail.error),
+      currency,
+      focus,
+      pulse: null,
+      items: [],
+      transactions: [],
+      refetch,
+    }
   }
 
   return {
     loading: false,
+    error: Boolean(home.error || detail.error),
     currency,
     focus,
     pulse: buildHomePulse({ focus, items }),
+    items,
+    transactions: monthRecord?.transactions ?? [],
+    refetch,
   }
 }

@@ -1,30 +1,27 @@
-import { useMutation } from '@apollo/client'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { HomeMonthStart } from '../components/Home/sections/HomeMonthStart'
 import { HomeMonthsSection } from '../components/Home/sections/HomeMonthsSection'
-import { HomePulseSection } from '../components/Home/sections/HomePulseSection'
-import { AppSidebar } from '../components/Home/shared/AppSidebar'
+import { HomeSquares } from '../components/Home/sections/HomeSquares'
+import { HomeWeekCheck } from '../components/Home/sections/HomeWeekCheck'
+import { WeekPulseSkeleton } from '../components/Home/sections/WeekPulseSkeleton'
+import { AddNextMonthButton } from '../components/Home/shared/AddNextMonthButton'
+import { AddTransactionModal } from '../components/Home/shared/AddTransactionModal'
 import { DeleteMonthConfirm } from '../components/Home/shared/DeleteMonthConfirm'
-import { HomeDesktopToolbar } from '../components/Home/shared/HomeDesktopToolbar'
-import { HomeMobileHeader } from '../components/Home/shared/HomeMobileHeader'
-import { HomePageHeading } from '../components/Home/shared/HomePageHeading'
-import { LogSpendForm } from '../components/ui/LogSpendForm'
-import { Modal } from '../components/ui/Modal'
+import { useSignedInChrome } from '../hooks/useSignedInChrome'
 import { QueryStatus } from '../components/ui/QueryStatus'
-import { CREATE_ITEM, GET_HOME } from '../graphql/operations'
 import { useHomeMonths } from '../hooks/useHomeMonths'
 import { useHomePulse } from '../hooks/useHomePulse'
-import { homeAndMonthRefetch } from '../lib/apolloRefetch'
-import { graphqlErrorMessage } from '../lib/format'
-import { notifySuccess } from '../lib/notify'
-import type { ItemInput, MonthListItem } from '../lib/types'
+import { monthName, pickMonthToAdd } from '../lib/homePulse'
+import { homeTiles } from '../lib/homeTiles'
+import type { MonthListItem } from '../lib/types'
 
 function monthKey(month: MonthListItem) {
   return month.year * 12 + month.month
 }
 
 export function HomePage() {
-  const { t, i18n } = useTranslation()
+  const { i18n } = useTranslation()
   const {
     months,
     currency,
@@ -36,17 +33,17 @@ export function HomePage() {
     addNextMonth,
     removeMonth,
     highlightedMonth,
+    refetch: refetchHome,
   } = useHomeMonths()
   const pulseState = useHomePulse()
   const focus = pulseState.focus
   const [pendingDelete, setPendingDelete] = useState<MonthListItem | null>(null)
-  const [logSpendOpen, setLogSpendOpen] = useState(false)
-  const [logSpendError, setLogSpendError] = useState<string | null>(null)
-
-  const [createItem, { loading: loggingSpend }] = useMutation(CREATE_ITEM, {
-    refetchQueries: focus
-      ? homeAndMonthRefetch(focus.year, focus.month)
-      : [{ query: GET_HOME }],
+  const [addOpen, setAddOpen] = useState(false)
+  useSignedInChrome({
+    focusYear: focus?.year ?? null,
+    focusMonth: focus?.month ?? null,
+    focusReady: hasData,
+    onAdd: focus ? () => setAddOpen(true) : undefined,
   })
 
   const nextMonth = useMemo(() => {
@@ -59,79 +56,66 @@ export function HomePage() {
     )
   }, [months, pendingDelete])
 
-  async function submitLogSpend(input: ItemInput) {
-    if (!focus) return false
-    try {
-      setLogSpendError(null)
-      await createItem({
-        variables: { monthId: focus.id, input },
-      })
-      const monthName = new Intl.DateTimeFormat(i18n.language, {
-        month: 'long',
-      }).format(new Date(focus.year, focus.month - 1, 1))
-      notifySuccess({
-        title: t('month.itemForm.logSpendBannerTitle'),
-        hint: t('month.itemForm.logSpendBannerHint', {
-          name: input.name,
-          month: monthName,
-        }),
-      })
-      setLogSpendOpen(false)
-      return true
-    } catch (err) {
-      setLogSpendError(graphqlErrorMessage(err, t('errors.createItem')))
-      return false
-    }
-  }
+  const monthToAdd = pickMonthToAdd(months)
+  const addMonthName = monthName(monthToAdd.year, monthToAdd.month, i18n.language)
+  const addMonthButton = (
+    <AddNextMonthButton
+      monthName={addMonthName}
+      creating={creating}
+      primary={monthToAdd.started}
+      onClick={() => void addNextMonth()}
+    />
+  )
+  const { pulse } = pulseState
+  const showPulse = pulse != null || (hasData && pulseState.loading)
 
   return (
-    <div className="flex min-h-svh w-full bg-[#f7f6ef] text-[#202a20]">
-      <AppSidebar
-        activeKey="months"
-        focusLabel={focus?.label ?? null}
-        focusYear={focus?.year ?? null}
-        focusMonth={focus?.month ?? null}
-      />
-
-      <div className="flex min-w-0 flex-1 flex-col">
-        <HomeMobileHeader currency={currency} />
-
-        <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-[18px] px-5 py-5 lg:max-w-none lg:gap-[22px] lg:px-9 lg:py-7">
-          <HomeDesktopToolbar currency={currency} />
-
-          <HomePageHeading
-            creating={creating}
-            onAddNextMonth={() => void addNextMonth()}
-          />
-
+    <>
+        <main className="flex w-full min-w-0 flex-1 flex-col gap-[18px] px-5 pt-1 pb-4 md:gap-[22px] md:px-9 md:pb-7">
           <QueryStatus
             loading={loading}
             hasData={hasData}
-            error={error}
-            actionError={actionError ?? logSpendError}
+            error={error || pulseState.error}
+            actionError={actionError}
+            onRetry={() => {
+              void Promise.all([refetchHome(), pulseState.refetch()])
+            }}
           />
 
-          {pulseState.pulse || (hasData && pulseState.loading) ? (
-            <HomePulseSection
-              pulse={pulseState.pulse}
-              currency={pulseState.currency}
-              loading={!pulseState.pulse}
-              onLogSpend={
-                focus ? () => setLogSpendOpen(true) : undefined
-              }
-            />
+          {hasData && monthToAdd.started ? (
+            <HomeMonthStart monthName={addMonthName} addButton={addMonthButton} />
           ) : null}
 
-          <HomeMonthsSection
-            months={months}
-            currency={currency}
-            hasData={hasData}
-            highlightedYear={highlightedMonth?.year ?? null}
-            highlightedMonth={highlightedMonth?.month ?? null}
-            onDelete={setPendingDelete}
-          />
+          <div className="home-layout">
+            {pulse ? (
+              <div className="home-main">
+                <HomeWeekCheck pulse={pulse} currency={pulseState.currency} />
+                <HomeSquares
+                  tiles={homeTiles({
+                    pulse,
+                    currency: pulseState.currency,
+                    items: pulseState.items,
+                    transactions: pulseState.transactions,
+                  })}
+                />
+              </div>
+            ) : showPulse ? (
+              <WeekPulseSkeleton />
+            ) : null}
+
+            {hasData ? (
+              <HomeMonthsSection
+                months={months}
+                currency={currency}
+                addMonthName={addMonthName}
+                addButton={monthToAdd.started ? null : addMonthButton}
+                highlightedYear={highlightedMonth?.year ?? null}
+                highlightedMonth={highlightedMonth?.month ?? null}
+                onDelete={setPendingDelete}
+              />
+            ) : null}
+          </div>
         </main>
-      </div>
 
       <DeleteMonthConfirm
         open={pendingDelete != null}
@@ -146,17 +130,13 @@ export function HomePage() {
       />
 
       {focus ? (
-        <Modal open={logSpendOpen} onClose={() => setLogSpendOpen(false)}>
-          <LogSpendForm
-            currency={pulseState.currency}
-            year={focus.year}
-            month={focus.month}
-            submitting={loggingSpend}
-            onCancel={() => setLogSpendOpen(false)}
-            onSubmit={submitLogSpend}
-          />
-        </Modal>
+        <AddTransactionModal
+          open={addOpen}
+          focus={focus}
+          currency={pulseState.currency}
+          onClose={() => setAddOpen(false)}
+        />
       ) : null}
-    </div>
+    </>
   )
 }

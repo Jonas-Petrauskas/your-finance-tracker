@@ -18,9 +18,22 @@ yarn.lock
 server/prisma/*.db
 server/prisma/*.db-journal
 server/prisma/dev.db
+server/src/generated
 
 # Local tracking notes (do not push)
 notes/
+
+# Personal AI tool setup
+.claude/
+.cursor/
+.cursorignore
+.impeccable/
+.impeccable-live/
+.impeccable-live.json
+.github/skills/
+.github/agents/
+.github/hooks/
+CLAUDE.md
 
 # Editor
 .vscode/*

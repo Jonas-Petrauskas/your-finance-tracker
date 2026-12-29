@@ -20,7 +20,6 @@ describe('validateItemInput', () => {
       notes: null,
       active: true,
       paid: false,
-      oneOff: false,
     })
   })
 
@@ -84,5 +83,23 @@ describe('validateItemInput', () => {
         category: 'RENT',
       }),
     ).toThrow(/only be used as an expense/)
+
+    expect(() =>
+      validateItemInput({
+        name: 'Salary',
+        amountCents: 100,
+        direction: 'EXPENSE',
+        category: 'SALARY',
+      }),
+    ).toThrow(/only be used as income/)
+
+    expect(() =>
+      validateItemInput({
+        name: 'Lunch',
+        amountCents: 100,
+        direction: 'EXPENSE',
+        category: 'FOOD',
+      }),
+    ).toThrow(/only be used on transactions/)
   })
 })

@@ -4,18 +4,19 @@ import brandMark from '../../../assets/brand-mark.svg'
 
 type Props = {
   showLabel?: boolean
+  to?: string
 }
 
-export function BrandMark({ showLabel = true }: Props) {
+export function BrandMark({ showLabel = true, to = '/' }: Props) {
   const { t } = useTranslation()
 
   return (
     <Link
-      to="/"
-      className="flex min-w-0 items-center gap-2"
+      to={to}
+      className="flex min-h-11 min-w-0 items-center gap-2"
       aria-label={t('landing.brand')}
     >
-      <div className="flex shrink-0 items-center rounded-lg bg-[#233b2b] p-1.5">
+      <div className="flex shrink-0 items-center rounded-lg bg-[var(--panel-raised)] p-1.5">
         <img
           src={brandMark}
           alt=""
@@ -25,7 +26,7 @@ export function BrandMark({ showLabel = true }: Props) {
         />
       </div>
       {showLabel ? (
-        <p className="truncate text-[15px] font-bold leading-[21px] text-[#202a20]">
+        <p className="truncate text-[15px] font-bold leading-[21px] text-[var(--ink)]">
           {t('landing.brand')}
         </p>
       ) : null}

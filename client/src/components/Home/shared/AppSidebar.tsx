@@ -1,133 +1,93 @@
+import { UserButton } from '@clerk/react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
-import navBills from '../../../assets/home/nav-bills.svg'
-import navGoals from '../../../assets/home/nav-goals.svg'
-import navHome from '../../../assets/home/nav-home.svg'
-import navOverview from '../../../assets/home/nav-overview.svg'
-import navPlan from '../../../assets/home/nav-plan.svg'
-import navWealth from '../../../assets/home/nav-wealth.svg'
-import { monthTabPath } from '../../../lib/homePulse'
+import { useSidebarCollapsed } from '../../../hooks/useSidebarCollapsed'
 import { BrandMark } from './BrandMark'
+import { SidebarNavList } from './SidebarNavList'
 
 export type SidebarNavKey =
   | 'months'
-  | 'overview'
-  | 'plan'
-  | 'bills'
+  | 'scheduled'
+  | 'transactions'
+  | 'budgets'
   | 'wealth'
   | 'goals'
+  | 'settings'
 
 type Props = {
-  focusLabel: string | null
   focusYear: number | null
   focusMonth: number | null
   activeKey?: SidebarNavKey
-  footerNote?: string
-}
-
-function sidebarItems(
-  focusYear: number | null,
-  focusMonth: number | null,
-): Array<{ key: SidebarNavKey; icon: string; to: string | null }> {
-  const hasFocus = focusYear != null && focusMonth != null
-  return [
-    { key: 'months', icon: navHome, to: '/months' },
-    {
-      key: 'overview',
-      icon: navOverview,
-      to: hasFocus ? monthTabPath(focusYear, focusMonth, 'overview') : null,
-    },
-    {
-      key: 'plan',
-      icon: navPlan,
-      to: hasFocus ? monthTabPath(focusYear, focusMonth, 'plan') : null,
-    },
-    {
-      key: 'bills',
-      icon: navBills,
-      to: hasFocus ? monthTabPath(focusYear, focusMonth, 'bills') : null,
-    },
-    {
-      key: 'wealth',
-      icon: navWealth,
-      to: hasFocus ? monthTabPath(focusYear, focusMonth, 'wealth') : null,
-    },
-    {
-      key: 'goals',
-      icon: navGoals,
-      to: hasFocus ? monthTabPath(focusYear, focusMonth, 'goals') : null,
-    },
-  ]
 }
 
 export function AppSidebar({
-  focusLabel,
   focusYear,
   focusMonth,
   activeKey = 'months',
-  footerNote,
 }: Props) {
   const { t } = useTranslation()
-  const items = sidebarItems(focusYear, focusMonth)
-  const note = footerNote ?? t('home.sidebar.personalBudget')
+  const { collapsed, toggleCollapsed } = useSidebarCollapsed()
 
   return (
-    <aside className="hidden w-[218px] shrink-0 flex-col gap-[18px] self-stretch bg-[#f0f1e7] px-[22px] py-7 lg:flex">
-      <BrandMark />
+    <aside
+      className={`hidden shrink-0 flex-col border-r border-[var(--line)] bg-[var(--panel)] py-7 md:sticky md:top-0 md:flex md:h-svh md:self-start ${
+        collapsed ? 'w-[76px] px-2' : 'w-[240px] px-[18px]'
+      }`}
+    >
+      <div className={`flex items-center ${collapsed ? 'justify-center' : 'justify-between gap-2'}`}>
+        <BrandMark showLabel={!collapsed} to="/months" />
+        {collapsed ? null : (
+          <button
+            type="button"
+            onClick={toggleCollapsed}
+            className="sidebar-collapse"
+            aria-label={t('home.sidebar.collapse')}
+            aria-expanded="true"
+          >
+            <svg viewBox="0 0 20 20" fill="none" className="sidebar-collapse-icon" aria-hidden="true">
+              <rect x="3.2" y="3.6" width="13.6" height="12.8" rx="2.2" stroke="currentColor" strokeWidth="1.4" />
+              <path d="M8.2 3.6v12.8" stroke="currentColor" strokeWidth="1.4" />
+              <path d="M12.4 7.4 10.2 10l2.2 2.6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+        )}
+      </div>
 
-      <div className="h-px w-full bg-[#dbdfd3]" />
+      {collapsed ? (
+        <button
+          type="button"
+          onClick={toggleCollapsed}
+          className="sidebar-expand"
+          aria-label={t('home.sidebar.expand')}
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 20 20" fill="none" className="sidebar-expand-icon" aria-hidden="true">
+            <rect x="3.2" y="3.6" width="13.6" height="12.8" rx="2.2" stroke="currentColor" strokeWidth="1.4" />
+            <path d="M8.2 3.6v12.8" stroke="currentColor" strokeWidth="1.4" />
+            <path d="M10.4 7.4 12.6 10l-2.2 2.6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+      ) : null}
 
-      <p className="text-[10px] font-bold tracking-[1.2px] text-[#526054]">
-        {t('home.sidebar.workspace')}
-      </p>
+      <SidebarNavList
+        activeKey={activeKey}
+        collapsed={collapsed}
+        focusYear={focusYear}
+        focusMonth={focusMonth}
+      />
 
-      <nav className="flex flex-col gap-0.5" aria-label={t('home.sidebar.navAria')}>
-        {items.map((item) => {
-          const label = t(`home.sidebar.${item.key}`)
-          const active = item.key === activeKey
-          const className = `flex w-full items-center gap-2.5 rounded-[9px] p-[11px] text-left text-[14px] leading-[19px] ${
-            active
-              ? 'bg-[#ddf29b] font-bold text-[#202a20]'
-              : 'font-medium text-[#202a20]'
-          } ${item.to == null ? 'cursor-not-allowed opacity-40' : ''}`
-
-          const icon = (
-            <img
-              src={item.icon}
-              alt=""
-              width={17}
-              height={17}
-              className="size-[17px] shrink-0"
+      <div className={`sidebar-account${collapsed ? ' is-collapsed' : ''}`}>
+        <span className="sidebar-account-body">
+          <span className="inline-flex size-11 items-center justify-center">
+            <UserButton
+              appearance={{
+                elements: { avatarBox: { width: 44, height: 44 } },
+              }}
             />
-          )
-
-          if (item.to == null) {
-            return (
-              <span key={item.key} className={className} aria-disabled>
-                {icon}
-                {label}
-              </span>
-            )
-          }
-
-          return (
-            <Link key={item.key} to={item.to} className={className}>
-              {icon}
-              {label}
-            </Link>
-          )
-        })}
-      </nav>
-
-      <div className="h-px w-full bg-[#dbdfd3]" />
-
-      <div className="flex flex-col gap-1">
-        <p className="text-[10px] font-bold uppercase text-[#526054]">
-          {focusLabel ?? t('home.sidebar.noMonth')}
-        </p>
-        <p className="whitespace-pre-line text-[13px] font-medium leading-[18px] text-[#526054]">
-          {note}
-        </p>
+          </span>
+          {collapsed ? null : (
+            <p className="sidebar-account-label">{t('home.sidebar.account')}</p>
+          )}
+        </span>
       </div>
     </aside>
   )
