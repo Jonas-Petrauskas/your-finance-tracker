@@ -1,8 +1,15 @@
 {
   "app": {
-    "title": "Monthly spending"
+    "title": "FineFlow"
   },
   "common": {
+    "search": {
+      "results": "Search results",
+      "error": "Search could not load.",
+      "showAll": "Show all {{count}}",
+      "count_one": "{{count}} result",
+      "count_other": "{{count}} results"
+    },
     "loading": "Loading…",
     "loadingTitle": "Getting things ready",
     "loadingHint": "Pulling in your months and balances.",
@@ -14,7 +21,11 @@
     "confirmTitle": "Confirm delete",
     "enable": "Enable",
     "disable": "Disable",
-    "backToHome": "← All months",
+    "stay": "Stay",
+    "discard": "Discard",
+    "unsavedTitle": "Leave this form?",
+    "unsavedBody": "This entry is not saved yet.",
+    "retry": "Try again",
     "fields": {
       "name": "Name",
       "amount": "Amount",
@@ -22,8 +33,7 @@
       "currency": "Currency"
     },
     "direction": {
-      "income": "Income",
-      "expense": "Expense"
+      "income": "Income"
     },
     "category": {
       "SUBSCRIPTION": "Subscriptions",
@@ -31,260 +41,352 @@
       "BILL": "Bills",
       "BANK": "Bank",
       "GOVERNMENT": "Government",
+      "INCOME": "Income",
+      "SALARY": "Salary",
+      "FOOD": "Food",
+      "DRINKS": "Drinks",
+      "TRANSPORT": "Transport",
+      "SHOPPING": "Shopping",
+      "HEALTH": "Health",
+      "ENTERTAINMENT": "Entertainment",
       "OTHER": "Other"
     }
   },
   "landing": {
-    "brand": "Finance Tracker",
+    "brand": "FineFlow",
+    "title": "Am I fine this week?",
+    "line": "See what is left for each day.",
+    "noBank": "No bank connection.",
+    "account": "Have an account?",
+    "start": "Get started",
     "signIn": "Sign in",
     "openApp": "Open app",
-    "eyebrow": "PERSONAL BUDGETING MADE SIMPLE",
-    "headlineLine1": "Know what’s left.",
-    "headlineLine2": "Know what’s next.",
-    "blurb": "Make a monthly plan, keep track of bills, and see how much you can spend this week.",
-    "cta": "Get started",
-    "ctaSignedIn": "Check my week",
-    "pulsePreview": {
-      "eyebrow": "WEEK PULSE  /  EXAMPLE",
-      "amount": "$42",
-      "perDay": "per day left to spend",
-      "dueSoon": "2 bills due soon",
-      "days": {
-        "m": "M",
-        "t": "T",
-        "w": "W",
-        "t2": "T",
-        "f": "F",
-        "s": "S",
-        "s2": "S"
-      }
+    "facts": {
+      "in": "In",
+      "left": "Left",
+      "out": "Out"
     },
-    "featuresEyebrow": "THREE THINGS TO GET DONE",
-    "featuresTitle": "Start with the basics",
-    "features": {
-      "pulse": {
-        "title": "See what’s left",
-        "description": "Check how much you can spend this week without forgetting bills."
-      },
-      "bills": {
-        "title": "Stay ahead of bills",
-        "description": "See upcoming due dates and mark bills paid as you go."
-      },
-      "goal": {
-        "title": "Plan for a goal",
-        "description": "Compare a goal with the cash or savings you’ve set aside."
-      }
-    },
-    "footer": {
-      "wordmark": "FINANCE TRACKER  /  PERSONAL BUDGETING",
-      "navLabel": "Legal",
-      "privacy": "Privacy",
-      "terms": "Terms"
-    }
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "streamAria": "Example of money coming in and splitting into what is left and money out."
   },
   "legal": {
-    "back": "Back",
-    "eyebrow": "PUBLIC PAGE",
-    "placeholderTitle": "Prototype placeholder",
-    "placeholderBody": "Use your existing policy text here before publishing. This preview is not the legal policy.",
-    "backToLanding": "Back to landing",
-    "footerNote": "These pages describe how Finance Tracker works today. They are written in plain language for a friends demo and are not a substitute for formal legal counsel.",
+    "home": "Back to FineFlow",
+    "updated": "Last updated: 29 December 2026",
     "privacy": {
       "title": "Privacy",
-      "subtitle": "How your information would be handled.",
-      "updated": "Last updated: 26 November 2026",
-      "s1": {
-        "heading": "Who this is for",
-        "body": "Finance Tracker is a personal cashflow companion shared as a private demo. This notice explains what information the app handles when you sign in and use it."
-      },
-      "s2": {
-        "heading": "What we collect",
-        "body": "Account details through Clerk (such as your name, email, and sign-in provider like Google). Spending data you enter yourself: months, planned income and expenses, bills, payment status, goals, currency preference, and optional notes. We do not connect to your bank or pull transactions automatically in this demo."
-      },
-      "s3": {
-        "heading": "Why we use it",
-        "body": "To keep you signed in, show your week pulse and bills, save your plan across months, and keep each person’s data separate from everyone else’s. We do not sell your data or use it for advertising."
-      },
-      "s4": {
-        "heading": "Where it lives",
-        "body": "Sign-in is handled by Clerk. App data is stored in a hosted Postgres database (Neon) and served by the app’s backend host. The website is served from a static host (Cloudflare Pages). Those providers process data only to run the service."
-      },
-      "s5": {
-        "heading": "How long we keep it",
-        "body": "We keep your account and spending data while you use the demo. If you want it removed, delete or disconnect your account in the account menu and ask the person running this demo to erase remaining database records tied to you."
-      },
-      "s6": {
-        "heading": "Your choices",
-        "body": "You can stop using the app at any time. You can ask what data we hold about you and ask for deletion. Because this is a small demo, requests are handled manually by the operator—not through an automated portal."
-      },
-      "s7": {
-        "heading": "Contact",
-        "body": "Questions about privacy: reach the person who invited you to this demo. If you need a formal contact later, it will be listed here."
-      }
+      "intro": "What FineFlow stores about you, why, and what you can do about it.",
+      "sections": [
+        {
+          "heading": "What we store",
+          "body": [
+            "Account details: your name, email address and an account ID. They come from Clerk, the service that handles sign-in.",
+            "What you add: months, balances, scheduled bills and income, transactions, labels, notes, budgets, goals, and settings such as your currency.",
+            "Files you import are read in your browser. Only the rows you choose to import are sent to us, not the file itself.",
+            "FineFlow does not connect to your bank. Please do not put card numbers, passwords or other sensitive details in names or notes."
+          ]
+        },
+        {
+          "heading": "Why we use it",
+          "body": [
+            "We use this information to sign you in, show your months and what is left, and keep your data separate from other people’s. We need it to provide the service you signed up for.",
+            "We also use it to keep the service secure and fix problems, which is our legitimate interest.",
+            "We do not sell your data, show ads, or use advertising or analytics trackers."
+          ]
+        },
+        {
+          "heading": "Who handles it for us",
+          "body": [
+            "Clerk handles sign-in. Neon hosts the database. Render runs the app server. Cloudflare delivers the website.",
+            "These companies may also record technical details, such as your IP address and browser, to run and protect their services.",
+            "Our app server is in the United States, so your data is processed there. It may also be processed in other countries where these companies work."
+          ]
+        },
+        {
+          "heading": "Cookies and browser storage",
+          "body": [
+            "Clerk uses cookies and browser storage to keep you signed in and protect your account. FineFlow uses browser storage to remember small choices, such as whether the sidebar is closed. We do not use either for advertising."
+          ]
+        },
+        {
+          "heading": "How long we keep it",
+          "body": [
+            "We keep your data while you have an account. You can delete your entries and months in the app at any time.",
+            "Deleting your sign-in account does not yet delete the data you added to FineFlow. To have everything erased, contact us. Copies may stay in our database provider’s backups for a limited time."
+          ]
+        },
+        {
+          "heading": "Your rights",
+          "body": [
+            "You can download your data as a CSV file in Settings.",
+            "Depending on where you live, you may also have the right to see, correct, move or erase your data, and to limit or object to how we use it. Contact us to do any of these.",
+            "You can also complain to your local data protection authority."
+          ]
+        },
+        {
+          "heading": "Age",
+          "body": [
+            "FineFlow is for people aged 18 and over. If you think someone younger has an account, tell us and we will remove it."
+          ]
+        },
+        {
+          "heading": "Changes",
+          "body": [
+            "If we change this page, we will update the date at the top. If a change matters to how your data is used, we will tell you in the app or by email before it takes effect."
+          ]
+        }
+      ]
     },
     "terms": {
       "title": "Terms",
-      "subtitle": "What to know before using Finance Tracker.",
-      "updated": "Last updated: 26 November 2026",
-      "s1": {
-        "heading": "What Finance Tracker is",
-        "body": "Finance Tracker is a simple tool to check whether your week looks okay—bills, planned spend, and what’s left. It is provided as a personal / friends demo, not as a bank, advisor, or regulated financial service."
-      },
-      "s2": {
-        "heading": "Not financial advice",
-        "body": "Numbers and summaries in the app are based on what you enter. They are for personal organization only. Nothing here is investment, tax, credit, or legal advice. Decisions about money remain yours."
-      },
-      "s3": {
-        "heading": "Your account",
-        "body": "You sign in with Clerk (for example Google). Keep your sign-in secure. You are responsible for the accuracy of the amounts and bills you add, and for how you use the information shown."
-      },
-      "s4": {
-        "heading": "Acceptable use",
-        "body": "Use the app for your own household cashflow tracking. Do not try to break the service, access someone else’s data, abuse the API, or use it for anything illegal. The operator may suspend access if misuse is clear."
-      },
-      "s5": {
-        "heading": "Availability",
-        "body": "The demo may change, break, pause, or shut down without notice. Features can appear or disappear as the product evolves. There is no uptime guarantee and no paid SLA."
-      },
-      "s6": {
-        "heading": "Limitation",
-        "body": "The service is provided “as is.” To the fullest extent allowed by law, the operator is not liable for losses from relying on the app, downtime, data loss, or third-party outages (Clerk, hosting, database). Use a backup of anything important."
-      },
-      "s7": {
-        "heading": "Changes",
-        "body": "These terms may be updated as the demo grows. The “Last updated” date at the top will change when they do. Continued use after an update means you accept the revised terms for this demo."
-      }
+      "intro": "The rules for using FineFlow. By creating an account, you agree to them.",
+      "sections": [
+        {
+          "heading": "What FineFlow is",
+          "body": [
+            "FineFlow helps you track the money you expect and spend each month. You add everything yourself or import it from a file. It does not connect to your bank, hold money or make payments."
+          ]
+        },
+        {
+          "heading": "Not financial advice",
+          "body": [
+            "The amounts you see are worked out from what you enter, so they are only as accurate as your entries. FineFlow is not a bank or a financial adviser, and nothing in it is financial, tax or legal advice. Decisions about your money are yours."
+          ]
+        },
+        {
+          "heading": "Your account",
+          "body": [
+            "You must be at least 18 to use FineFlow. Keep your sign-in details safe, and tell us if you think someone else has used your account."
+          ]
+        },
+        {
+          "heading": "Your data",
+          "body": [
+            "What you add stays yours. You allow us to store and process it only to run FineFlow for you. The Privacy page explains how."
+          ]
+        },
+        {
+          "heading": "Fair use",
+          "body": [
+            "Do not break the law with FineFlow, try to reach other people’s data, or attack, overload or disrupt the service. We may suspend or close an account that does."
+          ]
+        },
+        {
+          "heading": "Availability",
+          "body": [
+            "FineFlow may change, pause or stop, and we cannot promise it will always be available or free of errors. You can download your data as a CSV file in Settings, and we suggest keeping your own copy of anything important."
+          ]
+        },
+        {
+          "heading": "Our responsibility",
+          "body": [
+            "FineFlow is provided as it is. As far as the law allows, we are not responsible for losses caused by relying on the amounts shown, by downtime, or by lost data.",
+            "Nothing in these terms removes rights you have by law, including your rights as a consumer, or limits responsibility that the law does not allow us to limit."
+          ]
+        },
+        {
+          "heading": "Leaving",
+          "body": [
+            "You can stop using FineFlow at any time. The Privacy page explains how to have your data erased."
+          ]
+        },
+        {
+          "heading": "Changes",
+          "body": [
+            "We may update these terms and will change the date at the top when we do. If a change is important, we will tell you in the app or by email before it takes effect. If you do not agree, you can stop using FineFlow."
+          ]
+        }
+      ]
+    },
+    "contact": {
+      "heading": "Contact",
+      "body": "For questions, or to ask about your data, email:",
+      "missing": "Contact email still to be added. These pages are not ready to go live without it."
     }
   },
   "home": {
-    "eyebrow": "HOME  /  MONEY CHECK-IN",
-    "title": "Your money, at a glance",
-    "subtitle": "See what’s left to spend and what needs your attention.",
-    "personalWorkspace": "Personal workspace",
+    "add": "Add",
+    "addTransaction": "Add transaction",
+    "search": {
+      "label": "Search",
+      "aria": "Search transactions, bills and months",
+      "open": "Open search",
+      "close": "Close search",
+      "latest": "Latest",
+      "transactions": "Transactions",
+      "bills": "Scheduled bills",
+      "months": "Months",
+      "none": "Nothing found. Try a name, an amount or a month.",
+      "start": "No transactions yet. Once you add some, find them here.",
+      "transfer": "Transfer",
+      "paid": "Paid",
+      "unpaid": "Unpaid",
+      "received": "Received",
+      "expected": "Not received yet",
+      "off": "Turned off"
+    },
     "monthsHeading": "Your months",
-    "monthsSubtitle": "Select any month to open it. Delete is a separate action.",
-    "addNextMonth": "Add next month",
+    "addMonth": "Add {{month}}",
     "addingNextMonth": "Adding…",
-    "emptyMonths": "No months yet. Tap “Add next month” to start tracking.",
+    "emptyMonths": "No months yet. Tap “Add {{month}}” to start tracking.",
+    "monthStart": {
+      "title": "{{month}} has started",
+      "body": "Your bills, balances and budget caps are copied over."
+    },
     "deleteMonth": {
-      "eyebrow": "REMOVE A MONTH",
       "title": "Delete {{label}}?",
-      "body": "This removes {{name}}’s plan, bills, and balances. {{nextName}} won’t change.",
-      "bodySolo": "This removes {{name}}’s plan, bills, and balances.",
+      "body": "This removes {{name}}’s scheduled bills, transactions, and balances. {{nextName}} won’t change.",
+      "bodySolo": "This removes {{name}}’s scheduled bills, transactions, and balances.",
       "warning": "This can’t be undone.",
       "keep": "Keep {{name}}",
       "confirm": "Delete {{name}}"
     },
     "savedBannerTitle": "{{label}} added",
-    "savedBannerHint": "Recurring plan items were copied into {{month}}.",
+    "savedBannerHint": "Scheduled bills were copied into {{month}}.",
     "deletedBannerTitle": "{{label}} deleted",
     "sidebar": {
-      "workspace": "WORKSPACE",
       "navAria": "Workspace",
-      "months": "Months",
-      "overview": "Overview",
-      "plan": "Plan",
-      "bills": "Bills",
+      "scheduled": "Scheduled bills",
+      "transactions": "Transactions",
+      "budgets": "Budgets",
       "wealth": "Wealth",
       "goals": "Goals",
-      "personalBudget": "Your personal budget",
-      "noMonth": "No month yet"
+      "settings": "Settings",
+      "account": "Account",
+      "collapse": "Collapse sidebar",
+      "expand": "Expand sidebar"
     },
-    "attention": {
-      "badge": "NEEDS YOUR ATTENTION",
-      "loading": "Loading attention panel",
-      "billsDue_one": "{{count}} bill due soon",
-      "billsDue_other": "{{count}} bills due soon",
-      "none": "Nothing due soon",
-      "emptyHint": "You’re clear for the next few days."
+    "nav": {
+      "aria": "Primary",
+      "home": "Home",
+      "scheduled": "Scheduled",
+      "more": "More"
+    },
+    "more": {
+      "title": "More",
+      "close": "Close"
     },
     "pulse": {
-      "badge": "WEEK PULSE",
       "loading": "Loading week pulse",
-      "perDay": "per day left to spend",
-      "leftLine": "{{amount}} for the next {{days}} days, after upcoming bills.",
-      "billsNone": "No bills due soon",
-      "billsSoon_one": "{{count}} bill due soon · {{amount}}",
-      "billsSoon_other": "{{count}} bills due soon · {{amount}}",
-      "actionAddBill": "Add a bill",
-      "actionReview": "Review bills",
-      "actionSpentToday": "Spent today"
+      "honestLine_one": "{{moneyIn}} in, {{moneyOut}} out, {{leftover}} left. {{daily}} left per day · {{count}} day left in {{month}}. Cash {{cash}} is unused in this daily number.",
+      "honestLine_other": "{{moneyIn}} in, {{moneyOut}} out, {{leftover}} left. {{daily}} left per day · {{count}} days left in {{month}}. Cash {{cash}} is unused in this daily number.",
+      "statusZero": "Nothing left this month",
+      "statusOver": "You’re over this month",
+      "statusEmpty": "Nothing logged yet",
+      "leftIn": "left in {{month}}",
+      "perDay": "a day",
+      "stripAria": "Day {{day}} of {{total}}",
+      "overLine": "More went out than came in.",
+      "streamAria": "{{moneyIn}} in, {{moneyOut}} out, {{leftover}} left.",
+      "labelIn": "Money in",
+      "labelOut": "Money out",
+      "daysToGo_one": "day to go",
+      "daysToGo_other": "days to go",
+      "incompleteTitle": "This month is incomplete",
+      "incompleteBody_one": "Payday is in, and no bills are listed yet. {{count}} day remains in {{month}}. The daily amount appears after a bill is listed.",
+      "incompleteBody_other": "Payday is in, and no bills are listed yet. {{count}} days remain in {{month}}. The daily amount appears after a bill is listed.",
+      "actionFirstBill": "Add your first bill"
     },
     "monthRow": {
-      "current": "Current month",
-      "previous": "Previous month",
-      "upcoming": "Upcoming",
+      "current": "This month",
+      "left": "{{amount}} left",
       "copied": "Recurring items copied",
-      "in": "In",
-      "out": "Out",
-      "left": "Left",
-      "cash": "Cash",
-      "cashNotSet": "Not set",
-      "open": "Open ›",
       "menuOpen": "Open",
       "delete": "Delete",
-      "actions": "Actions for {{label}}",
-      "openAria": "Open {{label}}",
-      "deleteAria": "Delete {{label}}",
-      "columns": {
-        "month": "MONTH",
-        "in": "IN",
-        "out": "OUT",
-        "left": "LEFT",
-        "cash": "CASH"
-      }
+      "actions": "Actions for {{label}}"
+    },
+    "squares": {
+      "aria": "Next bill and latest transaction",
+      "scheduled": "Scheduled bills",
+      "scheduledCount_one": "{{count}} scheduled item",
+      "scheduledCount_other": "{{count}} scheduled items",
+      "nextBill": "Next bill",
+      "billDue": "Due {{date}}, already counted",
+      "billWasDue": "Was due {{date}}, already counted",
+      "scheduledClear": "Nothing due soon",
+      "transactions": "Transactions",
+      "latestTransaction": "Latest transaction",
+      "transactionsEmpty": "No spends yet",
+      "transactionsHint": "Log income, spend, or a transfer."
     }
   },
   "month": {
     "titleFallback": "Month",
     "notFound": "That month does not exist yet. Go back and add the next month from the home page.",
-    "sidebar": {
-      "tagline": "A little clarity,\nevery payday."
-    },
     "tabs": {
-      "ariaLabel": "Month sections",
-      "overview": "Overview",
-      "plan": "Plan",
-      "bills": "Bills",
+      "scheduled": "Bills",
+      "transactions": "Spend",
+      "budgets": "Budgets",
       "wealth": "Wealth",
       "goals": "Goals"
     },
-    "overview": {
-      "subtitle": "Know what’s coming in, going out, and left over.",
-      "moneyIn": "Money in",
-      "moneyOut": "Money out",
-      "leftOver": "Left over",
-      "cashSavings": "Cash + savings",
-      "viewWealth": "View wealth",
-      "compare": {
-        "title": "Compared to last month",
-        "empty": "Add another month to compare spending.",
-        "spendingDown": "Spending is down",
-        "spendingUp": "Spending is up",
-        "spendingSame": "Spending is steady",
-        "lessPlanned": "{{amount}} less planned than in {{month}}.",
-        "morePlanned": "{{amount}} more planned than in {{month}}.",
-        "samePlanned": "About the same planned as in {{month}}."
-      }
+    "budgets": {
+      "subtitle": "A cap is a spend limit for this month. It does not change leftover or the daily amount.",
+      "empty": "No month or category caps yet. A cap does not change leftover or the daily amount.",
+      "addButton": "Add budget",
+      "addTitle": "Add budget",
+      "editTitle": "Edit cap",
+      "submitAdd": "Save cap",
+      "formHint": "Amount required. One cap per category. Caps do not change leftover or the daily amount.",
+      "scopeMonth": "This month’s cap",
+      "scopeCategory": "Category cap",
+      "leftMonthCap": "Left of this month’s cap",
+      "overMonthCap": "Over this month’s cap",
+      "spentMonthCap": "Spent {{spent}} of this month’s {{cap}} cap",
+      "leftCap": "{{amount}} left of cap",
+      "overCap": "{{amount}} over cap",
+      "spentCap": "Spent {{spent}} of {{cap}} cap",
+      "rowLeft": "Spent {{spent}} of {{cap}} cap · {{amount}} left of cap",
+      "rowOver": "Spent {{spent}} of {{cap}} cap · {{amount}} over cap",
+      "monthCapActions": "Month cap actions",
+      "itemActions": "Category cap actions",
+      "confirmDeleteMonth": "Remove this month’s cap?",
+      "confirmDelete": "Remove the {{name}} cap?",
+      "allCapsSet": "This month already has a cap for every spend category."
     },
-    "plan": {
-      "subtitle": "List your income and expenses before the month gets away from you.",
-      "addItem": "Add item",
-      "empty": "No items for this month yet.",
-      "emptyCta": "Add a subscription, rent, or income",
-      "moneyIn": "Money coming in",
-      "moneyOut": "Money going out",
-      "plannedTotal": "{{amount}} planned",
-      "inactiveNote": "Turned-off items don’t count toward totals.",
-      "itemActions": "Item actions",
-      "meta": "{{category}} · {{detail}}",
-      "metaMonthly": "monthly",
-      "metaOneOff": "one-off",
-      "metaTurnedOff": "not counted this month",
+    "scheduled": {
+      "weekHint": "This week first, then the month.",
+      "addButton": "Add scheduled bill",
+      "empty": "Add a recurring bill or payday to see when money moves this month.",
+      "datedEmpty": "No dated scheduled items yet.",
+      "dayEmpty": "Nothing due this day.",
+      "todayNote": "{{name}} {{status}}",
       "statusOff": "Off",
-      "metaDue": "due {{date}}",
-      "savedBannerTitle": "Plan item added",
-      "savedBannerHint": "{{name}} is now in your {{month}} plan."
+      "itemActions": "Scheduled item actions",
+      "savedBannerTitle": "{{name}} added"
+    },
+    "transactions": {
+      "addButton": "Add transaction",
+      "empty": "Add food, drinks, or anything else you spent or received.",
+      "searchPlaceholder": "Search transactions",
+      "searchClear": "Clear",
+      "thisMonth": "This month",
+      "allCategories": "All Categories",
+      "chartTitle": "Income and spend · This month",
+      "byCategory": "By category",
+      "categoryEmpty": "No spend in this view.",
+      "listHeading": "This month",
+      "noMatch": "No transactions match.",
+      "bucketAria": "{{range}}: income {{income}}, spend {{spend}}",
+      "addTitle": "Add transaction",
+      "editTitle": "Edit transaction",
+      "kindIncome": "Income",
+      "kindExpense": "Expenses",
+      "kindTransfer": "Transfer",
+      "transferListHint": "Log only. Cash and leftover stay the same.",
+      "addSubtitle": "This counts toward leftover for this month.",
+      "transferHint": "Transfers are a log only. They do not change cash, savings, or leftover.",
+      "incomeNamePlaceholder": "Bonus, refund, gift…",
+      "expenseNamePlaceholder": "Coffee, lunch, groceries…",
+      "transferNamePlaceholder": "To savings, cash out…",
+      "dateLabel": "Date",
+      "label": "Label",
+      "labelOptional": "Optional",
+      "labelPlaceholder": "Coffee, Lunch, or a new label",
+      "submitAdd": "Add",
+      "itemActions": "Transaction actions",
+      "savedBannerTitle": "{{name}} added",
+      "savedBannerHint": "This month’s leftover is updated."
     },
     "wealth": {
       "subtitle": "See how much cash and savings you have today.",
@@ -294,36 +396,32 @@
       "manuallyEntered": "Manually entered",
       "savings": "Savings",
       "cashPlusSavings": "Cash + savings",
-      "availableNetWorth": "Available net worth",
+      "availableNetWorth": "Money on hand today. This is not leftover.",
       "updateBalances": "Update balances",
-      "projectedTitle": "Projected cash buffer",
-      "projectedHint": "If all remaining money comes in and goes out as planned.",
-      "projectedBreakdownPositive": "{{cash}} available today + {{left}} left this month.",
-      "projectedBreakdownNegative": "{{cash}} available today − {{left}} left this month.",
+      "projectedTitle": "If this month finishes as planned",
+      "projectedHint": "Cash + savings today, plus leftover. Leftover is not cash already in hand.",
+      "projectedBreakdownPositive": "{{cash}} on hand today + {{left}} leftover this month.",
+      "projectedBreakdownNegative": "{{cash}} on hand today − {{left}} leftover this month.",
       "seeGoals": "See savings goals"
     },
     "bills": {
-      "subtitle": "See what’s due and tick it off when you’ve paid or received.",
-      "empty": "Add a bill or payday with a due day to see when money moves this month.",
-      "emptyCta": "Add a bill",
-      "addBill": "Add bill",
-      "calendarHint": "Due dates at a glance.",
-      "dueSoon": "Due soon",
-      "dueSoonEmpty": "Nothing open with a due date.",
-      "dueSoonSummary_one": "{{count}} still open · {{amount}} out",
-      "dueSoonSummary_other": "{{count}} still open · {{amount}} out",
-      "markUnpaid": "Mark unpaid",
-      "markExpected": "Mark expected",
-      "markReceived": "Mark received",
+      "weekdays": {
+        "mon": "Mon",
+        "tue": "Tue",
+        "wed": "Wed",
+        "thu": "Thu",
+        "fri": "Fri",
+        "sat": "Sat",
+        "sun": "Sun"
+      },
       "unpaidBadge": "Unpaid",
       "paidBadge": "✓ Paid",
       "expectedBadge": "Expected",
       "receivedBadge": "✓ Received",
       "paidBannerTitle": "{{name}} marked paid",
-      "paidBannerHint": "Nice — that’s one less bill to think about.",
+      "paidBannerHint": "Leftover and the daily amount stay the same.",
       "receivedBannerTitle": "{{name}} marked received",
-      "receivedBannerHint": "Nice — that payday is sorted.",
-      "savedBannerTitle": "{{name}} bill added",
+      "receivedBannerHint": "Leftover and the daily amount stay the same.",
       "savedBannerHintDated": "You’ll find it under {{date}}.",
       "savedBannerHintUndated": "You’ll find it under No due date.",
       "undatedHeading": "No due date",
@@ -331,58 +429,36 @@
     },
     "itemForm": {
       "editTitle": "Edit item",
-      "addTitleBill": "Add a bill",
-      "addTitleExpense": "Add an expense",
-      "addTitlePlan": "Add a plan item",
-      "addSubtitleBill": "Track a payment and give it a due date.",
-      "addSubtitleExpense": "Capture a spend that belongs in this month.",
-      "addSubtitlePlan": "Add money coming in or going out.",
+      "addTitleScheduled": "Add a scheduled bill",
+      "addSubtitleScheduled": "Add recurring money in or out, and give it a due day if you have one.",
       "chipsLabel": "What is it?",
       "kindExpense": "Expense",
       "kindIncome": "Income",
       "namePlaceholder": "Internet, rent, Netflix…",
-      "namePlaceholderPlan": "Coffee, salary, groceries…",
-      "logSpendEyebrow": "QUICK ADD",
-      "logSpendTitle": "Spent today",
-      "logSpendSubtitle": "Add what you just spent. What’s left per day updates right away.",
-      "logSpendWhatLabel": "What for? (optional)",
-      "logSpendNamePlaceholder": "Coffee, lunch, groceries…",
-      "logSpendDefaultName": "Today",
-      "logSpendSubmit": "Add",
-      "logSpendBannerTitle": "Added",
-      "logSpendBannerHint": "{{name}} is counted in {{month}}.",
       "amountPlaceholder": "65.00",
-      "dueDateLabel": "Due date",
       "dueDateOptionalLabel": "Due date (optional)",
       "noDueDate": "No due date",
       "clearDueDate": "Clear due date",
-      "recurrenceLabel": "How often?",
-      "recurrenceMonthly": "Monthly",
-      "recurrenceOneTime": "One-time",
-      "submitSaveBill": "Save bill",
-      "submitSaveExpense": "Save expense",
-      "submitSaveItem": "Save item"
+      "submitSaveScheduled": "Save scheduled bill"
     },
     "settings": {
       "cashSavingsAria": "Cash available amount",
       "savingsAria": "Savings amount"
     },
     "goals": {
-      "pageSubtitle": "See which goals your available money can cover.",
-      "subtitle": "Progress vs net worth now ({{amount}}).",
-      "availableLabel": "AVAILABLE CASH",
-      "availableHint": "Compared with cash + savings you’ve entered in Wealth.",
-      "compareHint": "Compared with available cash + savings.",
+      "pageSubtitle": "See which goals your cash and savings can cover.",
+      "availableLabel": "Cash + savings",
+      "availableHint": "Each goal is compared with cash + savings. Leftover is not included.",
+      "compareHint": "Compared with cash + savings.",
       "statusCovered": "Covered",
       "statusShort": "{{pct}}% covered",
       "itemActions": "Goal actions",
       "empty": "No goals yet.",
       "emptyCta": "Add a goal",
       "addButton": "Add goal",
-      "formEyebrow": "GOALS",
       "addTitle": "Add a goal",
       "editTitle": "Edit goal",
-      "addSubtitle": "Set a target and track it against your available cash and savings.",
+      "addSubtitle": "Set a target and track it against cash + savings.",
       "editSubtitle": "Update the name or target for this goal.",
       "namePlaceholder": "Emergency fund",
       "targetPlaceholder": "5000",
@@ -391,7 +467,47 @@
     },
     "confirmDeleteItem": "Delete “{{name}}”?"
   },
+  "settings": {
+    "title": "Settings",
+    "appearance": {
+      "label": "Appearance",
+      "dark": "Dark",
+      "light": "Light",
+      "system": "System"
+    },
+    "language": {
+      "label": "Language",
+      "english": "English"
+    },
+    "import": {
+      "title": "Import transactions",
+      "hint": "Choose a CSV or XLSX file. This is a file import, not a bank connection.",
+      "columns": "Required columns: {{required}}. Optional: label, notes.",
+      "example": "Example row: {{row}}",
+      "choose": "Choose file",
+      "fileKept": "File on this page: {{name}}",
+      "missingColumns": "This file is missing {{columns}}.",
+      "skipHint": "Failed rows name the problem. Skip them and import the rest.",
+      "include": "Import",
+      "includeRow": "Import row {{row}}",
+      "row": "Row",
+      "problem": "Problem",
+      "ready": "Ready",
+      "action": "Import selected rows",
+      "done": "{{count}} transactions imported",
+      "doneHint": "Leftover uses the imported income and spend. Transfers stay log-only.",
+      "readError": "Could not read that file",
+      "saveError": "Could not import those rows"
+    },
+    "export": {
+      "title": "Export",
+      "hint": "Download a CSV of this account. The file stays on this device.",
+      "action": "Download CSV",
+      "saveError": "Could not export this account"
+    }
+  },
   "errors": {
+    "pageLoad": "This page could not load.",
     "graphqlUnreachable": "Could not reach the API. Check that you are signed in and the server is running.",
     "createNextMonth": "Could not create next month",
     "deleteMonth": "Could not delete month",
@@ -399,11 +515,21 @@
     "updateItem": "Could not update item",
     "updatePaidStatus": "Could not update paid status",
     "deleteItem": "Could not delete item",
+    "createTransaction": "Could not add transaction",
+    "updateTransaction": "Could not update transaction",
+    "deleteTransaction": "Could not delete transaction",
+    "saveBudget": "Could not save cap",
+    "deleteBudget": "Could not remove cap",
+    "createGoal": "Could not add goal",
+    "updateGoal": "Could not update goal",
+    "deleteGoal": "Could not delete goal",
     "validation": {
       "nameRequired": "Name is required",
+      "categoryRequired": "Choose a category",
       "positiveAmount": "Enter a positive amount",
       "positiveTarget": "Enter a positive target amount",
       "billingDayRange": "Billing day must be between 1 and 31",
+      "occurredOnRange": "Date must be in this month.",
       "nonNegativeBalance": "Enter a balance of 0 or more"
     }
   }

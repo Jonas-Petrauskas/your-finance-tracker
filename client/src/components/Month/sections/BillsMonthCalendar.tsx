@@ -1,16 +1,18 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { daysInMonth } from '../../../lib/runway'
+import { scheduledWeekdayKey } from '../../../lib/scheduledWeek'
 
-const WEEKDAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'] as const
+const WEEKDAYS = [0, 1, 2, 3, 4, 5, 6] as const
 
 type Props = {
   year: number
   month: number
-  label: string
   unpaidDays: Set<number>
   paidDays: Set<number>
   todayDay: number | null
+  selectedDay: number
+  onSelectDay: (day: number) => void
 }
 
 function mondayOffsetForMonth(year: number, month: number): number {
@@ -21,10 +23,11 @@ function mondayOffsetForMonth(year: number, month: number): number {
 export function BillsMonthCalendar({
   year,
   month,
-  label,
   unpaidDays,
   paidDays,
   todayDay,
+  selectedDay,
+  onSelectDay,
 }: Props) {
   const { t } = useTranslation()
 
@@ -48,37 +51,26 @@ export function BillsMonthCalendar({
   }, [cells])
 
   return (
-    <section className="flex min-w-0 flex-1 flex-col gap-2 rounded-2xl border border-[#dbdfd3] bg-white p-[15px]">
-      <div className="flex flex-col gap-[5px]">
-        <h2 className="text-[22px] font-bold leading-[30px] text-[#202a20]">
-          {label}
-        </h2>
-        <p className="text-[13px] leading-[18px] text-[#526054]">
-          {t('month.bills.calendarHint')}
-        </p>
-      </div>
-
-      <div className="flex gap-1">
-        {WEEKDAYS.map((weekday, index) => (
+    <section className="flex min-w-0 flex-1 flex-col gap-2 rounded-[18px] border border-[var(--line)] bg-[var(--panel)] p-3 lg:p-4">
+      <div className="grid grid-cols-7 gap-1">
+        {WEEKDAYS.map((index) => (
           <div
-            key={`${weekday}-${index}`}
-            className="flex min-w-0 flex-1 flex-col items-center py-[5px]"
+            key={scheduledWeekdayKey(index)}
+            className="py-2 text-center text-[11px] font-semibold leading-[14px] text-[var(--muted)]"
           >
-            <span className="text-xs font-semibold leading-[17px] text-[#202a20]">
-              {weekday}
-            </span>
+            {t(`month.bills.weekdays.${scheduledWeekdayKey(index)}`)}
           </div>
         ))}
       </div>
 
       {rows.map((row, rowIndex) => (
-        <div key={rowIndex} className="flex gap-1">
+        <div key={rowIndex} className="grid grid-cols-7 gap-1">
           {row.map((day, cellIndex) => {
             if (day == null) {
               return (
                 <div
                   key={`empty-${rowIndex}-${cellIndex}`}
-                  className="min-w-0 flex-1 py-[5px]"
+                  className="min-h-11"
                   aria-hidden
                 />
               )
@@ -87,25 +79,35 @@ export function BillsMonthCalendar({
             const isToday = todayDay === day
             const isUnpaid = unpaidDays.has(day)
             const isPaid = paidDays.has(day)
+            const isSelected = selectedDay === day
 
             let cellClass =
-              'flex min-w-0 flex-1 flex-col items-center rounded-[6px] py-[5px]'
-            let textClass =
-              'text-xs font-medium leading-[17px] text-[#202a20]'
+              'flex min-h-11 min-w-0 items-center justify-center rounded-[8px] text-[13px] font-medium text-[var(--ink)]'
 
-            if (isToday) {
-              cellClass += ' bg-[#233b2b]'
-              textClass = 'text-xs font-medium leading-[17px] text-white'
-            } else if (isUnpaid) {
-              cellClass += ' bg-[#f8e8c8]'
+            if (isUnpaid) {
+              cellClass += ' bg-[var(--unpaid-soft)]'
             } else if (isPaid) {
-              cellClass += ' bg-[#e9f1db]'
+              cellClass += ' bg-[var(--paid-soft)]'
+            }
+
+            if (isToday || isSelected) {
+              cellClass += ' ring-1 ring-[var(--brand)]'
+            }
+            if (isSelected && !isUnpaid && !isPaid) {
+              cellClass += ' bg-[var(--panel-raised)]'
             }
 
             return (
-              <div key={day} className={cellClass}>
-                <span className={textClass}>{day}</span>
-              </div>
+              <button
+                key={day}
+                type="button"
+                aria-pressed={isSelected}
+                aria-current={isToday ? 'date' : undefined}
+                onClick={() => onSelectDay(day)}
+                className={cellClass}
+              >
+                {day}
+              </button>
             )
           })}
         </div>

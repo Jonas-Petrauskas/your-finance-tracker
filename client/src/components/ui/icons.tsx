@@ -37,3 +37,30 @@ export function CheckIcon({ className = 'h-4 w-4 shrink-0' }: IconProps) {
     </svg>
   )
 }
+
+export function SearchIcon({ className = 'h-5 w-5 shrink-0' }: IconProps) {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden>
+      <path d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM13 13l3.8 3.8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export function CloseIcon({ className = 'h-5 w-5 shrink-0' }: IconProps) {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden>
+      <path d="m5 5 10 10M15 5 5 15" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export function PlusIcon({
+  className = 'h-5 w-5 shrink-0',
+  strokeWidth = 2.2,
+}: IconProps & { strokeWidth?: number }) {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden>
+      <path d="M10 4v12M4 10h12" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" />
+    </svg>
+  )
+}

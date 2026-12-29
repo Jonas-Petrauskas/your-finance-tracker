@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { MonthListItem } from '../../../lib/types'
 import { MonthList } from './MonthList'
@@ -5,7 +6,10 @@ import { MonthList } from './MonthList'
 type Props = {
   months: MonthListItem[]
   currency: string
-  hasData: boolean
+  /** Name of the month the add button creates. */
+  addMonthName: string
+  /** Left out while the "month has started" banner offers the same button. */
+  addButton: ReactNode
   highlightedYear?: number | null
   highlightedMonth?: number | null
   onDelete: (month: MonthListItem) => void
@@ -14,7 +18,8 @@ type Props = {
 export function HomeMonthsSection({
   months,
   currency,
-  hasData,
+  addMonthName,
+  addButton,
   highlightedYear = null,
   highlightedMonth = null,
   onDelete,
@@ -22,21 +27,14 @@ export function HomeMonthsSection({
   const { t } = useTranslation()
 
   return (
-    <section className="flex flex-col gap-[5px]">
-      <h2 className="text-[22px] font-bold leading-[30px] text-[#202a20]">
-        {t('home.monthsHeading')}
-      </h2>
-      <p className="text-[13px] leading-[18px] text-[#526054]">
-        {t('home.monthsSubtitle')}
-      </p>
-
-      {hasData && months.length === 0 ? (
-        <div className="mt-2 rounded-2xl border border-dashed border-[#dbdfd3] bg-white px-4 py-8 text-center text-[13px] text-[#526054]">
-          {t('home.emptyMonths')}
-        </div>
-      ) : null}
-
-      {months.length > 0 ? (
+    <section className="home-months">
+      <h2 className="home-months-heading display">{t('home.monthsHeading')}</h2>
+      {addButton ? <div className="home-months-add">{addButton}</div> : null}
+      {months.length === 0 ? (
+        <p className="home-months-empty">
+          {t('home.emptyMonths', { month: addMonthName })}
+        </p>
+      ) : (
         <MonthList
           months={months}
           currency={currency}
@@ -44,7 +42,7 @@ export function HomeMonthsSection({
           highlightedMonth={highlightedMonth}
           onDelete={onDelete}
         />
-      ) : null}
+      )}
     </section>
   )
 }
