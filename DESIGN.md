@@ -124,7 +124,7 @@ components:
 
 The first screen is the week check, not a widget board. Surfaces are low-contrast charcoal. Type stays Figtree and Plus Jakarta Sans. Accent is sand, used sparingly. Paid and received use a muted sage-green. Unpaid uses a muted amber, never a neon warning.
 
-Signed-in screens default to void `#121412`, sand `#c7bba6`, and lighter ink. Settings can switch appearance to light or system. Light keeps Soft Ledger paper and ink until a later light pass. `/` is the FineFlow landing: one dark screen with the money stream inside a rounded panel, whatever the appearance setting. Legal pages can keep Soft Ledger.
+Signed-in screens default to void `#121412`, sand `#c7bba6`, and lighter ink. Settings can switch appearance to light or system. Light keeps Soft Ledger paper and ink until a later light pass. `/` is the FineFlow landing: one dark screen with the money stream inside a rounded panel, whatever the appearance setting. Privacy and Terms use the same dark panel, without the stream: a 640px reading column, left aligned.
 
 Anti-references: Spendee premium rainbow, flashy orange, white page chrome in the dark appearance, wallet-first dashboards, category-budget rings as the home hero.
 

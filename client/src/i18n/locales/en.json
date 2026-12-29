@@ -71,77 +71,137 @@
     "streamAria": "Example of money coming in and splitting into what is left and money out."
   },
   "legal": {
-    "back": "Back",
-    "eyebrow": "PUBLIC PAGE",
-    "placeholderTitle": "Prototype placeholder",
-    "placeholderBody": "Use your existing policy text here before publishing. This preview is not the legal policy.",
-    "backToLanding": "Back to landing",
-    "footerNote": "These pages describe how FineFlow works today. They are written in plain language for a friends demo and are not a substitute for formal legal counsel.",
+    "home": "Back to FineFlow",
+    "updated": "Last updated: 29 December 2026",
     "privacy": {
       "title": "Privacy",
-      "subtitle": "How your information would be handled.",
-      "updated": "Last updated: 26 November 2026",
-      "s1": {
-        "heading": "Who this is for",
-        "body": "FineFlow is a personal cashflow companion shared as a private demo. This notice explains what information the app handles when you sign in and use it."
-      },
-      "s2": {
-        "heading": "What we collect",
-        "body": "Account details through Clerk (such as your name, email, and sign-in provider like Google). Spending data you enter yourself: months, planned income and expenses, bills, payment status, goals, currency preference, and optional notes. We do not connect to your bank or pull transactions automatically in this demo."
-      },
-      "s3": {
-        "heading": "Why we use it",
-        "body": "To keep you signed in, show your week pulse and bills, save your plan across months, and keep each person’s data separate from everyone else’s. We do not sell your data or use it for advertising."
-      },
-      "s4": {
-        "heading": "Where it lives",
-        "body": "Sign-in is handled by Clerk. App data is stored in a hosted Postgres database (Neon) and served by the app’s backend host. The website is served from a static host (Cloudflare Pages). Those providers process data only to run the service."
-      },
-      "s5": {
-        "heading": "How long we keep it",
-        "body": "We keep your account and spending data while you use the demo. If you want it removed, delete or disconnect your account in the account menu and ask the person running this demo to erase remaining database records tied to you."
-      },
-      "s6": {
-        "heading": "Your choices",
-        "body": "You can stop using the app at any time. You can ask what data we hold about you and ask for deletion. Because this is a small demo, requests are handled manually by the operator—not through an automated portal."
-      },
-      "s7": {
-        "heading": "Contact",
-        "body": "Questions about privacy: reach the person who invited you to this demo. If you need a formal contact later, it will be listed here."
-      }
+      "intro": "What FineFlow stores about you, why, and what you can do about it.",
+      "sections": [
+        {
+          "heading": "What we store",
+          "body": [
+            "Account details: your name, email address and an account ID. They come from Clerk, the service that handles sign-in.",
+            "What you add: months, balances, scheduled bills and income, transactions, labels, notes, budgets, goals, and settings such as your currency.",
+            "Files you import are read in your browser. Only the rows you choose to import are sent to us, not the file itself.",
+            "FineFlow does not connect to your bank. Please do not put card numbers, passwords or other sensitive details in names or notes."
+          ]
+        },
+        {
+          "heading": "Why we use it",
+          "body": [
+            "We use this information to sign you in, show your months and what is left, and keep your data separate from other people’s. We need it to provide the service you signed up for.",
+            "We also use it to keep the service secure and fix problems, which is our legitimate interest.",
+            "We do not sell your data, show ads, or use advertising or analytics trackers."
+          ]
+        },
+        {
+          "heading": "Who handles it for us",
+          "body": [
+            "Clerk handles sign-in. Neon hosts the database. Render runs the app server. Cloudflare delivers the website.",
+            "These companies may also record technical details, such as your IP address and browser, to run and protect their services.",
+            "Our app server is in the United States, so your data is processed there. It may also be processed in other countries where these companies work."
+          ]
+        },
+        {
+          "heading": "Cookies and browser storage",
+          "body": [
+            "Clerk uses cookies and browser storage to keep you signed in and protect your account. FineFlow uses browser storage to remember small choices, such as whether the sidebar is closed. We do not use either for advertising."
+          ]
+        },
+        {
+          "heading": "How long we keep it",
+          "body": [
+            "We keep your data while you have an account. You can delete your entries and months in the app at any time.",
+            "Deleting your sign-in account does not yet delete the data you added to FineFlow. To have everything erased, contact us. Copies may stay in our database provider’s backups for a limited time."
+          ]
+        },
+        {
+          "heading": "Your rights",
+          "body": [
+            "You can download your data as a CSV file in Settings.",
+            "Depending on where you live, you may also have the right to see, correct, move or erase your data, and to limit or object to how we use it. Contact us to do any of these.",
+            "You can also complain to your local data protection authority."
+          ]
+        },
+        {
+          "heading": "Age",
+          "body": [
+            "FineFlow is for people aged 18 and over. If you think someone younger has an account, tell us and we will remove it."
+          ]
+        },
+        {
+          "heading": "Changes",
+          "body": [
+            "If we change this page, we will update the date at the top. If a change matters to how your data is used, we will tell you in the app or by email before it takes effect."
+          ]
+        }
+      ]
     },
     "terms": {
       "title": "Terms",
-      "subtitle": "What to know before using FineFlow.",
-      "updated": "Last updated: 26 November 2026",
-      "s1": {
-        "heading": "What FineFlow is",
-        "body": "FineFlow is a simple tool to check whether your week looks okay—bills, planned spend, and what’s left. It is provided as a personal / friends demo, not as a bank, advisor, or regulated financial service."
-      },
-      "s2": {
-        "heading": "Not financial advice",
-        "body": "Numbers and summaries in the app are based on what you enter. They are for personal organization only. Nothing here is investment, tax, credit, or legal advice. Decisions about money remain yours."
-      },
-      "s3": {
-        "heading": "Your account",
-        "body": "You sign in with Clerk (for example Google). Keep your sign-in secure. You are responsible for the accuracy of the amounts and bills you add, and for how you use the information shown."
-      },
-      "s4": {
-        "heading": "Acceptable use",
-        "body": "Use the app for your own household cashflow tracking. Do not try to break the service, access someone else’s data, abuse the API, or use it for anything illegal. The operator may suspend access if misuse is clear."
-      },
-      "s5": {
-        "heading": "Availability",
-        "body": "The demo may change, break, pause, or shut down without notice. Features can appear or disappear as the product evolves. There is no uptime guarantee and no paid SLA."
-      },
-      "s6": {
-        "heading": "Limitation",
-        "body": "The service is provided “as is.” To the fullest extent allowed by law, the operator is not liable for losses from relying on the app, downtime, data loss, or third-party outages (Clerk, hosting, database). Use a backup of anything important."
-      },
-      "s7": {
-        "heading": "Changes",
-        "body": "These terms may be updated as the demo grows. The “Last updated” date at the top will change when they do. Continued use after an update means you accept the revised terms for this demo."
-      }
+      "intro": "The rules for using FineFlow. By creating an account, you agree to them.",
+      "sections": [
+        {
+          "heading": "What FineFlow is",
+          "body": [
+            "FineFlow helps you track the money you expect and spend each month. You add everything yourself or import it from a file. It does not connect to your bank, hold money or make payments."
+          ]
+        },
+        {
+          "heading": "Not financial advice",
+          "body": [
+            "The amounts you see are worked out from what you enter, so they are only as accurate as your entries. FineFlow is not a bank or a financial adviser, and nothing in it is financial, tax or legal advice. Decisions about your money are yours."
+          ]
+        },
+        {
+          "heading": "Your account",
+          "body": [
+            "You must be at least 18 to use FineFlow. Keep your sign-in details safe, and tell us if you think someone else has used your account."
+          ]
+        },
+        {
+          "heading": "Your data",
+          "body": [
+            "What you add stays yours. You allow us to store and process it only to run FineFlow for you. The Privacy page explains how."
+          ]
+        },
+        {
+          "heading": "Fair use",
+          "body": [
+            "Do not break the law with FineFlow, try to reach other people’s data, or attack, overload or disrupt the service. We may suspend or close an account that does."
+          ]
+        },
+        {
+          "heading": "Availability",
+          "body": [
+            "FineFlow may change, pause or stop, and we cannot promise it will always be available or free of errors. You can download your data as a CSV file in Settings, and we suggest keeping your own copy of anything important."
+          ]
+        },
+        {
+          "heading": "Our responsibility",
+          "body": [
+            "FineFlow is provided as it is. As far as the law allows, we are not responsible for losses caused by relying on the amounts shown, by downtime, or by lost data.",
+            "Nothing in these terms removes rights you have by law, including your rights as a consumer, or limits responsibility that the law does not allow us to limit."
+          ]
+        },
+        {
+          "heading": "Leaving",
+          "body": [
+            "You can stop using FineFlow at any time. The Privacy page explains how to have your data erased."
+          ]
+        },
+        {
+          "heading": "Changes",
+          "body": [
+            "We may update these terms and will change the date at the top when we do. If a change is important, we will tell you in the app or by email before it takes effect. If you do not agree, you can stop using FineFlow."
+          ]
+        }
+      ]
+    },
+    "contact": {
+      "heading": "Contact",
+      "body": "For questions, or to ask about your data, email:",
+      "missing": "Contact email still to be added. These pages are not ready to go live without it."
     }
   },
   "home": {
