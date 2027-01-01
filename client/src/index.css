@@ -91,15 +91,9 @@ html:has(.app-signed-in),
 }
 
 .app-signed-in {
-  --phone-nav-clearance: calc(100px + env(safe-area-inset-bottom, 0px));
   --phone-nav-pad: calc(100px + env(safe-area-inset-bottom, 0px));
   color: var(--ink);
   background: var(--paper);
-}
-
-.app-signed-in[data-phone-nav='hidden'] {
-  /* The add button stays when the capsule slides away. */
-  --phone-nav-clearance: calc(88px + env(safe-area-inset-bottom, 0px));
 }
 
 .app-signed-in ::selection {
