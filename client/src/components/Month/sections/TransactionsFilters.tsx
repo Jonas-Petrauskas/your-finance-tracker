@@ -50,15 +50,15 @@ export function TransactionsFilters({
           </button>
         ) : null}
       </div>
-      <div className="flex gap-2">
-        <div className="min-h-11 min-w-0 flex-1 lg:w-[148px] lg:flex-none">
+      <div className="flex flex-wrap gap-2 lg:flex-nowrap">
+        <div className="min-h-11 max-w-full min-w-0 flex-auto lg:w-[172px] lg:flex-none">
           <SelectMenu
             value={periodValue}
             options={periodOptions}
             onChange={onPeriod}
           />
         </div>
-        <div className="min-h-11 min-w-0 flex-1 lg:w-[168px] lg:flex-none">
+        <div className="min-h-11 max-w-full min-w-0 flex-auto lg:w-[196px] lg:flex-none">
           <SelectMenu
             value={category}
             options={[

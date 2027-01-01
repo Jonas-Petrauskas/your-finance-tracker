@@ -2,86 +2,96 @@ type IconProps = {
   className?: string
 }
 
-function iconClass(className?: string) {
-  return className ?? 'size-[18px] shrink-0'
-}
-
-export function HomeNavIcon({ className }: IconProps) {
+function NavIcon({
+  path,
+  strokeWidth = 1.8,
+  className = 'size-[18px] shrink-0',
+}: IconProps & { path: string; strokeWidth?: number }) {
   return (
-    <svg viewBox="0 0 20 20" fill="none" className={iconClass(className)} aria-hidden>
-      <path
-        d="M3.5 8.6 10 3.5l6.5 5.1V16a1 1 0 0 1-1 1h-3.4v-4.2H7.9V17H4.5a1 1 0 0 1-1-1V8.6Z"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinejoin="round"
-      />
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <path d={path} />
     </svg>
   )
 }
 
-export function ScheduledNavIcon({ className }: IconProps) {
+export function HomeNavIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 20 20" fill="none" className={iconClass(className)} aria-hidden>
-      <rect x="3.2" y="4.4" width="13.6" height="12.2" rx="1.6" stroke="currentColor" strokeWidth="1.4" />
-      <path d="M3.2 8h13.6M7 3.2v2.6M13 3.2v2.6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-    </svg>
+    <NavIcon
+      {...props}
+      path="M4 11l8-7 8 7v9h-5v-6H9v6H4z"
+    />
   )
 }
 
-export function TransactionsNavIcon({ className }: IconProps) {
+export function ScheduledNavIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 20 20" fill="none" className={iconClass(className)} aria-hidden>
-      <path d="M4 6.2h12M4 10h12M4 13.8h8.2" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-    </svg>
+    <NavIcon
+      {...props}
+      path="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"
+    />
   )
 }
 
-export function BudgetsNavIcon({ className }: IconProps) {
+export function TransactionsNavIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 20 20" fill="none" className={iconClass(className)} aria-hidden>
-      <path d="M4 15.5V9.2M10 15.5V4.5M16 15.5v-4.4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-    </svg>
+    <NavIcon
+      {...props}
+      path="M7 4v15M3.5 15.5 7 19l3.5-3.5M17 20V5M13.5 8.5 17 5l3.5 3.5"
+    />
   )
 }
 
-export function WealthNavIcon({ className }: IconProps) {
+export function BudgetsNavIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 20 20" fill="none" className={iconClass(className)} aria-hidden>
-      <rect x="3.2" y="6.2" width="13.6" height="9.4" rx="1.6" stroke="currentColor" strokeWidth="1.4" />
-      <path d="M6.2 6.2V5.1A1.6 1.6 0 0 1 7.8 3.5h4.4A1.6 1.6 0 0 1 13.8 5.1v1.1" stroke="currentColor" strokeWidth="1.4" />
-    </svg>
+    <NavIcon
+      {...props}
+      path="M11 4a8.5 8.5 0 1 0 9 9h-9zM15 3.5A8.5 8.5 0 0 1 20.5 9H15z"
+    />
   )
 }
 
-export function GoalsNavIcon({ className }: IconProps) {
+export function WealthNavIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 20 20" fill="none" className={iconClass(className)} aria-hidden>
-      <circle cx="10" cy="10" r="6.4" stroke="currentColor" strokeWidth="1.4" />
-      <circle cx="10" cy="10" r="2.4" stroke="currentColor" strokeWidth="1.4" />
-    </svg>
+    <NavIcon
+      {...props}
+      path="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 7a2 2 0 0 1 2-2h10M16 13.5h.01"
+    />
   )
 }
 
-export function SettingsNavIcon({ className }: IconProps) {
+export function GoalsNavIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 20 20" fill="none" className={iconClass(className)} aria-hidden>
-      <circle cx="10" cy="10" r="2.3" stroke="currentColor" strokeWidth="1.4" />
-      <path
-        d="M10 3.4v1.5M10 15.1v1.5M3.4 10h1.5M15.1 10h1.5M5.3 5.3l1.1 1.1M13.6 13.6l1.1 1.1M14.7 5.3l-1.1 1.1M6.4 13.6l-1.1 1.1"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-      />
-    </svg>
+    <NavIcon
+      {...props}
+      path="M6 21V4h12l-2.5 4 2.5 4H6"
+    />
   )
 }
 
-export function MoreNavIcon({ className }: IconProps) {
+export function SettingsNavIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 20 20" fill="none" className={iconClass(className)} aria-hidden>
-      <circle cx="5" cy="10" r="1.2" fill="currentColor" />
-      <circle cx="10" cy="10" r="1.2" fill="currentColor" />
-      <circle cx="15" cy="10" r="1.2" fill="currentColor" />
-    </svg>
+    <NavIcon
+      {...props}
+      path="M4 8h9M17 8h3M4 16h3M11 16h9M13 8a2 2 0 1 0 4 0 2 2 0 0 0-4 0M7 16a2 2 0 1 0 4 0 2 2 0 0 0-4 0"
+    />
+  )
+}
+
+export function MoreNavIcon(props: IconProps) {
+  return (
+    <NavIcon
+      {...props}
+      strokeWidth={3.2}
+      path="M5 12h.01M12 12h.01M19 12h.01"
+    />
   )
 }

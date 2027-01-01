@@ -59,7 +59,7 @@ export function SignedInShell({
       className="app-signed-in flex min-h-svh w-full"
       data-phone-nav={phoneNavHidden ? 'hidden' : 'shown'}
     >
-      <div className="flex min-h-svh w-full" inert={moreOpen}>
+      <div className="flex min-h-svh w-full">
         <AppSidebar
           activeKey={activeKey}
           focusYear={navYear}

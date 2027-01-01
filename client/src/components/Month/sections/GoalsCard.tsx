@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { formatMoney } from '../../../lib/format'
 import type { Goal } from '../../../lib/types'
+import { coveredPct } from '../../../lib/wealth'
 import { ActionsMenu } from '../../ui/ActionsMenu'
 
 type Props = {
@@ -19,10 +20,7 @@ export function GoalsCard({
   onDelete,
 }: Props) {
   const { t } = useTranslation()
-  const pct = Math.min(
-    100,
-    Math.round((availableCents / Math.max(goal.targetCents, 1)) * 100),
-  )
+  const pct = coveredPct(availableCents, goal.targetCents)
   const covered = availableCents >= goal.targetCents
 
   return (

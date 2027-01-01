@@ -278,7 +278,16 @@
     },
     "more": {
       "title": "More",
-      "close": "Close"
+      "budgetsLeft": "{{amount}} left this month",
+      "budgetsOver": "{{amount}} over this month",
+      "budgetsCount_one": "{{count}} category cap",
+      "budgetsCount_other": "{{count}} category caps",
+      "budgetsNone": "No caps yet",
+      "wealthOnHand": "{{amount}} on hand",
+      "goalsNone": "No goals yet",
+      "goalsOne": "1 goal, {{pct}}% covered",
+      "goalsMany": "{{total}} goals, {{covered}} covered",
+      "settings": "Currency and appearance"
     },
     "pulse": {
       "loading": "Loading week pulse",

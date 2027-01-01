@@ -142,7 +142,7 @@ export function SelectMenu<T extends string>({
   } ${open ? 'border-[var(--brand)]' : 'border-[var(--line)]'}`
 
   return (
-    <div ref={rootRef} className="relative grid gap-1.5 text-sm">
+    <div ref={rootRef} className="relative grid grid-cols-1 gap-1.5 text-sm">
       {label ? (
         <span
           id={`${buttonId}-label`}

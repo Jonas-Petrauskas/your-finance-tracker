@@ -16,3 +16,11 @@ export function computeProjectedCents(params: {
     params.leftCents
   )
 }
+
+/** How much of a target the money on hand covers, 0 to 100. */
+export function coveredPct(availableCents: number, targetCents: number) {
+  return Math.min(
+    100,
+    Math.round((availableCents / Math.max(targetCents, 1)) * 100),
+  )
+}
