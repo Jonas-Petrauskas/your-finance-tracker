@@ -1,22 +1,7 @@
 import type { Category, TransactionKind } from '../../generated/prisma/index.js'
 import { daysInMonth } from '../../lib/dates.js'
 import { validateOptionalLabelName } from '../labels/validators.js'
-
-const INCOME_CATEGORIES = new Set<Category>([
-  'INCOME',
-  'SALARY',
-  'GOVERNMENT',
-  'OTHER',
-])
-const EXPENSE_CATEGORIES = new Set<Category>([
-  'FOOD',
-  'DRINKS',
-  'TRANSPORT',
-  'SHOPPING',
-  'HEALTH',
-  'ENTERTAINMENT',
-  'OTHER',
-])
+import { EXPENSE_CATEGORIES, INCOME_CATEGORIES } from '../shared/categories.js'
 
 export type TransactionInput = {
   kind: TransactionKind
@@ -26,10 +11,6 @@ export type TransactionInput = {
   occurredOn: number
   notes?: string | null
   labelName?: string | null
-}
-
-function defaultCategory(kind: TransactionKind): Category {
-  return kind === 'INCOME' ? 'INCOME' : 'OTHER'
 }
 
 function validateCategory(kind: TransactionKind, category: Category) {
@@ -67,7 +48,7 @@ export function validateTransactionInput(
     throw new Error(`Day must be an integer from 1 to ${lastDay}`)
   }
 
-  const category = input.category ?? defaultCategory(input.kind)
+  const category = input.category ?? 'OTHER'
   validateCategory(input.kind, category)
 
   return {

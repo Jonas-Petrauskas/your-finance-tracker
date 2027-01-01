@@ -1,8 +1,6 @@
 import { useQuery } from '@apollo/client'
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSignedInChrome } from '../hooks/useSignedInChrome'
-import { AddTransactionModal } from '../components/Home/shared/AddTransactionModal'
 import { AccountExportSetting } from '../components/Settings/AccountExportSetting'
 import { AccountImportSetting } from '../components/Settings/AccountImportSetting'
 import { AppearanceSetting } from '../components/Settings/AppearanceSetting'
@@ -20,20 +18,15 @@ export function SettingsPage() {
   const appearance = data?.settings.appearance ?? 'dark'
   const language = data?.settings.language ?? 'en'
   const focus = pickFocusMonth(data?.months ?? [])
-  const [addOpen, setAddOpen] = useState(false)
   useSignedInChrome({
     focusYear: focus?.year ?? null,
     focusMonth: focus?.month ?? null,
     focusReady: Boolean(data),
-    onAdd: focus ? () => setAddOpen(true) : undefined,
   })
 
   return (
     <>
-        <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-[18px] px-5 py-5 lg:max-w-none lg:gap-[22px] lg:px-9 lg:py-7">
-          <h1 className="display text-[28px] font-bold leading-8 text-[var(--ink)]">
-            {t('settings.title')}
-          </h1>
+        <main className="flex w-full min-w-0 flex-1 flex-col gap-[18px] px-5 pt-1 pb-4 md:gap-[22px] md:px-9 md:pb-7">
           <QueryStatus
             loading={loading}
             hasData={Boolean(data)}
@@ -78,15 +71,6 @@ export function SettingsPage() {
           />
           <AccountExportSetting />
         </main>
-
-      {focus ? (
-        <AddTransactionModal
-          open={addOpen}
-          focus={focus}
-          currency={currency}
-          onClose={() => setAddOpen(false)}
-        />
-      ) : null}
     </>
   )
 }

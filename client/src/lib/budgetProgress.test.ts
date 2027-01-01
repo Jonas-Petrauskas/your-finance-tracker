@@ -9,7 +9,7 @@ function item(
     monthId: 'm1',
     name: 'Rent',
     direction: 'EXPENSE',
-    category: 'RENT',
+    category: 'HOME',
     billingDay: 1,
     notes: null,
     active: true,
@@ -88,7 +88,7 @@ describe('spentForCategory', () => {
       spentForCategory(
         [item({ id: 'rent', amountCents: 80_000, paid: false })],
         [],
-        'RENT',
+        'HOME',
       ),
     ).toBe(80_000)
   })

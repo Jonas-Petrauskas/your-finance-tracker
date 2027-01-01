@@ -27,7 +27,6 @@ export function SignedInLayout() {
         focusYear={chrome.focusYear}
         focusMonth={chrome.focusMonth}
         focusReady={chrome.focusReady}
-        onAdd={chrome.onAdd}
       >
         <PageBoundary
           resetKey={location.pathname}

@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
+import { useAddPanelMonths } from '../../../hooks/useAddPanelMonths'
 import { useApplySignedSettings } from '../../../hooks/useApplySignedSettings'
 import { usePhoneNavScrollHidden } from '../../../hooks/usePhoneNavScrollHidden'
 import {
@@ -7,10 +8,10 @@ import {
   readNavFocus,
   writeNavFocus,
 } from '../../../lib/navFocus'
+import { AddTransactionPanel } from './AddTransactionPanel'
 import { AppBottomNav } from './AppBottomNav'
 import { AppMoreScreen } from './AppMoreScreen'
 import { AppSidebar, type SidebarNavKey } from './AppSidebar'
-import { HomeTopBar } from './HomeTopBar'
 import { SignedInTopBar } from './SignedInTopBar'
 
 type Props = {
@@ -18,7 +19,6 @@ type Props = {
   focusYear: number | null
   focusMonth: number | null
   focusReady?: boolean
-  onAdd?: () => void
   children: ReactNode
 }
 
@@ -27,20 +27,23 @@ export function SignedInShell({
   focusYear,
   focusMonth,
   focusReady = true,
-  onAdd,
   children,
 }: Props) {
   useApplySignedSettings()
   const location = useLocation()
-  // A broken month link also marks Home in the nav, but it is not Home.
-  const isHome = /^\/months\/?$/.test(location.pathname)
   const locationKey = `${location.pathname}${location.search}`
   const [more, setMore] = useState({ open: false, key: locationKey })
   const moreOpen = more.open && more.key === locationKey
+  const [add, setAdd] = useState({ open: false, key: locationKey })
   const phoneNavHidden = usePhoneNavScrollHidden(moreOpen, locationKey)
   const remembered = !focusReady ? readNavFocus() : null
   const navYear = focusYear ?? remembered?.year ?? null
   const navMonth = focusMonth ?? remembered?.month ?? null
+
+  const { months, focus, currency } = useAddPanelMonths(navYear, navMonth)
+  const openAdd = focus
+    ? () => setAdd({ open: true, key: locationKey })
+    : undefined
 
   useEffect(() => {
     if (!focusReady) return
@@ -63,11 +66,7 @@ export function SignedInShell({
           focusMonth={navMonth}
         />
         <div className="flex min-w-0 flex-1 flex-col pb-[var(--phone-nav-pad)] md:pb-0">
-          {isHome ? (
-            <HomeTopBar onAdd={onAdd} />
-          ) : (
-            <SignedInTopBar onAdd={onAdd} />
-          )}
+          <SignedInTopBar activeKey={activeKey} onAdd={openAdd} />
           {children}
         </div>
         <AppBottomNav
@@ -76,8 +75,7 @@ export function SignedInShell({
           focusMonth={navMonth}
           moreOpen={moreOpen}
           hidden={phoneNavHidden}
-          centerAdd={isHome}
-          onAdd={onAdd}
+          onAdd={openAdd}
           onMore={() => setMore({ open: true, key: locationKey })}
         />
       </div>
@@ -88,6 +86,15 @@ export function SignedInShell({
         focusMonth={navMonth}
         onClose={() => setMore({ open: false, key: locationKey })}
       />
+      {focus ? (
+        <AddTransactionPanel
+          open={add.open && add.key === locationKey}
+          focus={focus}
+          months={months}
+          currency={currency}
+          onClose={() => setAdd({ open: false, key: locationKey })}
+        />
+      ) : null}
     </div>
   )
 }

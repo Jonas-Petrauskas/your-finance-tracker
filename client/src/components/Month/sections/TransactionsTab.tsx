@@ -110,9 +110,7 @@ export function TransactionsTab({
         <div className="rounded-2xl border border-dashed border-[var(--line)] bg-[var(--panel)] px-4 py-8 text-center text-[var(--muted)]">
           {t('month.transactions.empty')}
         </div>
-        <div className="sticky bottom-[var(--phone-nav-clearance)] z-30 md:static">
-          {addButton}
-        </div>
+        {addButton}
       </div>
     )
   }
@@ -172,9 +170,7 @@ export function TransactionsTab({
         onEdit={onEdit}
         onDelete={onDelete}
       />
-      <div className="sticky bottom-[var(--phone-nav-clearance)] z-30 bg-[var(--paper)] py-2 md:static md:bg-transparent md:py-0">
-        {addButton}
-      </div>
+      {addButton}
     </div>
   )
 }

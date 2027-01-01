@@ -6,13 +6,12 @@ import { usePhoneNavPill } from '../../../hooks/usePhoneNavPill'
 import { AddButton } from '../../ui/AddButton'
 import type { SidebarNavKey } from './AppSidebar'
 import {
-  BudgetsNavIcon,
   HomeNavIcon,
   MoreNavIcon,
   ScheduledNavIcon,
   TransactionsNavIcon,
 } from './navIcons'
-import { phoneNavActive, phoneNavKeys, sidebarItems } from './sidebarNav'
+import { PHONE_NAV_KEYS, phoneNavActive, sidebarItems } from './sidebarNav'
 
 type Props = {
   activeKey: SidebarNavKey
@@ -20,8 +19,6 @@ type Props = {
   focusMonth: number | null
   moreOpen: boolean
   hidden: boolean
-  /** Home puts the add button in the middle and moves Budgets into More. */
-  centerAdd: boolean
   onAdd?: () => void
   onMore: () => void
 }
@@ -30,7 +27,6 @@ const NAV_ICONS = {
   months: HomeNavIcon,
   scheduled: ScheduledNavIcon,
   transactions: TransactionsNavIcon,
-  budgets: BudgetsNavIcon,
 } as const
 
 export function AppBottomNav({
@@ -39,7 +35,6 @@ export function AppBottomNav({
   focusMonth,
   moreOpen,
   hidden,
-  centerAdd,
   onAdd,
   onMore,
 }: Props) {
@@ -60,7 +55,7 @@ export function AppBottomNav({
       >
         <div ref={capsuleRef} className="phone-nav-capsule">
           <span ref={pillRef} className="phone-nav-pill" aria-hidden="true" />
-          {phoneNavKeys(centerAdd).map((key) => {
+          {PHONE_NAV_KEYS.map((key) => {
             const item = items.find((entry) => entry.key === key)
             const Icon = NAV_ICONS[key]
             const selected = current === key
@@ -74,7 +69,7 @@ export function AppBottomNav({
               'phone-nav-item',
               selected ? 'is-selected' : '',
               item?.to == null ? 'is-disabled' : '',
-              centerAdd && key === 'scheduled' ? 'is-before-add' : '',
+              key === 'scheduled' ? 'is-before-add' : '',
             ]
               .filter(Boolean)
               .join(' ')
@@ -119,14 +114,12 @@ export function AppBottomNav({
           </button>
         </div>
       </nav>
-      {centerAdd ? (
-        <AddButton
-          label={t('home.addTransaction')}
-          onClick={onAdd}
-          iconOnly
-          className="phone-add"
-        />
-      ) : null}
+      <AddButton
+        label={t('home.addTransaction')}
+        onClick={onAdd}
+        iconOnly
+        className="phone-add"
+      />
     </>
   )
 }

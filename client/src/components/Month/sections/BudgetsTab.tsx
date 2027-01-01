@@ -105,16 +105,14 @@ export function BudgetsTab({
         </p>
       ) : null}
 
-      <div className="sticky bottom-[var(--phone-nav-clearance)] z-30 bg-[var(--paper)] py-2 md:static md:bg-transparent md:py-0">
-        <button
-          type="button"
-          onClick={onAdd}
-          disabled={!canAdd}
-          className="inline-flex min-h-12 w-full items-center justify-center rounded-[12px] bg-[var(--brand)] px-4 text-[15px] font-bold text-[var(--on-accent)] disabled:opacity-50"
-        >
-          {t('month.budgets.addButton')}
-        </button>
-      </div>
+      <button
+        type="button"
+        onClick={onAdd}
+        disabled={!canAdd}
+        className="inline-flex min-h-12 w-full items-center justify-center rounded-[12px] bg-[var(--brand)] px-4 text-[15px] font-bold text-[var(--on-accent)] disabled:opacity-50"
+      >
+        {t('month.budgets.addButton')}
+      </button>
     </div>
   )
 }

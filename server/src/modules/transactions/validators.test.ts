@@ -41,14 +41,14 @@ describe('validateTransactionInput', () => {
     ).toBe('OTHER')
   })
 
-  it('rejects bill categories on expenses and days outside the month', () => {
+  it('rejects income categories on expenses and days outside the month', () => {
     expect(() =>
       validateTransactionInput(
         {
           kind: 'EXPENSE',
-          name: 'Rent',
+          name: 'Pay',
           amountCents: 90_000,
-          category: 'RENT',
+          category: 'SALARY',
           occurredOn: 1,
         },
         2026,
@@ -62,7 +62,7 @@ describe('validateTransactionInput', () => {
           kind: 'EXPENSE',
           name: 'Coffee',
           amountCents: 350,
-          category: 'DRINKS',
+          category: 'FOOD',
           occurredOn: 31,
         },
         2026,
@@ -78,7 +78,7 @@ describe('validateTransactionInput', () => {
           kind: 'EXPENSE',
           name: 'Coffee',
           amountCents: 350,
-          category: 'DRINKS',
+          category: 'FOOD',
           occurredOn: 21,
           labelName: '  Coffee  ',
         },
@@ -93,7 +93,7 @@ describe('validateTransactionInput', () => {
           kind: 'EXPENSE',
           name: 'Coffee',
           amountCents: 350,
-          category: 'DRINKS',
+          category: 'FOOD',
           occurredOn: 21,
           labelName: '   ',
         },

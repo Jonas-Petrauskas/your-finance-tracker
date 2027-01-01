@@ -159,9 +159,7 @@ export function ScheduledTab({
           onToggleActive={onToggleActive}
         />
       ) : null}
-      <div className="sticky bottom-[var(--phone-nav-clearance)] z-30 bg-[var(--paper)] py-2 md:static md:bg-transparent md:py-0">
-        <ScheduledAddButton onOpenAdd={onOpenAdd} />
-      </div>
+      <ScheduledAddButton onOpenAdd={onOpenAdd} />
     </div>
   )
 }

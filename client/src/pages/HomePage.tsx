@@ -6,7 +6,6 @@ import { HomeSquares } from '../components/Home/sections/HomeSquares'
 import { HomeWeekCheck } from '../components/Home/sections/HomeWeekCheck'
 import { WeekPulseSkeleton } from '../components/Home/sections/WeekPulseSkeleton'
 import { AddNextMonthButton } from '../components/Home/shared/AddNextMonthButton'
-import { AddTransactionModal } from '../components/Home/shared/AddTransactionModal'
 import { DeleteMonthConfirm } from '../components/Home/shared/DeleteMonthConfirm'
 import { useSignedInChrome } from '../hooks/useSignedInChrome'
 import { QueryStatus } from '../components/ui/QueryStatus'
@@ -38,12 +37,10 @@ export function HomePage() {
   const pulseState = useHomePulse()
   const focus = pulseState.focus
   const [pendingDelete, setPendingDelete] = useState<MonthListItem | null>(null)
-  const [addOpen, setAddOpen] = useState(false)
   useSignedInChrome({
     focusYear: focus?.year ?? null,
     focusMonth: focus?.month ?? null,
     focusReady: hasData,
-    onAdd: focus ? () => setAddOpen(true) : undefined,
   })
 
   const nextMonth = useMemo(() => {
@@ -128,15 +125,6 @@ export function HomePage() {
           if (target) void removeMonth(target)
         }}
       />
-
-      {focus ? (
-        <AddTransactionModal
-          open={addOpen}
-          focus={focus}
-          currency={pulseState.currency}
-          onClose={() => setAddOpen(false)}
-        />
-      ) : null}
     </>
   )
 }

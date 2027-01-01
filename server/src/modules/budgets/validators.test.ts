@@ -16,11 +16,11 @@ describe('validateBudgetAmount', () => {
 describe('validateBudgetCategory', () => {
   it('accepts spend categories', () => {
     expect(validateBudgetCategory('FOOD')).toBe('FOOD')
-    expect(validateBudgetCategory('RENT')).toBe('RENT')
+    expect(validateBudgetCategory('HOME')).toBe('HOME')
   })
 
   it('rejects income categories', () => {
     expect(() => validateBudgetCategory('SALARY')).toThrow(/spend cap/)
-    expect(() => validateBudgetCategory('INCOME')).toThrow(/spend cap/)
+    expect(() => validateBudgetCategory('EXTRA_INCOME')).toThrow(/spend cap/)
   })
 })
