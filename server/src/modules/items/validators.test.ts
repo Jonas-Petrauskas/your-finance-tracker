@@ -8,14 +8,14 @@ describe('validateItemInput', () => {
         name: '  Rent  ',
         amountCents: 90_000,
         direction: 'EXPENSE',
-        category: 'RENT',
+        category: 'HOME',
         billingDay: 1,
       }),
     ).toEqual({
       name: 'Rent',
       amountCents: 90_000,
       direction: 'EXPENSE',
-      category: 'RENT',
+      category: 'HOME',
       billingDay: 1,
       notes: null,
       active: true,
@@ -71,7 +71,7 @@ describe('validateItemInput', () => {
         name: 'Salary',
         amountCents: 100,
         direction: 'EXPENSE',
-        category: 'GOVERNMENT',
+        category: 'EXTRA_INCOME',
       }),
     ).toThrow(/only be used as income/)
 
@@ -80,7 +80,7 @@ describe('validateItemInput', () => {
         name: 'Rent',
         amountCents: 100,
         direction: 'INCOME',
-        category: 'RENT',
+        category: 'HOME',
       }),
     ).toThrow(/only be used as an expense/)
 
@@ -92,14 +92,18 @@ describe('validateItemInput', () => {
         category: 'SALARY',
       }),
     ).toThrow(/only be used as income/)
+  })
 
-    expect(() =>
-      validateItemInput({
-        name: 'Lunch',
-        amountCents: 100,
-        direction: 'EXPENSE',
-        category: 'FOOD',
-      }),
-    ).toThrow(/only be used on transactions/)
+  it('accepts everyday categories and ones that work both ways', () => {
+    for (const [direction, category] of [
+      ['EXPENSE', 'FOOD'],
+      ['EXPENSE', 'GIFTS'],
+      ['INCOME', 'GIFTS'],
+    ] as const) {
+      expect(
+        validateItemInput({ name: 'X', amountCents: 100, direction, category })
+          .category,
+      ).toBe(category)
+    }
   })
 })

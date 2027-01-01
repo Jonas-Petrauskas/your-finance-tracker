@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
   phoneNavActive,
-  phoneNavKeys,
   sidebarItems,
   sidebarKeyFromLocation,
 } from './sidebarNav'
@@ -36,22 +35,11 @@ describe('sidebarKeyFromLocation', () => {
   })
 })
 
-describe('phoneNavKeys', () => {
-  it('drops Budgets only when the add button sits in the middle', () => {
-    expect(phoneNavKeys(true)).toEqual(['months', 'scheduled', 'transactions'])
-    expect(phoneNavKeys(false)).toEqual([
-      'months',
-      'scheduled',
-      'transactions',
-      'budgets',
-    ])
-  })
-})
-
 describe('phoneNavActive', () => {
-  it('keeps the four phone destinations and sends the rest to More', () => {
+  it('keeps the phone destinations and sends the rest to More', () => {
     expect(phoneNavActive('months')).toBe('months')
     expect(phoneNavActive('scheduled')).toBe('scheduled')
+    expect(phoneNavActive('budgets')).toBe('more')
     expect(phoneNavActive('settings')).toBe('more')
     expect(phoneNavActive('wealth')).toBe('more')
   })

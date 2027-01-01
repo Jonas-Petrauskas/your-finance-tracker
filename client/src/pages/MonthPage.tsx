@@ -114,18 +114,14 @@ export function MonthPage() {
     focusYear: valid ? year : null,
     focusMonth: valid ? month : null,
     focusReady: hasData || Boolean(error) || !valid,
-    onAdd: monthRecord ? openAddTransaction : undefined,
   })
 
   return (
     <>
-        <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-[18px] px-5 py-5 lg:max-w-none lg:gap-[22px] lg:px-9 lg:py-7">
+        <main className="flex w-full min-w-0 flex-1 flex-col gap-[18px] px-5 pt-1 pb-4 md:gap-[22px] md:px-9 md:pb-7">
           <MonthPageHeading
-            title={
-              tab === 'scheduled' || tab === 'transactions' || tab === 'budgets'
-                ? label
-                : t(`month.tabs.${tab}`)
-            }
+            // Goals are shared by every month.
+            title={tab === 'goals' ? undefined : label}
             subtitle={
               tab === 'transactions'
                 ? undefined

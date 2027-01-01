@@ -98,7 +98,8 @@ html:has(.app-signed-in),
 }
 
 .app-signed-in[data-phone-nav='hidden'] {
-  --phone-nav-clearance: calc(12px + env(safe-area-inset-bottom, 0px));
+  /* The add button stays when the capsule slides away. */
+  --phone-nav-clearance: calc(88px + env(safe-area-inset-bottom, 0px));
 }
 
 .app-signed-in ::selection {
@@ -191,6 +192,651 @@ html:has(.app-signed-in) ::selection {
   width: 20px;
   height: 20px;
   flex-shrink: 0;
+}
+
+/* Side panel: slides in from the right, and up from the bottom on phone. */
+.side-panel-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+}
+
+.side-panel-scrim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  background: rgb(11 12 11 / 70%);
+  transition: opacity 500ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.side-panel {
+  --panel-away: translateX(100%);
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: 440px;
+  border-left: 1px solid var(--line);
+  border-radius: 20px 0 0 20px;
+  background: var(--paper);
+  color: var(--ink);
+  outline: none;
+  overflow: hidden;
+  transition: transform 500ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@starting-style {
+  .side-panel-scrim {
+    opacity: 0;
+  }
+
+  .side-panel {
+    transform: var(--panel-away);
+  }
+}
+
+/* Keep the time in step with EXIT_MS in useSidePanel. */
+.side-panel-layer.is-closing > * {
+  transition-duration: 300ms;
+}
+
+.side-panel-layer.is-closing .side-panel-scrim {
+  opacity: 0;
+}
+
+.side-panel-layer.is-closing .side-panel {
+  transform: var(--panel-away);
+}
+
+@media (max-width: 767px) {
+  .side-panel {
+    --panel-away: translateY(100%);
+    inset: calc(20px + env(safe-area-inset-top, 0px)) 0 var(--keyboard, 0px);
+    width: auto;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .side-panel [data-panel-drag] {
+    touch-action: none;
+  }
+
+  .side-panel [data-panel-drag]::before {
+    content: '';
+    position: absolute;
+    top: 9px;
+    left: 50%;
+    width: 36px;
+    height: 4px;
+    margin-left: -18px;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--muted) 45%, transparent);
+  }
+}
+
+.segmented {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  padding: 3px;
+}
+
+.segmented button {
+  min-height: 44px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.segmented button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--ink) 16%, transparent);
+  color: var(--ink);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: 44px;
+  border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  padding: 0 15px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.chip-new {
+  border-color: color-mix(in srgb, var(--muted) 60%, transparent);
+  border-style: dashed;
+  background: none;
+  color: var(--muted);
+}
+
+.chip-input {
+  width: 160px;
+  border-color: var(--brand);
+  font-size: 16px;
+  cursor: text;
+}
+
+.category-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--category) 18%, transparent);
+  color: var(--category);
+}
+
+.category-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* The category colors are tuned for dark; darken them on light paper. */
+html[data-signed-appearance='light'] .category-icon {
+  color: color-mix(in srgb, var(--category) 50%, #202a20);
+}
+
+/* Form row that opens a menu. The menu hangs from the nearest positioned
+   ancestor, so a scrolling parent must not be positioned. */
+.picker-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.picker-row-label {
+  flex: 1;
+  color: var(--muted);
+  text-align: left;
+}
+
+.picker-row-value {
+  font-weight: 600;
+}
+
+.picker-row-chevron {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--muted);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.picker-row[aria-expanded='true'] .picker-row-chevron {
+  transform: rotate(180deg);
+}
+
+.picker-menu {
+  position: absolute;
+  right: 20px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 312px;
+  max-height: calc(100% - 86px);
+  border: 1px solid color-mix(in srgb, var(--ink) 18%, var(--panel));
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--ink) 2%, var(--panel));
+  padding: 10px;
+  outline: none;
+  box-shadow: 0 18px 50px rgb(0 0 0 / 45%);
+  animation: picker-menu-in 180ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+html[data-signed-appearance='light'] .picker-menu {
+  box-shadow: 0 18px 50px rgb(32 42 32 / 18%);
+}
+
+@keyframes picker-menu-in {
+  from {
+    transform: translateY(-6px) scale(0.98);
+  }
+}
+
+.picker-search {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0 16px;
+  color: var(--muted);
+}
+
+.picker-search:focus-within {
+  border-color: var(--brand);
+}
+
+/* The pill around it shows focus, so the input draws no second box. */
+.picker-search input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 16px;
+  outline: none;
+}
+
+.picker-options {
+  display: grid;
+  gap: 4px;
+  max-height: 400px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.picker-option {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 48px;
+  border-radius: 12px;
+  padding: 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.picker-option > span:not(.category-icon) {
+  flex: 1;
+  min-width: 0;
+}
+
+.picker-option[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--ink) 13%, var(--panel));
+}
+
+.picker-empty {
+  padding: 8px 12px 14px;
+  color: var(--muted);
+}
+
+.calendar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+.calendar-head button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.calendar-head button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  justify-items: center;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.calendar-weekday {
+  padding-bottom: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.calendar-days button {
+  width: 40px;
+  max-width: 100%;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.calendar-days button[aria-current='date'] {
+  box-shadow: inset 0 0 0 1.5px var(--brand);
+}
+
+.calendar-days button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+}
+
+@media (hover: hover) {
+  .chip:not([aria-pressed='true']):hover,
+  .add-form-close:hover {
+    background: color-mix(in srgb, var(--ink) 13%, transparent);
+  }
+
+  .picker-option:not([aria-pressed='true']):hover,
+  .calendar-head button:enabled:hover,
+  .calendar-days button:not([aria-pressed='true']):hover {
+    background: color-mix(in srgb, var(--ink) 6%, var(--panel));
+  }
+}
+
+/* Add transaction form. Type on top and Add at the bottom stay in view. */
+.add-form {
+  --glow-income: #1f3a2b;
+  --glow-expense: #3b2320;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+html[data-signed-appearance='light'] .add-form {
+  --glow-income: #d6ebdc;
+  --glow-expense: #f5ddd7;
+}
+
+/* Mild glow: green for income, red for expenses. They cross-fade. */
+.add-form::before,
+.add-form::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 420px;
+  max-height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 450ms ease;
+}
+
+.add-form::before {
+  background: radial-gradient(100% 100% at 50% 0, var(--glow-income) 0, transparent 100%);
+}
+
+.add-form::after {
+  background: radial-gradient(100% 100% at 50% 0, var(--glow-expense) 0, transparent 100%);
+}
+
+.add-form[data-kind='INCOME']::before,
+.add-form[data-kind='EXPENSE']::after {
+  opacity: 1;
+}
+
+.add-form-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 20px 12px;
+}
+
+.add-form-close {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  cursor: pointer;
+}
+
+.add-form-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 20px 20px;
+}
+
+.add-form-card {
+  flex-shrink: 0;
+  border: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--panel-raised) 72%, transparent);
+  padding: 4px 16px;
+}
+
+.add-form-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  padding: 14px 0 10px;
+  font-family: 'Plus Jakarta Sans', Figtree, sans-serif;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 52px;
+  letter-spacing: -0.03em;
+  cursor: text;
+}
+
+.add-form-amount input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  outline: none;
+}
+
+.add-form-amount.is-empty,
+.add-form-amount input::placeholder,
+.add-form-description::placeholder {
+  color: color-mix(in srgb, var(--muted) 80%, var(--paper));
+  opacity: 1;
+}
+
+.add-form-details {
+  display: grid;
+  gap: 10px;
+  padding-block: 16px;
+}
+
+.add-form-details h3 {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.add-form-details h3:not(:first-child) {
+  margin-top: 6px;
+}
+
+.add-form-details small {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.add-form-description {
+  display: block;
+  width: 100%;
+  height: 96px;
+  resize: none;
+  border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--paper) 75%, transparent);
+  padding: 12px 14px;
+  font-size: 16px;
+  line-height: 23px;
+  outline: none;
+}
+
+.add-form-description:focus {
+  border-color: var(--brand);
+}
+
+.add-form-hint,
+.add-form-error {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.add-form-error {
+  padding-bottom: 10px;
+  color: var(--expense);
+}
+
+.add-form-foot {
+  border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  padding: 14px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+}
+
+.add-form-submit {
+  width: 100%;
+  min-height: 52px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 10%, var(--paper));
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.add-form-submit.is-ready {
+  background: var(--add);
+  color: #121412;
+}
+
+@media (hover: hover) {
+  .add-form-submit.is-ready:hover {
+    background: var(--add-hover);
+  }
+}
+
+.add-form-submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.side-panel button:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* Scrolling lists and the card edge would cut an outer ring. */
+.side-panel .picker-row:focus-visible,
+.side-panel .picker-option:focus-visible,
+.side-panel .calendar-days button:focus-visible {
+  outline-offset: -2px;
+}
+
+.picker-row:focus-visible {
+  border-radius: 10px;
+}
+
+@media (max-width: 767px) {
+  .add-form-head {
+    padding: 24px 16px 8px;
+  }
+
+  .add-form-body {
+    padding-inline: 16px;
+  }
+
+  .add-form-foot {
+    padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .picker-menu {
+    right: 16px;
+    left: 16px;
+    width: auto;
+  }
+
+  .category-options {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px 4px;
+    max-height: 352px;
+  }
+
+  .category-options .picker-option {
+    flex-direction: column;
+    gap: 7px;
+    min-height: 92px;
+    padding: 8px 0 6px;
+    color: var(--muted);
+    font-size: 11.5px;
+    letter-spacing: -0.02em;
+    line-height: 14px;
+    text-align: center;
+  }
+
+  .category-options .picker-option > span:not(.category-icon) {
+    flex: none;
+    max-width: 100%;
+  }
+
+  .category-options .picker-option[aria-pressed='true'] {
+    color: var(--ink);
+  }
+
+  .category-options .picker-option > svg {
+    display: none;
+  }
+
+  .category-options .category-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .category-options .category-icon svg {
+    width: 23px;
+    height: 23px;
+  }
+}
+
+@media (max-width: 374px) {
+  .category-options .picker-option {
+    font-size: 10px;
+  }
 }
 
 /* Page top bar: title, search, one action. */
@@ -432,9 +1078,31 @@ html:has(.app-signed-in) ::selection {
 }
 
 @media (min-width: 768px) {
+  /* Equal sides, so search keeps its place whatever the page is called. */
   .page-bar {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns:
+      minmax(max-content, 1fr) minmax(0, 440px)
+      minmax(max-content, 1fr);
     gap: 16px;
     padding: 24px 36px 20px;
+  }
+
+  /* Beside an open sidebar on tablet: only the plus, to leave room for search. */
+  @container (max-width: 560px) {
+    .page-bar-action .add-button {
+      width: 48px;
+      padding: 0;
+    }
+
+    .page-bar-action .add-button-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
   }
 
   .page-bar-title {
@@ -446,9 +1114,6 @@ html:has(.app-signed-in) ::selection {
   .search-box {
     position: relative;
     min-width: 0;
-    max-width: 440px;
-    flex: 1;
-    margin: 0 auto;
   }
 
   .search-box-field {
@@ -462,7 +1127,7 @@ html:has(.app-signed-in) ::selection {
 
   .page-bar-action {
     display: block;
-    flex: none;
+    justify-self: end;
   }
 
   .search-panel {
@@ -480,11 +1145,6 @@ html:has(.app-signed-in) ::selection {
 }
 
 @media (min-width: 1024px) {
-  /* Same width as the add button, so search sits in the middle. */
-  .page-bar-title {
-    min-width: 177px;
-  }
-
   .search-box-field kbd {
     display: block;
   }
@@ -2135,6 +2795,19 @@ html[data-signed-appearance='light'] .app-signed-in .page-loader-ring {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .side-panel,
+  .side-panel-scrim,
+  .add-form::before,
+  .add-form::after,
+  .add-form-submit,
+  .picker-row-chevron {
+    transition: none;
+  }
+
+  .picker-menu {
+    animation: none;
+  }
+
   .page-loader-ring,
   .page-loader-mark,
   .page-loader-bar {

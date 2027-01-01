@@ -1,18 +1,5 @@
 import type { Category } from '../../generated/prisma/index.js'
-
-const BUDGET_CATEGORIES = new Set<Category>([
-  'SUBSCRIPTION',
-  'RENT',
-  'BILL',
-  'BANK',
-  'FOOD',
-  'DRINKS',
-  'TRANSPORT',
-  'SHOPPING',
-  'HEALTH',
-  'ENTERTAINMENT',
-  'OTHER',
-])
+import { EXPENSE_CATEGORIES } from '../shared/categories.js'
 
 export function validateBudgetAmount(amountCents: number) {
   if (!Number.isInteger(amountCents) || amountCents <= 0) {
@@ -22,7 +9,7 @@ export function validateBudgetAmount(amountCents: number) {
 }
 
 export function validateBudgetCategory(category: Category) {
-  if (!BUDGET_CATEGORIES.has(category)) {
+  if (!EXPENSE_CATEGORIES.has(category)) {
     throw new Error(`${category} cannot have a spend cap`)
   }
   return category

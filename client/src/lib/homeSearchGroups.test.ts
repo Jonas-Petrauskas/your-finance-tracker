@@ -18,7 +18,7 @@ const bill: RecurringItem = {
   name: 'Rent',
   amountCents: 54000,
   direction: 'EXPENSE',
-  category: 'RENT',
+  category: 'HOME',
   billingDay: 31,
   notes: null,
   active: true,
@@ -69,7 +69,7 @@ describe('homeSearchGroups', () => {
     )
     expect(group.rows[0]).toMatchObject({
       to: '/months/2026/2?tab=transactions',
-      hint: 'Feb 3 · Food',
+      hint: 'Feb 3 · Food & Drink',
       amount: '-4200',
     })
   })

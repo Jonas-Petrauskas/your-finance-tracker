@@ -26,7 +26,7 @@ export function AddButton({
       className={`add-button ${className}`}
     >
       <PlusIcon className="add-button-icon" />
-      {iconOnly ? null : label}
+      {iconOnly ? null : <span className="add-button-label">{label}</span>}
     </button>
   )
 }

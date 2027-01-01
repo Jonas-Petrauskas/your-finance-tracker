@@ -46,30 +46,11 @@ export function sidebarItems(
   ]
 }
 
-const PHONE_NAV_KEYS = [
-  'months',
-  'scheduled',
-  'transactions',
-  'budgets',
-] as const
-
-/** On Home the add button takes the middle, so Budgets is reached through More. */
-export function phoneNavKeys(centerAdd: boolean) {
-  return centerAdd
-    ? PHONE_NAV_KEYS.filter((key) => key !== 'budgets')
-    : PHONE_NAV_KEYS
-}
+/** The add button takes the middle, so Budgets is reached through More. */
+export const PHONE_NAV_KEYS = ['months', 'scheduled', 'transactions'] as const
 
 export function phoneNavActive(
   activeKey: SidebarNavKey,
 ): (typeof PHONE_NAV_KEYS)[number] | 'more' {
-  if (
-    activeKey === 'months' ||
-    activeKey === 'scheduled' ||
-    activeKey === 'transactions' ||
-    activeKey === 'budgets'
-  ) {
-    return activeKey
-  }
-  return 'more'
+  return PHONE_NAV_KEYS.find((key) => key === activeKey) ?? 'more'
 }

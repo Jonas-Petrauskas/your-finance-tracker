@@ -48,6 +48,16 @@ export type ImportPreviewRow = {
   } | null
 }
 
+/** Names from before the longer category list, so older exports still import. */
+const OLD_CATEGORIES: Record<string, Category> = {
+  DRINKS: 'FOOD',
+  RENT: 'HOME',
+  BANK: 'BILL',
+  INCOME: 'EXTRA_INCOME',
+  GOVERNMENT: 'EXTRA_INCOME',
+  BILLS: 'BILL',
+}
+
 function headerKey(value: string) {
   return value.trim().toLowerCase()
 }
@@ -64,7 +74,8 @@ function parseCategory(value: string, kind: TransactionKind): Category | null {
   const trimmed = value.trim()
   if (!trimmed) return kind === 'TRANSFER' ? 'OTHER' : null
   const allowed = categoriesForTransactionKind(kind)
-  const upper = trimmed.toUpperCase() as Category
+  const typed = trimmed.toUpperCase()
+  const upper = OLD_CATEGORIES[typed] ?? (typed as Category)
   if (allowed.includes(upper)) return upper
   return (
     allowed.find(

@@ -6,7 +6,6 @@ import { clampBillingDay, defaultMonthDay } from '../../lib/runway'
 import {
   categoriesForDirection,
   categoryLabel,
-  defaultDirectionForCategory,
   type Category,
   type Direction,
   type ItemInput,
@@ -297,12 +296,7 @@ export function ItemForm({
         label={t('common.fields.category')}
         value={category}
         options={categoryOptions}
-        onChange={(next) => {
-          setCategory(next)
-          if (!initial) {
-            setDirection(defaultDirectionForCategory(next))
-          }
-        }}
+        onChange={(next) => setCategory(next as Category)}
       />
 
       <FormActions

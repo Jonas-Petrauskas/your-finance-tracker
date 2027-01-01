@@ -4,7 +4,6 @@ export type SignedInChrome = {
   focusYear: number | null
   focusMonth: number | null
   focusReady: boolean
-  onAdd?: () => void
 }
 
 export const DEFAULT_SIGNED_IN_CHROME: SignedInChrome = {

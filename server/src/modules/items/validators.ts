@@ -1,15 +1,5 @@
 import type { Category, Direction } from '../../generated/prisma/index.js'
-
-const EXPENSE_ONLY = new Set<Category>(['SUBSCRIPTION', 'RENT', 'BILL', 'BANK'])
-const INCOME_ONLY = new Set<Category>(['INCOME', 'SALARY', 'GOVERNMENT'])
-const SPEND_ONLY = new Set<Category>([
-  'FOOD',
-  'DRINKS',
-  'TRANSPORT',
-  'SHOPPING',
-  'HEALTH',
-  'ENTERTAINMENT',
-])
+import { EXPENSE_CATEGORIES, INCOME_CATEGORIES } from '../shared/categories.js'
 
 export type ItemInput = {
   name: string
@@ -31,13 +21,10 @@ function validateBillingDay(billingDay: number | null | undefined) {
 }
 
 function validateCategoryDirection(category: Category, direction: Direction) {
-  if (SPEND_ONLY.has(category)) {
-    throw new Error(`${category} can only be used on transactions`)
-  }
-  if (direction === 'EXPENSE' && INCOME_ONLY.has(category)) {
+  if (direction === 'EXPENSE' && !EXPENSE_CATEGORIES.has(category)) {
     throw new Error(`${category} can only be used as income`)
   }
-  if (direction === 'INCOME' && EXPENSE_ONLY.has(category)) {
+  if (direction === 'INCOME' && !INCOME_CATEGORIES.has(category)) {
     throw new Error(`${category} can only be used as an expense`)
   }
 }

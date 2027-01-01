@@ -23,6 +23,23 @@ describe('previewImportRows', () => {
     })
   })
 
+  it('moves category names from older exports to the new list', () => {
+    const preview = previewImportRows(
+      [
+        ['date', 'name', 'amount', 'kind', 'category'],
+        ['2026-12-21', 'Flat', '900', 'EXPENSE', 'RENT'],
+        ['2026-12-21', 'Pay', '900', 'INCOME', 'Income'],
+        ['2026-12-21', 'Power', '40', 'EXPENSE', 'Bills'],
+      ],
+      months,
+    )
+    expect(preview.rows.map((row) => row.input?.category)).toEqual([
+      'HOME',
+      'EXTRA_INCOME',
+      'BILL',
+    ])
+  })
+
   it('names a missing required column', () => {
     expect(
       previewImportRows([['date', 'name', 'amount']], months).missingColumns,

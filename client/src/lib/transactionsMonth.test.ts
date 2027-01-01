@@ -53,7 +53,7 @@ describe('monthChartBuckets', () => {
           kind: 'INCOME',
           amountCents: 1000,
           occurredOn: 21,
-          category: 'INCOME',
+          category: 'EXTRA_INCOME',
         }),
         tx({
           id: '3',
@@ -105,7 +105,7 @@ describe('spendByCategory', () => {
           kind: 'INCOME',
           amountCents: 1000,
           occurredOn: 21,
-          category: 'INCOME',
+          category: 'EXTRA_INCOME',
         }),
       ]),
     ).toEqual([{ category: 'FOOD', amountCents: 800 }])
@@ -126,7 +126,7 @@ describe('filterTransactions', () => {
     kind: 'INCOME',
     amountCents: 1000,
     occurredOn: 21,
-    category: 'INCOME',
+    category: 'EXTRA_INCOME',
   })
 
   it('matches name, category, amount, and label', () => {

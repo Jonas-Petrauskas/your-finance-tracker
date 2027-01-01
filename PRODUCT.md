@@ -41,9 +41,10 @@ Confirmed now:
 - Platform is web, used on phone and desktop.
 - EUR-first, with a currency setting for EUR, USD, GBP, and BRL.
 - Current routes: `/`, `/privacy`, `/terms`, `/months`, `/months/:year/:month`, `/settings`. `/` is the FineFlow landing: one screen with the question "Am I fine this week?", Get started and Sign in, and an example money stream that shows what came in, what is left and what went out. It has no navbar and nothing to scroll to. Signed-in visitors see Open app instead. `/setup` currently redirects to `/months`.
-- Transactions support income, expense, and log-only transfer.
+- Transactions support income, expense, and log-only transfer. Transfers are added on the Transactions page only.
 - Transactions can carry one optional label. Starter labels are Coffee, Lunch, Must Haves, and Wants. The person can add their own labels.
-- The add form uses a date control limited to the open month.
+- The add form uses a date control limited to the open month. Add transaction in the top bar of every signed-in page opens a side panel, whose calendar reaches every added month, with Today and Yesterday as shortcuts. The entry is saved to the month of the chosen day.
+- In that panel the description is optional; without one the entry takes its category’s name. Repeat is Never or Every month. Every month saves a scheduled bill, without a label, instead of a transaction.
 - Settings can import transactions from a CSV or XLSX file after preview, and export a CSV of the signed-in account.
 - Scheduled items are monthly. Paid or received is a ritual and does not change leftover.
 
@@ -52,15 +53,15 @@ Confirmed from the 21 Dec 2026 Spendee review:
 - If payday is in and no bills exist, do not show a spendable daily amount. Say the day is incomplete and make Add your first bill the first action.
 - Cash is unused in the daily number. Wealth stays on the Wealth page: cash plus savings, money on hand, not leftover.
 - Home hierarchy: week pulse first. It holds the leftover amount, a strip of the month's days, the daily amount and days to go, and the money stream. The next bill and the latest transaction follow; the bill says it is already counted, because leftover includes it. Your months stay in view after that, each with its name and what was left. A status line appears only when something needs saying: overspent, nothing left, nothing logged, an incomplete month, or a month that is not the current one. A month with leftover above zero shows no headline. An animated money stream shows money in splitting, in true proportion, into money out and what is left. The add button names the month it creates and sits with Your months. When a new month has begun but was not added, a banner at the top of Home offers it first. Incomplete months hide the daily amount and make Add your first bill the first action.
-- One add path: amount first, category required, keep the form open for the next spend, always-visible Add action.
-- Keep log-only transfers. Say on the form and the list that cash and leftover stay the same.
+- One add path: amount first, category required, always-visible Add action. Every signed-in page has the same top bar with search and Add transaction. Its panel closes after saving. The Transactions page also keeps its own form, which stays open for the next spend.
+- Keep log-only transfers on the Transactions page. Say on the form and the list that cash and leftover stay the same.
 - Month and category spend caps sit beside the week check. Progress is spent versus cap. Caps do not change leftover or the daily amount.
 - Keep the monthly paid / received ritual. Show unpaid or paid color even when the day is today. Scheduled bills shows this week first, then the month. Make calendar days clickable.
-- Home search: one field finds transactions, scheduled bills, and months across all months. It opens the month page that holds the result. The Transactions page keeps its own search within one month.
+- Search in the top bar of every signed-in page: one field finds transactions, scheduled bills, and months across all months. It opens the month page that holds the result. The Transactions page keeps its own search within one month.
 - Transactions page: search, This month, category filter, income-and-spend graph, and spend by category. Real date control comes with the add form.
-- Expand categories a bit toward Spendee, still a short list, no custom categories.
+- Categories are one fixed list for transactions, scheduled items, and budgets: 20 for expenses and 9 for income. Gifts, Reconciliation, and Other are in both. No custom categories. Names live in `en.json`.
 - Add labels as a second tag on transactions.
-- Phone Home can reach Scheduled bills and Transactions without opening a month first. Phone uses bottom navigation: Home, Scheduled, Transactions, Budgets, and More. On Home, Add transaction takes the middle and Budgets is reached through More. The phone capsule hides when the page scrolls down and returns when the page scrolls up.
+- Phone Home can reach Scheduled bills and Transactions without opening a month first. Phone uses bottom navigation: Home, Scheduled, Transactions, and More. Add transaction takes the middle and Budgets is reached through More. The phone capsule hides when the page scrolls down and returns when the page scrolls up.
 - Add CSV/XLSX import and CSV export. Import is file-based. It is not a bank connection.
 - Settings: currency, appearance (light, dark, or system), and language.
 - Clarify projected wealth so leftover is not read as extra cash already in hand.
@@ -84,7 +85,6 @@ Preserve for future design work:
 
 Open:
 - Accessibility standard. None is recorded yet.
-- Exact expanded category names. The list stays short; custom categories stay out.
 
 ## Brand Commitments
 
