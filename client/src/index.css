@@ -254,6 +254,11 @@ html:has(.app-signed-in) ::selection {
     border-radius: 24px 24px 0 0;
   }
 
+  .side-panel.is-fit {
+    top: auto;
+    max-height: calc(100% - 20px - env(safe-area-inset-top, 0px));
+  }
+
   .side-panel [data-panel-drag] {
     touch-action: none;
   }
@@ -1952,12 +1957,21 @@ html[data-signed-appearance='light'] .add-form {
 
 .phone-nav {
   position: fixed;
-  right: 12px;
-  bottom: calc(8px + env(safe-area-inset-bottom, 0px));
-  left: 12px;
+  right: 14px;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  left: 14px;
   z-index: 40;
   pointer-events: none;
   transform: translateY(0);
+}
+
+/* The page fades out behind the bar. */
+.phone-nav::before {
+  content: '';
+  position: absolute;
+  inset: -48px -14px calc(-14px - env(safe-area-inset-bottom, 0px));
+  z-index: -1;
+  background: linear-gradient(transparent, var(--paper) 62%);
 }
 
 .phone-nav.is-hidden .phone-nav-capsule {
@@ -1967,10 +1981,12 @@ html[data-signed-appearance='light'] .add-form {
 .phone-nav-capsule {
   position: relative;
   display: flex;
+  gap: 4px;
   padding: 6px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--panel);
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, var(--panel));
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--ink) 2%, var(--panel));
+  box-shadow: 0 14px 40px rgb(0 0 0 / 45%);
   pointer-events: auto;
 }
 
@@ -1980,8 +1996,8 @@ html[data-signed-appearance='light'] .add-form {
   bottom: 6px;
   left: 0;
   width: 0;
-  border-radius: 999px;
-  background: var(--panel-raised);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--ink) 13%, transparent);
   pointer-events: none;
   transform: translateX(0);
 }
@@ -1991,19 +2007,19 @@ html[data-signed-appearance='light'] .add-form {
   z-index: 1;
   display: flex;
   min-width: 0;
-  min-height: 52px;
+  height: 54px;
   flex: 1;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 3px;
-  padding: 6px 2px;
   border: 0;
+  border-radius: 20px;
   background: transparent;
   color: var(--muted);
   font-size: 11px;
   font-weight: 500;
-  line-height: 13px;
+  line-height: 14px;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
@@ -2011,8 +2027,12 @@ html[data-signed-appearance='light'] .add-form {
 }
 
 .phone-nav-item.is-selected {
-  color: var(--brand);
-  font-weight: 700;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.app-signed-in .phone-nav-item:focus-visible {
+  outline-offset: -2px;
 }
 
 .phone-nav-item.is-disabled {
@@ -2020,44 +2040,36 @@ html[data-signed-appearance='light'] .add-form {
   opacity: 0.4;
 }
 
-/* Room for the add button in the middle of the capsule. */
+/* Room for the add button in the middle of the bar. */
 .phone-nav-item.is-before-add {
-  margin-right: 72px;
+  margin-right: 68px;
 }
 
-/* Outside the capsule, so it stays when the capsule slides away. */
+/* Sits in the bar but outside its element, so it stays when the bar slides
+   away. 21px is the bar's offset plus its border and padding. */
 .phone-add {
   position: fixed;
-  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(21px + env(safe-area-inset-bottom, 0px));
   left: 50%;
   z-index: 41;
-  width: 64px;
-  height: 64px;
-  margin-left: -32px;
-  border-radius: 999px;
-  box-shadow: 0 0 0 6px var(--paper);
+  width: 54px;
+  height: 54px;
+  margin-left: -27px;
+  border-radius: 20px;
   padding: 0;
-  transform: translateY(-14px);
   transition:
     background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.phone-add:active {
-  transform: translateY(-14px) scale(0.96);
-}
-
-.phone-add:disabled {
-  transform: translateY(-14px);
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .app-signed-in[data-phone-nav='hidden'] .phone-add {
-  transform: none;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 50%);
 }
 
 .phone-add .add-button-icon {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
 }
 
 .phone-nav-icon {
@@ -2073,37 +2085,154 @@ html[data-signed-appearance='light'] .add-form {
   hyphens: manual;
 }
 
-@media (max-width: 360px) {
+@media (max-width: 374px) {
   .phone-nav {
     right: 8px;
     left: 8px;
   }
 
-  .phone-nav-capsule {
-    padding: 5px;
+  .phone-nav::before {
+    right: -8px;
+    left: -8px;
   }
 
-  .phone-nav-pill {
-    top: 5px;
-    bottom: 5px;
+  .phone-nav-capsule {
+    gap: 0;
   }
 
   .phone-nav-item {
-    padding: 6px 1px;
     font-size: 10px;
-    line-height: 12px;
+    letter-spacing: -0.02em;
   }
 
   .phone-nav-item.is-before-add {
-    margin-right: 60px;
+    margin-right: 58px;
   }
+}
 
-  .phone-add {
-    width: 56px;
-    height: 56px;
-    margin-left: -28px;
-    box-shadow: 0 0 0 5px var(--paper);
-  }
+/* More: a sheet with the pages that are not in the bar. */
+.more-sheet {
+  --glow: #353023;
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  background: radial-gradient(110% 260px at 50% 0, var(--glow), transparent 100%);
+}
+
+html[data-signed-appearance='light'] .more-sheet {
+  --glow: #ece5d3;
+}
+
+.more-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 20px 14px;
+}
+
+.more-sheet-head h2 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 28px;
+}
+
+.more-sheet-body {
+  display: grid;
+  gap: 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 16px calc(24px + env(safe-area-inset-bottom, 0px));
+}
+
+.more-card {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  border: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--panel-raised) 72%, transparent);
+  padding: 6px;
+}
+
+.more-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 68px;
+  border-radius: 16px;
+  padding: 0 14px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.more-row[aria-current='page'],
+.more-row:is(a):active {
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+}
+
+.more-row.is-disabled {
+  opacity: 0.4;
+}
+
+.side-panel .more-row:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+}
+
+.more-row .category-icon {
+  width: 42px;
+  height: 42px;
+}
+
+.more-row .category-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.more-row-text {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+}
+
+.more-row-text b {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+/* Holds its line while the figure loads. */
+.more-row-text small {
+  min-height: 19px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 19px;
+}
+
+.more-row-chevron {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--muted);
+  transform: rotate(-90deg);
+}
+
+/* Clerk's avatar button covers the whole account row. */
+.more-account :is(.cl-rootBox, .cl-userButtonBox, .cl-userButtonTrigger) {
+  position: static;
+}
+
+.more-account .cl-userButtonTrigger::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+}
+
+.more-account .cl-userButtonTrigger:focus-visible::after {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
 }
 
 html:has(.app-signed-in) {
@@ -2143,8 +2272,8 @@ html[data-signed-appearance='light'] .app-signed-in :focus-visible {
   outline-color: #233b2b;
 }
 
-html[data-signed-appearance='light'] .phone-nav-pill {
-  background: color-mix(in srgb, var(--brand) 12%, var(--panel));
+html[data-signed-appearance='light'] .phone-nav-capsule {
+  box-shadow: 0 10px 30px rgb(32 42 32 / 14%);
 }
 
 html[data-signed-appearance='light'] .app-signed-in,
@@ -2859,10 +2988,6 @@ html[data-signed-appearance='light'] .app-signed-in .page-loader-ring {
 
   .add-button:active {
     transform: none;
-  }
-
-  .phone-add:active {
-    transform: translateY(-14px);
   }
 
   .week-check-amount,

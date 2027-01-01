@@ -101,10 +101,8 @@ export function AppBottomNav({
           })}
           <button
             type="button"
-            id="app-more-button"
             onClick={onMore}
             aria-expanded={moreOpen}
-            aria-controls="app-more-screen"
             aria-haspopup="dialog"
             aria-current={current === 'more' && !moreOpen ? 'page' : undefined}
             className={`phone-nav-item${current === 'more' ? ' is-selected' : ''}`}

@@ -8,6 +8,8 @@ type Props = {
   /** Name read out when the panel opens. */
   label: string
   onClose: () => void
+  /** On phone, only as tall as its content. */
+  fit?: boolean
   children: ReactNode
 }
 
@@ -16,7 +18,13 @@ type Props = {
  * the part that can be pulled down with `data-panel-drag`, and the first field
  * with `data-autofocus`.
  */
-export function SidePanel({ open, label, onClose, children }: Props) {
+export function SidePanel({
+  open,
+  label,
+  onClose,
+  fit = false,
+  children,
+}: Props) {
   const { t } = useTranslation()
   const { mounted, panelRef, panelHandlers } = useSidePanel(open, onClose)
 
@@ -37,7 +45,7 @@ export function SidePanel({ open, label, onClose, children }: Props) {
         aria-modal="true"
         aria-label={label}
         tabIndex={-1}
-        className="side-panel"
+        className={`side-panel${fit ? ' is-fit' : ''}`}
         {...panelHandlers}
       >
         {children}
