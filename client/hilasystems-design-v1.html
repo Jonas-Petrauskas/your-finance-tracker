@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f6fb" />
+    <meta name="robots" content="noindex" />
+    <meta
+      name="description"
+      content="One product, every marketplace. A landing page design concept for Leon by Hila Systems."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23305fc4'/%3E%3Cpath d='M12 8v16h9' fill='none' stroke='%23fff' stroke-width='3.5'/%3E%3C/svg%3E"
+    />
+    <title>Leon landing page concept</title>
+    <link rel="stylesheet" href="/src/showcase/hilasystems/styles/base.css" />
+    <link rel="stylesheet" href="/src/showcase/hilasystems/styles/sections.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24">
+        <path d="M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9" />
+      </symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11h-9l-4 4v-4H4z" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4" /></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h13l-3 4 3 4H5" /></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24">
+        <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 16l2.5 2.5L20 14" />
+      </symbol>
+      <symbol id="i-key" viewBox="0 0 24 24">
+        <path d="M8 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8M11 12l8-8M15.500 7.500l3 3" />
+      </symbol>
+      <symbol id="i-link" viewBox="0 0 24 24">
+        <path
+          d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"
+        />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16" /></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3" /></symbol>
+      <symbol id="i-photo" viewBox="0 0 24 24">
+        <path d="M4 6h16v13H4zM4 16l5-5 4 4 2-2 5 5M15.5 9.5h.01" />
+      </symbol>
+      <symbol id="i-plug" viewBox="0 0 24 24">
+        <path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4" />
+      </symbol>
+      <symbol id="i-quote" viewBox="0 0 24 24">
+        <path d="M10 7H5v6h5zM10 13c0 3-2 4-4 4M19 7h-5v6h5zM19 13c0 3-2 4-4 4" />
+      </symbol>
+      <symbol id="i-receipt" viewBox="0 0 24 24">
+        <path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6" />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4" />
+      </symbol>
+      <symbol id="i-sizes" viewBox="0 0 24 24">
+        <path d="M4 20V12h4v8M10 20V8h4v12M16 20V4h4v16M3 20h18" />
+      </symbol>
+      <symbol id="i-target" viewBox="0 0 24 24">
+        <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8" />
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></symbol>
+    </svg>
+    <header class="top">
+      <div class="w">
+        <a class="logo" href="#top"><i>L</i>Leon</a>
+        <nav aria-label="Sections">
+          <a href="#how">How it works</a><a href="#features">Features</a
+          ><a href="#team">Shop team</a><a href="#safety">Safety</a><a href="#faq">Questions</a>
+        </nav>
+        <a class="signin" href="https://app.hilasystems.com/login">Sign in</a
+        ><button class="btn" data-invite>Request an invite</button
+        ><button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="sheet">
+          <svg class="ic" aria-hidden="true"><use href="#i-menu" /></svg>
+        </button>
+      </div>
+      <div class="sheet" id="sheet">
+        <a href="#how">How it works</a><a href="#features">Features</a><a href="#team">Shop team</a
+        ><a href="#safety">Safety</a><a href="#faq">Questions</a
+        ><a href="https://app.hilasystems.com/login">Sign in</a>
+      </div>
+    </header>
+    <main id="top">
+      <section class="w story">
+        <div class="hero" data-p>
+          <h1>One product. Every marketplace.</h1>
+          <p class="lead">
+            Add a product once. Leon writes the listing for each marketplace, keeps photos and sizes
+            together, and brings every order and invoice back to one screen.
+          </p>
+          <button class="btn" data-invite>Request an invite</button>
+          <p class="note">
+            Private beta for makers and small sellers. Nothing goes live without you.
+          </p>
+          <ul class="mk" aria-label="Marketplaces">
+            <li>Etsy</li>
+            <li>Shopify</li>
+            <li class="soon">eBay <small>coming soon</small></li>
+            <li class="soon">Amazon <small>coming soon</small></li>
+          </ul>
+        </div>
+        <div class="view">
+          <canvas
+            id="scene"
+            role="img"
+            aria-label="A 3D-printed vase that is printed, measured, listed on marketplaces and packed as you scroll"
+          ></canvas>
+        </div>
+        <div class="steps" id="how">
+          <h2 data-r>From product to sold, in four steps</h2>
+          <div class="step" data-p>
+            <div class="no">Step 1 <span></span></div>
+            <h3>Add your product</h3>
+            <p>
+              Paste a MakerWorld or Printables link, upload an Excel or CSV file, drop in a folder,
+              or import from your shop.
+            </p>
+          </div>
+          <div class="step" data-p>
+            <div class="no">Step 2 <span></span></div>
+            <h3>Leon fills in the details</h3>
+            <p>
+              Material, measurements, photos, price and SKU live in one record. Set your sizes and
+              colors once and use them everywhere.
+            </p>
+          </div>
+          <div class="step" data-p>
+            <div class="no">Step 3 <span></span></div>
+            <h3>Get a listing for each marketplace</h3>
+            <p>
+              Titles, descriptions and tags follow each marketplace’s own rules. Edit them all in
+              one simple editor.
+            </p>
+          </div>
+          <div class="step" data-p>
+            <div class="no">Step 4 <span></span></div>
+            <h3>Send, sell and pack</h3>
+            <p>
+              Send the listings to your shops. Orders come back to one list, with the invoice and
+              packing slip ready.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="ex">
+        <div class="w">
+          <h2 data-r>You bring this. Leon writes that.</h2>
+          <p class="lead" data-r>An example with a 3D-printed vase.</p>
+          <div class="ba">
+            <ul class="raw">
+              <li data-r="left">
+                <svg class="ic" aria-hidden="true"><use href="#i-link" /></svg
+                ><span>Printables link<small>Spiral vase, 3 sizes</small></span>
+              </li>
+              <li data-r="left" style="--i: 1">
+                <svg class="ic" aria-hidden="true"><use href="#i-photo" /></svg
+                ><span>3 phone photos<small>Taken on a kitchen table</small></span>
+              </li>
+              <li data-r="left" style="--i: 2">
+                <svg class="ic" aria-hidden="true"><use href="#i-file" /></svg
+                ><span>prices_final_v3.xlsx<small>€29, €34, €45</small></span>
+              </li>
+            </ul>
+            <div class="go" data-r="pop" style="--i: 3">
+              <svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg>
+            </div>
+            <div class="list" data-r="right" style="--i: 3">
+              <div class="st"><span>Etsy listing</span><span>Ready to review</span></div>
+              <h3>Spiral Vase for Dried Flowers, Ribbed 3D Printed Decor, Terracotta</h3>
+              <p>
+                A twisted, ribbed vase that catches the light from every side. Printed in matte
+                terracotta PLA. Made for dried flowers and pampas grass.
+              </p>
+              <ul class="tags">
+                <li>spiral vase</li>
+                <li>dried flower vase</li>
+                <li>ribbed vase</li>
+                <li>shelf decor</li>
+                <li>terracotta</li>
+              </ul>
+              <div class="pr">
+                <div><b>3</b><span>sizes with SKUs</span></div>
+                <div><b>€29 to €45</b><span>price range</span></div>
+                <div><b>3</b><span>cleaned-up photos</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="slot" data-r>
+            <svg class="ic" aria-hidden="true"><use href="#i-quote" /></svg>
+            <p>
+              <b>Space for a real beta seller’s quote</b>Add their words, name, shop and photo
+              before launch.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="features">
+        <div class="w ftr">
+          <div>
+            <h2 data-r>Less typing. More making.</h2>
+            <p class="lead" data-r>
+              For 3D designers, print farms and small shops who would rather not spend the evening
+              writing listings.
+            </p>
+          </div>
+          <ul>
+            <li data-r>
+              <svg class="ic" aria-hidden="true"><use href="#i-pen" /></svg>
+              <div>
+                <h3>Listing writer</h3>
+                <p>Sales copy and search terms for each marketplace, without invented facts.</p>
+              </div>
+            </li>
+            <li data-r>
+              <svg class="ic" aria-hidden="true"><use href="#i-photo" /></svg>
+              <div>
+                <h3>Product photos</h3>
+                <p>Studio-style pictures made from your own photos.</p>
+              </div>
+            </li>
+            <li data-r>
+              <svg class="ic" aria-hidden="true"><use href="#i-sizes" /></svg>
+              <div>
+                <h3>Sizes and colors</h3>
+                <p>Enter them once. Prices and SKUs fill in everywhere.</p>
+              </div>
+            </li>
+            <li data-r>
+              <svg class="ic" aria-hidden="true"><use href="#i-grid" /></svg>
+              <div>
+                <h3>One overview</h3>
+                <p>See what’s a draft, what’s sent and what needs a fix.</p>
+              </div>
+            </li>
+            <li data-r>
+              <svg class="ic" aria-hidden="true"><use href="#i-receipt" /></svg>
+              <div>
+                <h3>Orders and invoices</h3>
+                <p>Every channel in one list, with VAT invoices and packing slips.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="team" id="team">
+        <div class="w">
+          <div>
+            <span class="soonb" data-r>Coming next</span>
+            <h2 data-r>Meet your Shop team</h2>
+            <p class="lead" data-r>
+              Say what you want to sell. AI specialists check the market, talk it through with you
+              and write a plan you can edit. Approve it and they get to work.
+            </p>
+            <ul class="pts">
+              <li data-r>
+                <svg class="ic" aria-hidden="true"><use href="#i-target" /></svg>
+                <div>
+                  <h3>It knows your shop</h3>
+                  <p>Your products, prices and style, remembered.</p>
+                </div>
+              </li>
+              <li data-r>
+                <svg class="ic" aria-hidden="true"><use href="#i-chat" /></svg>
+                <div>
+                  <h3>You can join in</h3>
+                  <p>Ask any specialist a question directly.</p>
+                </div>
+              </li>
+              <li data-r>
+                <svg class="ic" aria-hidden="true"><use href="#i-check" /></svg>
+                <div>
+                  <h3>It does the work</h3>
+                  <p>Drafts, listing fixes and invoices, not only advice.</p>
+                </div>
+              </li>
+            </ul>
+            <p class="lead" data-r>Beta members get it first.</p>
+          </div>
+          <div>
+            <div class="chat">
+              <p class="msg me" data-r="right">
+                I want to sell 3D printed vases. Where do I start?
+              </p>
+              <div class="msg" data-r style="--i: 2">
+                <i style="background: #1f7a6d">R</i>
+                <p>
+                  <b>Research</b>Ribbed vases for dried flowers sell steadily, mostly at €28 to €45.
+                </p>
+              </div>
+              <div class="msg" data-r style="--i: 4">
+                <i style="background: #b4523a">D</i>
+                <p>
+                  <b>Design</b>Offer three sizes. The large one takes 9 hours to print, so price it
+                  higher.
+                </p>
+              </div>
+              <div class="msg" data-r style="--i: 6">
+                <i>P</i>
+                <p>
+                  <b>Pricing</b>At €34, the medium size keeps a 52% margin after fees and shipping.
+                </p>
+              </div>
+              <div class="plan" data-r style="--i: 8">
+                <b>Your plan</b>
+                <ul>
+                  <li>
+                    <svg class="ic" aria-hidden="true"><use href="#i-check" /></svg>Three ribbed
+                    vases, three sizes each
+                  </li>
+                  <li>
+                    <svg class="ic" aria-hidden="true"><use href="#i-check" /></svg>Prices: €29, €34
+                    and €45
+                  </li>
+                  <li>
+                    <svg class="ic" aria-hidden="true"><use href="#i-check" /></svg>Draft listings
+                    for Etsy and Shopify
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <p class="note" style="color: #c5d2ee; margin-top: 14px">
+              Example conversation with made-up numbers.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="safe" id="safety">
+        <div class="w">
+          <h2 data-r>Your shop stays yours</h2>
+          <p class="lead" data-r>Leon only acts when you press the button.</p>
+          <dl>
+            <div data-r>
+              <svg class="ic" aria-hidden="true"><use href="#i-shield" /></svg>
+              <dt>Drafts first</dt>
+              <dd>You publish every listing yourself. Nothing is deleted automatically.</dd>
+            </div>
+            <div data-r style="--i: 1">
+              <svg class="ic" aria-hidden="true"><use href="#i-key" /></svg>
+              <dt>You give permission</dt>
+              <dd>Connect through the marketplace’s official sign-in. Disconnect any time.</dd>
+            </div>
+            <div data-r style="--i: 2">
+              <svg class="ic" aria-hidden="true"><use href="#i-lock" /></svg>
+              <dt>Encrypted keys</dt>
+              <dd>Separate accounts and two-factor sign-in.</dd>
+            </div>
+            <div data-r>
+              <svg class="ic" aria-hidden="true"><use href="#i-plug" /></svg>
+              <dt>Official connections only</dt>
+              <dd>We follow marketplace terms and never scrape your shop.</dd>
+            </div>
+            <div data-r style="--i: 1">
+              <svg class="ic" aria-hidden="true"><use href="#i-box" /></svg>
+              <dt>Your data is yours</dt>
+              <dd>We never sell it. Ask us to export or delete it.</dd>
+            </div>
+            <div data-r style="--i: 2">
+              <svg class="ic" aria-hidden="true"><use href="#i-flag" /></svg>
+              <dt>An EU company</dt>
+              <dd>Registered in Lithuania, with daily backups.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <section class="faq" id="faq">
+        <div class="w">
+          <h2 data-r>Good questions</h2>
+          <div data-r>
+            <details open>
+              <summary>
+                What does it cost?<svg class="ic" aria-hidden="true"><use href="#i-down" /></svg>
+              </summary>
+              <p>
+                <span class="tc">Leon is free during the private beta.</span> We’ll tell you the
+                price before you pay anything.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Which marketplaces work today?<svg class="ic" aria-hidden="true">
+                  <use href="#i-down" />
+                </svg>
+              </summary>
+              <p>Etsy and Shopify. We’re connecting eBay and Amazon now.</p>
+            </details>
+            <details>
+              <summary>
+                Who is it for?<svg class="ic" aria-hidden="true"><use href="#i-down" /></svg>
+              </summary>
+              <p>
+                Makers, 3D designers, print farms and small shops that sell on one or more
+                marketplaces.
+              </p>
+            </details>
+            <details>
+              <summary>
+                What is the Shop team?<svg class="ic" aria-hidden="true">
+                  <use href="#i-down" />
+                </svg>
+              </summary>
+              <p>
+                The next part of Leon: AI specialists who plan with you, then do the work in your
+                shops. Beta members get it first.
+              </p>
+            </details>
+            <details>
+              <summary>
+                How do I join?<svg class="ic" aria-hidden="true"><use href="#i-down" /></svg>
+              </summary>
+              <p>Request an invite. We reply <span class="tc">within two working days</span>.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="end">
+        <div class="w">
+          <div data-r>
+            <h2>Your next listing could write itself</h2>
+            <p>Join the private beta.</p>
+          </div>
+          <button class="btn inv" data-invite data-r>Request an invite</button>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="w">
+        <div class="ft">
+          <div>
+            <b>Leon</b>
+            <p>
+              Operated by Retail nova MB (Hila Systems), Vilnius, Lithuania.
+              <a href="https://app.hilasystems.com/contact">Full company details</a>
+            </p>
+            <p>Company code 308115826, VAT LT100020753310</p>
+            <p><a href="mailto:hello@hilasystems.com">hello@hilasystems.com</a></p>
+          </div>
+          <div>
+            <b>Product</b><a href="#how">How it works</a><a href="#features">Features</a
+            ><a href="#faq">Questions</a><a href="https://app.hilasystems.com/login">Sign in</a>
+          </div>
+          <div>
+            <b>Legal</b><a href="https://app.hilasystems.com/privacy">Privacy Policy</a
+            ><a href="https://app.hilasystems.com/terms">Terms of Service</a
+            ><a href="https://app.hilasystems.com/security">Security</a
+            ><a href="https://app.hilasystems.com/contact">Contact</a>
+          </div>
+        </div>
+        <p class="fine">
+          The term “Etsy” is a trademark of Etsy, Inc. This application uses the Etsy API but is not
+          endorsed or certified by Etsy, Inc. Shopify, eBay and Amazon are trademarks of their
+          respective owners. Leon is not affiliated with or endorsed by them.
+        </p>
+        <p class="fine">
+          This page is a design concept, not the official Leon website. Products, prices and
+          conversations are examples, and text with a dotted underline is still to be confirmed. The
+          live site is at <a href="https://app.hilasystems.com/">app.hilasystems.com</a>.
+        </p>
+      </div>
+    </footer>
+    <dialog id="invite" aria-labelledby="inv-h">
+      <button class="x" type="button" aria-label="Close" data-close>
+        <svg class="ic" aria-hidden="true"><use href="#i-x" /></svg>
+      </button>
+      <h2 id="inv-h">Request an invite</h2>
+      <p class="note" style="margin-top: 8px">
+        Tell us a little about your shop. We reply <span class="tc">within two working days</span>.
+      </p>
+      <p class="note">This is a design concept, so the form doesn’t send anything.</p>
+      <form>
+        <label>Name<input id="inv-name" name="name" autocomplete="name" required autofocus /></label
+        ><label
+          >Email<input id="inv-email" name="email" type="email" autocomplete="email" required
+        /></label>
+        <fieldset>
+          <legend>Where do you sell?</legend>
+          <label class="ck"
+            ><input id="inv-etsy" name="channel" value="Etsy" type="checkbox" />Etsy</label
+          ><label class="ck"
+            ><input id="inv-shopify" name="channel" value="Shopify" type="checkbox" />Shopify</label
+          ><label class="ck"
+            ><input id="inv-ebay" name="channel" value="eBay" type="checkbox" />eBay</label
+          ><label class="ck"
+            ><input id="inv-amazon" name="channel" value="Amazon" type="checkbox" />Amazon</label
+          ><label class="ck"
+            ><input id="inv-other" name="channel" value="Other" type="checkbox" />Other</label
+          >
+        </fieldset>
+        <label>Message (optional)<textarea id="inv-msg" name="message" rows="2"></textarea></label
+        ><label class="ck plain"
+          ><input id="inv-ok" type="checkbox" required /><span
+            >I agree to the <a href="https://app.hilasystems.com/privacy">Privacy Policy</a></span
+          ></label
+        >
+        <button class="btn">Send request</button>
+      </form>
+      <p id="inv-done" role="status" hidden style="margin-top: 20px">
+        Thanks for trying the form. This is a design concept, so nothing was sent or saved.
+      </p>
+    </dialog>
+    <script type="module" src="/src/showcase/hilasystems/main.ts"></script>
+  </body>
+</html>
