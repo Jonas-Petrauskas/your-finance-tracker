@@ -15,6 +15,7 @@ A file does one job. If a file starts doing a second job, split it.
 | `client/src/hooks/` | Data loading, form state, and mutations. |
 | `client/src/lib/` | Pure helpers: money, dates, tabs, pulse math. |
 | `client/src/graphql/` | Client operations and fragments. |
+| `client/src/showcase/<name>/` | Standalone design showcase, separate from FineFlow. |
 | `server/src/modules/<name>/` | One domain: `typeDefs`, `resolvers`, `validators`. |
 | `server/src/modules/authz.ts` | Ownership checks. |
 | `server/src/lib/` | Shared server helpers. |
@@ -26,6 +27,10 @@ Pages wire hooks, sections, and modals. They do not own leftover math, GraphQL f
 A page may stay longer than 200 lines when the length is composition. Split when the page starts rendering a section's internals or holding mutation details.
 
 Each page is its own file for the browser too. Register it in `client/src/pages/lazyPages.ts` and import it from there, never from the page file, or it goes back into the main bundle.
+
+## Showcase pages
+
+A showcase is a design piece for another company, not part of FineFlow. It has its own HTML file in `client/`, listed in `build.rolldownOptions.input` in `client/vite.config.ts`, and the file name is its web path: `client/hilasystems-design-v1.html` is served at `/hilasystems-design-v1`. Its code lives in `client/src/showcase/<name>/`. It does not load React, Clerk, Apollo or `index.css`, and it keeps its copy in its HTML file, not in `en.json`. Mark it as a concept, keep `noindex`, and never send or store what visitors type. Do not link to it from FineFlow.
 
 ## Smart and dumb components
 

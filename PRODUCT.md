@@ -40,7 +40,7 @@ Confirmed now:
 - Clerk Google sign-in. Each account sees only its own data.
 - Platform is web, used on phone and desktop.
 - EUR-first, with a currency setting for EUR, USD, GBP, and BRL.
-- Current routes: `/`, `/privacy`, `/terms`, `/months`, `/months/:year/:month`, `/settings`. `/` is the FineFlow landing: one screen with the question "Am I fine this week?", Get started and Sign in, and an example money stream that shows what came in, what is left and what went out. It has no navbar and nothing to scroll to. Signed-in visitors see Open app instead. `/setup` currently redirects to `/months`.
+- Current routes: `/`, `/privacy`, `/terms`, `/months`, `/months/:year/:month`, `/settings`. `/` is the FineFlow landing: one screen with the question "Am I fine this week?", Get started and Sign in, and an example money stream that shows what came in, what is left and what went out. It has no navbar and nothing to scroll to. Signed-in visitors see Open app instead. `/setup` currently redirects to `/months`. `/hilasystems-design-v1` is a separate design showcase for another company. It shares the hosting only and is not part of FineFlow.
 - Transactions support income, expense, and log-only transfer. Transfers are added on the Transactions page only.
 - Transactions can carry one optional label. Starter labels are Coffee, Lunch, Must Haves, and Wants. The person can add their own labels.
 - The add form uses a date control limited to the open month. Add transaction in the top bar of every signed-in page opens a side panel, whose calendar reaches every added month, with Today and Yesterday as shortcuts. The entry is saved to the month of the chosen day.
